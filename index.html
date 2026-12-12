@@ -41,11 +41,38 @@ html[data-profile="performance"]{
 .feedback-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #feedback-copy-area{margin-top:8px}
 
-.home-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
-.support-passes{margin:8px 0 16px}
-.support-passes summary{padding:8px 0}
-.support-passes ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.support-passes button{width:100%;text-align:left}
+.passbank-header{align-items:flex-end;margin-bottom:24px}
+.passbank-header h1{margin:3px 0 0}
+.passbank-header .profile-select{display:grid;gap:3px;margin:0;font-size:13px}
+.passbank-header .profile-select label{color:#666}
+.passbank-header .profile-select select{background:#fff;border-color:#ccc}
+.pass-suggestions{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}
+.pass-suggestions h2{margin:9px 0;grid-area:1/1;justify-self:start}
+.pass-filters{grid-area:1/1}
+.pass-filters summary{margin-left:auto;width:max-content;padding:9px 8px;font-size:13px}
+.pass-filter-fields{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 0 6px}
+.pass-filter-fields>div{display:grid;gap:4px;font-size:13px}
+.pass-filter-fields select{min-height:36px;border:1px solid #ccc;border-radius:6px;background:#fff;color:inherit;padding:4px}
+.suggestion-pass{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left}
+.suggestion-pass>span:first-child{min-width:0;overflow-wrap:anywhere}
+.suggestion-pass small{display:block;margin-top:3px}
+.suggestion-featured{padding:14px;border:1px solid var(--profile-accent);border-radius:10px;font-weight:600}
+.suggestion-featured small{font-weight:400}
+.suggestion-open{flex-shrink:0;background:var(--profile-control);padding:7px 9px;border-radius:6px;font-size:13px}
+.other-suggestions summary,.support-passes summary{min-height:44px;padding:12px 0;font-size:14px}
+.other-suggestions ul,.support-passes ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.other-suggestions .suggestion-pass{border:0;border-bottom:1px solid #eee;border-radius:0;padding:8px 0;font-size:14px}
+.passbank-tools{display:grid;margin:10px 0 22px;border-block:1px solid #e6e6e6}
+.passbank-tools .library-link{text-align:left;min-height:44px;font-size:14px;border-radius:0}
+.passbank-tools .support-passes{border-bottom:1px solid #e6e6e6}
+.support-passes button{width:100%;text-align:left;font-size:14px}
+.support-passes[open]{padding-bottom:8px}
+.passbank-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.passbank-list-heading h2{margin:0}
+.passbank-list .compact-pass h3{margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.passbank-list .pass-score{color:#666}
+.pass-score span{color:var(--profile-accent)}
+.passbank-footer-actions{display:flex;flex-wrap:wrap;gap:8px}
 #install-dialog{width:min(360px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #install-dialog img{width:56px;height:56px;border-radius:12px}
 #install-dialog h2{margin:8px 0}
@@ -221,7 +248,49 @@ window.addEventListener('storage',event=>{
     if((saved?.historyRevision??0)!==(db.historyRevision??0))location.reload();
   }catch(e){}
 });
-function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let showOld=false;function oldPasses(){return '<details><summary>Tidigare pass (7)</summary>'+passes.filter(p=>p.id<="P007").map(p=>'<article><b>'+esc(p.name)+'</b><p><small>'+db.versions.filter(v=>v.pass===p.id).reduce((n,v)=>n+v.logs.length,0)+' genomföranden</small></p>'+ranked(p.id).map(v=>'<button onclick="openPass('+v.id+')">Visa version '+(db.versions.filter(w=>w.pass===p.id).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1)+'</button>').join(' ')+'</article>').join('')+'</details>'}let sharedArchived=[];function applySharedArchive(){for(const p of passes){const v=latest(p);if(!v)continue;const ids=v.ids.filter(id=>!sharedArchived.includes(id));if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}persist()}async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();baseline44();home()}let placeFilter='Alla',timeFilter=0;function latest(p){return db.versions.filter(v=>v.pass===p.id).sort((a,b)=>b.id-a.id)[0]}function matching(){return passes.filter(p=>!p.routine&&p.id>='P008'&&(profile==='female'?!p.maleOnly&&!p.profileOnly:profile==='male'?p.maleOnly:p.profileOnly===profile)&&latest(p)?.ids.length&&(placeFilter==='Alla'||(p.place||'Hemma / Gym').includes(placeFilter))&&(!timeFilter||(p.minutes||15)<=timeFilter))}function suggest(){const logs=db.versions.filter(v=>!supportPasses.some(p=>p.id===v.pass)).flatMap(v=>v.logs.map(l=>({...l,pass:v.pass}))).sort((a,b)=>b.date.localeCompare(a.date));const recent=logs.filter(l=>Date.now()-new Date(l.date+'T00:00:00').getTime()<28*86400000);const target=profile==='sculpt'?{Rygg:15,Säte:20,Bål:10,Axlar:10,'Framsida lår':15,'Baksida lår':12,Vader:5,Armar:6,Bröst:7}:profile==='performance'?{Rygg:18,Säte:10,Bål:10,Axlar:12,'Framsida lår':12,'Baksida lår':10,Vader:5,Armar:8,Bröst:15}:profile==='male'?{Rygg:20,Säte:8,Bål:12,Axlar:12,'Framsida lår':10,'Baksida lår':8,Vader:5,Armar:10,Bröst:15}:{Rygg:20,Säte:20,Bål:15,Axlar:10,'Framsida lår':10,'Baksida lår':8,Vader:7,Armar:5,Bröst:5};const tally={};let total=0;function groups(id){return (get(id)?.primary||[]).map(g=>g==='Övre rygg'?'Rygg':g).filter(g=>g in target)}for(const l of recent)for(const e of l.session||[])if(e.done&&!e.skip){const gs=groups(e.id);for(const g of gs){tally[g]=(tally[g]||0)+1/gs.length;total+=1/gs.length}}function rank(p){return (p.full?((profile==='sculpt'||profile==='performance')&&recent.length>=3?5:20):0)+(profile==='male'&&!recent.length&&p.id==='P026'?100:0)+latest(p).ids.reduce((a,id)=>a+groups(id).reduce((b,g)=>b+Math.max(0,target[g]-(total?100*(tally[g]||0)/total:0)),0),0)/latest(p).ids.length- (logs.slice(0,2).some(l=>l.pass===p.id)?30:0)}const picks=matching().sort((a,b)=>rank(b)-rank(a)).slice(0,3);return '<section><h2>Vad känns bra idag?</h2><select onchange="placeFilter=this.value;home()">'+(profile==='female'?['Alla','Gym','Hemma']:['Alla','Gym']).map(x=>'<option '+(x===placeFilter?'selected':'')+'>'+x+'</option>').join('')+'</select> <select onchange="timeFilter=Number(this.value);home()">'+[0,5,15,30,45,60].map(x=>'<option value="'+x+'" '+(x===timeFilter?'selected':'')+'>'+(x?x+' min':'Alla tider')+'</option>').join('')+'</select><p><small>'+(!recent.length?'Ingen aktuell träningshistorik. Börja gärna lugnt.':'Förslag utifrån variation och registrerade övningar.')+'</small></p>'+picks.map(p=>'<p><button onclick="openPass('+latest(p).id+')">'+esc(p.name)+' · '+esc(p.place||'Hemma / gym')+' · '+(p.minutes||15)+' min</button></p>').join('')+'</section>'}
+function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let showOld=false;function oldPasses(){return '<details><summary>Tidigare pass (7)</summary>'+passes.filter(p=>p.id<="P007").map(p=>'<article><b>'+esc(p.name)+'</b><p><small>'+db.versions.filter(v=>v.pass===p.id).reduce((n,v)=>n+v.logs.length,0)+' genomföranden</small></p>'+ranked(p.id).map(v=>'<button onclick="openPass('+v.id+')">Visa version '+(db.versions.filter(w=>w.pass===p.id).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1)+'</button>').join(' ')+'</article>').join('')+'</details>'}let sharedArchived=[];function applySharedArchive(){for(const p of passes){const v=latest(p);if(!v)continue;const ids=v.ids.filter(id=>!sharedArchived.includes(id));if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}persist()}async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();baseline44();home()}let placeFilter='Alla',timeFilter=0,passFiltersOpen=false;function latest(p){return db.versions.filter(v=>v.pass===p.id).sort((a,b)=>b.id-a.id)[0]}function matching(){return passes.filter(p=>!p.routine&&p.id>='P008'&&(profile==='female'?!p.maleOnly&&!p.profileOnly:profile==='male'?p.maleOnly:p.profileOnly===profile)&&latest(p)?.ids.length&&(placeFilter==='Alla'||(p.place||'Hemma / Gym').includes(placeFilter))&&(!timeFilter||(p.minutes||15)<=timeFilter))}function suggest(){const logs=db.versions.filter(v=>!supportPasses.some(p=>p.id===v.pass)).flatMap(v=>v.logs.map(l=>({...l,pass:v.pass}))).sort((a,b)=>b.date.localeCompare(a.date));const recent=logs.filter(l=>Date.now()-new Date(l.date+'T00:00:00').getTime()<28*86400000);const target=profile==='sculpt'?{Rygg:15,Säte:20,Bål:10,Axlar:10,'Framsida lår':15,'Baksida lår':12,Vader:5,Armar:6,Bröst:7}:profile==='performance'?{Rygg:18,Säte:10,Bål:10,Axlar:12,'Framsida lår':12,'Baksida lår':10,Vader:5,Armar:8,Bröst:15}:profile==='male'?{Rygg:20,Säte:8,Bål:12,Axlar:12,'Framsida lår':10,'Baksida lår':8,Vader:5,Armar:10,Bröst:15}:{Rygg:20,Säte:20,Bål:15,Axlar:10,'Framsida lår':10,'Baksida lår':8,Vader:7,Armar:5,Bröst:5};const tally={};let total=0;function groups(id){return (get(id)?.primary||[]).map(g=>g==='Övre rygg'?'Rygg':g).filter(g=>g in target)}for(const l of recent)for(const e of l.session||[])if(e.done&&!e.skip){const gs=groups(e.id);for(const g of gs){tally[g]=(tally[g]||0)+1/gs.length;total+=1/gs.length}}function rank(p){return (p.full?((profile==='sculpt'||profile==='performance')&&recent.length>=3?5:20):0)+(profile==='male'&&!recent.length&&p.id==='P026'?100:0)+latest(p).ids.reduce((a,id)=>a+groups(id).reduce((b,g)=>b+Math.max(0,target[g]-(total?100*(tally[g]||0)/total:0)),0),0)/latest(p).ids.length- (logs.slice(0,2).some(l=>l.pass===p.id)?30:0)}const picks=matching().sort((a,b)=>rank(b)-rank(a)).slice(0,3);return passSuggestions(picks)}
+
+function suggestionButton(pass,featured=false){
+  const version=latest(pass);
+  return `<button class="suggestion-pass ${featured?'suggestion-featured':''}" onclick="openPass(${version.id})">
+    <span>${esc(pass.name)}<small>${esc(pass.place||'Hemma / gym')} · ${esc(passDuration(pass,version))}</small></span>
+    ${featured?'<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>':'<span aria-hidden="true">›</span>'}
+  </button>`;
+}
+
+function changePassFilter(control){
+  if(control.id==='pass-place')placeFilter=control.value;
+  else timeFilter=Number(control.value);
+  passFiltersOpen=true;
+  home();
+  document.getElementById(control.id).focus({preventScroll:true});
+}
+
+function passSuggestions(picks){
+  const [first,...others]=picks;
+  const places=profile==='female'?['Alla','Gym','Hemma']:['Alla','Gym'];
+  const times=[0,5,15,30,45,60];
+  const filters=[placeFilter==='Alla'?'':placeFilter,timeFilter?timeFilter+' min':''].filter(Boolean).join(' · ');
+  return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
+    <h2 id="suggestions-title">Passförslag</h2>
+    <details class="pass-filters" ${passFiltersOpen?'open':''} ontoggle="passFiltersOpen=this.open">
+      <summary>Filter${filters?' · '+esc(filters):''}</summary>
+      <div class="pass-filter-fields">
+        <div><label for="pass-place">Plats</label><select id="pass-place" onchange="changePassFilter(this)">
+          ${places.map(place=>`<option value="${place}" ${place===placeFilter?'selected':''}>${place==='Alla'?'Alla platser':place}</option>`).join('')}
+        </select></div>
+        <div><label for="pass-time">Tid</label><select id="pass-time" onchange="changePassFilter(this)">
+          ${times.map(time=>`<option value="${time}" ${time===timeFilter?'selected':''}>${time?'Högst '+time+' min':'Alla tider'}</option>`).join('')}
+        </select></div>
+      </div>
+    </details>
+    ${first?suggestionButton(first,true):'<p class="muted">Inga pass matchar dina filter.</p>'}
+    ${others.length?`<details class="other-suggestions"><summary>Fler passförslag</summary>
+      <ul>${others.map(pass=>`<li>${suggestionButton(pass)}</li>`).join('')}</ul>
+    </details>`:''}
+  </section>`;
+}
+
 const muscleMapRegions={
   E014:{Rygg:['lats']},
   E016:{Ben:['quads','hamstrings','glutes']},
@@ -326,7 +395,63 @@ function supportPassList(expanded){
   }).join('');
   return links?`<details class="support-passes" ${expanded?'open':''}><summary>Uppvärmning &amp; nedvarvning</summary><ul>${links}</ul></details>`:'';
 }
-function home(showSupportPasses=false){active=null;app.innerHTML=`<small>MIN TRÄNINGSBOK · 1.0</small><div class="profile-select"><label for="profile">Välj träningsprofil</label><select id="profile" onchange="switchProfile(this.value)"><option value="female" ${profile==='female'?'selected':''}>Balance</option><option value="male" ${profile==='male'?'selected':''}>Build Up</option><option value="sculpt" ${profile==='sculpt'?'selected':''}>Sculpt</option><option value="performance" ${profile==='performance'?'selected':''}>Performance</option></select></div><h1>Passbank</h1>${suggest()}<div class="home-links"><button class="library-link" onclick="library()">Övningsbibliotek →</button><button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled()?'hidden':''}>Lägg till på hemskärmen</button></div>${supportPassList(showSupportPasses)}<small>Sorterat efter skattning</small>${matching().sort((a,b)=>score(ranked(b.id)[0])-score(ranked(a.id)[0])).map(p=>{let v=db.versions.filter(w=>w.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(!v.ids.length)return '';return `<article><button class="compact-pass" onclick="openPass(${v.id})"><div class="info"><h2>${esc(p.name)}</h2>${stars(v)}<p class="muted">${passDuration(p,v)} · ${p.place||"Hemma / gym"}${p.equipment?' · '+p.equipment:''}<br>${db.versions.filter(w=>w.pass===p.id).reduce((n,w)=>n+w.logs.length,0)} genomföranden${v.logs.length?' · Senast '+esc(v.logs.at(-1).date):''}</p></div><div class="pass-map">${muscleMap(v.ids)}</div><span aria-hidden="true">›</span></button><details class="versions"><summary>${visibleVersions(p.id).length===1?'Version 1':'Versioner ('+visibleVersions(p.id).length+')'}</summary>${visibleVersions(p.id).map(w=>`<article><p>${w.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${stars(w)} <button onclick="openPass(${w.id})">Öppna</button></article>`).join('')}</details></article>`}).join('')}<footer><button onclick="backup()">Exportera historik</button> <button onclick="clearHistory()" ${db.versions.some(v=>v.logs.length)||Object.keys(db.libraryTested||{}).length?'':'disabled'}>Radera träningshistorik</button><p><small>${storage?'Historiken lagras lokalt. Säkerhetskopiera regelbundet.':'Lagring fungerar inte.'}</small></p>${aboutTrainingBook()}</footer>`}function openPass(id){active=db.versions.find(v=>v.id===id);session=active.ids.filter(id=>!sharedArchived.includes(id)).map(id=>({id,done:false,skip:false}));ending=false;rating=0;render()}function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>`:pass.minutes?`<details class="tech"><summary>Passupplägg</summary><p><small>${pass.mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${pass.conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p></details>`:""}${session.map((s,i)=>{let e=get(s.id);const dose=pass.doses?.[e.id]??e.dose;return `<article><div class="exercise-controls">
+function passbankCard(pass){
+  const version=latest(pass);
+  const versions=visibleVersions(pass.id);
+  const completions=db.versions.filter(item=>item.pass===pass.id).reduce((total,item)=>total+item.logs.length,0);
+  const rating=count(version)?`<small class="pass-score"><span aria-hidden="true">★</span> ${score(version).toFixed(1).replace('.',',')}/5</small>`:'';
+  const history=version.logs.length?` · Senast ${esc(version.logs.at(-1).date)}`:'';
+
+  return `<article>
+    <button class="compact-pass" onclick="openPass(${version.id})">
+      <div class="info"><h3>${esc(pass.name)}</h3>${rating}
+        <p class="muted">${esc(passDuration(pass,version))} · ${esc(pass.place||'Hemma / gym')}${pass.equipment?' · '+esc(pass.equipment):''}</p>
+        ${completions?`<p class="muted">${completions} ${completions===1?'genomförande':'genomföranden'}${history}</p>`:''}
+      </div>
+      <div class="pass-map">${muscleMap(version.ids)}</div><span aria-hidden="true">›</span>
+    </button>
+    <details class="versions"><summary>${versions.length===1?'Version 1':'Versioner ('+versions.length+')'}</summary>
+      ${versions.map(item=>`<article><p>${item.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${stars(item)} <button onclick="openPass(${item.id})">Öppna</button></article>`).join('')}
+    </details>
+  </article>`;
+}
+
+function home(showSupportPasses=false){
+  active=null;
+  const workouts=matching().sort((a,b)=>score(ranked(b.id)[0])-score(ranked(a.id)[0]));
+  app.innerHTML=`
+    <header class="passbank-header">
+      <div><small>MIN TRÄNINGSBOK · 1.0</small><h1>Passbank</h1></div>
+      <div class="profile-select">
+        <label for="profile">Träningsprofil</label>
+        <select id="profile" onchange="switchProfile(this.value)">
+          <option value="female" ${profile==='female'?'selected':''}>Balance</option>
+          <option value="male" ${profile==='male'?'selected':''}>Build Up</option>
+          <option value="sculpt" ${profile==='sculpt'?'selected':''}>Sculpt</option>
+          <option value="performance" ${profile==='performance'?'selected':''}>Performance</option>
+        </select>
+      </div>
+    </header>
+    ${suggest()}
+    <nav class="passbank-tools" aria-label="Träningsverktyg">
+      ${supportPassList(showSupportPasses)}
+      <button class="library-link" onclick="library()">Övningsbibliotek →</button>
+    </nav>
+    <section class="passbank-list" aria-labelledby="passbank-list-title">
+      <div class="passbank-list-heading"><h2 id="passbank-list-title">Träningspass</h2><small>Efter skattning</small></div>
+      ${workouts.map(passbankCard).join('')}
+    </section>
+    <footer>
+      <div class="passbank-footer-actions">
+        <button onclick="backup()">Exportera historik</button>
+        <button onclick="clearHistory()" ${db.versions.some(v=>v.logs.length)||Object.keys(db.libraryTested||{}).length?'':'disabled'}>Radera träningshistorik</button>
+      </div>
+      <p><small>${storage?'Historiken lagras lokalt. Säkerhetskopiera regelbundet.':'Lagring fungerar inte.'}</small></p>
+      <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled()?'hidden':''}>Lägg till på hemskärmen</button>
+      ${aboutTrainingBook()}
+    </footer>`;
+}
+function openPass(id){active=db.versions.find(v=>v.id===id);session=active.ids.filter(id=>!sharedArchived.includes(id)).map(id=>({id,done:false,skip:false}));ending=false;rating=0;render()}function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>`:pass.minutes?`<details class="tech"><summary>Passupplägg</summary><p><small>${pass.mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${pass.conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p></details>`:""}${session.map((s,i)=>{let e=get(s.id);const dose=pass.doses?.[e.id]??e.dose;return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done?'checked':''} ${s.skip||ending?'disabled':''} onchange="session[${i}].done=this.checked;render()"><span>${esc(e.name)}</span></label>
   <details class="exercise-menu" name="exercise-actions">
     <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
