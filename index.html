@@ -46,7 +46,7 @@ html[data-profile="performance"]{
 #install-dialog img{width:56px;height:56px;border-radius:12px}
 #install-dialog h2{margin:8px 0}
 
-.library-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.library-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
 .library-filters label{display:block;margin-bottom:4px;font-size:13px}
 .library-filters select{width:100%;min-width:0;padding:7px;border:1px solid #ccc;border-radius:6px;color:inherit;background:white}
 .library-tested{display:flex;align-items:center;gap:5px;font-size:12px}
@@ -138,7 +138,7 @@ html[data-profile="performance"]{
   {"id": "E015", "name": "Weighted Leg Lowers", "technique": "Håll vikten ovanför bröstet och sänk benen så långt du kan med kontroll.", "primary": ["Bål"], "secondary": ["Höftböjare"], "dose": "", "illustration": "illustrationer/E015.png", "equipment_required": ["Hantlar"]},
   {"id": "E016", "name": "Bear Plank Step Outs", "technique": "Håll knäna strax över golvet och kliv bakåt med ett ben i taget.", "primary": ["Bål"], "secondary": ["Axlar", "Ben"], "dose": "", "illustration": "illustrationer/E016.png", "equipment_required": []},
   {"id": "E017", "name": "Chest Opener", "technique": "Stöd handen mot väggen och vrid kroppen varsamt bort.", "primary": ["Bröst (stretch)"], "secondary": ["Axlar"], "dose": "", "illustration": "illustrationer/E017.png", "equipment_required": ["Vägg"]},
-  {"id": "E018", "name": "Prone Y–T–W Raise", "technique": "Ligg på mage och forma Y, T och W med armarna. Tummarna uppåt.", "primary": ["Övre rygg", "Axlar"], "secondary": ["Bål"], "dose": "", "illustration": "illustrationer/E018.png", "equipment_required": []},
+  {"id": "E018", "name": "Prone Y–T–W Raise", "technique": "Lyft bröstet lätt och titta ner. Y – sträck armarna i ett V med raka fingrar framåt och tummarna upp. T – lyft armarna brett och lätt bakåt, med händerna parallella med golvet. W – dra de böjda armbågarna bakåt mot revbenen.", "primary": ["Övre rygg", "Axlar"], "secondary": ["Bål"], "dose": "", "illustration": "illustrationer/E018.png", "equipment_required": []},
   {"id": "E019", "name": "Shoulder Rolls", "technique": "Rulla axlarna långsamt runt.", "primary": ["Axlar"], "secondary": ["Övre rygg"], "dose": "", "illustration": "illustrationer/E019.png", "equipment_required": []},
   {"id": "E020", "name": "Reverse Lunge", "primary": ["Säte", "Framsida lår"], "secondary": [], "technique": "Kliv bakåt och böj knäna kontrollerat.", "dose": "", "illustration": "illustrationer/E020.png", "equipment_required": []},
   {"id": "E021", "name": "Squat to Calf Raise", "primary": ["Framsida lår", "Säte", "Vader"], "secondary": [], "technique": "Knäböj följd av tåhävning utan hopp.", "dose": "", "illustration": "illustrationer/E021.png", "equipment_required": []},
@@ -321,10 +321,42 @@ function saveHistoryEdit(event){
 function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny passversion? Tidigare versioner och historik finns kvar.'))return;let v={id:Math.max(...db.versions.map(v=>v.id))+1,pass:active.pass,ids:[...ids],logs:[]};db.versions.push(v);persist();openPass(v.id)}function change(i,remove){if(ending)return;if(!remove){session[i].skip=!session[i].skip;session[i].done=false;render();return}if(active.ids.length>1)newVersion(active.ids.filter((_,j)=>j!==i))}function moveExercise(i,d){if(ending)return;let ids=[...active.ids],j=i+d;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];newVersion(ids)}function pickExercise(i,add){if(ending)return;app.innerHTML=`<button onclick="render()">← Tillbaka till passet</button><h1>${add?'Lägg till övning':'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${bank.filter(e=>!active.ids.includes(e.id)&&!(db.archived||[]).includes(e.id)&&!sharedArchived.includes(e.id)).map(e=>`<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e,true)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`).join('')||'<p>Alla övningar finns redan i passet.</p>'}</div>`}function exerciseEquipment(exercise){
   return exercise.equipment_required?.length?exercise.equipment_required:['Utan redskap'];
 }
+const libraryMuscleGroups={
+  'Framsida lår':'Ben',
+  'Baksida lår':'Ben',
+  'Insida lår':'Ben',
+  'Vader':'Ben',
+  'Höftböjare':'Höft',
+  'Höftrotatorer':'Höft',
+  'Övre rygg':'Rygg',
+  'Bröstrygg':'Rygg'
+};
 function exerciseMuscles(exercise){
-  const groups=[...exercise.primary,...exercise.secondary].map(name=>name.replace(/ \(.*\)$/,''));
-  if(groups.includes('Övre rygg')||groups.includes('Bröstrygg'))groups.push('Rygg');
-  return [...new Set(groups)];
+  return [...new Set(exercise.primary.map(label=>{
+    const name=label.replace(/ \(.*\)$/,'');
+    return libraryMuscleGroups[name]??name;
+  }))];
+}
+const libraryExerciseTypes={
+  E001:['Explosivitet'],
+  E003:['Balans & kontroll','Styrka'],
+  E004:['Rörlighet & stretch'],
+  E006:['Explosivitet'],
+  E007:['Rörlighet & stretch'],
+  E008:['Balans & kontroll','Styrka'],
+  E009:['Balans & kontroll'],
+  E012:['Balans & kontroll','Styrka'],
+  E016:['Balans & kontroll','Styrka'],
+  E017:['Rörlighet & stretch'],
+  E019:['Rörlighet & stretch'],
+  E020:['Balans & kontroll','Styrka'],
+  E022:['Balans & kontroll','Styrka'],
+  E023:['Balans & kontroll','Styrka'],
+  E026:['Rörlighet & stretch','Styrka'],
+  E042:['Rörlighet & stretch']
+};
+function exerciseTypes(exercise){
+  return libraryExerciseTypes[exercise.id]??['Styrka'];
 }
 function libraryFilterOptions(values,placeholder){
   return '<option value="">'+placeholder+'</option>'+[...new Set(values)]
@@ -358,12 +390,13 @@ function library(showArchived=false){
     <div class="library-filters">
       <div><label for="library-equipment">Redskap</label><select id="library-equipment" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseEquipment),'Alla redskap')}</select></div>
       <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseMuscles),'Alla muskelgrupper')}</select></div>
+      <div><label for="library-type">Övningstyp</label><select id="library-type" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseTypes),'Alla typer')}</select></div>
     </div>
     <p><small id="library-matches" role="status"></small></p>
     <div id="choices">${exercises.map(e=>{
       const equipment=exerciseEquipment(e);
       const tested=db.libraryTested?.[e.id]??completed.has(e.id);
-      return `<article class="library-entry" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}">
+      return `<article class="library-entry" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(e.name)}</h2><small>${esc(equipment.join(' · '))}</small></div>
           <div class="library-row-actions">
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested?'checked':''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
@@ -378,12 +411,14 @@ function filterLibrary(){
   const query=document.getElementById('library-search').value.trim().toLocaleLowerCase('sv-SE');
   const equipment=document.getElementById('library-equipment').value;
   const muscle=document.getElementById('library-muscle').value;
+  const type=document.getElementById('library-type').value;
   const articles=document.querySelectorAll('.library-entry');
   let matches=0;
   for(const entry of articles){
     const show=entry.dataset.name.includes(query)
       &&(!equipment||entry.dataset.equipment.split('|').includes(equipment))
-      &&(!muscle||entry.dataset.muscles.split('|').includes(muscle));
+      &&(!muscle||entry.dataset.muscles.split('|').includes(muscle))
+      &&(!type||entry.dataset.types.split('|').includes(type));
     entry.hidden=!show;
     if(show)matches++;
   }
