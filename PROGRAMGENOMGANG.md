@@ -93,7 +93,7 @@ De tre träningsformerna och de tolv ursprungliga passen finns kvar. Fyra pass t
 
 De befintliga passen P056–P067 behåller sina träningsformer, doser och individuella anpassningar. Vilotid visas vid övningen.
 
-Ordinarie passlängder räknas från arbetstid, setvila, sidbyten, byten mellan stationer och upp- och nedvarvning där sådan ingår. Självvalda pauser och kö till utrustning kan ändra den faktiska tiden. Äldre eller personligt ändrade pass behåller sina övningar och kan ha en okänd passlängd.
+Ordinarie passlängder räknas från arbetstid, setvila, sidbyten, byten mellan stationer och upp- och nedvarvning där sådan ingår. Självvalda pauser och kö till utrustning kan ändra den faktiska tiden. Personligt ändrade pass behåller sina övningar och kan ha en okänd passlängd. Varje pass har en aktuell version med genomföranden från tidigare versioner samlade i historiken.
 
 ## Utrustning
 

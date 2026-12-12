@@ -3,8 +3,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png">
-<style>*{box-sizing:border-box}body{font:16px system-ui,sans-serif;color:#252525;background:#fff;margin:0}main{max-width:680px;margin:auto;padding:22px}h1{font-size:27px;font-weight:600;letter-spacing:-.7px}h2{font-size:19px;font-weight:550}p{line-height:1.5}small,.muted{color:#666}button,select,input,textarea{font:inherit}button{background:white;border:1px solid #ccc;border-radius:7px;padding:10px 14px;cursor:pointer;color:inherit}button.primary{background:var(--profile-control);color:#252525;border:0;width:100%;margin:12px 0}button:disabled{opacity:.4}article{border-top:1px solid #ddd;padding:16px 0}img{width:100%;display:block}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}input[type=checkbox]{width:23px;height:23px;accent-color:var(--profile-accent)}summary{cursor:pointer;padding:12px 0} .stars{position:relative;display:inline-block;font-size:26px;letter-spacing:2px;color:#ccc;white-space:nowrap}.stars span{position:absolute;left:0;top:0;overflow:hidden;color:var(--profile-accent);white-space:nowrap}.rating button{border:0;font-size:32px;color:var(--profile-accent);padding:4px}textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}footer{margin-top:24px;border-top:1px solid #ddd;padding-top:12px}a{color:inherit}article{padding:10px 0}.tech summary{font-size:12px;color:#777;padding:4px 0}.muscles{line-height:1.4}.row label{display:flex;align-items:center;gap:8px}.row details summary{padding:4px} .version-meta{font-size:11px;color:#777}.versions>summary{font-size:12px;color:#777;padding:3px 0}.versions article{padding:8px 0}.library-link{font-size:13px;border:0;color:#252525;padding:6px 0}.archive-link{font-size:12px;color:#666;border:0}.exercise-visual{display:flex;align-items:center;gap:8px;background:white;border-radius:6px;overflow:hidden}.exercise-visual>img{width:72%;min-width:0}.exercise-visual>.muscle-map{width:28%;flex-shrink:0}.muscle-map{position:relative}
+<style>*{box-sizing:border-box}body{font:16px system-ui,sans-serif;color:#252525;background:#fff;margin:0}main{max-width:680px;margin:auto;padding:22px}h1{font-size:27px;font-weight:600;letter-spacing:-.7px}h2{font-size:19px;font-weight:550}p{line-height:1.5}small,.muted{color:#666}button,select,input,textarea{font:inherit}button{background:white;border:1px solid #ccc;border-radius:7px;padding:10px 14px;cursor:pointer;color:inherit}button.primary{background:var(--profile-control);color:#252525;border:0;width:100%;margin:12px 0}button:disabled{opacity:.4}article{border-top:1px solid #ddd;padding:16px 0}img{width:100%;display:block}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}input[type=checkbox]{width:23px;height:23px;accent-color:var(--profile-accent)}summary{cursor:pointer;padding:12px 0} .stars{position:relative;display:inline-block;font-size:26px;letter-spacing:2px;color:#ccc;white-space:nowrap}.stars span{position:absolute;left:0;top:0;overflow:hidden;color:var(--profile-accent);white-space:nowrap}.rating button{border:0;font-size:32px;color:var(--profile-accent);padding:4px}textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}footer{margin-top:24px;border-top:1px solid #ddd;padding-top:12px}a{color:inherit}article{padding:10px 0}.tech summary{font-size:12px;color:#777;padding:4px 0}.muscles{line-height:1.4}.row label{display:flex;align-items:center;gap:8px}.row details summary{padding:4px} .version-meta{font-size:11px;color:#777}.library-link{font-size:13px;border:0;color:#252525;padding:6px 0}.archive-link{font-size:12px;color:#666;border:0}.exercise-visual{display:flex;align-items:center;gap:8px;background:white;border-radius:6px;overflow:hidden}.exercise-visual>img{width:72%;min-width:0}.exercise-visual>.muscle-map{width:28%;flex-shrink:0}.muscle-map{position:relative}
 .muscle-map img{aspect-ratio:106/120}
+img.illustration{height:auto}
+img[data-artwork],.muscle-map:not([data-mask-ready]) .muscle-region{visibility:hidden}
 .muscle-region{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;mask-image:var(--muscle-mask);mask-size:100% var(--mask-height);mask-position:center var(--mask-row);mask-repeat:no-repeat}
 .muscle-region.primary{background:var(--profile-muscle)}
 .muscle-region.secondary{background:var(--profile-control)}
@@ -208,7 +210,7 @@ html[data-profile="active-life"] :is(button,select,input,summary,textarea):focus
   <input type="hidden" name="Referens">
   <input type="hidden" name="Feedback">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off">
-</form><script src="training-program.js"></script><script>
+</form><script src="training-program.js"></script><script src="illustration-assets.js"></script><script>
 const activeLifeProfile='active-life';
 const activeLifeCategories=['Mjuk gympa','Aktiv hemmagympa','Stark hela livet'];
 const activeLifeExercises=[
@@ -584,7 +586,14 @@ window.addEventListener('storage',event=>{
     if((saved?.historyRevision??0)!==(db.historyRevision??0))location.reload();
   }catch(e){}
 });
-function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&!v.programRevision&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);if(v.programRevision)continue;const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let showOld=false;function oldPasses(){return '<details><summary>Tidigare pass (7)</summary>'+passes.filter(p=>p.id<="P007").map(p=>'<article><b>'+esc(p.name)+'</b><p><small>'+db.versions.filter(v=>v.pass===p.id).reduce((n,v)=>n+v.logs.length,0)+' genomföranden</small></p>'+ranked(p.id).map(v=>'<button onclick="openPass('+v.id+')">Visa version '+(db.versions.filter(w=>w.pass===p.id).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1)+'</button>').join(' ')+'</article>').join('')+'</details>'}let sharedArchived=[];function applySharedArchive(){for(const p of passes){const v=latest(p);if(!v)continue;const ids=v.ids.filter(id=>!sharedArchived.includes(id));if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[],programRevision:v.programRevision})}persist()}async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();baseline44();home()}let placeFilter='Alla',timeFilter='',passFiltersOpen=false,categoryFilter='';
+function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&!v.programRevision&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);if(v.programRevision)continue;const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let sharedArchived=[];function applySharedArchive(){
+  for(const pass of passes){
+    const version=latest(pass);
+    if(version)version.ids=version.ids.filter(id=>!sharedArchived.includes(id));
+  }
+  persist();
+}
+async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();home()}let placeFilter='Alla',timeFilter='',passFiltersOpen=false,categoryFilter='';
 const shortPassMax=isActiveLife?20:30;
 const longPassMin=isActiveLife?30:45;
 const passTimeBands={
@@ -597,11 +606,58 @@ function matchesPassTime(pass){
   const minutes=pass.minutes||15;
   return !band||(minutes>=band.min&&minutes<=band.max);
 }
-function latest(pass){
-  const versions=db.versions.filter(version=>version.pass===pass.id).sort((a,b)=>b.id-a.id);
-  const recent=versions[0];
+function chosenPassVersion(versions){
+  const recent=versions.reduce((newest,version)=>!newest||version.id>newest.id?version:newest,undefined);
   return versions.find(version=>version.id===recent?.preservedDefault)||recent;
 }
+
+function latest(pass){
+  return chosenPassVersion(db.versions.filter(version=>version.pass===pass.id));
+}
+
+function singlePassVersions(data,preferred=new Map()){
+  const groups=new Map();
+  for(const version of data.versions){
+    const group=groups.get(version.pass)||[];
+    group.push(version);
+    groups.set(version.pass,group);
+  }
+  if(groups.size===data.versions.length)return data;
+
+  const replacements=new Map();
+  const versions=[...groups].map(([pass,group])=>{
+    if(group.length===1)return group[0];
+    const current=group.find(version=>version.id===preferred.get(pass))||chosenPassVersion(group);
+    const logs=group.slice().sort((a,b)=>a.id-b.id).flatMap(version=>version.logs);
+    logs.sort((a,b)=>Date.parse(a.at||a.date)-Date.parse(b.at||b.date));
+    const {preservedDefault,...kept}=current;
+    const revision=group.find(version=>version.programRevision===programRevision);
+    if(revision)kept.appliedProgramRevision=programRevision;
+    for(const version of group)replacements.set(version.id,kept);
+    return {...kept,logs};
+  });
+  const result={...data,versions};
+  if(data.exerciseActivity){
+    result.exerciseActivity=data.exerciseActivity.map(entry=>{
+      const current=replacements.get(entry.versionId);
+      return current?{...entry,versionId:current.ids.includes(entry.id)?current.id:undefined}:entry;
+    });
+  }
+  return result;
+}
+
+function consolidateStoredPasses(){
+  const consolidated={};
+  for(const [name,data] of Object.entries(historyByProfile())){
+    const single=singlePassVersions(data);
+    if(single!==data)consolidated[name]={...single,historyRevision:(data.historyRevision??0)+1};
+  }
+  if(Object.keys(consolidated).length){
+    try{writeHistoryBundle(consolidated);}
+    catch(e){storage=false;}
+  }
+}
+
 function profileCanUsePass(pass){
   if(profile==='female')return !pass.maleOnly&&!pass.profileOnly;
   if(profile==='male')return Boolean(pass.maleOnly);
@@ -615,7 +671,7 @@ function initializeProgramUpdates(){
   for(const pass of passes){
     if(!pass.programRevision||!profileCanUsePass(pass))continue;
     const versions=db.versions.filter(version=>version.pass===pass.id);
-    if(versions.some(version=>version.programRevision===pass.programRevision))continue;
+    if(versions.some(version=>version.programRevision===pass.programRevision||version.appliedProgramRevision===pass.programRevision))continue;
     const previous=latest(pass);
     if(!previous)continue;
     if(previous.ids.join()===pass.ids.join()){
@@ -855,16 +911,67 @@ const profileArt={
 }[profile];
 const muscleMapAsset='illustrationer/muskelkartor/'+profileArt.map;
 
-function exerciseIllustration(exercise,lazy=false){
-  if(!exercise.illustration)return '';
-  const src=profileArt.folder
-    ?'illustrationer/'+profileArt.folder+'/'+exercise.id+'.png'
-    :exercise.illustration;
-  return '<img '+(lazy?'loading="lazy" ':'')+'src="'+src+'" alt="'+esc(exercise.name)+'">';
+const artworkSelector='img[data-artwork]';
+
+function artworkMarkup(source,alt,mask){
+  const asset=illustrationAssets[source];
+  if(!asset)return '';
+  const [name,width,height]=asset;
+  const maskAsset=illustrationAssets[mask];
+  return `<img class="illustration" data-artwork="${name}" ${maskAsset?`data-artwork-mask="${maskAsset[0]}"`:''}
+    width="${width}" height="${height}" decoding="async" alt="${esc(alt)}">`;
 }
 
-function exerciseVisual(exercise,lazy=false){
-  const content=exerciseIllustration(exercise,lazy)||`<div class="exercise-visual-note">${exerciseTechnique(exercise,isActiveLife)}</div>`;
+function showArtwork(img){
+  const {artwork,artworkMask}=img.dataset;
+  if(!artwork)return;
+  img.src='illustrationer/bilder/'+artwork;
+  delete img.dataset.artwork;
+  if(artworkMask){
+    img.parentElement.style.setProperty('--muscle-mask','url(illustrationer/bilder/'+artworkMask+')');
+    img.parentElement.dataset.maskReady='';
+  }
+}
+
+const artworkObserver=typeof IntersectionObserver==='function'
+  ?new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      artworkObserver.unobserve(entry.target);
+      if(entry.target.isConnected)showArtwork(entry.target);
+    }
+  },{rootMargin:'120px 0px'})
+  :null;
+
+function watchArtwork(node,callback){
+  if(!(node instanceof Element))return;
+  if(node.matches(artworkSelector))callback(node);
+  node.querySelectorAll(artworkSelector).forEach(callback);
+}
+
+new MutationObserver(records=>{
+  for(const record of records){
+    for(const node of record.removedNodes)watchArtwork(node,img=>artworkObserver?.unobserve(img));
+    for(const node of record.addedNodes)watchArtwork(node,img=>{
+      if(artworkObserver)artworkObserver.observe(img);
+      else{
+        img.loading='lazy';
+        showArtwork(img);
+      }
+    });
+  }
+}).observe(app,{childList:true,subtree:true});
+
+function exerciseIllustration(exercise){
+  if(!exercise.illustration)return '';
+  const source=profileArt.folder
+    ?'illustrationer/'+profileArt.folder+'/'+exercise.id+'.png'
+    :exercise.illustration;
+  return artworkMarkup(source,exercise.name);
+}
+
+function exerciseVisual(exercise){
+  const content=exerciseIllustration(exercise)||`<div class="exercise-visual-note">${exerciseTechnique(exercise,isActiveLife)}</div>`;
   return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>`;
 }
 
@@ -903,10 +1010,11 @@ function muscleMap(ids){
   }).join('');
 
   const label='Primära: '+primary.join(', ')+'; Sekundära: '+secondary.join(', ');
-  const style='--muscle-mask:url('+muscleMapAsset+'-mask.png);--mask-height:'+regions.length*100+'%';
-  return '<div class="muscle-map" role="img" aria-label="'+esc(label)+'" style="'+style+'"><img src="'+muscleMapAsset+'.png" alt="">'+highlights+'</div>';
+  const style='--mask-height:'+regions.length*100+'%';
+  const picture=artworkMarkup(muscleMapAsset+'.png','',muscleMapAsset+'-mask.png');
+  return `<div class="muscle-map" role="img" aria-label="${esc(label)}" style="${style}">${picture}${highlights}</div>`;
 }
-function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}function baseline44(){if(db.baseline44)return;db.baseline44={};for(const p of passes.filter(p=>!p.routine&&p.id>='P008')){const v=latest(p);if(v)db.baseline44[p.id]=v.id}persist()}function visibleVersions(id){return ranked(id).filter(v=>v.id>=(db.baseline44?.[id]||0))}function versionNumber(v){return db.versions.filter(w=>w.pass===v.pass&&w.id>=(db.baseline44?.[v.pass]||0)).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1}
+function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}
 function aboutTrainingBook(){
   return `<details class="about-book">
     <summary>Om Min träningsbok</summary>
@@ -934,7 +1042,6 @@ function passbankDisclosure(label,className,items,expanded=false){
 }
 function passbankCard(pass){
   const version=latest(pass);
-  const versions=visibleVersions(pass.id);
   const completions=db.versions.filter(item=>item.pass===pass.id).reduce((total,item)=>total+item.logs.length,0);
   const rating=count(version)?`<small class="pass-score"><span aria-hidden="true">★</span> ${score(version).toFixed(1).replace('.',',')}/5</small>`:'';
   const heading=pass.category?'h4':'h3';
@@ -948,9 +1055,6 @@ function passbankCard(pass){
       </div>
       <div class="pass-map">${muscleMap(version.ids)}</div><span aria-hidden="true">›</span>
     </button>
-    <details class="versions"><summary>${versions.length===1?'Version 1':'Versioner ('+versions.length+')'}</summary>
-      ${versions.map(item=>`<article><p>${item.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${item.programRevision?`<small>Uppdaterat upplägg</small> `:''}${stars(item)} <button onclick="openPass(${item.id})">Öppna</button></article>`).join('')}
-    </details>
   </article>`;
 }
 
@@ -1153,7 +1257,7 @@ function plannedExposure(pass,version,exercise){
   return exercise.category==='strength'?2:1;
 }
 
-function render(){const pass=passes.find(p=>p.id===active.pass);const weights=recentWeights();app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>`:''}${pass.setup?textDetail('Passupplägg',`<p><small>${esc(pass.setup)}</small></p>`,false,'setup'):''}${session.map((s,i)=>{let e=get(s.id);const dose=plannedDose(e,pass,active);const alternative=pass.alternatives?.[e.id]??technicalAlternatives[e.id];return `<article><div class="exercise-controls">
+function render(){const pass=passes.find(p=>p.id===active.pass);const weights=recentWeights();app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>`:''}${pass.setup?textDetail('Passupplägg',`<p><small>${esc(pass.setup)}</small></p>`,false,'setup'):''}${session.map((s,i)=>{let e=get(s.id);const dose=plannedDose(e,pass,active);const alternative=pass.alternatives?.[e.id]??technicalAlternatives[e.id];return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done?'checked':''} ${s.skip||ending?'disabled':''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
   <details class="exercise-menu" name="exercise-actions">
     <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
@@ -1213,7 +1317,20 @@ function saveHistoryEdit(event){
   document.querySelector('.pass-history').open=true;
 }
 
-function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny passversion? Tidigare versioner och historik finns kvar.'))return;let v={id:Math.max(...db.versions.map(v=>v.id))+1,pass:active.pass,ids:[...ids],logs:[],programRevision:active.programRevision};db.versions.push(v);persist();openPass(v.id)}function change(i,remove){
+function savePassExercises(ids){
+  if(ending||!ids.length||!confirm('Spara ändringen i passet? Dina tidigare genomföranden bevaras.'))return;
+  const before=active.ids;
+  active.ids=ids;
+  if(!persist()){
+    active.ids=before;
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  const byId=new Map(session.map(entry=>[entry.id,entry]));
+  session=ids.filter(id=>!sharedArchived.includes(id)).map(id=>byId.get(id)||{id,done:false,skip:false});
+  render();
+}
+function change(i,remove){
   if(ending)return;
   if(!remove){
     if(!updateSessionExercise(i,false))return;
@@ -1221,7 +1338,7 @@ function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny
     render();
     return;
   }
-  if(active.ids.length>1)newVersion(active.ids.filter(id=>id!==session[i].id));
+  if(active.ids.length>1)savePassExercises(active.ids.filter(id=>id!==session[i].id));
 }
 function moveExercise(index,direction){
   const destination=index+direction;
@@ -1245,7 +1362,7 @@ function moveExercise(index,direction){
   menu.open=true;
   menu.querySelector('summary').focus({preventScroll:true});
 }
-function pickExercise(i,add){if(ending)return;app.innerHTML=`<button onclick="render()">← Tillbaka till passet</button><h1>${add?'Lägg till övning':'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${bank.filter(e=>!active.ids.includes(e.id)&&!(db.archived||[]).includes(e.id)&&!sharedArchived.includes(e.id)).map(e=>`<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e,true)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`).join('')||'<p>Alla övningar finns redan i passet.</p>'}</div>`}function exerciseEquipment(exercise){
+function pickExercise(i,add){if(ending)return;app.innerHTML=`<button onclick="render()">← Tillbaka till passet</button><h1>${add?'Lägg till övning':'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${bank.filter(e=>!active.ids.includes(e.id)&&!(db.archived||[]).includes(e.id)&&!sharedArchived.includes(e.id)).map(e=>`<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`).join('')||'<p>Alla övningar finns redan i passet.</p>'}</div>`}function exerciseEquipment(exercise){
   return exercise.equipment_required?.length?exercise.equipment_required:['Utan redskap'];
 }
 const libraryMuscleGroups={
@@ -1352,7 +1469,7 @@ function library(showArchived=false){
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested?'checked':''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived?'Återställ':'Dölj för mig'}</button>
           </div>
-        </div>${exerciseVisual(e,true)}${e.illustration?exerciseTechnique(e,isActiveLife):''}
+        </div>${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,isActiveLife):''}
         ${showArchived?'':`<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id)?'checked disabled':todayExerciseActivity(e.id)?'checked':''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id)?' via pass':''}</label>`}</article>`;
     }).join('')}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`;
@@ -1377,7 +1494,23 @@ function filterLibrary(){
     ?matches+(matches===1?' övning':' övningar')
     :articles.length?'Inga övningar matchar filtren.':'Inga övningar.';
 }
-function removeEverywhere(id){if(ending||!get(id))return;const affected=passes.map(latest).filter(version=>version?.ids.includes(id));if(!confirm('Ta bort '+get(id).name+' från biblioteket och alla aktuella pass? Äldre versioner och historik behålls.'))return;db.archived=[...new Set([...(db.archived||[]),id])];for(const v of affected){db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:v.pass,ids:v.ids.filter(x=>x!==id),logs:[],programRevision:v.programRevision})}persist();home()}function archiveExercise(id,restore){if(!restore){removeEverywhere(id);return;}if(!get(id))return;if(!restore&&!confirm('Ta bort '+get(id).name+' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'))return;db.archived=restore?(db.archived||[]).filter(x=>x!==id):[...new Set([...(db.archived||[]),id])];persist();library(restore)}function filterExercises(q){document.querySelectorAll('#choices article').forEach(el=>el.hidden=!el.dataset.name.includes(q.toLowerCase()))}function chooseExercise(i,add,id){let ids=[...active.ids];if(ids.includes(id)||!get(id)||(db.archived||[]).includes(id)||sharedArchived.includes(id))return;ids.splice(add?i+1:i,add?0:1,id);newVersion(ids)}function save(){
+function removeEverywhere(id){
+  if(ending||!get(id))return;
+  const affected=passes.map(latest).filter(version=>version?.ids.includes(id));
+  if(!confirm('Dölj '+get(id).name+' i biblioteket och ta bort övningen från den här profilens pass?'))return;
+  const previousArchive=db.archived;
+  const previousIds=affected.map(version=>version.ids);
+  db.archived=[...new Set([...(previousArchive||[]),id])];
+  affected.forEach(version=>{version.ids=version.ids.filter(exerciseId=>exerciseId!==id);});
+  if(!persist()){
+    db.archived=previousArchive;
+    affected.forEach((version,index)=>{version.ids=previousIds[index];});
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  home();
+}
+function archiveExercise(id,restore){if(!restore){removeEverywhere(id);return;}if(!get(id))return;if(!restore&&!confirm('Ta bort '+get(id).name+' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'))return;db.archived=restore?(db.archived||[]).filter(x=>x!==id):[...new Set([...(db.archived||[]),id])];persist();library(restore)}function filterExercises(q){document.querySelectorAll('#choices article').forEach(el=>el.hidden=!el.dataset.name.includes(q.toLowerCase()))}function chooseExercise(i,add,id){let ids=[...active.ids];if(ids.includes(id)||!get(id)||(db.archived||[]).includes(id)||sharedArchived.includes(id))return;const position=ids.indexOf(session[i].id);ids.splice(add?position+1:position,add?0:1,id);savePassExercises(ids)}function save(){
   const pass=passes.find(pass=>pass.id===active.pass);
   const at=new Date().toISOString();
   const previousActivity=db.exerciseActivity;
@@ -1491,34 +1624,42 @@ function mergeBackupLogs(existing,incoming){
 }
 
 function mergeBackupProfile(current,incoming){
-  const next=structuredClone(current||{versions:[]});
-  let id=Math.max(0,...next.versions.map(version=>version.id))+1;
-  const renumbered=new Map();
-  const defaults=[];
+  const next=structuredClone(singlePassVersions(current||{versions:[]}));
+  const importVersions=[];
   for(const old of incoming.versions){
     if(!old||!Number.isSafeInteger(old.id)||!Array.isArray(old.ids)||!Array.isArray(old.logs))continue;
     const pass=old.pass||'P001';
     if(typeof pass!=='string'||!(/^[PU]\d{3}$/).test(pass))continue;
-    const ids=[...new Set(old.ids.filter(item=>recommendationBank.has(item)))];
-    let version=next.versions.find(v=>(v.id===old.id||v.importSourceId===old.id)&&v.pass===pass&&v.ids.join()===ids.join());
+    importVersions.push({
+      id:old.id,pass,ids:[...new Set(old.ids.filter(id=>recommendationBank.has(id)))],
+      logs:old.logs.map(cleanBackupLog).filter(Boolean),
+      programRevision:old.programRevision===programRevision?programRevision:undefined,
+      appliedProgramRevision:old.appliedProgramRevision===programRevision?programRevision:undefined,
+      preservedDefault:Number.isSafeInteger(old.preservedDefault)?old.preservedDefault:undefined
+    });
+  }
+  const supplied=singlePassVersions({
+    versions:importVersions,
+    exerciseActivity:Array.isArray(incoming.exerciseActivity)?incoming.exerciseActivity.filter(entry=>entry&&recommendationBank.has(entry.id)):[]
+  });
+  const renumbered=new Map();
+  let nextId=Math.max(0,...next.versions.map(version=>version.id))+1;
+  for(const old of supplied.versions){
+    let version=next.versions.find(item=>item.pass===old.pass);
     if(!version){
-      const nextId=next.versions.some(v=>v.id===old.id)?id++:old.id;
-      id=Math.max(id,nextId+1);
-      version={id:nextId,pass,ids,logs:[],programRevision:old.programRevision===programRevision?programRevision:undefined};
-      if(nextId!==old.id)version.importSourceId=old.id;
+      const id=next.versions.some(item=>item.id===old.id)?nextId++:old.id;
+      nextId=Math.max(nextId,id+1);
+      const {preservedDefault,...kept}=old;
+      version={...kept,id,logs:[]};
       next.versions.push(version);
-      if(Number.isSafeInteger(old.preservedDefault))defaults.push([version,old.preservedDefault]);
     }
     renumbered.set(old.id,version.id);
-    version.logs=mergeBackupLogs(version.logs,old.logs.map(cleanBackupLog).filter(Boolean));
-  }
-  for(const [version,original] of defaults){
-    if(renumbered.has(original))version.preservedDefault=renumbered.get(original);
+    version.logs=mergeBackupLogs(version.logs,old.logs);
   }
   const combined=new Map((next.exerciseActivity||[]).map(entry=>[
     [entry.id,entry.versionId,entry.at].join('|'),entry
   ]));
-  for(const old of Array.isArray(incoming.exerciseActivity)?incoming.exerciseActivity:[]){
+  for(const old of supplied.exerciseActivity){
     const entry=cleanBackupEntry(old);
     if(!entry?.at)continue;
     const versionId=renumbered.get(old.versionId);
@@ -1571,6 +1712,7 @@ async function importHistory(input){
     const merged=Object.fromEntries(entries.map(([name,data])=>[name,mergeBackupProfile(current[name],data)]));
     writeHistoryBundle(merged);
     initializeProgramUpdates();
+    consolidateStoredPasses();
     home();
     document.getElementById('history-import-status').textContent='Historiken har lagts till.';
   }catch(e){
@@ -1720,8 +1862,13 @@ if(!isActiveLife){
   updateWarmupExercise();
 }
 initializeProgramUpdates();
+consolidateStoredPasses();
 loadSharedArchive();
-showFeedbackReceipt();</script>
+showFeedbackReceipt();
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./illustration-cache.js').catch(()=>{}),{once:true});
+}
+</script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c1675022d094ce0bc2e1d723fb489e5"}'></script>
 <!-- End Cloudflare Web Analytics -->
