@@ -80,8 +80,7 @@ button.passbank-tool-row{border:0;border-radius:0}
 .passbank-tools ul{list-style:none;padding:0 10px 6px;margin:0}
 .passbank-tools .suggestion-pass{min-height:44px;border:0;border-radius:0;padding:8px 0;font-size:14px}
 .passbank-tools li+li{border-top:1px solid #eee}
-.passbank-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.passbank-list-heading h2{margin:0}
+.passbank-list-heading{margin:0 0 6px}
 .passbank-list .compact-pass :is(h3,h4){margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
 .office-resets{margin-top:22px}
 .office-resets h2{margin:0 0 6px}
@@ -1074,7 +1073,7 @@ function home(showSupportPasses=false){
   const office=eligible.filter(pass=>pass.office);
   app.innerHTML=`
     <header class="passbank-header">
-      <div><small>MIN TRÄNINGSBOK · 1.0</small><h1>Passbank</h1></div>
+      <div><small>MIN TRÄNINGSBOK</small><h1>Passbank</h1></div>
       <div class="profile-select">
         <label for="profile">Träningsprofil</label>
         <select id="profile" onchange="switchProfile(this.value)">
@@ -1089,7 +1088,7 @@ function home(showSupportPasses=false){
       <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
     <section class="passbank-list" aria-labelledby="passbank-list-title">
-      <div class="passbank-list-heading"><h2 id="passbank-list-title">Träningspass</h2><small>Efter betyg, sedan längd</small></div>
+      <h2 class="passbank-list-heading" id="passbank-list-title">Träningspass</h2>
       ${isActiveLife?activeLifeCategories.map(category=>{
         const cards=workouts.filter(pass=>pass.category===category).map(passbankCard).join('');
         return cards?`<section class="passbank-group"><h3>${esc(category)}</h3>${cards}</section>`:'';
