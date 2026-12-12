@@ -30,7 +30,6 @@ html[data-profile="performance"]{
 .about-book{font-size:13px;color:#666}
 .about-book>summary{padding:6px 0}
 .about-book p{margin:8px 0}
-.about-book [aria-disabled="true"]{text-decoration:underline dotted}
 
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
@@ -41,10 +40,11 @@ html[data-profile="performance"]{
   <form method="dialog">
     <h2 id="feedback-title">Skicka feedback</h2>
     <p id="feedback-context"></p>
-    <p><small>Kopiera texten eller dela den till en mottagare du väljer.</small></p>
+    <p><small>När du trycker på Skicka öppnas FormSubmit för att slutföra inskickningen.</small></p>
     <label for="feedback-text">Din feedback</label>
     <textarea id="feedback-text" rows="4" maxlength="2000" autofocus></textarea>
     <div class="feedback-actions">
+      <button type="button" onclick="sendFeedback()">Skicka</button>
       <button type="button" onclick="copyFeedback()">Kopiera feedback</button>
       <button id="feedback-share" type="button" onclick="shareFeedback()" hidden>Dela</button>
       <button>Stäng</button>
@@ -52,7 +52,13 @@ html[data-profile="performance"]{
     <small id="feedback-status" role="status"></small>
     <textarea id="feedback-copy-area" aria-label="Feedback med hänvisning" rows="4" readonly hidden></textarea>
   </form>
-</dialog><script>const bank=[
+</dialog>
+<form id="feedback-delivery" action="https://formsubmit.co/be85fba5ae2e49ba5ab7736979a324d1" method="post" target="_blank" rel="noopener" hidden>
+  <input type="hidden" name="_subject" value="Feedback om Min träningsbok">
+  <input type="hidden" name="Referens">
+  <input type="hidden" name="Feedback">
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+</form><script>const bank=[
   {"id": "E001", "name": "Split jumps", "illustration": "illustrationer/E001.png", "technique": "Hoppa från utfallsposition, byt ben i luften och landa mjukt.", "primary": ["Säte", "Framsida lår"], "secondary": ["Vader", "Baksida lår", "Bål"], "equipment_required": [], "category": "Kroppsvikt", "muscle_map_status": "Ej anatomiskt godkänd"},
   {"id": "E002", "name": "Curtsy squats", "illustration": "illustrationer/E002.png", "technique": "Kliv snett bakom stödbenet, böj knäna kontrollerat och återgå.", "primary": ["Säte", "Framsida lår"], "secondary": ["Höftstabilisatorer", "Insida lår"], "equipment_required": [], "category": "Kroppsvikt", "muscle_map_status": "Ej anatomiskt godkänd"},
   {"id": "E003", "name": "Single leg reach", "illustration": "illustrationer/E003.png", "technique": "Fäll i höften på ett ben med lätt böjt stödknä och återgå kontrollerat.", "primary": ["Säte", "Baksida lår"], "secondary": ["Bål", "Höftstabilisatorer", "Fotledsstabilisatorer"], "equipment_required": [], "category": "Kroppsvikt", "muscle_map_status": "Ej anatomiskt godkänd"},
@@ -184,11 +190,7 @@ function muscleMap(ids){
   return '<div class="muscle-map" role="img" aria-label="'+esc(label)+'" style="'+style+'"><img src="'+muscleMapAsset+'.png" alt="">'+highlights+'</div>';
 }
 function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}function baseline44(){if(db.baseline44)return;db.baseline44={};for(const p of passes.filter(p=>p.id>='P008')){const v=latest(p);if(v)db.baseline44[p.id]=v.id}persist()}function visibleVersions(id){return ranked(id).filter(v=>v.id>=(db.baseline44?.[id]||0))}function versionNumber(v){return db.versions.filter(w=>w.pass===v.pass&&w.id>=(db.baseline44?.[v.pass]||0)).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1}
-const contactEmail='';
 function aboutTrainingBook(){
-  const contact=contactEmail
-    ?'<a href="mailto:'+encodeURIComponent(contactEmail)+'">Skicka önskemål</a>'
-    :'<span role="link" aria-disabled="true">Skicka önskemål</span>';
   return `<details class="about-book">
     <summary>Om Min träningsbok</summary>
     <p>Jag heter Elin och har gjort Min träningsbok för att träning ska kännas rolig, varierad och hållbar.</p>
@@ -196,16 +198,15 @@ function aboutTrainingBook(){
     <p>Din träningshistorik sparas i din webbläsare. Du behöver inget konto.</p>
     <p>Har du en idé på en övning, ett pass eller något jag kan göra bättre? Tipsa mig gärna!</p>
     <p>Träningsglädje framför prestation.</p>
-    <p>${contact}</p>
+    <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Skicka önskemål</a></p>
   </details>`;
 }
 function home(){active=null;app.innerHTML=`<small>MIN TRÄNINGSBOK · 5.2</small><div class="profile-select"><label for="profile">Välj träningsprofil</label><select id="profile" onchange="switchProfile(this.value)"><option value="female" ${profile==='female'?'selected':''}>Balance</option><option value="male" ${profile==='male'?'selected':''}>Build Up</option><option value="sculpt" ${profile==='sculpt'?'selected':''}>Sculpt</option><option value="performance" ${profile==='performance'?'selected':''}>Performance</option></select></div><h1>Passbank</h1>${suggest()}<button class="library-link" onclick="library()">Övningsbibliotek →</button><br><small>Sorterat efter skattning</small>${matching().sort((a,b)=>score(ranked(b.id)[0])-score(ranked(a.id)[0])).map(p=>{let v=db.versions.filter(w=>w.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(!v.ids.length)return '';return `<article><button class="compact-pass" onclick="openPass(${v.id})"><div class="info"><h2>${esc(p.name)}</h2>${stars(v)}<p class="muted">${v.ids.join()===p.ids.join()?(p.duration||'Ca 10–15 min'):'Tid ej uppskattad'} · ${p.place||"Hemma / gym"}${p.equipment?' · '+p.equipment:''}<br>${db.versions.filter(w=>w.pass===p.id).reduce((n,w)=>n+w.logs.length,0)} genomföranden${v.logs.length?' · Senast '+esc(v.logs.at(-1).date):''}</p></div><div class="pass-map">${muscleMap(v.ids)}</div><span aria-hidden="true">›</span></button><details class="versions"><summary>${visibleVersions(p.id).length===1?'Version 1':'Versioner ('+visibleVersions(p.id).length+')'}</summary>${visibleVersions(p.id).map(w=>`<article><p>${w.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${stars(w)} <button onclick="openPass(${w.id})">Öppna</button></article>`).join('')}</details></article>`}).join('')}<footer><button onclick="backup()">Exportera historik</button> <button onclick="clearHistory()" ${db.versions.some(v=>v.logs.length)?'':'disabled'}>Radera träningshistorik</button><p><small>${storage?'Historiken lagras lokalt. Säkerhetskopiera regelbundet.':'Lagring fungerar inte.'}</small></p>${aboutTrainingBook()}</footer>`}function openPass(id){active=db.versions.find(v=>v.id===id);session=active.ids.filter(id=>!sharedArchived.includes(id)).map(id=>({id,done:false,skip:false}));ending=false;rating=0;render()}function render(){app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(passes.find(p=>p.id===active.pass).name)}</h1><small class="version-meta">v${versionNumber(active)} · ${active.ids.join()===passes.find(p=>p.id===active.pass).ids.join()?(passes.find(p=>p.id===active.pass).duration||'Ca 10–15 min'):'Tid ej uppskattad'} · ${passes.find(p=>p.id===active.pass).place||'Hemma / gym'}</small><p>${stars(active)}</p>${passes.find(p=>p.id===active.pass).minutes?`<p><small>${passes.find(p=>p.id===active.pass).mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${passes.find(p=>p.id===active.pass).conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p>`:""}${session.map((s,i)=>{let e=get(s.id);return `<article><div class="row"><label><input type="checkbox" ${s.done?'checked':''} ${s.skip||ending?'disabled':''} onchange="session[${i}].done=this.checked;render()"> ${esc(e.name)}</label><details><summary>•••</summary><button onclick="change(${i},false)">${s.skip?'Återställ':'Hoppa över idag'}</button> <button onclick="pickExercise(${i},false)">Byt ut övning</button> <button onclick="pickExercise(${i},true)">Lägg till övning efter denna</button> <button onclick="moveExercise(${i},-1)" ${i===0?'disabled':''}>Flytta upp</button> <button onclick="moveExercise(${i},1)" ${i===session.length-1?'disabled':''}>Flytta ner</button> <button onclick="change(${i},true)" ${session.length===1?'disabled':''}>Ta bort från passet</button> <button onclick="removeEverywhere('${s.id}')">Dölj i min träningsbok</button> <button onclick="openFeedback('${e.id}')">Skicka feedback</button></details></div>${s.skip?'<small>Överhoppad</small>':`${e.dose?`<small>${e.dose}</small>`:''}${e.illustration?`<div class="exercise-visual">${exerciseIllustration(e)}${muscleMap([e.id])}</div>`:'<small>Illustration kommer</small>'}<details class="tech"><summary>Teknik</summary><small>${esc(e.technique)}</small></details>`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<p class="muscles"><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></p><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map(l=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}</p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny passversion? Tidigare versioner och historik finns kvar.'))return;let v={id:Math.max(...db.versions.map(v=>v.id))+1,pass:active.pass,ids:[...ids],logs:[]};db.versions.push(v);persist();openPass(v.id)}function change(i,remove){if(ending)return;if(!remove){session[i].skip=!session[i].skip;session[i].done=false;render();return}if(active.ids.length>1)newVersion(active.ids.filter((_,j)=>j!==i))}function moveExercise(i,d){if(ending)return;let ids=[...active.ids],j=i+d;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];newVersion(ids)}function pickExercise(i,add){if(ending)return;app.innerHTML=`<button onclick="render()">← Tillbaka till passet</button><h1>${add?'Lägg till övning':'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${bank.filter(e=>!active.ids.includes(e.id)&&!(db.archived||[]).includes(e.id)&&!sharedArchived.includes(e.id)).map(e=>`<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e,true)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`).join('')||'<p>Alla övningar finns redan i passet.</p>'}</div>`}function library(showArchived=false){active=null;app.innerHTML=`<button onclick="home()">← Passbank</button><h1>Övningsbibliotek</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${bank.filter(e=>!sharedArchived.includes(e.id)&&showArchived===(db.archived||[]).includes(e.id)).map(e=>`<article data-name="${esc(e.name.toLowerCase())}"><div class="row"><h2>${esc(e.name)}</h2><button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived?'Återställ':'Dölj för mig'}</button></div>${exerciseIllustration(e,true)}</article>`).join('')||'<p>Inga övningar.</p>'}</div><button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`}function removeEverywhere(id){if(ending||!get(id))return;const latest=passes.map(p=>db.versions.filter(v=>v.pass===p.id).sort((a,b)=>b.id-a.id)[0]).filter(v=>v&&v.ids.includes(id));if(!confirm('Ta bort '+get(id).name+' från biblioteket och alla aktuella pass? Äldre versioner och historik behålls.'))return;db.archived=[...new Set([...(db.archived||[]),id])];for(const v of latest){db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:v.pass,ids:v.ids.filter(x=>x!==id),logs:[]})}persist();home()}function archiveExercise(id,restore){if(!restore){removeEverywhere(id);return;}if(!get(id))return;if(!restore&&!confirm('Ta bort '+get(id).name+' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'))return;db.archived=restore?(db.archived||[]).filter(x=>x!==id):[...new Set([...(db.archived||[]),id])];persist();library(restore)}function filterExercises(q){document.querySelectorAll('#choices article').forEach(el=>el.hidden=!el.dataset.name.includes(q.toLowerCase()))}function chooseExercise(i,add,id){let ids=[...active.ids];if(ids.includes(id)||!get(id)||(db.archived||[]).includes(id)||sharedArchived.includes(id))return;ids.splice(add?i+1:i,add?0:1,id);newVersion(ids)}function save(){active.logs.push({date:new Date().toLocaleDateString('sv-SE'),rating,note:document.getElementById('note').value,session:session.map(s=>({...s}))});persist();home()}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='traningshistorik-'+profile+'.json';a.click()}function openFeedback(exerciseId){
   const pass=passes.find(item=>item.id===active?.pass);
-  if(!pass)return;
   const exercise=exerciseId?get(exerciseId):null;
   const context=[
     exercise?'Övning: '+exercise.name+' ('+exercise.id+')':'',
-    'Pass: '+pass.name+' ('+pass.id+')'
+    pass?'Pass: '+pass.name+' ('+pass.id+')':'Allmänt önskemål'
   ].filter(Boolean).join(' · ');
   document.getElementById('feedback-context').textContent=context;
   document.getElementById('feedback-text').value='';
@@ -222,6 +223,14 @@ function feedbackMessage(){
     return '';
   }
   return 'Feedback om Min träningsbok\n'+document.getElementById('feedback-context').textContent+'\n\n'+text;
+}
+function sendFeedback(){
+  if(!feedbackMessage())return;
+  const form=document.getElementById('feedback-delivery');
+  form.elements.Referens.value=document.getElementById('feedback-context').textContent;
+  form.elements.Feedback.value=document.getElementById('feedback-text').value.trim();
+  form.submit();
+  document.getElementById('feedback-status').textContent='Slutför inskickningen i fliken som öppnades.';
 }
 async function copyFeedback(){
   const message=feedbackMessage();
