@@ -1,0 +1,534 @@
+'use strict';
+
+const programRevision='2026-strength';
+const newExercises=[
+  ['E080','Barbell Hip Thrust','barbell',['Skivstång','Bänk'],['Säte'],['Baksida lår','Bål'],'Placera bänkkanten under skulderbladen. Håll revbenen över bäckenet. Stanna när höften är rak.'],
+  ['E081','Dumbbell Bulgarian Split Squat','dumbbell',['Hantlar','Bänk'],['Framsida lår','Säte'],['Insida lår','Bål'],'Håll hela framfoten i golvet. Låt knät följa tårna. Använd en lägre bänk om balansen begränsar djupet.'],
+  ['E082','Barbell Romanian Deadlift','barbell',['Skivstång'],['Baksida lår','Säte'],['Rygg','Bål'],'Håll stången nära benen. Behåll lite böj i knäna. Fäll från höften och vänd med neutral rygg.'],
+  ['E083','Barbell Back Squat','barbell',['Skivstång','Rack'],['Framsida lår','Säte'],['Insida lår','Bål'],'Spänn bålen före sänkningen. Håll hela foten i golvet. Använd säkerhetsarmarna i racket.'],
+  ['E084','Goblet Squat','dumbbell',['Hantlar'],['Framsida lår','Säte'],['Bål','Insida lår'],'Håll en hantel nära bröstet. Låt knäna följa tårna. Vänd där hälarna fortfarande är kvar i golvet.'],
+  ['E085','Barbell Deadlift','barbell',['Skivstång'],['Säte','Baksida lår'],['Framsida lår','Rygg','Bål'],'Börja med stången över mitten av foten. Bygg spänning före lyftet. Sätt ned stången med kontroll inför nästa repetition.'],
+  ['E086','Dumbbell Walking Lunges','dumbbell',['Hantlar'],['Säte','Framsida lår'],['Höftstabilisatorer','Bål'],'Ta ett steg som du kan landa stabilt i. Sänk bakre knät med kontroll. Håll vikterna stilla vid sidorna.'],
+  ['E087','Cable Kickback','machine',['Kabelmaskin','Fotledsrem'],['Säte'],['Bål'],'Håll bäckenet riktat framåt. För benet bakåt utan att svanka. Bromsa när kabeln drar tillbaka benet.'],
+  ['E088','Dumbbell Step-up','dumbbell',['Hantlar','Pall'],['Säte','Framsida lår'],['Höftstabilisatorer','Bål'],'Sätt hela framfoten på pallen. Pressa upp med benet på pallen. Kliv ned utan att falla sista biten.'],
+  ['E089','Hip Abduction – Machine','machine',['Gymmaskin'],['Höftstabilisatorer','Säte'],[],'Ställ in dynorna och sitt stadigt. Håll bäckenet stilla. Bromsa när knäna går ihop.'],
+  ['E090','Barbell Bench Press','barbell',['Skivstång','Bänk','Rack'],['Bröst'],['Armar','Axlar'],'Håll fötter och övre rygg i stöd. Sänk stången med kontroll. Använd säkerhetsarmar eller en passare vid tunga set.'],
+  ['E091','Incline Dumbbell Press','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar','Armar'],'Använd en lätt bänklutning. Håll underarmarna nära lodräta i botten. Bromsa hantlarna på vägen ned.'],
+  ['E092','Dumbbell Shoulder Press','dumbbell',['Hantlar'],['Axlar'],['Armar','Bål'],'Håll revbenen över bäckenet. Låt armbågarna peka lätt framåt. Sänk hantlarna lugnt till axelhöjd.'],
+  ['E093','Barbell Overhead Press','barbell',['Skivstång','Rack'],['Axlar'],['Armar','Bål'],'Stå med jämn vikt på fötterna. Pressa stången nära ansiktet. Undvik att luta dig bakåt.'],
+  ['E094','Single-arm Dumbbell Row','dumbbell',['Hantlar','Bänk'],['Rygg'],['Armar','Bål'],'Stöd ena handen på bänken. Dra armbågen mot höften. Håll överkroppen stilla på vägen ned.'],
+  ['E095','Barbell Row','barbell',['Skivstång'],['Rygg'],['Armar','Baksida lår','Bål'],'Fäll i höften och håll överkroppens vinkel. Dra stången mot nedre revbenen. Sänk utan att rycka.'],
+  ['E096','Pull-up',null,['Chinsstång'],['Rygg'],['Armar','Bål'],'Börja från ett kontrollerat häng. Dra armbågarna mot sidorna utan att sparka. Sänk lugnt.'],
+  ['E097','Assisted Pull-up – Machine','assistance',['Assisterad chinsmaskin'],['Rygg'],['Armar','Bål'],'Ställ in tillräcklig assistans för jämna repetitioner. Dra armbågarna nedåt. Mer assistans gör övningen lättare.'],
+  ['E098','Dumbbell Chest Fly','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar'],'Håll armbågarna lätt böjda. Stanna vid ett bekvämt djup. Håll samma armbågsvinkel när armarna möts.'],
+  ['E099','Hammer Curl','dumbbell',['Hantlar'],['Armar'],[],'Håll handflatorna mot varandra. Låt överarmarna stanna nära bålen. Sänk utan att gunga.'],
+  ['E100','Cable Lateral Raise','machine',['Kabelmaskin'],['Axlar'],[],'Håll armbågen mjuk. Lyft till ungefär axelhöjd utan att dra upp axeln. Bromsa på vägen ned.'],
+  ['E101','Farmer’s Carry','dumbbell',['Hantlar'],['Bål','Armar'],['Övre rygg'],'Håll lika tunga hantlar. Gå med lugna steg och bröstkorgen över bäckenet. Sätt ned vikterna med kontroll.'],
+  ['E102','Suitcase Carry','dumbbell',['Hantlar'],['Bål'],['Armar','Övre rygg'],'Håll hanteln längs ena sidan. Gå upprätt utan att luta dig. Byt hand och gå lika långt.'],
+  ['E103','Cable Crunch','machine',['Kabelmaskin'],['Bål'],[],'Håll repet nära huvudet. För revbenen mot bäckenet. Håll höfterna stilla i återgången.'],
+  ['E104','Hanging Knee Raise',null,['Chinsstång'],['Bål'],['Höftböjare','Armar'],'Börja från ett stilla häng. Rulla bäckenet lätt uppåt med knälyftet. Sänk utan att gunga.'],
+  ['E105','Side Plank',null,[],['Bål'],['Axlar','Höftstabilisatorer'],'Placera armbågen under axeln. Håll höften och bröstkorgen i linje. Andas lugnt hela tiden.'],
+  ['E106','Kettlebell Swing','kettlebell',['Kettlebell'],['Säte','Baksida lår'],['Bål'],'Driv vikten framåt med höften. Låt armarna följa med utan att lyfta aktivt. Fånga vikten i en ny höftfällning.'],
+  ['E107','Sled Push','sled',['Släde'],['Framsida lår','Säte','Vader'],['Bål'],'Luta dig framåt med lång rygg. Ta jämna steg och håll handtagen stabilt. Välj en belastning du kan hålla farten med.'],
+  ['E108','Machine Shoulder Press','machine',['Gymmaskin'],['Axlar'],['Armar'],'Ställ handtagen i axelhöjd. Håll ryggen mot stödet. Sänk utan att lyfta axlarna.'],
+  ['E109','Flat Dumbbell Press','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar','Armar'],'Håll fötterna stadigt. Sänk hantlarna till ett bekvämt djup. Pressa utan att slå ihop hantlarna.'],
+  ['E110','Miniband Pull-Apart',null,['Miniband'],['Övre rygg','Axlar'],[],'Håll underarmarna ungefär parallellt. För händerna isär utan att lyfta axlarna. Släpp tillbaka långsamt.'],
+  ['E111','Stående rodd med hantlar','dumbbell',['Hantlar'],['Rygg'],['Bål','Armar'],'Fäll lätt i höften och håll ryggen stilla. Dra armbågarna längs sidorna. Sänk hantlarna lugnt.']
+].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
+
+const techniqueUpdates={
+  E001:'Landa mjukt med båda knäna lätt böjda. Låt främre knät följa tårna. Använd mindre hopp om rytmen blir ojämn.',
+  E002:'Håll bäckenet riktat framåt. Låt knät följa stödbenets tår. Minska korssteget om knät faller inåt.',
+  E003:'Böj stödknät lätt. Håll bäckenet jämnt när du fäller framåt. Räck kortare om foten börjar vobbla.',
+  E004:'Tippa bäckenet lätt bakåt. För höften fram till mjuk sträckning. Håll ländryggen neutral.',
+  E005:'Tryck arbetsfoten mot väggen. Lyft bäckenet utan att vrida det. Sänk med kontroll.',
+  E006:'Böj höft och knän före hoppet. Landa tyst och mjukt. Pausa mellan hoppen om landningen blir ostadig.',
+  E007:'Sitt stadigt med tyngden över bäckenet. Lyft foten lite utan att gunga bakåt. Minska rörelsen om du tappar kontroll.',
+  E008:'Håll vikten på stödbenets hela fot. Nudda lätt åt sidan. Låt stödknät följa tårna.',
+  E009:'Håll bäckenet horisontellt. Räck så långt du kan utan att vrida stödknät. Återgå långsamt.',
+  E010:'Håll ländryggen stabil när benen sträcks. Bromsa rullens rörelse. Gör kortare rörelse om bäckenet tippar.',
+  E011:'Pressa försiktigt mot klossen. Gå fram med händerna utan att svanka. Vänd medan du kan hålla bålen stabil.',
+  E012:'Håll armen vid en höjd där axeln kan vara avslappnad. Lyft knät med stabil bål. Undvik att luta dig mot vikten.',
+  E013:'Håll armbågarna mjuka. Stanna innan axlarna dras upp. Sänk hantlarna kontrollerat i varje riktning.',
+  E014:'Håll bäckenet jämnt i höftlyftet. Sänk hanteln tills revbenen vill börja lyfta. Andas ut på vägen tillbaka.',
+  E015:'Håll vikten stabil ovanför bröstet. Sänk benen bara så långt du kan hålla bäckenet stilla. Andas ut under sänkningen.',
+  E016:'Håll knäna strax över golvet. Korta steget om bäckenet börjar vrida sig. Håll axlarna över händerna.',
+  E017:'Stöd handen och håll axeln mjuk. Vrid kroppen försiktigt från väggen. Stanna vid en lätt sträckning i bröstet.',
+  E018:'Lyft bröstet lätt och titta ned. Sträck fingrarna i ett V med tummarna upp i Y. Lyft armarna brett i T med händerna parallella med golvet. Dra armbågarna mot revbenen i W.',
+  E019:'Rulla axlarna i lugna cirklar. Låt armarna hänga avslappnat. Byt riktning utan att spänna nacken.',
+  E020:'Sätt hela framfoten i golvet. Låt främre knät följa tårna. Tryck dig upp genom främre benet.',
+  E021:'Håll hälarna nere under knäböjen. Res dig först och lyft sedan hälarna. Sänk hälarna långsamt.',
+  E022:'Andas ut när hälen sänks. Håll bäckenet stilla. Korta rörelsen om magen buktar.',
+  E023:'Håll höfterna parallella med golvet. Sträck arm och ben långt utan att svanka. Pausa innan du byter sida.',
+  E024:'Behåll ett lätt tryck utåt mot bandet. Ta korta jämna steg. Låt överkroppen stanna på samma höjd.',
+  E025:'Håll knäna lätt utåt mot bandet. Pressa ner fötterna och lyft höften. Sänk utan att knäna faller in.',
+  E026:'Håll revbenen nere. Pressa lätt ut mot bandet när armarna går upp. Stanna innan du börjar svanka.',
+  E027:'Håll kroppen i en rak linje mot väggen. För armbågarna snett bakåt. Bromsa på vägen in.',
+  E028:'Stå stadigt framför stolen. Sätt dig mjukt utan att falla ned. Res dig med hela foten i golvet.',
+  E029:'Stöd handen lätt mot väggen. Lyft hälen utan att fotleden faller åt sidan. Sänk långsamt.',
+  E030:'Sitt upprätt med axlarna mjuka. Dra armbågarna mot revbenen. Låt kabeln gå tillbaka utan att runda ryggen.',
+  E031:'Placera övre ryggen stadigt mot bänken. Pressa genom fötterna. Stanna när höften är rak.',
+  E032:'Ställ fötterna så att knäna följer tårna. Sänk till det djup där bäckenet ligger kvar mot ryggstödet. Pressa utan att låsa knäna hårt.',
+  E033:'Dra repet mot ansiktet med mjuka axlar. Håll revbenen över bäckenet. Släpp tillbaka långsamt.',
+  E034:'Håll skulderbladen stabila. Andas ut när du pressar. Bromsa på vägen tillbaka.',
+  E035:'Håll bröstkorgen stilla. Dra armbågarna nedåt och håll stången framför dig. Släpp upp kontrollerat.',
+  E036:'Håll hantlarna nära benen. Behåll lätt böjda knän. Fäll från höften med neutral rygg.',
+  E037:'Lyft med lätt böjda armbågar. Stanna omkring axelhöjd utan att rycka. Sänk långsamt.',
+  E038:'Håll armbågarna intill kroppen. Sträck utan att flytta överarmarna. Bromsa repet tillbaka.',
+  E039:'Stå stadigt med sidan mot fästet. Pressa fram utan att vrida bröstkorgen. Andas lugnt när armarna är sträckta.',
+  E040:'Ställ dynan så att knät linjerar med maskinens axel. Håll bäckenet mot stödet. Sänk vikten långsamt.',
+  E041:'Håll överarmarna nära sidorna. Böj i armbågen utan att svanka. Sänk hanteln med kontroll.',
+  E042:'Stöd huvudet med händerna. Böj mjukt över rullen från bröstryggen. Undvik extra svank.',
+  E043:'Landa mjukt och håll blicken framåt. Låt armarna pendla. Öka takten gradvis.',
+  E044:'Ställ sadeln så att knät är lätt böjt längst ned. Trampa jämnt genom hela varvet. Öka motståndet gradvis.',
+  E045:'Tryck först ifrån med benen. Dra handtaget mot de nedre revbenen. För fram händerna innan knäna böjs.',
+  E046:'Kliv ut och ihop med mjuka knän. Lyft armarna inom ett bekvämt rörelseomfång. Öka tempot om stegen är jämna.',
+  E047:'Håll hela foten i golvet. Låt knäna följa tårna. Vänd där du kan resa dig stadigt.',
+  E048:'Håll kroppen i linje från nacke till häl. För armbågarna snett bakåt. Bromsa när bröstet närmar sig väggen.',
+  E049:'Pressa jämnt genom båda fötterna. Lyft höften utan att svanka. Sänk bäckenet kontrollerat.',
+  E050:'Böj knät i tårnas riktning. Skjut höften bakåt. Pressa tillbaka genom hela foten.',
+  E051:'Håll överkroppen upprätt. Andas ut när knät lyfts. Sätt ner foten mjukt innan du växlar.',
+  E052:'Kliv ut mjukt utan hopp. Lyft armarna till en bekväm höjd. Kliv ihop innan du byter håll.',
+  E053:'Lyft båda hälarna jämnt. Pausa kort på toppen. Sänk utan att fotlederna faller utåt.',
+  E054:'Kontrollera att bandet sitter säkert. Dra armbågarna längs sidorna. Släpp fram händerna kontrollerat.',
+  E055:'Håll balansen över båda fötterna. Växla lugnt mellan tå- och hällyft. Ta lätt väggstöd vid behov.',
+  E056:'Rulla axlarna i mjuka cirklar. Låt armarna hänga. Håll nacken avslappnad.',
+  E057:'Öppna armarna till lätt sträckning över bröstet. Låt revbenen stanna över bäckenet. Andas lugnt.',
+  E058:'Vrid från bröstkorgen. Håll bäckenet riktat framåt. Stanna vid ett bekvämt rörelseomfång.',
+  E059:'Stå med jämn vikt på fötterna. Böj åt sidan utan att vrida bröstkorgen. Återgå kontrollerat.',
+  E060:'Håll båda fötterna i golvet. Flytta kroppen lugnt över ena benet. Låt knät följa tårna.',
+  E061:'Ta ett lugnt sidosteg. Sträck motsatt arm utan att rycka. Kliv ihop innan du växlar.',
+  E062:'Ta korta steg så hälen kan landa vid tårna. Håll blicken framåt. Använd väggen som stöd vid behov.',
+  E063:'Håll bäckenet riktat framåt. För benet bakåt utan att svanka. Stöd lätt mot väggen om det behövs.',
+  E064:'Stå stadigt på stödbenet. Öppna knät åt sidan utan att vrida bäckenet. Sätt ned foten innan du byter.',
+  E065:'För höften bakåt med mjuka knän. Håll ryggen lång. Sträck upp genom höften.',
+  E066:'Sätt ner hälen lätt framför dig. Sträck motsatt arm i jämn rytm. Håll stödknät mjukt.',
+  E067:'Ta ett mjukt sidosteg och sätt tårna lätt bakom. Håll stödknät i tårnas riktning. Sätt foten bredvid om det känns stadigare.',
+  E068:'Sätt hela framfoten på trappsteget. Tryck upp genom arbetsbenet. Kliv ned kontrollerat.',
+  E069:'Ta ett tillräckligt långt steg bakåt. Låt främre knät följa tårna. Håll hela framfoten i golvet.',
+  E070:'Håll stödknät mjukt och bäckenet jämnt. Nudda golvet med den fria foten. Använd väggstöd där balansen kräver det.',
+  E071:'Stå mitt på bandet och håll ändarna stadigt. Håll hälarna kvar under knäböjen. Res dig med jämn kontroll.',
+  E072:'Håll ryggsäcken nära bröstet. Håll hela foten i golvet. Vänd med knäna i tårnas riktning.',
+  E073:'Håll armbågarna intill sidorna. För händerna utåt utan att lyfta axlarna. Bromsa tillbaka.',
+  E074:'Stå rakt från höft till axlar. Pressa händerna fram utan att vrida kroppen. Håll bandfästet stadigt i brösthöjd.',
+  E075:'Tryck ner stödbenets hela fot. Håll bäckenet riktat mot golvet. Låt andra benet gå bakåt när höften fälls.',
+  E076:'Tryck jämnt genom tåbasen. Håll fotleden stadig. Sänk hälen långsamt.',
+  E077:'Stå mitt på bandet. Fäll från höften med lätt böjda knän. Res upp utan att rycka i bandet.',
+  E078:'Håll bröstkorgen över bäckenet. Gå med jämna steg utan att luta åt sidan. Byt hand efter lika lång sträcka.',
+  E079:'Kontrollera att bänken är stadig. Håll kroppen rak. För armbågarna snett bakåt och bromsa på vägen ned.'
+};
+
+const loadUpdates={
+  E012:'dumbbell',E013:'dumbbell',E014:'dumbbell',E015:'dumbbell',E030:'machine',
+  E032:'machine',E033:'machine',E034:'machine',E035:'machine',E036:'dumbbell',
+  E037:'dumbbell',E038:'machine',E039:'machine',E040:'machine',E041:'dumbbell',
+  E072:'load',E078:'load'
+};
+const exerciseUpdates={
+  E004:{equipment_required:['Vägg']},
+  E014:{equipment_required:['Hantlar','Matta']},E015:{equipment_required:['Hantlar','Matta']},
+  E018:{equipment_required:['Matta']},E022:{equipment_required:['Matta']},E023:{equipment_required:['Matta']},
+  E025:{equipment_required:['Miniband','Matta']},
+  E027:{name:'Incline Push-up – Wall'},
+  E036:{name:'Dumbbell Romanian Deadlift'},
+  E049:{equipment_required:['Matta']}
+};
+const activeSharedNames={
+  E036:'Rumänska marklyft med hantlar',E043:'Gång eller marsch',
+  E084:'Knäböj med hantel framför bröstet',E088:'Uppsteg med hantlar',E092:'Axelpress med hantlar',
+  E111:'Stående rodd med hantlar'
+};
+const exerciseCategories={
+  E001:'power',E003:'balance',E004:'mobility',E006:'power',E007:'mobility',E009:'balance',
+  E017:'mobility',E019:'mobility',E042:'mobility',E043:'cardio',E044:'cardio',E045:'cardio',E046:'cardio',
+  E051:'cardio',E052:'cardio',E055:'mobility',E056:'mobility',E057:'mobility',E058:'mobility',E059:'mobility',
+  E060:'balance',E061:'cardio',E062:'balance',E064:'mobility',E066:'cardio',E067:'cardio',E070:'balance',
+  E106:'power',E107:'conditioning'
+};
+const technicalAlternatives={
+  E080:'Höftlyft på golv eller Hip Thrust utan stång.',
+  E081:'Stillastående utfall med båda fötterna i golvet.',
+  E083:'Goblet Squat eller Leg Press.',
+  E085:'Dumbbell Romanian Deadlift, med kortare rörelse vid behov.',
+  E088:'Uppsteg utan hantlar eller bakåtutfall nära stöd.',
+  E090:'Flat Dumbbell Press eller Chest Press.',
+  E093:'Dumbbell Shoulder Press eller Machine Shoulder Press.',
+  E095:'Seated Row eller enarmsrodd med stöd.',
+  E096:'Assisted Pull-up eller Lat Pulldown.',
+  E104:'Dead Bug – Heel Tap.',
+  E106:'Höftfällning med hantlar, med lugnt tempo.',
+  E107:'Motionscykel med liknande arbetstid och vila.'
+};
+
+const additionalPasses=[
+  {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},
+  {id:'P073',name:'Styrka & kondition – cykel',maleOnly:true,place:'Gym'},
+  {id:'P074',name:'Stark med hantlar',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
+  {id:'P075',name:'Glad helkroppsgympa',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa'},
+  {id:'P076',name:'Trappor och starka ben',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
+  {id:'P077',name:'Promenad med tempoväxling',profileOnly:'active-life',place:'Utomhus',category:'Aktiv hemmagympa'}
+];
+const planChanges={
+  P027:{name:'Full Body – Chest & Back'}, P028:{name:'Full Body – Shoulders & Arms'},
+  P046:{name:'Legs – Strength'},P047:{name:'Upper Body – Strength'},P051:{name:'Lower Body – Posterior Chain'},
+  P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E037']]},P041:{supersets:[['E099','E038']]},
+  P053:{supersets:[['E098','E099']]}
+};
+// Varje rad anger övnings-ID, arbetsset, rekommenderad dos, vila och vid behov arbetstid i sekunder.
+const revisedPrograms={
+  // Balance
+  P008:{focus:"full",warmup:8,exercises:[
+    ["E030",3,"8–12",105,null],["E080",3,"10–15",90,null],
+    ["E032",3,"8–12",120,null],["E033",3,"12–15",75,null],
+    ["E109",3,"8–12",105,null],["E029",2,"10–15 per ben",60,null],
+    ["E037",2,"12–15",60]
+  ]},
+  P009:{focus:"full",warmup:9,exercises:[
+    ["E036",3,"6–10",150],["E035",3,"8–12",120],
+    ["E109",3,"8–12",105],["E020",3,"8–10 per ben",90],
+    ["E037",2,"12–15",60],["E033",2,"12–15",60],
+    ["E022",2,"6–10 per sida",45]
+  ]},
+  P010:{focus:"full",warmup:8,exercises:[
+    ["E032",3,"8–12",120],["E094",3,"8–12 per sida",90],
+    ["E034",3,"8–12",105],["E031",3,"10–15",90],
+    ["E041",2,"10–15",60],["E040",2,"10–14",75],
+    ["E023",2,"6–8 per sida",45]
+  ]},
+  P011:{focus:"full",warmup:9,exercises:[
+    ["E084",3,"8–12",120,null],["E036",3,"8–10",120,null],
+    ["E035",3,"8–12",105,null],["E109",2,"8–12",90,null],
+    ["E029",3,"10–15 per ben",60,null],["E094",2,"8–10 per sida",75],
+    ["E039",2,"8–12 per sida",60,null]
+  ]},
+  P012:{focus:"upper",warmup:8,exercises:[
+    ["E094",3,"8–12 per sida",90],["E091",3,"8–12",120],
+    ["E033",3,"12–15",75],["E092",3,"8–12",105],
+    ["E108",2,"8–12",90],["E039",2,"8–12 per sida",60],
+    ["E022",2,"6–8 per sida",45]
+  ]},
+  P013:{focus:"full",warmup:6,exercises:[
+    ["E032",3,"8–12",90],["E035",3,"8–12",90],
+    ["E034",3,"8–12",90],["E031",2,"10–15",60],
+    ["E023",2,"6–8 per sida",45]
+  ]},
+  P014:{focus:"full",warmup:5,exercises:[
+    ["E028",3,"10–15",60],["E025",3,"12–16",60],
+    ["E027",3,"8–15",60],["E110",3,"10–15",45],
+    ["E029",2,"10–15 per ben",45],["E022",2,"6–10 per sida",30]
+  ]},
+  P015:{focus:"full",warmup:5,exercises:[
+    ["E005",3,"8–12 per ben",45],["E011",3,"6–10",45],
+    ["E018",2,"3–5 i varje position",45],["E023",2,"6–8 per sida",45],
+    ["E024",2,"10–12 steg per sida",45],["E042",2,"6 lugna repetitioner",30]
+  ]},
+  P016:{focus:"full",warmup:5,exercises:[
+    ["E020",3,"8–12 per ben",60],["E003",2,"6–10 per ben",45],
+    ["E027",3,"8–15",60],["E026",3,"8–12",45],
+    ["E029",2,"10–15 per ben",45]
+  ]},
+  P017:{focus:"full",warmup:5,exercises:[
+    ["E021",3,"10–14",60],["E005",2,"8–12 per ben",45],
+    ["E027",2,"8–14",60],["E110",2,"10–14",45],
+    ["E018",2,"3–5 i varje position",45],["E022",2,"6–8 per sida",30]
+  ]},
+  P018:{focus:"full",warmup:3,exercises:[
+    ["E028",2,"10–15",45],["E025",2,"12–15",45],
+    ["E027",2,"8–12",45],["E110",2,"10–15",45]
+  ]},
+  P019:{focus:"full",warmup:5,exercises:[
+    ["E020",3,"6–10 per ben med lugn sänkning",60],["E025",3,"10–14 med paus på toppen",60],
+    ["E027",3,"8–12",60],["E026",2,"8–12",45],
+    ["E023",2,"6–8 per sida",45],["E029",2,"10–12 per ben",45]
+  ]},
+  P020:{focus:"lower",warmup:5,exercises:[
+    ["E020",3,"8–10 per ben",60],["E025",3,"12–16",60],
+    ["E024",2,"10–15 steg per sida",45],["E022",2,"6–10 per sida",45],
+    ["E105",2,"20–30 sek per sida",45]
+  ]},
+  P021:{focus:"upper",warmup:4,exercises:[
+    ["E026",3,"8–12",45],["E110",3,"10–15",45],
+    ["E018",3,"3–5 i varje position",45],["E027",3,"8–14",60],
+    ["E017",2,"25 sek per sida",30]
+  ]},
+  P022:{focus:"lower",warmup:5,exercises:[
+    ["E024",3,"8–12 steg per sida",45],["E009",2,"20–30 sek per ben",45],
+    ["E003",3,"6–10 per ben",45],["E029",2,"10–15 per ben",45],
+    ["E008",3,"8–12 per ben",45]
+  ]},
+  P023:{focus:"core",warmup:4,exercises:[
+    ["E022",3,"6–10 per sida",45],["E023",2,"6–8 per sida",45],
+    ["E011",3,"6–10",45],["E010",3,"6–10",45],
+    ["E105",2,"20 sek per sida",45]
+  ]},
+  P024:{focus:"recovery",warmup:3,exercises:[
+    ["E004",2,"25 sek per sida",20],["E007",2,"6–8 per sida",20],
+    ["E042",2,"6 lugna repetitioner",20],["E017",2,"25 sek per sida",20]
+  ]},
+  P025:{focus:"recovery",warmup:0,exercises:[
+    ["E019",1,"6 cirklar åt varje håll",15,35],["E017",1,"30 sek per sida",15,70],
+    ["E028",2,"8 lugna repetitioner",30,30]
+  ]},
+  // Build Up
+  P026:{focus:"full",warmup:7,restart:true,exercises:[
+    ["E032",2,"8–12",90],["E030",2,"8–12",90],
+    ["E034",2,"8–12",90],["E040",2,"10–15",75],
+    ["E022",2,"6–8 per sida",45]
+  ]},
+  P027:{focus:"full",warmup:8,exercises:[
+    ["E032",3,"8–12",120,null],["E091",3,"8–12",120,null],
+    ["E030",3,"8–12",105,null],["E035",3,"8–12",105,null],
+    ["E038",2,"10–15",75,null],["E105",2,"25 sek per sida",60,null]
+  ]},
+  P028:{focus:"full",warmup:8,exercises:[
+    ["E036",3,"8–12",135],["E032",3,"8–12",120],
+    ["E094",3,"8–12 per sida",90],["E108",3,"8–12",105],
+    ["E099",2,"10–15",60],["E038",2,"10–15",60]
+  ]},
+  P029:{focus:"full",warmup:9,exercises:[
+    ["E084",3,"8–12",120],["E036",3,"8–12",135],
+    ["E035",3,"8–12",105],["E034",3,"8–12",105],
+    ["E029",2,"10–15 per ben",60],["E039",2,"8–12 per sida",60]
+  ]},
+  P030:{focus:"full",warmup:8,exercises:[
+    ["E032",3,"8–12",120],["E030",3,"8–12",105],
+    ["E109",3,"8–12",120],["E040",3,"10–15",90],
+    ["E037",2,"12–15",60],["E041",2,"10–15",60],
+    ["E023",2,"6–8 per sida",45]
+  ]},
+  P031:{focus:"full",warmup:6,exercises:[
+    ["E032",2,"8–12",90],["E035",2,"8–12",90],
+    ["E034",2,"8–12",90],["E036",2,"8–12",90],
+    ["E023",2,"6–8 per sida",45]
+  ]},
+  // Sculpt
+  P032:{focus:"lower",warmup:10,exercises:[
+    ["E080",4,"6–8",150],["E082",3,"6–10",150],
+    ["E081",2,"8–10 / ben",105],["E040",3,"10–15",75],
+    ["E087",2,"12–15 / ben",60],["E105",2,"25–40 s / sida",45]
+  ]},
+  P033:{focus:"lower",warmup:8,exercises:[
+    ["E084",3,"8–12",105],["E032",3,"10–12",120],
+    ["E086",3,"8–10 / ben",90],["E089",2,"12–18",60],
+    ["E029",3,"10–15 / ben",60],["E024",2,"8–12 steg / sida",45]
+  ]},
+  P034:{focus:"upper",warmup:8,exercises:[
+    ["E091",3,"6–10",120],["E094",3,"8–12 / sida",90],
+    ["E100",3,"12–18 / arm",60],["E038",3,"10–15",60],
+    ["E099",2,"10–15",60],["E103",2,"10–15",60],
+    ["E035",3,"8–12",105]
+  ]},
+  P035:{focus:"upper",warmup:8,exercises:[
+    ["E095",3,"6–10",150],["E035",3,"8–12",105],
+    ["E092",3,"8–12",105],["E033",2,"12–16",60],
+    ["E037",2,"12–18",60],["E034",3,"8–12",105],
+    ["E039",2,"8–12 / sida",60]
+  ]},
+  P036:{focus:"full",warmup:10,exercises:[
+    ["E083",3,"5–8",180],["E090",3,"6–10",150],
+    ["E030",3,"8–12",105],["E031",3,"10–15",75],
+    ["E037",2,"12–18",60],["E102",2,"20–30 m / sida",60]
+  ]},
+  P037:{focus:"lower",warmup:8,exercises:[
+    ["E080",3,"8–12",120],["E088",3,"8–10 / ben",90],
+    ["E087",2,"12–15 / ben",60],["E089",2,"15–20",60],
+    ["E081",3,"8–10 per ben",105],["E040",3,"10–15",90]
+  ]},
+  P038:{focus:"upper",warmup:8,exercises:[
+    ["E034",3,"8–12",105],["E097",3,"6–10",105],
+    ["E092",2,"8–12",90],["E104",2,"6–12",60],
+    ["E094",3,"8–12 per sida",105],["E033",3,"12–16",75],
+    ["E037",2,"12–16",60],["E022",2,"6–10 / sida",45]
+  ]},
+  P039:{focus:"lower",warmup:9,exercises:[
+    ["E036",3,"6–10",135],["E081",3,"8–10 / ben",105],
+    ["E088",2,"8–10 / ben",90],["E029",2,"12–16 / ben",60],
+    ["E101",3,"25–40 m",75],["E032",3,"8–12",120]
+  ]},
+  P040:{focus:"full",warmup:6,exercises:[
+    ["E084",3,"8–12",90],["E091",3,"8–12",90],
+    ["E030",3,"8–12",90],["E039",2,"8–10 / sida",45]
+  ]},
+  P041:{focus:"upper",warmup:7,exercises:[
+    ["E092",3,"6–10",120],["E100",3,"12–18 / arm",60],
+    ["E099",3,"10–15",75],["E038",3,"10–15",75],
+    ["E033",2,"12–16",60],["E030",3,"8–12",105],
+    ["E109",2,"8–12",105]
+  ]},
+  P042:{focus:"full",warmup:8,finisher:["E044",10,"Jämnt tempo där du kan prata"],exercises:[
+    ["E036",3,"6–10",135],["E091",3,"8–12",105],
+    ["E094",3,"8–12 / sida",90],["E107",3,"15–20 m",90]
+  ]},
+  P043:{focus:"recovery",warmup:5,exercises:[
+    ["E042",2,"5–8 lugna repetitioner",30],["E004",2,"25–35 s / sida",30],
+    ["E017",2,"25–35 s / sida",30],["E022",2,"6–8 / sida",45],
+    ["E023",2,"6–8 / sida",45]
+  ]},
+  // Performance
+  P044:{focus:"upper",warmup:10,exercises:[
+    ["E090",4,"4–6",180],["E093",3,"5–8",150],
+    ["E091",2,"8–12",105],["E038",3,"10–15",75],
+    ["E100",2,"12–18 / arm",60],["E101",2,"25–35 m",90,45],
+    ["E039",2,"8–10 per sida",60]
+  ]},
+  P045:{focus:"upper",warmup:9,exercises:[
+    ["E096",3,"4–8",135],["E095",3,"6–8",150],
+    ["E094",2,"8–12 / sida",90],["E033",2,"12–16",60],
+    ["E099",2,"8–12",75],["E101",2,"25–35 m",75],
+    ["E035",3,"8–10",135],["E105",2,"25–35 sek per sida",45]
+  ]},
+  P046:{focus:"lower",warmup:10,exercises:[
+    ["E083",4,"4–6",180],["E082",3,"6–8",150],
+    ["E032",2,"10–12",120],["E040",2,"10–15",75],
+    ["E029",3,"10–15 / ben",60],["E105",2,"25–40 s / sida",45]
+  ]},
+  P047:{focus:"upper",warmup:9,exercises:[
+    ["E090",3,"5–8",150,null],["E035",3,"8–12",105,null],
+    ["E091",3,"8–12",105,null],["E094",3,"8–12 per sida",105,null],
+    ["E098",2,"12–15",75,null],["E092",3,"6–10",150],
+    ["E038",2,"10–15",75]
+  ]},
+  P048:{focus:"upper",warmup:8,exercises:[
+    ["E092",3,"6–10",135],["E037",3,"12–18",75],
+    ["E099",3,"8–12",75],["E038",3,"10–15",75],
+    ["E103",2,"10–15",60],["E033",3,"12–16",90],
+    ["E109",3,"8–12",120],["E039",2,"8–10 per sida",75]
+  ]},
+  P049:{focus:"full",warmup:11,exercises:[
+    ["E085",3,"3–5",180],["E090",3,"5–8",150],
+    ["E094",3,"8–10 / sida",105],["E081",3,"8–10 / ben",105],
+    ["E097",3,"6–10",150],["E092",2,"8–10",135],
+    ["E102",2,"20–30 m / sida",75]
+  ]},
+  P050:{focus:"full",warmup:9,exercises:[
+    ["E083",3,"5–8",150],["E088",3,"6–10 / ben",105],
+    ["E034",3,"8–12",105],["E096",3,"5–8",105],
+    ["E101",2,"25–35 m",75],["E104",2,"6–10",60],
+    ["E107",3,"15–25 m",90,45]
+  ]},
+  P051:{focus:"lower",warmup:9,exercises:[
+    ["E082",3,"6–8",150],["E080",3,"8–10",120],
+    ["E040",3,"10–15",75],["E089",2,"12–18",60],
+    ["E032",3,"8–10",150],["E029",2,"8–12 per ben",75],
+    ["E102",2,"20–30 m / sida",75]
+  ]},
+  P052:{focus:"full",warmup:6,exercises:[
+    ["E084",3,"8–12",90],["E092",3,"8–12",90],
+    ["E035",3,"8–12",90],["E103",2,"10–15",60]
+  ]},
+  P053:{focus:"upper",warmup:9,exercises:[
+    ["E091",3,"8–12",120,null],["E094",3,"8–12 per sida",105,null],
+    ["E097",3,"8–12",105,null],["E100",2,"12–18 / arm",60,null],
+    ["E098",2,"12–15",75,null],["E099",2,"10–15",60,null],
+    ["E092",3,"8–12",120],["E038",2,"10–15",75]
+  ]},
+  P054:{focus:"full",warmup:9,finisher:["E045",8,"Lugn rodd efter släddragen"],exercises:[
+    ["E106",3,"8–10",90],["E093",3,"6–8",150],
+    ["E086",3,"8–10 / ben",105],["E094",3,"8–12 / sida",90],
+    ["E107",3,"15–25 m",90]
+  ]},
+  P055:{focus:"recovery",warmup:5,exercises:[
+    ["E042",2,"5–8 lugna repetitioner",30],["E004",2,"25–35 s / sida",30],
+    ["E017",2,"25–35 s / sida",30],["E023",2,"6–8 / sida",45],
+    ["E105",2,"20–30 s / sida",45]
+  ]},
+  // Build Up – nya pass
+  P072:{focus:"full",warmup:9,exercises:[
+    ["E084",3,"8–12",120],["E036",3,"8–12",135],
+    ["E109",3,"8–12",120],["E094",3,"8–12 per sida",90],
+    ["E092",2,"8–12",90],["E101",2,"25–35 m",75,45],
+    ["E105",2,"20–30 sek per sida",45]
+  ]},
+  P073:{focus:"full",warmup:7,finisher:["E044",12,"3 min lugnt, sedan 3 varv med 2 min jämnt och 1 min lugnt"],exercises:[
+    ["E032",3,"8–12",105,null],["E034",3,"8–12",105,null],
+    ["E030",3,"8–12",105,null],["E036",2,"8–12",90,null],
+    ["E022",2,"8–10 per sida",45,null]
+  ]},
+  // Active Life – nya pass
+  P074:{focus:"full",warmup:6,setup:"Välj hantlar du kan kontrollera. Öka lite när övre delen av repetitionsintervallet går jämnt i alla set.",exercises:[
+    ["E084",3,"8–12",90],["E036",3,"8–12",90],
+    ["E111",3,"8–12",90],["E092",2,"8–12",75],
+    ["E053",2,"12–15",60]
+  ]},
+  P075:{focus:"full",warmup:4,rounds:3,setup:"Gör övningarna i följd. Börja i lugn rytm och ge armarna större rörelse när stegen sitter.",exercises:[
+    ["E052",1,"45 sek",25,45],["E047",1,"10–12",25,40],
+    ["E051",1,"40 sek",25,40],["E048",1,"8–12",25,35],
+    ["E067",1,"40 sek",45,40]
+  ]},
+  P076:{focus:"lower",warmup:6,setup:"Välj ett lågt, stadigt trappsteg. Ett räcke eller en vägg får ge lätt stöd för balansen.",exercises:[
+    ["E068",3,"8–10 per ben",75],["E069",2,"6–10 per ben",75],
+    ["E088",2,"6–8 per ben",75],["E053",2,"10–15 repetitioner",45],
+    ["E070",2,"5 fotisättningar per ben",45]
+  ]},
+  P077:{focus:"cardio",warmup:4,setup:"Promenera i lugnt tempo först och avsluta lugnt. Under de raskare delarna ska du fortfarande kunna prata i korta meningar.",rounds:8,cooldown:4,exercises:[
+    ["E043",1,"90 sek rask gång",60,90]
+  ]},
+};
+
+function revisedExercise(exercise){
+  return {
+    ...exercise,...exerciseUpdates[exercise.id],
+    technique:techniqueUpdates[exercise.id]||exercise.technique,
+    category:exerciseCategories[exercise.id]||'strength',
+    weight:loadUpdates[exercise.id]||exercise.weight
+  };
+}
+
+function movementSeconds(dose,category){
+  const count=Number(dose.match(/^(\d+)(?:[–-](\d+))?/)?.slice(1).filter(Boolean).at(-1))||8;
+  const seconds=/\b(?:sek|s)\b/.test(dose)?count
+    :/\bm\b/.test(dose)?count*1.35:count*(category==='mobility'?4:3.6);
+  if(/i varje position/.test(dose))return Math.round(seconds*3+6);
+  if(/per (?:ben|sida|arm)|\/ ?(?:sida|arm|ben)/.test(dose))return Math.round(seconds*2+6);
+  return Math.round(seconds);
+}
+
+function defineProgram(pass,program,getExercise){
+  const changes=planChanges[pass.id]||{};
+  const supersets=changes.supersets||[];
+  const steps=program.exercises.map(([id,sets,dose,rest,workSeconds])=>({
+    id,sets,dose,rest,work:workSeconds??movementSeconds(dose,getExercise(id).category)
+  }));
+  if(program.finisher){
+    const [id,minutes,dose]=program.finisher;
+    steps.push({id,sets:1,dose:minutes+' min · '+dose,rest:0,work:minutes*60,continuous:true});
+  }
+  const stationChange=pass.place==='Gym'?65:30;
+  const rounds=program.rounds||1;
+  let work=0;
+  let volume=0;
+  const doses={};
+  const exposures={};
+  const stepIndex=new Map(steps.map((step,index)=>[step.id,index]));
+  for(const [index,step] of steps.entries()){
+    const paired=supersets.find(([first,second])=>first===step.id&&stepIndex.get(second)===index+1);
+    const rest=paired?0:step.rest;
+    const transition=index===steps.length-1?0:paired?15:Math.max(stationChange,Math.round(rest*.55));
+    work+=step.sets*step.work+(step.sets-1)*rest+transition;
+    if(rounds>1)work+=step.rest;
+    const category=getExercise(step.id).category;
+    exposures[step.id]={sets:step.sets*rounds,category};
+    if(category==='strength'||category==='power')volume+=step.sets*rounds;
+    const prefix=step.continuous?'':rounds>1?rounds+' varv × ':step.sets+' set × ';
+    const restText=paired?' · byt till '+getExercise(paired[1]).name
+      :step.rest&&(step.sets>1||rounds>1)?' · vila '+step.rest+' sek':'';
+    doses[step.id]=prefix+step.dose+restText;
+  }
+  const seconds=program.warmup*60+work*rounds+(program.cooldown||0)*60;
+  const minutes=seconds>=20*60?Math.round(seconds/300)*5:Math.max(3,Math.round(seconds/60));
+  const equipment=[...new Set(steps.flatMap(step=>getExercise(step.id).equipment_required||[]))];
+  const restText=program.warmup
+    ?'Värm upp '+program.warmup+' min med lugn rörelse och lätta varianter av de första övningarna.'
+    :'';
+  const progression=program.focus==='recovery'||program.focus==='cardio'||rounds>1?''
+    :program.restart?'Börja lätt och lämna flera repetitioner i reserv.'
+    :'Lämna ungefär 2–3 repetitioner i reserv. Öka motståndet lite när alla set når övre delen av intervallet med god kontroll.';
+  const supersetText=supersets.length?'Gör övningarna i varje markerat par i följd. Vila efter den andra.':'';
+  const setup=[restText,rounds>1?'Gör '+rounds+' varv.':'',program.setup,supersetText,progression,
+    program.cooldown?'Varva ned i '+program.cooldown+' min.':''].filter(Boolean).join(' ');
+  return {
+    ...changes,ids:steps.map(step=>step.id),doses,exposures,minutes,duration:'Ca '+minutes+' min',
+    equipment:equipment.join(', '),setup,plan:pass.plan,focus:program.focus,
+    full:program.focus==='full',programRevision,volume
+  };
+}

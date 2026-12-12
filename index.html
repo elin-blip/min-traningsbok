@@ -8,31 +8,31 @@
 .muscle-region{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;mask-image:var(--muscle-mask);mask-size:100% var(--mask-height);mask-position:center var(--mask-row);mask-repeat:no-repeat}
 .muscle-region.primary{background:var(--profile-muscle)}
 .muscle-region.secondary{background:var(--profile-control)}
-.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html,.profile-chart-color[data-profile="female"]{
+.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html{
   --profile-accent:#a55373;
   --profile-muscle:#bd788e;
   --profile-control:#f5dce3;
   --profile-pastel:#F8E5EB;
 }
-html[data-profile="male"],.profile-chart-color[data-profile="male"]{
+html[data-profile="male"]{
   --profile-accent:#347D66;
   --profile-muscle:#4FA88B;
   --profile-control:#91DDBB;
   --profile-pastel:#C5EFDF;
 }
-html[data-profile="sculpt"],.profile-chart-color[data-profile="sculpt"]{
+html[data-profile="sculpt"]{
   --profile-accent:#6c4696;
   --profile-muscle:#895bbb;
   --profile-control:#c9afe9;
   --profile-pastel:#E1D2F3;
 }
-html[data-profile="performance"],.profile-chart-color[data-profile="performance"]{
+html[data-profile="performance"]{
   --profile-accent:#285b8f;
   --profile-muscle:#467fbc;
   --profile-control:#9ec5ed;
   --profile-pastel:#C6DEF6;
 }
-html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"]{
+html[data-profile="active-life"]{
   --profile-accent:#705320;
   --profile-muscle:#9a742d;
   --profile-control:#FBE8C7;
@@ -47,15 +47,6 @@ html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"
 .about-book,.profile-comparison{font-size:13px;color:#666}
 .about-book>summary,.profile-comparison>summary{padding:7px 0}
 .about-book p{margin:8px 0}
-.profile-overview{margin:4px 0 0;color:#252525;font-variant-numeric:tabular-nums}
-.profile-overview>div{padding:8px 0;border-top:1px solid #e8e8e8}
-.profile-overview dt{margin-bottom:5px;font-weight:600}
-.profile-overview dd{display:grid;gap:5px;margin:0}
-.profile-extreme{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
-.profile-extreme ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
-.profile-extreme-caption{display:flex;justify-content:space-between;gap:4px;margin-bottom:3px;white-space:nowrap}
-.profile-chart-track{display:block;height:6px;background:#f3f3f3;border-radius:4px}
-.profile-chart-track span{display:block;height:100%;background:var(--profile-pastel);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--profile-pastel) 72%,#56494a);border-radius:4px}
 
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
@@ -136,6 +127,15 @@ button.passbank-tool-row{border:0;border-radius:0}
 .exercise-menu-actions button:hover,.exercise-menu-actions button:focus-visible{background:#f2f2f2}
 .pass-completion{padding:10px 12px;margin:12px 0 0;border-left:3px solid var(--profile-accent);line-height:1.45}
 .pass-completion p{margin:2px 0 0}
+.weight-entry{margin:2px 0 6px}
+.weight-entry summary,.shared-history>summary{padding:7px 0;font-size:13px;color:#494234}
+.weight-entry form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:3px 0 8px}
+.weight-entry label{display:grid;gap:3px;font-size:13px}
+.weight-entry input{width:128px;max-width:100%;padding:7px;border:1px solid #bbb;border-radius:6px;color:#252525}
+.weight-entry button{padding:7px 10px;font-size:13px}
+.shared-history ul{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.shared-history li{padding:6px 0;border-top:1px solid #e8e8e8;overflow-wrap:anywhere}
+.shared-history li small{display:block}
 
 html[data-profile="active-life"] body{font-size:17px}
 html[data-profile="active-life"] #app small,
@@ -153,6 +153,9 @@ html[data-profile="active-life"] .library-tested,
 html[data-profile="active-life"] .library-today,
 html[data-profile="active-life"] .archive-link{font-size:14px;color:#494234}
 html[data-profile="active-life"] .library-today{min-height:44px}
+html[data-profile="active-life"] .weight-entry summary,
+html[data-profile="active-life"] .weight-entry label,
+html[data-profile="active-life"] .shared-history>summary{font-size:15px}
 html[data-profile="active-life"] .passbank-header .profile-select,
 html[data-profile="active-life"] .passbank-tool-row,
 html[data-profile="active-life"] .suggestion-open{font-size:15px}
@@ -205,7 +208,7 @@ html[data-profile="active-life"] :is(button,select,input,summary,textarea):focus
   <input type="hidden" name="Referens">
   <input type="hidden" name="Feedback">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off">
-</form><script>
+</form><script src="training-program.js"></script><script>
 const activeLifeProfile='active-life';
 const activeLifeCategories=['Mjuk gympa','Aktiv hemmagympa','Stark hela livet'];
 const activeLifeExercises=[
@@ -249,6 +252,10 @@ const activeLifeSetup=[
   'Värm upp i 3–4 minuter med små sidosteg, armrörelser och grunda knäböj. Håll ett tempo där du kan prata i hela meningar. Avsluta med 2 minuter mjuka rörelser.',
   'Värm upp i 4–5 minuter med lätta versioner av de första övningarna. Vila 60–90 sekunder mellan styrkeseten, eller längre vid behov. Lämna 2–3 repetitioner i reserv. När du klarar övre delen av repetitionsintervallet i alla set med god kontroll under två pass kan du öka motståndet lite.'
 ];
+const activeLifeFocus={
+  P056:'full',P057:'upper',P058:'balance',P059:'mobility',P060:'cardio',P061:'full',
+  P062:'lower',P063:'full',P064:'lower',P065:'upper',P066:'lower',P067:'full'
+};
 
 const activeLifePasses=[
   {
@@ -391,6 +398,7 @@ const activeLifePasses=[
   }
 ].map(({group,steps,format,progression,...pass})=>({
   ...pass,
+  focus:activeLifeFocus[pass.id],
   profileOnly:activeLifeProfile,
   category:activeLifeCategories[group],
   place:'Hemma',
@@ -527,8 +535,6 @@ const trainingProfiles={
     practice:{'Kondition':4,'Balans & kontroll':5,'Rörlighet & stretch':4,'Styrka':3}
   }
 };
-const comparisonGroups=Object.keys(trainingProfiles.female.weights);
-const comparisonScale=Math.max(...Object.values(trainingProfiles).flatMap(item=>Object.values(item.weights)));
 function profileStorageKey(name){
   return name==='female'?'min-traningsbok-v1':'min-traningsbok-'+name+'-v1';
 }
@@ -538,15 +544,29 @@ try{
   if(Object.hasOwn(trainingProfiles,savedProfile))profile=savedProfile;
 }catch(e){}
 const isActiveLife=profile===activeLifeProfile;
-const bank=isActiveLife?activeLifeExercises:standardBank;
+const standardCatalog=[...standardBank,...newExercises].map(revisedExercise);
+const activeCatalog=activeLifeExercises.map(revisedExercise);
+const bank=isActiveLife?[...activeCatalog,...standardCatalog.filter(item=>activeSharedNames[item.id]).map(item=>({
+  ...item,name:activeSharedNames[item.id],illustration:null
+}))]:standardCatalog;
 const key=profileStorageKey(profile);
-document.documentElement.dataset.profile=profile;function switchProfile(value){if(value===profile)return;try{localStorage.setItem('min-traningsbok-profile',value);location.reload()}catch(e){alert('Profilvalet kunde inte sparas.')}}let db={versions:isActiveLife?[]:[{id:1,ids:['E001','E002','E003'],logs:[]}]};let storage=true;try{const raw=localStorage.getItem(key);if(raw)db=JSON.parse(raw);localStorage.setItem(key,JSON.stringify(db))}catch(e){storage=false}const passes=isActiveLife?activeLifePasses:[{id:'P001',name:'Ben, balans & spänst',ids:['E001','E002','E003']},{id:'P002',name:'Höftrörlighet & sätesstyrka',ids:['E004','E005'],equipment:'Vägg'},{id:'P003',name:'Skidstyrka & höftkontroll',ids:['E006','E007','E008','E009']},{"id": "P004", "name": "Bålkontroll & bäckenstabilitet", "ids": ["E010", "E011"], "equipment": "Foam roller, kloss", "duration": "Tid ej angiven"},{"id": "P005", "name": "Axlar & stående bålstyrka", "ids": ["E012", "E013"], "equipment": "Hantlar", "duration": "Tid ej angiven"},{"id": "P006", "name": "Bålstyrka med hantlar", "ids": ["E014", "E015", "E016"], "equipment": "Hantel", "duration": "8 min · 3 varv"},{"id": "P007", "name": "Stretch – bröst, axlar & övre rygg", "ids": ["E017", "E018", "E019"], "equipment": "Vägg", "duration": "Ca 4–6 min"},{"id":"P008","name":"Posture & Glutes","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E030","E031","E032","E033","E034","E029","E039"],"equipment":"Gymutrustning"},{"id":"P009","name":"Strength & Shape","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E035","E036","E020","E037","E034","E038","E022","E012"],"equipment":"Gymutrustning"},{"id":"P010","name":"Full Body Gym Strength","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E032","E030","E031","E034","E041","E023","E014"],"equipment":"Gymutrustning"},{"id":"P011","name":"Running & Ski Strength","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E036","E020","E029","E035","E034","E039","E008"],"equipment":"Gymutrustning"},{"id":"P012","name":"Core & Upper Body","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E030","E032","E033","E034","E040","E022","E038","E013"],"equipment":"Gymutrustning"},{"id":"P013","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E031","E023"],"equipment":"Gymutrustning"},{"id":"P014","name":"Full Body Strength","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E028","E025","E027","E018","E024","E029","E022"],"equipment":"Stol, Miniband"},{"id":"P015","name":"Pilates Inspired","minutes":30,"place":"Hemma","full":true,"duration":"Ca 30 min","ids":["E005","E024","E018","E027","E023","E011","E029"],"equipment":"Miniband, Kloss, Vägg"},{"id":"P016","name":"Strength & Balance","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E020","E003","E027","E018","E029","E023","E002"],"equipment":""},{"id":"P017","name":"Full Body Flow","minutes":25,"place":"Hemma","full":true,"duration":"Ca 25 min","ids":["E021","E005","E027","E018","E022"],"equipment":"Vägg"},{"id":"P018","name":"Home Strength Express","minutes":15,"place":"Hemma","full":true,"duration":"Ca 15 min","ids":["E028","E025","E027","E018","E022"],"equipment":"Stol, Miniband"},{"id":"P019","name":"Slow & Controlled","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E020","E025","E003","E027","E026","E029","E023"],"equipment":"Miniband"},{"id":"P020","name":"Glutes & Core","minutes":20,"place":"Hemma","full":false,"duration":"Ca 20 min","ids":["E024","E025","E022","E023"],"equipment":"Miniband"},{"id":"P021","name":"Posture & Shoulders","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E026","E018","E017"],"equipment":"Miniband"},{"id":"P022","name":"Running & Ski Balance","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E024","E009","E003","E029","E008"],"equipment":"Miniband"},{"id":"P023","name":"Core & Control","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E022","E023","E011","E010"],"equipment":"Kloss, Foam roller"},{"id":"P024","name":"Mobility & Recovery","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E004","E007","E042","E017"],"equipment":"Foam roller"},{"id":"P025","name":"Office Reset","office":true,"minutes":5,"place":"Hemma","full":false,"duration":"Ca 5 min","ids":["E019","E017","E028"],"equipment":"Stol"},{"id":"P026","name":"Full Body – Restart","minutes":35,"place":"Gym","full":true,"duration":"Ca 35 min","ids":["E032","E030","E034","E040","E022"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P027","name":"Chest & Back","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E034","E030","E035","E038","E039"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P028","name":"Shoulders & Arms","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E036","E034","E030","E037","E041","E038","E023"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P029","name":"Ski Strength","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E032","E036","E029","E035","E034","E039"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P030","name":"Full Body – Strength","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E030","E034","E040","E037","E041","E022"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P031","name":"Full Body – Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E036","E023"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P032","name":"Glutes & Hamstrings","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E031","E036","E040","E020","E029","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P033","name":"Legs & Glutes","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E032","E031","E020","E040","E029","E024"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P034","name":"Upper Body Sculpt","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E030","E034","E035","E037","E038","E041"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P035","name":"Back & Shoulders","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E035","E030","E033","E037","E034","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P036","name":"Full Body Strength","minutes":60,"place":"Gym","full":true,"duration":"Ca 60 min","ids":["E032","E036","E034","E030","E031","E037","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P037","name":"Glute Focus","minutes":35,"place":"Gym","full":false,"duration":"Ca 35 min","ids":["E031","E020","E024","E036"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P038","name":"Core & Upper Body","minutes":40,"place":"Gym","full":false,"duration":"Ca 40 min","ids":["E030","E034","E037","E039","E022","E023"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P039","name":"Athletic Lower Body","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E020","E032","E036","E029","E008","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P040","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E030","E034","E036","E022"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P041","name":"Arms & Shoulders","minutes":35,"place":"Gym","full":false,"duration":"Ca 35 min","ids":["E037","E033","E041","E038","E034"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P042","name":"Strength & Conditioning","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E030","E034","E036","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":true,"mobility":false},{"id":"P043","name":"Mobility & Core","minutes":20,"place":"Gym","full":false,"duration":"Ca 20 min","ids":["E042","E004","E017","E022","E023"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":true},{"id":"P044","name":"Push Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E037","E038","E027","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P045","name":"Pull Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E035","E030","E033","E041","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P046","name":"Lower Body Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E032","E036","E040","E020","E029","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P047","name":"Chest & Back","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E030","E035","E027","E033","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P048","name":"Shoulders & Arms","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E037","E033","E041","E038","E034","E035"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P049","name":"Full Body Strength","minutes":60,"place":"Gym","full":true,"duration":"Ca 60 min","ids":["E032","E036","E034","E030","E035","E037","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P050","name":"Athletic Performance","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E020","E032","E036","E029","E030","E034","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P051","name":"Posterior Chain","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E036","E031","E040","E030","E029","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P052","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E036","E022"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P053","name":"Upper Body Hypertrophy","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E030","E035","E037","E041","E038"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P054","name":"Strength & Conditioning","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E036","E030","E034","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":true,"mobility":false},{"id":"P055","name":"Mobility & Core","minutes":20,"place":"Gym","full":false,"duration":"Ca 20 min","ids":["E042","E004","E017","E022","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":true}];
+document.documentElement.dataset.profile=profile;function switchProfile(value){if(value===profile)return;try{localStorage.setItem('min-traningsbok-profile',value);location.reload()}catch(e){alert('Profilvalet kunde inte sparas.')}}let db={versions:isActiveLife?[]:[{id:1,ids:['E001','E002','E003'],logs:[]}]};let storage=true,hadSavedProgram=false;try{const raw=localStorage.getItem(key);if(raw){db=JSON.parse(raw);hadSavedProgram=true;}localStorage.setItem(key,JSON.stringify(db))}catch(e){storage=false}const standardPasses=[{id:'P001',name:'Ben, balans & spänst',ids:['E001','E002','E003']},{id:'P002',name:'Höftrörlighet & sätesstyrka',ids:['E004','E005'],equipment:'Vägg'},{id:'P003',name:'Skidstyrka & höftkontroll',ids:['E006','E007','E008','E009']},{"id": "P004", "name": "Bålkontroll & bäckenstabilitet", "ids": ["E010", "E011"], "equipment": "Foam roller, kloss", "duration": "Tid ej angiven"},{"id": "P005", "name": "Axlar & stående bålstyrka", "ids": ["E012", "E013"], "equipment": "Hantlar", "duration": "Tid ej angiven"},{"id": "P006", "name": "Bålstyrka med hantlar", "ids": ["E014", "E015", "E016"], "equipment": "Hantel", "duration": "8 min · 3 varv"},{"id": "P007", "name": "Stretch – bröst, axlar & övre rygg", "ids": ["E017", "E018", "E019"], "equipment": "Vägg", "duration": "Ca 4–6 min"},{"id":"P008","name":"Posture & Glutes","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E030","E031","E032","E033","E034","E029","E039"],"equipment":"Gymutrustning"},{"id":"P009","name":"Strength & Shape","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E035","E036","E020","E037","E034","E038","E022","E012"],"equipment":"Gymutrustning"},{"id":"P010","name":"Full Body Gym Strength","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E032","E030","E031","E034","E041","E023","E014"],"equipment":"Gymutrustning"},{"id":"P011","name":"Running & Ski Strength","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E036","E020","E029","E035","E034","E039","E008"],"equipment":"Gymutrustning"},{"id":"P012","name":"Core & Upper Body","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E030","E032","E033","E034","E040","E022","E038","E013"],"equipment":"Gymutrustning"},{"id":"P013","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E031","E023"],"equipment":"Gymutrustning"},{"id":"P014","name":"Full Body Strength","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E028","E025","E027","E018","E024","E029","E022"],"equipment":"Stol, Miniband"},{"id":"P015","name":"Pilates Inspired","minutes":30,"place":"Hemma","full":true,"duration":"Ca 30 min","ids":["E005","E024","E018","E027","E023","E011","E029"],"equipment":"Miniband, Kloss, Vägg"},{"id":"P016","name":"Strength & Balance","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E020","E003","E027","E018","E029","E023","E002"],"equipment":""},{"id":"P017","name":"Full Body Flow","minutes":25,"place":"Hemma","full":true,"duration":"Ca 25 min","ids":["E021","E005","E027","E018","E022"],"equipment":"Vägg"},{"id":"P018","name":"Home Strength Express","minutes":15,"place":"Hemma","full":true,"duration":"Ca 15 min","ids":["E028","E025","E027","E018","E022"],"equipment":"Stol, Miniband"},{"id":"P019","name":"Slow & Controlled","minutes":35,"place":"Hemma","full":true,"duration":"Ca 35 min","ids":["E020","E025","E003","E027","E026","E029","E023"],"equipment":"Miniband"},{"id":"P020","name":"Glutes & Core","minutes":20,"place":"Hemma","full":false,"duration":"Ca 20 min","ids":["E024","E025","E022","E023"],"equipment":"Miniband"},{"id":"P021","name":"Posture & Shoulders","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E026","E018","E017"],"equipment":"Miniband"},{"id":"P022","name":"Running & Ski Balance","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E024","E009","E003","E029","E008"],"equipment":"Miniband"},{"id":"P023","name":"Core & Control","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E022","E023","E011","E010"],"equipment":"Kloss, Foam roller"},{"id":"P024","name":"Mobility & Recovery","minutes":15,"place":"Hemma","full":false,"duration":"Ca 15 min","ids":["E004","E007","E042","E017"],"equipment":"Foam roller"},{"id":"P025","name":"Office Reset","office":true,"minutes":5,"place":"Hemma","full":false,"duration":"Ca 5 min","ids":["E019","E017","E028"],"equipment":"Stol"},{"id":"P026","name":"Full Body – Restart","minutes":35,"place":"Gym","full":true,"duration":"Ca 35 min","ids":["E032","E030","E034","E040","E022"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P027","name":"Chest & Back","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E034","E030","E035","E038","E039"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P028","name":"Shoulders & Arms","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E036","E034","E030","E037","E041","E038","E023"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P029","name":"Ski Strength","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E032","E036","E029","E035","E034","E039"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P030","name":"Full Body – Strength","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E030","E034","E040","E037","E041","E022"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P031","name":"Full Body – Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E036","E023"],"equipment":"Gymutrustning","maleOnly":true},{"id":"P032","name":"Glutes & Hamstrings","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E031","E036","E040","E020","E029","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P033","name":"Legs & Glutes","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E032","E031","E020","E040","E029","E024"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P034","name":"Upper Body Sculpt","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E030","E034","E035","E037","E038","E041"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P035","name":"Back & Shoulders","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E035","E030","E033","E037","E034","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P036","name":"Full Body Strength","minutes":60,"place":"Gym","full":true,"duration":"Ca 60 min","ids":["E032","E036","E034","E030","E031","E037","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P037","name":"Glute Focus","minutes":35,"place":"Gym","full":false,"duration":"Ca 35 min","ids":["E031","E020","E024","E036"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P038","name":"Core & Upper Body","minutes":40,"place":"Gym","full":false,"duration":"Ca 40 min","ids":["E030","E034","E037","E039","E022","E023"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P039","name":"Athletic Lower Body","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E020","E032","E036","E029","E008","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P040","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E030","E034","E036","E022"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P041","name":"Arms & Shoulders","minutes":35,"place":"Gym","full":false,"duration":"Ca 35 min","ids":["E037","E033","E041","E038","E034"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":false},{"id":"P042","name":"Strength & Conditioning","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E030","E034","E036","E039"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":true,"mobility":false},{"id":"P043","name":"Mobility & Core","minutes":20,"place":"Gym","full":false,"duration":"Ca 20 min","ids":["E042","E004","E017","E022","E023"],"equipment":"Gymutrustning","profileOnly":"sculpt","conditioning":false,"mobility":true},{"id":"P044","name":"Push Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E037","E038","E027","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P045","name":"Pull Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E035","E030","E033","E041","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P046","name":"Lower Body Strength","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E032","E036","E040","E020","E029","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P047","name":"Chest & Back","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E030","E035","E027","E033","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P048","name":"Shoulders & Arms","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E037","E033","E041","E038","E034","E035"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P049","name":"Full Body Strength","minutes":60,"place":"Gym","full":true,"duration":"Ca 60 min","ids":["E032","E036","E034","E030","E035","E037","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P050","name":"Athletic Performance","minutes":45,"place":"Gym","full":true,"duration":"Ca 45 min","ids":["E020","E032","E036","E029","E030","E034","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P051","name":"Posterior Chain","minutes":45,"place":"Gym","full":false,"duration":"Ca 45 min","ids":["E036","E031","E040","E030","E029","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P052","name":"Full Body Express","minutes":30,"place":"Gym","full":true,"duration":"Ca 30 min","ids":["E032","E035","E034","E036","E022"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P053","name":"Upper Body Hypertrophy","minutes":50,"place":"Gym","full":false,"duration":"Ca 50 min","ids":["E034","E030","E035","E037","E041","E038"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":false},{"id":"P054","name":"Strength & Conditioning","minutes":50,"place":"Gym","full":true,"duration":"Ca 50 min","ids":["E032","E036","E030","E034","E039"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":true,"mobility":false},{"id":"P055","name":"Mobility & Core","minutes":20,"place":"Gym","full":false,"duration":"Ca 20 min","ids":["E042","E004","E017","E022","E023"],"equipment":"Gymutrustning","profileOnly":"performance","conditioning":false,"mobility":true}];
+const passes=isActiveLife?[...activeLifePasses]:standardPasses;
 if(!isActiveLife){
   passes.push(...supportPasses.filter(pass=>!pass.profiles||pass.profiles.includes(profile)));
   const office=officeResets[profile];
   passes.push({...office,office:true,minutes:5,duration:'Ca 5 min',place:'Hemma',ids:Object.keys(office.doses)});
 }
-db.versions.forEach(v=>{if(!v.pass)v.pass='P001'});for(const p of passes){if(!db.versions.some(v=>v.pass===p.id))db.versions.push({id:Math.max(0,...db.versions.map(v=>v.id))+1,pass:p.id,ids:p.ids,logs:[]})}let active=null,session=[],rating=0,ending=false;const app=document.getElementById('app');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const get=id=>bank.find(e=>e.id===id);const score=v=>{let r=v.logs.filter(l=>l.rating);return r.length?r.reduce((a,l)=>a+l.rating,0)/r.length:0};const count=v=>v.logs.filter(l=>l.rating).length;const ranked=(id)=>db.versions.filter(v=>!id||v.pass===id).sort((a,b)=>score(b)-score(a)||count(b)-count(a)||(b.logs.at(-1)?.date||'').localeCompare(a.logs.at(-1)?.date||''));function persist(){
+passes.push(...additionalPasses.filter(profileCanUsePass));
+const catalogById=new Map(bank.map(exercise=>[exercise.id,exercise]));
+const sharedCatalogById=new Map([...standardCatalog,...activeCatalog].map(exercise=>[exercise.id,exercise]));
+for(const pass of passes){
+  const program=revisedPrograms[pass.id];
+  if(!program||!profileCanUsePass(pass))continue;
+  const previousIds=pass.ids;
+  Object.assign(pass,defineProgram(pass,program,id=>catalogById.get(id)),{previousIds});
+}
+db.versions.forEach(v=>{if(!v.pass)v.pass='P001'});for(const p of passes){if(!db.versions.some(v=>v.pass===p.id))db.versions.push({id:Math.max(0,...db.versions.map(v=>v.id))+1,pass:p.id,ids:[...p.ids],logs:[],programRevision:p.programRevision})}let active=null,session=[],rating=0,ending=false;const app=document.getElementById('app');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const get=id=>catalogById.get(id)||(sharedCatalogById.has(id)?{...sharedCatalogById.get(id),illustration:null}:null);const score=v=>{let r=v.logs.filter(l=>l.rating);return r.length?r.reduce((a,l)=>a+l.rating,0)/r.length:0};const count=v=>v.logs.filter(l=>l.rating).length;const ranked=(id)=>db.versions.filter(v=>!id||v.pass===id).sort((a,b)=>score(b)-score(a)||count(b)-count(a)||(b.logs.at(-1)?.date||'').localeCompare(a.logs.at(-1)?.date||''));function persist(){
   try{
     const saved=JSON.parse(localStorage.getItem(key));
     if((saved?.historyRevision??0)!==(db.historyRevision??0)){
@@ -564,7 +584,7 @@ window.addEventListener('storage',event=>{
     if((saved?.historyRevision??0)!==(db.historyRevision??0))location.reload();
   }catch(e){}
 });
-function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let showOld=false;function oldPasses(){return '<details><summary>Tidigare pass (7)</summary>'+passes.filter(p=>p.id<="P007").map(p=>'<article><b>'+esc(p.name)+'</b><p><small>'+db.versions.filter(v=>v.pass===p.id).reduce((n,v)=>n+v.logs.length,0)+' genomföranden</small></p>'+ranked(p.id).map(v=>'<button onclick="openPass('+v.id+')">Visa version '+(db.versions.filter(w=>w.pass===p.id).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1)+'</button>').join(' ')+'</article>').join('')+'</details>'}let sharedArchived=[];function applySharedArchive(){for(const p of passes){const v=latest(p);if(!v)continue;const ids=v.ids.filter(id=>!sharedArchived.includes(id));if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}persist()}async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();baseline44();home()}let placeFilter='Alla',timeFilter='',passFiltersOpen=false,categoryFilter='';
+function migrate4(){if(db.migrated4)return;const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};for(const p of passes){const v=db.versions.filter(x=>x.pass===p.id).sort((a,b)=>b.id-a.id)[0];if(v&&!v.programRevision&&v.ids.some(id=>swaps[id]))db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids:[...new Set(v.ids.map(id=>swaps[id]||id))],logs:[]})}db.archived=[...new Set([...(db.archived||[]),...Object.keys(swaps)])];db.migrated4=true;persist()}function organize41(){if(db.organized41)return;const additions={"P009":["E012"],"P010":["E014"],"P011":["E008"],"P012":["E013"],"P016":["E002"],"P022":["E008"],"P023":["E010"]};for(const p of passes){if(!additions[p.id])continue;const v=latest(p);if(v.programRevision)continue;const ids=[...new Set([...v.ids,...additions[p.id].filter(id=>!(db.archived||[]).includes(id))])];if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[]})}db.organized41=true;persist()}let showOld=false;function oldPasses(){return '<details><summary>Tidigare pass (7)</summary>'+passes.filter(p=>p.id<="P007").map(p=>'<article><b>'+esc(p.name)+'</b><p><small>'+db.versions.filter(v=>v.pass===p.id).reduce((n,v)=>n+v.logs.length,0)+' genomföranden</small></p>'+ranked(p.id).map(v=>'<button onclick="openPass('+v.id+')">Visa version '+(db.versions.filter(w=>w.pass===p.id).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1)+'</button>').join(' ')+'</article>').join('')+'</details>'}let sharedArchived=[];function applySharedArchive(){for(const p of passes){const v=latest(p);if(!v)continue;const ids=v.ids.filter(id=>!sharedArchived.includes(id));if(ids.join()!==v.ids.join())db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:p.id,ids,logs:[],programRevision:v.programRevision})}persist()}async function loadSharedArchive(){try{const response=await fetch('shared-archive.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.archived))throw Error();sharedArchived=data.archived.filter(id=>get(id));try{localStorage.setItem('min-traningsbok-shared-archive',JSON.stringify(sharedArchived))}catch(e){}}catch(e){try{sharedArchived=JSON.parse(localStorage.getItem('min-traningsbok-shared-archive')||'[]')}catch(e){}}applySharedArchive();baseline44();home()}let placeFilter='Alla',timeFilter='',passFiltersOpen=false,categoryFilter='';
 const shortPassMax=isActiveLife?20:30;
 const longPassMin=isActiveLife?30:45;
 const passTimeBands={
@@ -577,48 +597,101 @@ function matchesPassTime(pass){
   const minutes=pass.minutes||15;
   return !band||(minutes>=band.min&&minutes<=band.max);
 }
-function latest(p){return db.versions.filter(v=>v.pass===p.id).sort((a,b)=>b.id-a.id)[0]}function matching(){return passes.filter(p=>!p.routine&&p.id>='P008'&&(profile==='female'?!p.maleOnly&&!p.profileOnly:profile==='male'?p.maleOnly:p.profileOnly===profile)&&latest(p)?.ids.length&&(placeFilter==='Alla'||(p.place||'Hemma / Gym').includes(placeFilter))&&matchesPassTime(p)&&(!categoryFilter||p.category===categoryFilter))}
+function latest(pass){
+  const versions=db.versions.filter(version=>version.pass===pass.id).sort((a,b)=>b.id-a.id);
+  const recent=versions[0];
+  return versions.find(version=>version.id===recent?.preservedDefault)||recent;
+}
+function profileCanUsePass(pass){
+  if(profile==='female')return !pass.maleOnly&&!pass.profileOnly;
+  if(profile==='male')return Boolean(pass.maleOnly);
+  return pass.profileOnly===profile;
+}
+
+function initializeProgramUpdates(){
+  const swaps={E001:'E020',E006:'E021',E015:'E022',E016:'E023'};
+  const additions={P009:['E012'],P010:['E014'],P011:['E008'],P012:['E013'],P016:['E002'],P022:['E008'],P023:['E010']};
+  let nextId=Math.max(0,...db.versions.map(version=>version.id))+1;
+  for(const pass of passes){
+    if(!pass.programRevision||!profileCanUsePass(pass))continue;
+    const versions=db.versions.filter(version=>version.pass===pass.id);
+    if(versions.some(version=>version.programRevision===pass.programRevision))continue;
+    const previous=latest(pass);
+    if(!previous)continue;
+    if(previous.ids.join()===pass.ids.join()){
+      previous.programRevision=pass.programRevision;
+      continue;
+    }
+    const before=pass.previousIds||[];
+    const migrated=[...new Set(before.map(id=>swaps[id]||id))];
+    const variants=[before,migrated].flatMap(ids=>[
+      ids,[...new Set([...ids,...(additions[pass.id]||[]).filter(id=>!(db.archived||[]).includes(id))])]
+    ]);
+    const personal=!variants.some(ids=>ids.join()===previous.ids.join());
+    const preset={id:nextId++,pass:pass.id,ids:[...pass.ids],logs:[],programRevision:pass.programRevision};
+    if(personal)preset.preservedDefault=previous.id;
+    db.versions.push(preset);
+  }
+  persist();
+}
+
+function plannedDose(exercise,pass,version){
+  if(pass.doses?.[exercise.id]&&(pass.programRevision===undefined||version.programRevision===pass.programRevision)){
+    const dose=pass.doses[exercise.id];
+    const group=pass.category;
+    if(!pass.programRevision&&group){
+      const rest=group==='Mjuk gympa'?'vila 20–40 sek vid behov'
+        :group==='Aktiv hemmagympa'?'vila 20–30 sek':'vila 60–90 sek';
+      const rounds=group==='Mjuk gympa'?'1–2 varv · ':group==='Aktiv hemmagympa'?'3 varv · ':'';
+      return rounds+dose+' · '+rest;
+    }
+    return dose;
+  }
+  if(pass.routine)return exercise.dose||'1 lugnt varv';
+  const ranges={
+    strength:'2 set × 8–12 reps · vila 60–90 sek',
+    mobility:'1–2 set × 20–30 sek · vila vid behov',
+    cardio:'1 omgång × 3–5 min · jämnt tempo',
+    balance:'2 set × 20–30 sek per sida · vila 30 sek',
+    power:'2 set × 5–8 reps · vila 90 sek',
+    conditioning:'2 sträckor × 15–25 m · vila 75 sek'
+  };
+  return ranges[exercise.category]||ranges.strength;
+}
+function matching(){return passes.filter(p=>!p.routine&&p.id>='P008'&&profileCanUsePass(p)&&latest(p)?.ids.length&&(placeFilter==='Alla'||(p.place||'Hemma / Gym').includes(placeFilter))&&matchesPassTime(p)&&(!categoryFilter||p.category===categoryFilter))}
 
 const recommendationDay=86400000;
-const recommendationBank=new Map([...standardBank,...activeLifeExercises].map(exercise=>[exercise.id,exercise]));
+const recommendationBank=sharedCatalogById;
 const warmupIds=new Set(supportPasses.map(pass=>pass.id));
 
 function recommendationProfiles(){
-  const sources=[db];
-  for(const name of Object.keys(trainingProfiles)){
-    if(name===profile)continue;
-    try{
-      const data=JSON.parse(localStorage.getItem(profileStorageKey(name)));
-      if(Array.isArray(data?.versions))sources.push(data);
-    }catch(e){}
-  }
-  return sources;
+  return Object.values(historyByProfile());
 }
 
 function recommendationActivity(now){
   const since=now-28*recommendationDay;
   const distinct=new Map();
-  function add(id,date,effort){
+  function add(id,date,effort,sets=1){
     const time=Date.parse(date);
     if(!(time>=since&&time<=now)||!recommendationBank.has(id))return;
     const dayKey=id+'|'+activityDay(time);
     const previous=distinct.get(dayKey);
     if(!previous||effort>previous.effort||(effort===previous.effort&&time>previous.time)){
-      distinct.set(dayKey,{id,time,effort});
+      distinct.set(dayKey,{id,time,effort,sets:Math.min(8,Math.max(1,Number(sets)||1))});
     }
   }
 
   for(const source of recommendationProfiles()){
     const warmupVersions=new Set(source.versions.filter(version=>warmupIds.has(version.pass)).map(version=>version.id));
     for(const entry of source.exerciseActivity||[]){
-      add(entry.id,entry.at,warmupVersions.has(entry.versionId)?0.25:1);
+      add(entry.id,entry.at,warmupVersions.has(entry.versionId)?0.25:1,entry.plannedSets);
     }
     for(const version of source.versions){
       const effort=warmupVersions.has(version.id)?0.25:1;
       for(const log of version.logs){
         const timestamp=log.at||log.date+'T00:00:00';
         for(const entry of log.session||[]){
-          if(entry.done&&!entry.skip)add(entry.id,entry.at||timestamp,effort);
+          if(entry.done&&!entry.skip)add(entry.id,entry.at||timestamp,effort,entry.plannedSets);
         }
       }
     }
@@ -641,16 +714,19 @@ function suggestedPasses(){
   const exerciseRepeat=new Map();
   let total=0;
 
-  for(const {id,time,effort} of recent){
+  for(const {id,time,effort,sets} of recent){
     const exercise=recommendationBank.get(id);
     const primary=normalize(exercise.primary).filter(group=>group in target);
     const age=(now-time)/recommendationDay;
-    const weight=effort*0.5**(age/10);
-    const load=effort*Math.max(0,1-age/2);
+    const strength=exercise.category==='strength'||exercise.category==='power';
+    const dose=Math.sqrt(sets);
+    const weight=effort*dose*0.5**(age/10);
+    const recoveryFactor=strength?1:exercise.category==='conditioning'?0.55:exercise.category==='cardio'?0.3:0.1;
+    const load=effort*dose*recoveryFactor*Math.max(0,1-age/2);
     const repeat=18*effort*Math.max(0,1-age/3);
     exerciseRepeat.set(id,Math.max(exerciseRepeat.get(id)||0,repeat));
     for(const type of exerciseTypes(exercise))practiceVolume[type]=(practiceVolume[type]||0)+weight;
-    for(const group of primary){
+    for(const group of strength?primary:[]){
       muscleVolume[group]=(muscleVolume[group]||0)+weight/primary.length;
       total+=weight/primary.length;
     }
@@ -664,7 +740,11 @@ function suggestedPasses(){
     .flatMap(version=>version.logs.filter(log=>log.session?.some(entry=>entry.done&&!entry.skip))
       .map(log=>({pass:version.pass,time:Date.parse(log.at||log.date+'T00:00:00')})))
     .filter(log=>Number.isFinite(log.time)).sort((a,b)=>b.time-a.time).slice(0,2);
-  const varietyDays=new Set(recent.filter(entry=>entry.effort===1).map(entry=>activityDay(entry.time))).size;
+  const strengthDays=new Set(recent.filter(entry=>entry.effort===1&&now-entry.time<7*recommendationDay&&
+    ['strength','power'].includes(recommendationBank.get(entry.id).category)).map(entry=>activityDay(entry.time))).size;
+  const lastStrength=Math.max(0,...recent.filter(entry=>entry.effort===1&&
+    ['strength','power'].includes(recommendationBank.get(entry.id).category)).map(entry=>entry.time));
+  const restarting=now-lastStrength>=21*recommendationDay;
 
   function rank(pass){
     const ids=latest(pass).ids;
@@ -679,11 +759,14 @@ function suggestedPasses(){
         points+(practiceGoals[type]||0)/(1+(practiceVolume[type]||0)),0);
       return sum+benefit+variety-(exerciseRepeat.get(id)||0);
     },0)/ids.length;
-    const splitProfile=profile==='sculpt'||profile==='performance';
-    const fullBody=pass.full?(splitProfile&&varietyDays>=3?5:20):0;
-    const startingPreference=profile==='male'&&!recent.length&&pass.id==='P026'?100:0;
+    const fullBody=pass.full?(strengthDays<=2?22:5):0;
+    const split=['upper','lower'].includes(pass.focus)&&strengthDays>=3?10:0;
+    const startingPreference=restarting?(pass.id==='P026'?38:pass.full?Math.max(0,25-pass.minutes/4):0):0;
     const recentPassPenalty=latestPasses.some(log=>log.pass===pass.id)?25:0;
-    return balance+fullBody+startingPreference-recentPassPenalty;
+    const ratings=db.versions.filter(version=>version.pass===pass.id)
+      .flatMap(version=>version.logs.map(log=>log.rating)).filter(Boolean);
+    const ratingBias=8*ratings.reduce((sum,rating)=>sum+rating-3,0)/(ratings.length+3);
+    return balance+fullBody+split+startingPreference+ratingBias-recentPassPenalty;
   }
 
   const eligible=matching();
@@ -781,7 +864,7 @@ function exerciseIllustration(exercise,lazy=false){
 }
 
 function exerciseVisual(exercise,lazy=false){
-  const content=exerciseIllustration(exercise,lazy)||`<p class="exercise-visual-note"><small>${esc(exercise.technique)}</small></p>`;
+  const content=exerciseIllustration(exercise,lazy)||`<div class="exercise-visual-note">${exerciseTechnique(exercise,isActiveLife)}</div>`;
   return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>`;
 }
 
@@ -795,7 +878,7 @@ function textDetail(label,body,expanded=false,note=''){
 }
 
 function exerciseTechnique(exercise,expanded=false,note=''){
-  return textDetail('Teknik',`<small>${esc(exercise.technique)}</small>`,expanded,note);
+  return textDetail('Tänk på…',`<small>${esc(exercise.technique)}</small>`,expanded,note);
 }
 
 function muscleMap(ids){
@@ -824,31 +907,6 @@ function muscleMap(ids){
   return '<div class="muscle-map" role="img" aria-label="'+esc(label)+'" style="'+style+'"><img src="'+muscleMapAsset+'.png" alt="">'+highlights+'</div>';
 }
 function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}function baseline44(){if(db.baseline44)return;db.baseline44={};for(const p of passes.filter(p=>!p.routine&&p.id>='P008')){const v=latest(p);if(v)db.baseline44[p.id]=v.id}persist()}function visibleVersions(id){return ranked(id).filter(v=>v.id>=(db.baseline44?.[id]||0))}function versionNumber(v){return db.versions.filter(w=>w.pass===v.pass&&w.id>=(db.baseline44?.[v.pass]||0)).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1}
-function profileComparison(){
-  const profiles=Object.entries(trainingProfiles);
-  return `<details class="profile-comparison">
-    <summary>Jämför träningsprofiler</summary>
-    <dl class="profile-overview" aria-label="Högsta och lägsta viktning per muskelgrupp">
-      ${comparisonGroups.map(group=>{
-        const values=profiles.map(([,item])=>item.weights[group]);
-        const highest=Math.max(...values);
-        const lowest=Math.min(...values);
-        const extremes=highest===lowest?[['Samma',highest]]:[['Mest',highest],['Minst',lowest]];
-        return `<div><dt>${esc(group)}</dt><dd>
-          ${extremes.map(([label,value])=>`<div class="profile-extreme">
-            <span class="muted">${label}</span>
-            <ul aria-label="${label}">${profiles.filter(([,item])=>item.weights[group]===value).map(([id,item])=>`
-              <li class="profile-chart-color" data-profile="${id}">
-                <span class="profile-extreme-caption"><span>${esc(item.name)}</span><span>${value} %</span></span>
-                <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*value/comparisonScale}%"></span></span>
-              </li>`).join('')}</ul>
-          </div>`).join('')}
-        </dd></div>`;
-      }).join('')}
-    </dl>
-  </details>`;
-}
-
 function aboutTrainingBook(){
   return `<details class="about-book">
     <summary>Om Min träningsbok</summary>
@@ -891,7 +949,7 @@ function passbankCard(pass){
       <div class="pass-map">${muscleMap(version.ids)}</div><span aria-hidden="true">›</span>
     </button>
     <details class="versions"><summary>${versions.length===1?'Version 1':'Versioner ('+versions.length+')'}</summary>
-      ${versions.map(item=>`<article><p>${item.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${stars(item)} <button onclick="openPass(${item.id})">Öppna</button></article>`).join('')}
+      ${versions.map(item=>`<article><p>${item.ids.map(id=>esc(get(id).name)).join(' · ')}</p>${item.programRevision?`<small>Uppdaterat upplägg</small> `:''}${stars(item)} <button onclick="openPass(${item.id})">Öppna</button></article>`).join('')}
     </details>
   </article>`;
 }
@@ -930,13 +988,17 @@ function home(showSupportPasses=false){
       ${office.map(passbankCard).join('')}
     </section>`:''}
     <footer>
+      ${sharedHistory()}
       <div class="passbank-footer-actions">
         <button onclick="backup()">Exportera historik</button>
-        <button onclick="clearHistory()" ${db.versions.some(v=>v.logs.length)||(db.exerciseActivity||[]).length||Object.keys(db.libraryTested||{}).length?'':'disabled'}>Radera träningshistorik</button>
+        <button onclick="document.getElementById('history-import').click()">Importera historik</button>
+        <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
+        <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data=>data.versions.some(v=>v.logs.length)||(data.exerciseActivity||[]).length||Object.keys(data.libraryTested||{}).length)?'':'disabled'}>Radera träningshistorik</button>
       </div>
+      <small id="history-import-status" role="status"></small>
       <p><small>${storage?'Historiken lagras lokalt. Säkerhetskopiera regelbundet.':'Lagring fungerar inte.'}</small></p>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled()?'hidden':''}>Lägg till på hemskärmen</button>
-      <div class="footer-information">${aboutTrainingBook()}${profileComparison()}</div>
+      <div class="footer-information">${aboutTrainingBook()}</div>
     </footer>`;
 }
 function activityDay(value){
@@ -948,17 +1010,18 @@ function todayExerciseActivity(id,versionId){
   return (db.exerciseActivity||[]).find(item=>item.id===id&&item.versionId===versionId&&activityDay(item.at)===today);
 }
 
-function recordExerciseActivity(id,done,versionId,previousAt){
+function recordExerciseActivity(id,done,versionId,previousAt,data={}){
   const previous=db.exerciseActivity;
   const entries=previous||[];
-  const existing=done?todayExerciseActivity(id,versionId):entries.find(item=>
+  const previousEntry=entries.find(item=>
     item.id===id&&item.versionId===versionId&&item.at===previousAt
   );
-  if(done&&existing)return existing.at;
+  const existing=previousEntry||(done?todayExerciseActivity(id,versionId):null);
   if(!done&&!existing)return null;
-
-  const at=new Date().toISOString();
-  db.exerciseActivity=done?[...entries,{id,at,versionId}]:entries.filter(item=>item!==existing);
+  if(done&&existing&&Object.keys(data).every(key=>existing[key]===data[key]))return existing.at;
+  const at=existing?.at||new Date().toISOString();
+  const remaining=entries.filter(item=>item!==existing);
+  db.exerciseActivity=done?[...remaining,{...existing,id,at,versionId,...data}]:remaining;
   if(!persist()){
     db.exerciseActivity=previous;
     alert('Övningen kunde inte sparas.');
@@ -969,7 +1032,11 @@ function recordExerciseActivity(id,done,versionId,previousAt){
 
 function updateSessionExercise(index,done){
   const entry=session[index];
-  const at=recordExerciseActivity(entry.id,done,active.id,entry.at);
+  const pass=passes.find(item=>item.id===active.pass);
+  const exercise=get(entry.id);
+  const data={plannedSets:plannedExposure(pass,active,exercise)};
+  if(entry.weightKg!==undefined){data.weightKg=entry.weightKg;data.weightAt=entry.weightAt;}
+  const at=recordExerciseActivity(entry.id,done,active.id,entry.at,data);
   if(at===undefined)return false;
   entry.done=done;
   if(at)entry.at=at;
@@ -999,13 +1066,94 @@ function openPass(id){
   active=db.versions.find(version=>version.id===id);
   session=active.ids.filter(id=>!sharedArchived.includes(id)).map(id=>{
     const checked=todayExerciseActivity(id,active.id);
-    return checked?{id,done:true,skip:false,at:checked.at}:{id,done:false,skip:false};
+    return checked?{
+      id,done:true,skip:false,at:checked.at,weightKg:checked.weightKg,weightAt:checked.weightAt
+    }:{id,done:false,skip:false};
   });
   ending=false;
   rating=0;
   render();
 }
-function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>${pass.setup?textDetail('Passupplägg',`<p><small>${esc(pass.setup)}</small></p>`,false,'setup'):''}`:pass.minutes?`<details class="tech"><summary>Passupplägg</summary><p><small>${pass.mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${pass.conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p></details>`:""}${session.map((s,i)=>{let e=get(s.id);const dose=pass.doses?.[e.id]??e.dose;const alternative=pass.alternatives?.[e.id];return `<article><div class="exercise-controls">
+const weightUnits={
+  dumbbell:'kg per hantel',
+  barbell:'kg inklusive stång',
+  machine:'kg',
+  assistance:'kg assistans',
+  kettlebell:'kg',
+  sled:'kg last på släden',
+  load:'kg last'
+};
+
+function recentWeights(){
+  const latest=new Map();
+  function add(id,kg,stamp){
+    const time=Date.parse(stamp);
+    if(!Number.isFinite(kg)||kg<0||!Number.isFinite(time))return;
+    if(time>=(latest.get(id)?.time??-Infinity))latest.set(id,{kg,time});
+  }
+  for(const source of recommendationProfiles()){
+    for(const entry of source.exerciseActivity||[])add(entry.id,entry.weightKg,entry.weightAt||entry.at);
+    for(const version of source.versions){
+      for(const log of version.logs){
+        for(const entry of log.session||[]){
+          if(entry.done&&!entry.skip)add(entry.id,entry.weightKg,entry.weightAt||entry.at||log.at||log.date);
+        }
+      }
+    }
+  }
+  return latest;
+}
+
+function recordConfirmedWeight(index,form,event){
+  event.preventDefault();
+  const field=form.elements.weight;
+  const raw=field.value.trim();
+  const value=/^\d+(?:[,.]\d{1,2})?$/.test(raw)?Number(raw.replace(',','.')):NaN;
+  if(!Number.isFinite(value)||value<0||value>1000){
+    field.setCustomValidity('Ange en vikt mellan 0 och 1 000 kg.');
+    field.reportValidity();
+    return;
+  }
+  field.setCustomValidity('');
+  const entry=session[index];
+  const previous={...entry};
+  entry.weightKg=value;
+  entry.weightAt=new Date().toISOString();
+  if(entry.done&&!entry.skip&&!updateSessionExercise(index,true)){
+    Object.assign(entry,previous);
+    if(previous.weightKg===undefined){delete entry.weightKg;delete entry.weightAt;}
+    return;
+  }
+  render();
+}
+
+function exerciseWeightControl(exercise,entry,index,last){
+  if(!exercise.weight||ending)return '';
+  const latest=last.get(exercise.id);
+  const known=entry.weightKg??latest?.kg;
+  const shown=known===undefined?'':String(known).replace('.',',');
+  const unit=weightUnits[exercise.weight];
+  const caption=entry.weightKg!==undefined?'Idag: '+shown+' '+unit:
+    latest?'Senast '+shown+' '+unit:exercise.weight==='assistance'?'Ange assistans':'Ange vikt';
+  return `<details class="weight-entry"><summary>${esc(caption)}</summary>
+    <form onsubmit="recordConfirmedWeight(${index},this,event)">
+      <label>Vikt · ${esc(unit)}<input name="weight" type="text" inputmode="decimal" value="${shown}" oninput="this.setCustomValidity('')" required></label>
+      <button>Bekräfta</button>
+    </form>
+  </details>`;
+}
+
+function plannedExposure(pass,version,exercise){
+  if(pass.exposures?.[exercise.id]&&version.programRevision===pass.programRevision)return pass.exposures[exercise.id].sets;
+  if(pass.routine)return 1;
+  if(pass.category==='Mjuk gympa')return 1;
+  if(pass.category==='Aktiv hemmagympa')return 3;
+  const setText=pass.doses?.[exercise.id]?.match(/^(\d+)(?:[–-](\d+))? set/);
+  if(setText)return Number(setText[1]);
+  return exercise.category==='strength'?2:1;
+}
+
+function render(){const pass=passes.find(p=>p.id===active.pass);const weights=recentWeights();app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>`:''}${pass.setup?textDetail('Passupplägg',`<p><small>${esc(pass.setup)}</small></p>`,false,'setup'):''}${session.map((s,i)=>{let e=get(s.id);const dose=plannedDose(e,pass,active);const alternative=pass.alternatives?.[e.id]??technicalAlternatives[e.id];return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done?'checked':''} ${s.skip||ending?'disabled':''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
   <details class="exercise-menu" name="exercise-actions">
     <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
@@ -1020,7 +1168,7 @@ function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${e.illustration||isActiveLife?exerciseVisual(e):''}${e.illustration||!isActiveLife?exerciseTechnique(e,pass.routine&&!e.illustration,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel,`<small>${esc(alternative)}</small>`,false,'alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${exerciseWeightControl(e,s,i,weights)}${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,false,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel||'Alternativ',`<small>${esc(alternative)}</small>`,false,'alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
 function passCompletionMessage(){
   return session.length&&session.every(entry=>entry.done&&!entry.skip)
     ?'<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
@@ -1065,7 +1213,7 @@ function saveHistoryEdit(event){
   document.querySelector('.pass-history').open=true;
 }
 
-function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny passversion? Tidigare versioner och historik finns kvar.'))return;let v={id:Math.max(...db.versions.map(v=>v.id))+1,pass:active.pass,ids:[...ids],logs:[]};db.versions.push(v);persist();openPass(v.id)}function change(i,remove){
+function newVersion(ids){if(ending||!ids.length)return;if(!confirm('Spara som ny passversion? Tidigare versioner och historik finns kvar.'))return;let v={id:Math.max(...db.versions.map(v=>v.id))+1,pass:active.pass,ids:[...ids],logs:[],programRevision:active.programRevision};db.versions.push(v);persist();openPass(v.id)}function change(i,remove){
   if(ending)return;
   if(!remove){
     if(!updateSessionExercise(i,false))return;
@@ -1141,7 +1289,8 @@ const libraryExerciseTypes={
   E046:['Kondition']
 };
 function exerciseTypes(exercise){
-  return exercise.types??libraryExerciseTypes[exercise.id]??['Styrka'];
+  const definitions={cardio:'Kondition',mobility:'Rörlighet & stretch',balance:'Balans & kontroll',power:'Explosivitet',conditioning:'Kondition'};
+  return exercise.types??libraryExerciseTypes[exercise.id]??[definitions[exercise.category]||'Styrka'];
 }
 function libraryFilterOptions(values,placeholder){
   return '<option value="">'+placeholder+'</option>'+[...new Set(values)]
@@ -1228,13 +1377,17 @@ function filterLibrary(){
     ?matches+(matches===1?' övning':' övningar')
     :articles.length?'Inga övningar matchar filtren.':'Inga övningar.';
 }
-function removeEverywhere(id){if(ending||!get(id))return;const latest=passes.map(p=>db.versions.filter(v=>v.pass===p.id).sort((a,b)=>b.id-a.id)[0]).filter(v=>v&&v.ids.includes(id));if(!confirm('Ta bort '+get(id).name+' från biblioteket och alla aktuella pass? Äldre versioner och historik behålls.'))return;db.archived=[...new Set([...(db.archived||[]),id])];for(const v of latest){db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:v.pass,ids:v.ids.filter(x=>x!==id),logs:[]})}persist();home()}function archiveExercise(id,restore){if(!restore){removeEverywhere(id);return;}if(!get(id))return;if(!restore&&!confirm('Ta bort '+get(id).name+' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'))return;db.archived=restore?(db.archived||[]).filter(x=>x!==id):[...new Set([...(db.archived||[]),id])];persist();library(restore)}function filterExercises(q){document.querySelectorAll('#choices article').forEach(el=>el.hidden=!el.dataset.name.includes(q.toLowerCase()))}function chooseExercise(i,add,id){let ids=[...active.ids];if(ids.includes(id)||!get(id)||(db.archived||[]).includes(id)||sharedArchived.includes(id))return;ids.splice(add?i+1:i,add?0:1,id);newVersion(ids)}function save(){
+function removeEverywhere(id){if(ending||!get(id))return;const affected=passes.map(latest).filter(version=>version?.ids.includes(id));if(!confirm('Ta bort '+get(id).name+' från biblioteket och alla aktuella pass? Äldre versioner och historik behålls.'))return;db.archived=[...new Set([...(db.archived||[]),id])];for(const v of affected){db.versions.push({id:Math.max(...db.versions.map(x=>x.id))+1,pass:v.pass,ids:v.ids.filter(x=>x!==id),logs:[],programRevision:v.programRevision})}persist();home()}function archiveExercise(id,restore){if(!restore){removeEverywhere(id);return;}if(!get(id))return;if(!restore&&!confirm('Ta bort '+get(id).name+' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'))return;db.archived=restore?(db.archived||[]).filter(x=>x!==id):[...new Set([...(db.archived||[]),id])];persist();library(restore)}function filterExercises(q){document.querySelectorAll('#choices article').forEach(el=>el.hidden=!el.dataset.name.includes(q.toLowerCase()))}function chooseExercise(i,add,id){let ids=[...active.ids];if(ids.includes(id)||!get(id)||(db.archived||[]).includes(id)||sharedArchived.includes(id))return;ids.splice(add?i+1:i,add?0:1,id);newVersion(ids)}function save(){
   const pass=passes.find(pass=>pass.id===active.pass);
   const at=new Date().toISOString();
   const previousActivity=db.exerciseActivity;
   const previousTested=db.libraryTested;
   const checked=new Map(session.filter(entry=>entry.done&&!entry.skip).map(entry=>[entry.id,entry.at]));
-  active.logs.push({date:activityDay(at),at,rating,note:document.getElementById('note').value,session:session.map(entry=>({...entry}))});
+  active.logs.push({date:activityDay(at),at,rating,note:document.getElementById('note').value,session:session.map(entry=>{
+    if(entry.done&&!entry.skip)return {...entry,plannedSets:plannedExposure(pass,active,get(entry.id))};
+    const {weightKg,weightAt,...state}=entry;
+    return state;
+  })});
   if(previousActivity)db.exerciseActivity=previousActivity.filter(entry=>
     entry.versionId!==active.id||!checked.has(entry.id)||checked.get(entry.id)!==entry.at
   );
@@ -1251,7 +1404,182 @@ function removeEverywhere(id){if(ending||!get(id))return;const latest=passes.map
   }
   home(pass.place==='Gym'&&!pass.routine);
 }
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='traningshistorik-'+profile+'.json';a.click()}function openFeedback(exerciseId){
+function historyByProfile(){
+  const result={};
+  for(const name of Object.keys(trainingProfiles)){
+    if(name===profile){
+      result[name]=db;
+      continue;
+    }
+    try{
+      const data=JSON.parse(localStorage.getItem(profileStorageKey(name)));
+      if(Array.isArray(data?.versions))result[name]=data;
+    }catch(e){}
+  }
+  return result;
+}
+
+function sharedHistory(){
+  const records=[];
+  for(const [name,source] of Object.entries(historyByProfile())){
+    for(const version of source.versions){
+      const pass=[...standardPasses,...supportPasses,...Object.values(officeResets),...activeLifePasses,...additionalPasses]
+        .find(item=>item.id===version.pass);
+      for(const log of version.logs){
+        records.push({profile:trainingProfiles[name].name,title:planChanges[version.pass]?.name||pass?.name||version.pass,
+          date:log.date,rating:log.rating,note:log.note,time:log.at||log.date});
+      }
+    }
+    for(const entry of source.exerciseActivity||[]){
+      const exercise=recommendationBank.get(entry.id);
+      if(exercise)records.push({profile:trainingProfiles[name].name,title:exercise.name,
+        date:activityDay(entry.at),time:entry.at});
+    }
+  }
+  records.sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));
+  return `<details class="shared-history"><summary>Gemensam träningshistorik${records.length?' ('+records.length+')':''}</summary>
+    ${records.length?`<ul>${records.slice(0,30).map(item=>`<li><strong>${esc(item.title)}</strong>
+      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating?' · '+esc(item.rating)+'/5':''}</small>
+      ${item.note?`<small>${esc(item.note)}</small>`:''}</li>`).join('')}</ul>`:'<small>Här samlas genomföranden från dina träningsprofiler.</small>'}
+  </details>`;
+}
+
+function backup(){
+  const bundle={format:'min-traningsbok',version:2,profiles:historyByProfile()};
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));
+  link.href=url;
+  link.download='traningshistorik.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function cleanBackupEntry(entry){
+  if(!entry||!recommendationBank.has(entry.id))return null;
+  const weightKg=Number.isFinite(entry.weightKg)&&entry.weightKg>=0&&entry.weightKg<=1000?entry.weightKg:undefined;
+  const validTime=value=>typeof value==='string'&&Number.isFinite(Date.parse(value))?value:undefined;
+  return {id:entry.id,done:Boolean(entry.done),skip:Boolean(entry.skip),at:validTime(entry.at),
+    weightKg,weightAt:weightKg===undefined?undefined:validTime(entry.weightAt),
+    plannedSets:Number.isFinite(entry.plannedSets)?Math.max(1,Math.min(8,entry.plannedSets)):undefined};
+}
+
+function cleanBackupLog(log){
+  if(!log||typeof log.date!=='string'||!Number.isFinite(Date.parse(log.date)))return null;
+  const rating=Number.isInteger(log.rating)&&log.rating>=1&&log.rating<=5?log.rating:0;
+  return {date:log.date,at:typeof log.at==='string'&&Number.isFinite(Date.parse(log.at))?log.at:undefined,
+    rating,note:typeof log.note==='string'?log.note:'',session:(Array.isArray(log.session)?log.session:[])
+      .map(cleanBackupEntry).filter(Boolean)};
+}
+
+function mergeBackupLogs(existing,incoming){
+  function signature(log){
+    return JSON.stringify([log.date,log.at,log.rating||0,log.note||'',
+      (log.session||[]).map(entry=>[entry.id,Boolean(entry.done),Boolean(entry.skip),entry.at,entry.weightKg,entry.weightAt])]);
+  }
+  const occurrences=new Map();
+  for(const log of existing){
+    const key=signature(log);
+    occurrences.set(key,(occurrences.get(key)||0)+1);
+  }
+  return [...existing,...incoming.filter(log=>{
+    const key=signature(log);
+    const remaining=occurrences.get(key)||0;
+    if(!remaining)return true;
+    occurrences.set(key,remaining-1);
+    return false;
+  })].sort((a,b)=>Date.parse(a.at||a.date)-Date.parse(b.at||b.date));
+}
+
+function mergeBackupProfile(current,incoming){
+  const next=structuredClone(current||{versions:[]});
+  let id=Math.max(0,...next.versions.map(version=>version.id))+1;
+  const renumbered=new Map();
+  const defaults=[];
+  for(const old of incoming.versions){
+    if(!old||!Number.isSafeInteger(old.id)||!Array.isArray(old.ids)||!Array.isArray(old.logs))continue;
+    const pass=old.pass||'P001';
+    if(typeof pass!=='string'||!(/^[PU]\d{3}$/).test(pass))continue;
+    const ids=[...new Set(old.ids.filter(item=>recommendationBank.has(item)))];
+    let version=next.versions.find(v=>(v.id===old.id||v.importSourceId===old.id)&&v.pass===pass&&v.ids.join()===ids.join());
+    if(!version){
+      const nextId=next.versions.some(v=>v.id===old.id)?id++:old.id;
+      id=Math.max(id,nextId+1);
+      version={id:nextId,pass,ids,logs:[],programRevision:old.programRevision===programRevision?programRevision:undefined};
+      if(nextId!==old.id)version.importSourceId=old.id;
+      next.versions.push(version);
+      if(Number.isSafeInteger(old.preservedDefault))defaults.push([version,old.preservedDefault]);
+    }
+    renumbered.set(old.id,version.id);
+    version.logs=mergeBackupLogs(version.logs,old.logs.map(cleanBackupLog).filter(Boolean));
+  }
+  for(const [version,original] of defaults){
+    if(renumbered.has(original))version.preservedDefault=renumbered.get(original);
+  }
+  const combined=new Map((next.exerciseActivity||[]).map(entry=>[
+    [entry.id,entry.versionId,entry.at].join('|'),entry
+  ]));
+  for(const old of Array.isArray(incoming.exerciseActivity)?incoming.exerciseActivity:[]){
+    const entry=cleanBackupEntry(old);
+    if(!entry?.at)continue;
+    const versionId=renumbered.get(old.versionId);
+    if(old.versionId!==undefined&&versionId===undefined)continue;
+    const item={id:entry.id,at:entry.at,versionId,weightKg:entry.weightKg,weightAt:entry.weightAt,plannedSets:entry.plannedSets};
+    const identity=[item.id,item.versionId,item.at].join('|');
+    if(!combined.has(identity))combined.set(identity,item);
+  }
+  next.exerciseActivity=[...combined.values()];
+  const archived=Array.isArray(incoming.archived)?incoming.archived.filter(id=>recommendationBank.has(id)):[];
+  if(archived.length)next.archived=[...new Set([...(next.archived||[]),...archived])];
+  for(const [id,value] of Object.entries(incoming.libraryTested||{})){
+    if(recommendationBank.has(id)&&typeof value==='boolean'&&next.libraryTested?.[id]===undefined){
+      (next.libraryTested??={})[id]=value;
+    }
+  }
+  return next;
+}
+
+function writeHistoryBundle(bundle){
+  const saved=[];
+  try{
+    for(const [name,data] of Object.entries(bundle)){
+      const storageKey=profileStorageKey(name);
+      saved.push([storageKey,localStorage.getItem(storageKey)]);
+      localStorage.setItem(storageKey,JSON.stringify(data));
+    }
+  }catch(error){
+    for(const [storageKey,raw] of saved){
+      if(raw===null)localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey,raw);
+    }
+    throw error;
+  }
+  if(bundle[profile])db=bundle[profile];
+}
+
+async function importHistory(input){
+  const file=input.files[0];
+  if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text());
+    const sourceName=file.name.match(/^traningshistorik-(female|male|sculpt|performance|active-life)\.json$/i)?.[1]?.toLowerCase();
+    const profiles=backup?.format==='min-traningsbok'?backup.profiles:{[sourceName||profile]:backup};
+    const entries=Object.entries(profiles||{});
+    if(!entries.length||entries.some(([name,data])=>!Object.hasOwn(trainingProfiles,name)||!Array.isArray(data?.versions))){
+      throw Error('Ogiltig historik');
+    }
+    const current=historyByProfile();
+    const merged=Object.fromEntries(entries.map(([name,data])=>[name,mergeBackupProfile(current[name],data)]));
+    writeHistoryBundle(merged);
+    initializeProgramUpdates();
+    home();
+    document.getElementById('history-import-status').textContent='Historiken har lagts till.';
+  }catch(e){
+    input.value='';
+    document.getElementById('history-import-status').textContent='Historiken kunde inte importeras. Välj en säkerhetskopia från Min träningsbok.';
+  }
+}
+
+function openFeedback(exerciseId){
   const pass=passes.find(item=>item.id===active?.pass);
   const exercise=exerciseId?get(exerciseId):null;
   const context=[
@@ -1310,16 +1638,16 @@ window.addEventListener('pageshow',event=>{
   }
 });
 function clearHistory(){
-  const profileName=document.querySelector('#profile option:checked')?.textContent||'den valda profilen';
-  if(!confirm('Radera alla sparade genomföranden, enskilda övningar, skattningar, anteckningar och bockar i övningsbiblioteket för '+profileName+' i den här webbläsaren? Raderingen går inte att ångra.'))return;
+  if(!confirm('Radera träningshistorik, vikter och bockar för alla träningsprofiler i den här webbläsaren?'))return;
   try{
-    const saved=JSON.parse(localStorage.getItem(key))||db;
-    const versions=saved.versions.map(version=>({...version,logs:[]}));
-    const cleared={...saved,versions,historyRevision:(saved.historyRevision??0)+1};
-    delete cleared.libraryTested;
-    delete cleared.exerciseActivity;
-    localStorage.setItem(key,JSON.stringify(cleared));
-    db=cleared;
+    const cleared=Object.fromEntries(Object.entries(historyByProfile()).map(([name,saved])=>{
+      const versions=saved.versions.map(version=>({...version,logs:[]}));
+      const data={...saved,versions,historyRevision:(saved.historyRevision??0)+1};
+      delete data.libraryTested;
+      delete data.exerciseActivity;
+      return [name,data];
+    }));
+    writeHistoryBundle(cleared);
     storage=true;
     home();
   }catch(e){alert('Träningshistoriken kunde inte raderas.')}
@@ -1386,7 +1714,12 @@ function updateWarmupExercise(){
   db.warmupStepJacks=true;
 }
 
-if(!isActiveLife){migrate4();organize41();updateWarmupExercise();}
+if(!isActiveLife){
+  if(hadSavedProgram){migrate4();organize41();}
+  else{db.migrated4=true;db.organized41=true;}
+  updateWarmupExercise();
+}
+initializeProgramUpdates();
 loadSharedArchive();
 showFeedbackReceipt();</script>
 <!-- Cloudflare Web Analytics -->
