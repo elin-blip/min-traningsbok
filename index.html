@@ -53,10 +53,9 @@ html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"
 .profile-overview{margin:4px 0 0;color:#252525}
 .profile-overview>div{padding:8px 0;border-top:1px solid #e8e8e8}
 .profile-overview dt{margin-bottom:5px;font-weight:600}
-.profile-overview dd{display:grid;gap:5px;margin:0}
-.profile-extreme{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
-.profile-extreme ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
-.profile-extreme-caption{display:block;margin-bottom:3px}
+.profile-overview dd{margin:0;font-size:12px}
+.profile-overview ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
+.profile-chart-caption{display:block;margin-bottom:3px}
 .profile-chart-track{display:block;height:6px;background:#f3f3f3;border-radius:4px}
 .profile-chart-track span{display:block;height:100%;background:var(--profile-pastel);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--profile-pastel) 72%,#56494a);border-radius:4px}
 
@@ -1035,22 +1034,16 @@ function profileComparison(){
   const comparisonScale=Math.max(...profiles.flatMap(([,item])=>Object.values(item.weights)));
   return `<details class="profile-comparison">
     <summary>Jämför träningsprofiler</summary>
-    <dl class="profile-overview" aria-label="Högsta och lägsta viktning per muskelgrupp">
+    <dl class="profile-overview" aria-label="Profiler som prioriterar varje muskelgrupp mest">
       ${Object.keys(trainingProfiles.female.weights).map(group=>{
-        const values=profiles.map(([,item])=>item.weights[group]);
-        const highest=Math.max(...values);
-        const lowest=Math.min(...values);
-        const extremes=highest===lowest?[['Samma',highest]]:[['Mest',highest],['Minst',lowest]];
-        return `<div><dt>${esc(group)}</dt><dd>
-          ${extremes.map(([label,value])=>`<div class="profile-extreme">
-            <span class="muted">${label}</span>
-            <ul aria-label="${label}">${profiles.filter(([,item])=>item.weights[group]===value).map(([id,item])=>`
-              <li class="profile-chart-color" data-profile="${id}">
-                <span class="profile-extreme-caption">${esc(item.name)}</span>
-                <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*value/comparisonScale}%"></span></span>
-              </li>`).join('')}</ul>
-          </div>`).join('')}
-        </dd></div>`;
+        const highest=Math.max(...profiles.map(([,item])=>item.weights[group]));
+        return `<div><dt>${esc(group)}</dt><dd><ul>
+          ${profiles.filter(([,item])=>item.weights[group]===highest).map(([id,item])=>`
+            <li class="profile-chart-color" data-profile="${id}">
+              <span class="profile-chart-caption">${esc(item.name)}</span>
+              <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*highest/comparisonScale}%"></span></span>
+            </li>`).join('')}
+        </ul></dd></div>`;
       }).join('')}
     </dl>
   </details>`;
