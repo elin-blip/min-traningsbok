@@ -170,32 +170,33 @@ html[data-profile="performance"]{
   {"id": "E042", "name": "Thoracic Foam Roller Extension", "primary": ["Bröstrygg (rörlighet)"], "secondary": [], "technique": "Stöd huvudet och sträck försiktigt över rullen.", "dose": "", "illustration": "illustrationer/E042.png", "equipment_required": ["Foam roller"]},
   {"id": "E043", "name": "Gång eller marsch", "primary": ["Ben"], "secondary": ["Säte"], "technique": "Gå framåt eller marschera på stället. Anpassa stegtakten efter passet och låt armarna pendla.", "equipment_required": []},
   {"id": "E044", "name": "Cykling på motionscykel", "primary": ["Ben"], "secondary": ["Säte"], "technique": "Ställ sadeln så att knät är lätt böjt när pedalen är längst ner. Börja med lätt motstånd och öka tempot gradvis.", "equipment_required": ["Motionscykel"]},
-  {"id": "E045", "name": "Rodd på roddmaskin", "primary": ["Ben", "Rygg"], "secondary": ["Armar", "Bål"], "technique": "Tryck ifrån med benen, fäll lätt bakåt från höften och dra handtaget till nedre revbenen. På vägen tillbaka går händerna fram innan knäna böjs.", "equipment_required": ["Roddmaskin"]}
+  {"id": "E045", "name": "Rodd på roddmaskin", "primary": ["Ben", "Rygg"], "secondary": ["Armar", "Bål"], "technique": "Tryck ifrån med benen, fäll lätt bakåt från höften och dra handtaget till nedre revbenen. På vägen tillbaka går händerna fram innan knäna böjs.", "equipment_required": ["Roddmaskin"]},
+  {"id": "E046", "name": "Step jacks", "primary": ["Ben", "Axlar"], "secondary": ["Bål"], "technique": "Ta ett steg åt sidan och lyft armarna i en båge. Kliv ihop och sänk armarna. Växla sida utan att hoppa.", "equipment_required": []}
 ];
 const supportPasses=[
   {
     id:'U001',name:'Puls & rörlighet',routine:'warmup',place:'Hemma / Gym',duration:'Ca 6 min',
-    plan:'Gången höjer pulsen gradvis. Axelrullningar, höftöppnare och knäböj med tåhävning får igång axlar, höfter, knän och fotleder.',
-    doses:{E043:'3 min · öka stegtakten gradvis',E019:'30–45 s · båda riktningarna',E007:'5 lugna repetitioner per sida',E021:'8 lugna repetitioner'}
+    plan:'Övningarna höjer pulsen gradvis och får igång axlar, höfter, knän och fotleder.',
+    doses:{E046:'2–3 min · växla sida och öka tempot gradvis',E019:'30–45 s · båda riktningarna',E007:'5 lugna repetitioner per sida',E021:'8 lugna repetitioner'}
   },
   {
     id:'U002',name:'Cykel & aktivering',routine:'warmup',profiles:['female','male'],place:'Gym',duration:'Ca 7 min',
-    plan:'Cyklingen värmer upp benen. Knäböj med tåhävning och Bird Dog förbereder benen och bålen inför styrkepasset.',
+    plan:'Övningarna höjer pulsen gradvis och aktiverar benen och bålen inför styrkepasset.',
     doses:{E044:'4 min · lätt motstånd',E021:'8 lugna repetitioner',E023:'5 repetitioner per sida'}
   },
   {
     id:'U003',name:'Inför ben & säte',routine:'warmup',profiles:['sculpt'],place:'Gym',duration:'Ca 8 min',
-    plan:'Cyklingen värmer upp benen. Höftöppnare, utfall och knäböj med tåhävning förbereder höfter, knän och fotleder inför benpasset.',
+    plan:'Övningarna höjer pulsen gradvis och aktiverar ben och säte inför benpasset.',
     doses:{E044:'4 min · börja med lätt motstånd',E007:'5 lugna repetitioner per sida',E020:'5 repetitioner per ben',E021:'8 lugna repetitioner'}
   },
   {
     id:'U004',name:'Rodd & helkropp',routine:'warmup',profiles:['performance'],place:'Gym',duration:'Ca 8 min',
-    plan:'Rodden höjer pulsen och värmer upp ben och rygg. Utfallen förbereder benen, medan axelrullningar och Y–T–W får igång axlarna och övre ryggen.',
+    plan:'Övningarna höjer pulsen gradvis och aktiverar ben, axlar och övre rygg.',
     doses:{E045:'4 min · lätt till måttligt tempo',E020:'5 repetitioner per ben',E019:'30–45 s · båda riktningarna',E018:'3 lugna lyft i varje position'}
   },
   {
     id:'U005',name:'Nedvarvning efter gymmet',routine:'cooldown',place:'Gym',duration:'Ca 6 min',
-    plan:'Lugn gång låter pulsen och andningen sjunka. Axelrullningar och lätt stretch för bröst och höftböjare ger passet ett mjukt avslut.',
+    plan:'Lugn gång sänker pulsen gradvis och följs av mjuk rörlighet för axlar, bröst och höfter.',
     doses:{E043:'3 min · gå långsammare mot slutet',E019:'30–45 s · båda riktningarna',E017:'20–30 s per sida',E004:'20–30 s per sida'}
   }
 ].map(pass=>({...pass,ids:Object.keys(pass.doses)}));
@@ -430,7 +431,8 @@ const libraryExerciseTypes={
   E042:['Rörlighet & stretch'],
   E043:['Kondition'],
   E044:['Kondition'],
-  E045:['Kondition']
+  E045:['Kondition'],
+  E046:['Kondition']
 };
 function exerciseTypes(exercise){
   return libraryExerciseTypes[exercise.id]??['Styrka'];
@@ -623,7 +625,18 @@ async function installTrainingBook(){
   document.getElementById('install-dialog').showModal();
 }
 
-migrate4();organize41();loadSharedArchive();</script>
+function updateWarmupExercise(){
+  if(db.warmupStepJacks)return;
+  for(const version of db.versions){
+    if(version.pass!=='U001'||!version.ids.includes('E043'))continue;
+    version.ids=version.ids.includes('E046')
+      ?version.ids.filter(id=>id!=='E043')
+      :version.ids.map(id=>id==='E043'?'E046':id);
+  }
+  db.warmupStepJacks=true;
+}
+
+migrate4();organize41();updateWarmupExercise();loadSharedArchive();</script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c1675022d094ce0bc2e1d723fb489e5"}'></script>
 <!-- End Cloudflare Web Analytics -->
