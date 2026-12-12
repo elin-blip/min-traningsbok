@@ -92,6 +92,7 @@ button.passbank-tool-row{border:0;border-radius:0}
 #install-dialog img{width:56px;height:56px;border-radius:12px}
 #install-dialog h2{margin:8px 0}
 
+.library-nav{position:sticky;top:0;z-index:3;padding:6px 0;background:#fff}
 .library-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
 .library-filters label{display:block;margin-bottom:4px;font-size:13px}
 .library-filters select{width:100%;min-width:0;padding:7px;border:1px solid #ccc;border-radius:6px;color:inherit;background:white}
@@ -124,7 +125,16 @@ button.passbank-tool-row{border:0;border-radius:0}
 .pass-completion{padding:10px 12px;margin:12px 0 0;border-left:3px solid var(--profile-accent);line-height:1.45}
 .pass-completion p{margin:2px 0 0}
 .weight-entry{margin:2px 0 6px}
-.weight-entry summary,.shared-history>summary{padding:7px 0;font-size:13px;color:#494234}
+.weight-entry summary,.shared-history>summary,.weekly-history>summary{padding:7px 0;font-size:13px;color:#494234}
+.weekly-history{margin-bottom:8px}
+.week-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;text-align:center}
+.week-nav button{min-height:44px;padding:4px}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;padding:0;margin:6px 0;text-align:center}
+.week-days li{min-width:0}
+.week-day-bar{height:64px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #ddd}
+.week-day-bar span{width:60%;max-width:28px;background:var(--profile-accent);border-radius:4px 4px 0 0}
+.week-day-label{display:block;margin-top:3px}
+.week-total{display:block;margin:8px 0}
 .weight-entry form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:3px 0 8px}
 .weight-entry label{display:grid;gap:3px;font-size:13px}
 .weight-entry input{width:128px;max-width:100%;padding:7px;border:1px solid #bbb;border-radius:6px;color:#252525}
@@ -157,7 +167,8 @@ html[data-profile="active-life"] .archive-link{font-size:16px;color:#494234}
 html[data-profile="active-life"] .library-today{min-height:44px}
 html[data-profile="active-life"] .weight-entry summary,
 html[data-profile="active-life"] .weight-entry label,
-html[data-profile="active-life"] .shared-history>summary{font-size:16px}
+html[data-profile="active-life"] .shared-history>summary,
+html[data-profile="active-life"] .weekly-history>summary{font-size:16px}
 html[data-profile="active-life"] .passbank-header .profile-select,
 html[data-profile="active-life"] .passbank-tool-row,
 html[data-profile="active-life"] .suggestion-open{font-size:16px}
@@ -963,16 +974,21 @@ new MutationObserver(records=>{
 }).observe(app,{childList:true,subtree:true});
 
 function exerciseIllustration(exercise){
-  if(!exercise.illustration)return '';
-  const source=profileArt.folder
-    ?'illustrationer/'+profileArt.folder+'/'+exercise.id+'.png'
-    :exercise.illustration;
-  return artworkMarkup(source,exercise.name);
+  const filename=exercise.id+'.png';
+  const source=[
+    profileArt.folder&&'illustrationer/'+profileArt.folder+'/'+filename,
+    exercise.illustration,
+    'illustrationer/gemensamt/'+filename,
+    'illustrationer/'+filename
+  ].find(path=>illustrationAssets[path]);
+  return source?artworkMarkup(source,exercise.name):'';
 }
 
-function exerciseVisual(exercise){
-  const content=exerciseIllustration(exercise)||`<div class="exercise-visual-note">${exerciseTechnique(exercise,isActiveLife)}</div>`;
-  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>`;
+function exerciseVisual(exercise,note=''){
+  const illustration=exerciseIllustration(exercise);
+  const technique=exerciseTechnique(exercise,isActiveLife,note);
+  const content=illustration||`<div class="exercise-visual-note">${technique}</div>`;
+  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>${illustration?technique:''}`;
 }
 
 const activeLifeNotes=new Map();
@@ -1100,6 +1116,7 @@ function home(showSupportPasses=false){
     </section>`:''}
     <footer>
       ${sharedHistory()}
+      ${weeklyWorkoutHistory()}
       <div class="passbank-footer-actions">
         <button onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
@@ -1279,7 +1296,7 @@ function render(){const pass=passes.find(p=>p.id===active.pass);const weights=re
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${exerciseWeightControl(e,s,i,weights)}${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,isActiveLife,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel||'Alternativ',`<small>${esc(alternative)}</small>`,isActiveLife&&pass.alternativeLabel!=='Sittande alternativ','alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${exerciseWeightControl(e,s,i,weights)}${exerciseVisual(e,'tech-'+e.id)}${alternative?textDetail(pass.alternativeLabel||'Alternativ',`<small>${esc(alternative)}</small>`,isActiveLife&&pass.alternativeLabel!=='Sittande alternativ','alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
 function passCompletionMessage(){
   return session.length&&session.every(entry=>entry.done&&!entry.skip)
     ?'<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
@@ -1459,7 +1476,7 @@ function library(showArchived=false){
     .sort((a,b)=>a.name.localeCompare(b.name,'sv'));
   const completed=completedExerciseIds();
   const doneInPassToday=exercisesDoneInPassToday();
-  app.innerHTML=`<button onclick="home()">← Passbank</button>
+  app.innerHTML=`<nav class="library-nav" aria-label="Tillbaka till Passbanken"><button onclick="home();window.scrollTo(0,0)">← Passbank</button></nav>
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
@@ -1485,7 +1502,7 @@ function library(showArchived=false){
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested?'checked':''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived?'Återställ':'Dölj för mig'}</button>
           </div>
-        </div>${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,isActiveLife):''}
+        </div>${exerciseVisual(e)}
         ${showArchived?'':`<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id)?'checked disabled':todayExerciseActivity(e.id)?'checked':''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id)?' via pass':''}</label>`}</article>`;
     }).join('')}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`;
@@ -1596,6 +1613,60 @@ function sharedHistory(){
       <small>${esc(item.date)} · ${esc(item.profile)}${item.rating?' · '+esc(item.rating)+'/5':''}</small>
       ${item.note?`<small>${esc(item.note)}</small>`:''}</li>`).join('')}</ul>`:'<small>Här visas pass du har registrerat och övningar du har bockat av, oavsett profil.</small>'}
   </details>`;
+}
+
+let workoutWeekOffset=0;
+const workoutWeekDates=new Intl.DateTimeFormat('sv-SE',{day:'numeric',month:'short',year:'numeric'});
+const workoutWeekDay=new Intl.DateTimeFormat('sv-SE',{weekday:'short'});
+
+function workoutWeek(){
+  const monday=new Date();
+  monday.setHours(12,0,0,0);
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7+7*workoutWeekOffset);
+  const days=Array.from({length:7},(_,index)=>{
+    const date=new Date(monday);
+    date.setDate(monday.getDate()+index);
+    return date;
+  });
+  const counts=new Map(days.map(date=>[activityDay(date),0]));
+  for(const source of Object.values(historyByProfile())){
+    for(const version of source.versions){
+      for(const log of version.logs){
+        const day=log.date;
+        if(counts.has(day))counts.set(day,counts.get(day)+1);
+      }
+    }
+  }
+  const max=Math.max(1,...counts.values());
+  const total=[...counts.values()].reduce((sum,count)=>sum+count,0);
+  return {
+    label:workoutWeekDates.formatRange(monday,days[6]),
+    chart:`<ul class="week-days">${days.map(date=>{
+      const count=counts.get(activityDay(date));
+      return `<li><strong>${count}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${100*count/max}%"></span></div>
+        <small class="week-day-label">${esc(workoutWeekDay.format(date))}</small></li>`;
+    }).join('')}</ul><small class="week-total">${total} pass totalt den här veckan</small>`
+  };
+}
+
+function weeklyWorkoutHistory(){
+  const week=workoutWeek();
+  return `<details class="weekly-history"><summary>Träningsstatistik</summary>
+    <div class="week-nav">
+      <button onclick="changeWorkoutWeek(-1)" aria-label="Föregående vecka">‹</button>
+      <small id="workout-week-label" aria-live="polite">${esc(week.label)}</small>
+      <button id="workout-week-next" onclick="changeWorkoutWeek(1)" aria-label="Nästa vecka" ${workoutWeekOffset===0?'disabled':''}>›</button>
+    </div>
+    <div id="workout-week-chart">${week.chart}</div>
+  </details>`;
+}
+
+function changeWorkoutWeek(step){
+  workoutWeekOffset=Math.min(0,workoutWeekOffset+step);
+  const week=workoutWeek();
+  document.getElementById('workout-week-label').textContent=week.label;
+  document.getElementById('workout-week-chart').innerHTML=week.chart;
+  document.getElementById('workout-week-next').disabled=workoutWeekOffset===0;
 }
 
 function backup(){
