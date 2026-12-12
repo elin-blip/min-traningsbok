@@ -175,27 +175,27 @@ html[data-profile="performance"]{
 const supportPasses=[
   {
     id:'U001',name:'Puls & rörlighet',routine:'warmup',place:'Hemma / Gym',duration:'Ca 6 min',
-    plan:'Börja i lugnt tempo och öka tills du är varm och fortfarande kan prata obehindrat.',
+    plan:'Gången höjer pulsen gradvis. Axelrullningar, höftöppnare och knäböj med tåhävning får igång axlar, höfter, knän och fotleder.',
     doses:{E043:'3 min · öka stegtakten gradvis',E019:'30–45 s · båda riktningarna',E007:'5 lugna repetitioner per sida',E021:'8 lugna repetitioner'}
   },
   {
     id:'U002',name:'Cykel & aktivering',routine:'warmup',profiles:['female','male'],place:'Gym',duration:'Ca 7 min',
-    plan:'Trampa lätt och öka takten gradvis. Fortsätt med lugna rörelser inför styrkepasset.',
+    plan:'Cyklingen värmer upp benen. Knäböj med tåhävning och Bird Dog förbereder benen och bålen inför styrkepasset.',
     doses:{E044:'4 min · lätt motstånd',E021:'8 lugna repetitioner',E023:'5 repetitioner per sida'}
   },
   {
     id:'U003',name:'Inför ben & säte',routine:'warmup',profiles:['sculpt'],place:'Gym',duration:'Ca 8 min',
-    plan:'Håll tempot lätt till måttligt. Gör sedan ett eller två lätta uppvärmningsset av första styrkeövningen om du ska lyfta tungt.',
+    plan:'Cyklingen värmer upp benen. Höftöppnare, utfall och knäböj med tåhävning förbereder höfter, knän och fotleder inför benpasset.',
     doses:{E044:'4 min · börja med lätt motstånd',E007:'5 lugna repetitioner per sida',E020:'5 repetitioner per ben',E021:'8 lugna repetitioner'}
   },
   {
     id:'U004',name:'Rodd & helkropp',routine:'warmup',profiles:['performance'],place:'Gym',duration:'Ca 8 min',
-    plan:'Börja med lätta roddtag. Öka rytmen utan att bli trött. Använd lätta uppvärmningsset före tunga lyft.',
+    plan:'Rodden höjer pulsen och värmer upp ben och rygg. Utfallen förbereder benen, medan axelrullningar och Y–T–W får igång axlarna och övre ryggen.',
     doses:{E045:'4 min · lätt till måttligt tempo',E020:'5 repetitioner per ben',E019:'30–45 s · båda riktningarna',E018:'3 lugna lyft i varje position'}
   },
   {
     id:'U005',name:'Nedvarvning efter gymmet',routine:'cooldown',place:'Gym',duration:'Ca 6 min',
-    plan:'Sänk tempot tills andningen lugnat sig. Håll stretchlägena mjukt och andas i lugn takt.',
+    plan:'Lugn gång låter pulsen och andningen sjunka. Axelrullningar och lätt stretch för bröst och höftböjare ger passet ett mjukt avslut.',
     doses:{E043:'3 min · gå långsammare mot slutet',E019:'30–45 s · båda riktningarna',E017:'20–30 s per sida',E004:'20–30 s per sida'}
   }
 ].map(pass=>({...pass,ids:Object.keys(pass.doses)}));
