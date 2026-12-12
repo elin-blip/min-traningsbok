@@ -154,6 +154,7 @@ html[data-profile="active-life"] body{font-size:18px}
 html[data-profile="active-life"] h1{font-size:29px}
 html[data-profile="active-life"] .passbank-list .compact-pass :is(h3,h4){font-size:19px}
 html[data-profile="active-life"] .compact-pass p{font-size:15px}
+html[data-profile="active-life"] .exercise-visual>img{max-height:160px;object-fit:contain;object-position:left center}
 html[data-profile="active-life"] #app small,
 html[data-profile="active-life"] #app .muted{color:#494234}
 html[data-profile="active-life"] #app small{font-size:16px}
@@ -164,6 +165,8 @@ html[data-profile="active-life"] .exercise-menu-actions button{min-height:44px;f
 html[data-profile="active-life"] .tech{margin-top:5px}
 html[data-profile="active-life"] .tech summary{min-height:44px;padding:10px 0;color:#332712;font-size:18px;font-weight:600}
 html[data-profile="active-life"] .tech small{line-height:1.55}
+html[data-profile="active-life"] .seated-alternative summary,
+html[data-profile="active-life"] #app .seated-alternative small{color:#666}
 html[data-profile="active-life"] .library-filters label,
 html[data-profile="active-life"] .library-tested,
 html[data-profile="active-life"] .library-today,
@@ -995,7 +998,8 @@ function textDetail(label,body,expanded=false,note=''){
   const track=isActiveLife&&note;
   const open=track?(activeLifeNotes.get(note)??expanded):expanded;
   const toggle=track?`data-note="${esc(note)}" onclick="activeLifeNotes.set(this.dataset.note,!this.parentElement.open)"`:'';
-  return `<details class="tech" ${open?'open':''}><summary ${toggle}>${esc(label)}</summary>${body}</details>`;
+  const style=isActiveLife&&label==='Sittande alternativ'?'tech seated-alternative':'tech';
+  return `<details class="${style}" ${open?'open':''}><summary ${toggle}>${esc(label)}</summary>${body}</details>`;
 }
 
 function exerciseTechnique(exercise,expanded=false,note=''){
