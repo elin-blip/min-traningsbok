@@ -8,27 +8,27 @@
 .muscle-region{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;mask-image:var(--muscle-mask);mask-size:100% var(--mask-height);mask-position:center var(--mask-row);mask-repeat:no-repeat}
 .muscle-region.primary{background:var(--profile-muscle)}
 .muscle-region.secondary{background:var(--profile-control)}
-.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html,.profile-chart-line[data-profile="female"]{
+.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html,.profile-chart-color[data-profile="female"]{
   --profile-accent:#a55373;
   --profile-muscle:#bd788e;
   --profile-control:#f5dce3;
 }
-html[data-profile="male"],.profile-chart-line[data-profile="male"]{
+html[data-profile="male"],.profile-chart-color[data-profile="male"]{
   --profile-accent:#347D66;
   --profile-muscle:#4FA88B;
   --profile-control:#91DDBB;
 }
-html[data-profile="sculpt"],.profile-chart-line[data-profile="sculpt"]{
+html[data-profile="sculpt"],.profile-chart-color[data-profile="sculpt"]{
   --profile-accent:#6c4696;
   --profile-muscle:#895bbb;
   --profile-control:#c9afe9;
 }
-html[data-profile="performance"],.profile-chart-line[data-profile="performance"]{
+html[data-profile="performance"],.profile-chart-color[data-profile="performance"]{
   --profile-accent:#285b8f;
   --profile-muscle:#467fbc;
   --profile-control:#9ec5ed;
 }
-html[data-profile="active-life"],.profile-chart-line[data-profile="active-life"]{
+html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"]{
   --profile-accent:#8f482f;
   --profile-muscle:#b76546;
   --profile-control:#f3dfd4;
@@ -43,19 +43,18 @@ html[data-profile="active-life"],.profile-chart-line[data-profile="active-life"]
 .about-book>summary,.profile-comparison>summary{padding:7px 0}
 .about-book p{margin:8px 0}
 .profile-comparison p{margin:8px 0}
-.profile-comparison select{color:#252525;border:1px solid #ccc;border-radius:6px;background:#fff;padding:6px}
-.profile-chart-scale{display:block;margin:10px 0 0;text-align:right}
-.profile-chart-bars{display:grid;gap:7px;padding:0;margin:6px 0 12px;list-style:none}
-.profile-chart-line{display:grid;grid-template-columns:86px minmax(0,1fr) 32px;align-items:center;gap:7px;color:#252525}
-.profile-chart-line>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.profile-chart-track{height:8px;background:#eee;border-radius:4px;overflow:hidden}
-.profile-chart-track>span{display:block;height:100%;background:var(--profile-muscle);border-radius:4px}
-.profile-chart-table summary{padding:6px 0}
-.profile-chart-table-scroll{overflow:auto}
-.profile-chart-table table{border-collapse:collapse;min-width:510px;width:100%;color:#252525;font-variant-numeric:tabular-nums}
-.profile-chart-table th,.profile-chart-table td{padding:6px 8px;border-bottom:1px solid #e8e8e8;text-align:right;font-weight:400}
-.profile-chart-table th:first-child{text-align:left}
-.profile-chart-table thead th{font-weight:600}
+.profile-chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:12px 0;list-style:none;color:#252525}
+.profile-chart-legend li{display:flex;align-items:center;gap:5px}
+.profile-chart-legend li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--profile-muscle)}
+.profile-chart-table{width:100%;table-layout:fixed;border-collapse:collapse;color:#252525;font-variant-numeric:tabular-nums}
+.profile-chart-table col:first-child{width:28%}
+.profile-chart-table thead th{padding:0}
+.profile-chart-heading{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.profile-chart-table tbody tr{border-top:1px solid #e8e8e8}
+.profile-chart-table tbody th{padding:6px 4px 6px 0;text-align:left;font-weight:500;overflow-wrap:anywhere}
+.profile-chart-table td{padding:6px 1px;text-align:center;white-space:nowrap;font-size:12px}
+.profile-chart-track{display:flex;align-items:flex-end;justify-content:center;height:22px;margin-bottom:3px}
+.profile-chart-track span{width:60%;max-width:22px;background:var(--profile-muscle);border-radius:3px 3px 0 0}
 
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
@@ -82,14 +81,19 @@ html[data-profile="active-life"],.profile-chart-line[data-profile="active-life"]
 .suggestion-featured{padding:14px;border:1px solid var(--profile-accent);border-radius:10px;font-weight:600}
 .suggestion-featured small{font-weight:400}
 .suggestion-open{flex-shrink:0;background:var(--profile-control);padding:7px 9px;border-radius:6px;font-size:13px}
-.other-suggestions summary,.support-passes summary{min-height:44px;padding:12px 0;font-size:14px}
-.other-suggestions ul,.support-passes ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.other-suggestions .suggestion-pass{border:0;border-bottom:1px solid #eee;border-radius:0;padding:8px 0;font-size:14px}
-.passbank-tools{display:grid;margin:10px 0 22px;border-block:1px solid #e6e6e6}
-.passbank-tools .library-link{text-align:left;min-height:44px;font-size:14px;border-radius:0}
-.passbank-tools .support-passes{border-bottom:1px solid #e6e6e6}
-.support-passes button{width:100%;text-align:left;font-size:14px}
-.support-passes[open]{padding-bottom:8px}
+.passbank-tools{margin:10px 0 22px;border-block:1px solid #e6e6e6}
+.passbank-tools>*+*{border-top:1px solid #e6e6e6}
+.passbank-tool-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:9px 10px 9px 2px;font-size:14px;text-align:left}
+button.passbank-tool-row{border:0;border-radius:0}
+.passbank-tools>button:not(:first-child){border-top:1px solid #e6e6e6}
+.passbank-tools summary{list-style:none}
+.passbank-tools summary::-webkit-details-marker{display:none}
+.passbank-chevron{width:7px;height:7px;flex-shrink:0;border-right:1.5px solid #666;border-bottom:1.5px solid #666;transform:rotate(-45deg)}
+.passbank-tools summary .passbank-chevron{transform:rotate(45deg)}
+.passbank-tools details[open] .passbank-chevron{transform:rotate(225deg)}
+.passbank-tools ul{list-style:none;padding:0 10px 6px;margin:0}
+.passbank-tools .suggestion-pass{min-height:44px;border:0;border-radius:0;padding:8px 0;font-size:14px}
+.passbank-tools li+li{border-top:1px solid #eee}
 .passbank-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .passbank-list-heading h2{margin:0}
 .passbank-list .compact-pass :is(h3,h4){margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
@@ -571,7 +575,7 @@ function recommendationActivity(now){
   return [...distinct.values()];
 }
 
-function suggest(){
+function suggestedPasses(){
   const {weights:target,practice:practiceGoals}=trainingProfiles[profile];
   const normalize=labels=>[...new Set(labels.flatMap(label=>{
     if(label==='Ben')return ['Framsida lår','Baksida lår','Vader'];
@@ -631,7 +635,7 @@ function suggest(){
     return balance+fullBody+startingPreference-recentPassPenalty;
   }
 
-  return passSuggestions(matching().sort((a,b)=>rank(b)-rank(a)).slice(0,3));
+  return matching().sort((a,b)=>rank(b)-rank(a)).slice(0,3);
 }
 
 function suggestionButton(pass,featured=false){
@@ -651,8 +655,7 @@ function changePassFilter(control){
   document.getElementById(control.id).focus({preventScroll:true});
 }
 
-function passSuggestions(picks){
-  const [first,...others]=picks;
+function passSuggestions(first){
   const places=profile==='female'?['Alla','Gym','Hemma']:['Alla','Gym'];
   const filters=[placeFilter==='Alla'?'':placeFilter,passTimeBands[timeFilter]?.name].filter(Boolean).join(' · ');
   const activeFilters=Number(Boolean(categoryFilter))+Number(Boolean(timeFilter));
@@ -675,9 +678,6 @@ function passSuggestions(picks){
       </div>
     </details>
     ${first?suggestionButton(first,true):'<p class="muted">Inga pass matchar dina filter.</p>'}
-    ${others.length?`<details class="other-suggestions"><summary>Fler passförslag</summary>
-      <ul>${others.map(pass=>`<li>${suggestionButton(pass)}</li>`).join('')}</ul>
-    </details>`:''}
   </section>`;
 }
 
@@ -762,40 +762,30 @@ function muscleMap(ids){
   return '<div class="muscle-map" role="img" aria-label="'+esc(label)+'" style="'+style+'"><img src="'+muscleMapAsset+'.png" alt="">'+highlights+'</div>';
 }
 function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}function baseline44(){if(db.baseline44)return;db.baseline44={};for(const p of passes.filter(p=>!p.routine&&p.id>='P008')){const v=latest(p);if(v)db.baseline44[p.id]=v.id}persist()}function visibleVersions(id){return ranked(id).filter(v=>v.id>=(db.baseline44?.[id]||0))}function versionNumber(v){return db.versions.filter(w=>w.pass===v.pass&&w.id>=(db.baseline44?.[v.pass]||0)).sort((a,b)=>a.id-b.id).findIndex(w=>w.id===v.id)+1}
-function profileComparisonBars(group){
-  return Object.entries(trainingProfiles).map(([id,item])=>{
-    const value=item.weights[group];
-    return `<li class="profile-chart-line" data-profile="${id}">
-      <span>${esc(item.name)}</span>
-      <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*value/comparisonScale}%"></span></span>
-      <span>${value} %</span>
-    </li>`;
-  }).join('');
-}
-
-function changeComparisonGroup(group){
-  document.getElementById('profile-chart-bars').innerHTML=profileComparisonBars(group);
-}
-
 function profileComparison(){
+  const profiles=Object.entries(trainingProfiles);
   return `<details class="profile-comparison">
     <summary>Jämför träningsprofiler</summary>
     <p>Viktningen visar hur varje profil prioriterar muskelgrupper i sina passförslag.</p>
-    <label for="profile-chart-group">Muskelgrupp</label>
-    <select id="profile-chart-group" onchange="changeComparisonGroup(this.value)">
-      ${comparisonGroups.map(group=>`<option>${esc(group)}</option>`).join('')}
-    </select>
-    <small class="profile-chart-scale">Skala 0–${comparisonScale} %</small>
-    <ul class="profile-chart-bars" id="profile-chart-bars" aria-live="polite">${profileComparisonBars(comparisonGroups[0])}</ul>
-    <details class="profile-chart-table">
-      <summary>Visa alla värden</summary>
-      <div class="profile-chart-table-scroll" tabindex="0" role="region" aria-label="Muskelgruppernas viktning i procent">
-        <table>
-          <thead><tr><th scope="col">Muskelgrupp</th>${Object.values(trainingProfiles).map(item=>`<th scope="col">${esc(item.name)}</th>`).join('')}</tr></thead>
-          <tbody>${comparisonGroups.map(group=>`<tr><th scope="row">${esc(group)}</th>${Object.values(trainingProfiles).map(item=>`<td>${item.weights[group]} %</td>`).join('')}</tr>`).join('')}</tbody>
-        </table>
-      </div>
-    </details>
+    <ul class="profile-chart-legend" aria-label="Profilernas färger">
+      ${profiles.map(([id,item])=>`<li class="profile-chart-color" data-profile="${id}">${esc(item.name)}</li>`).join('')}
+    </ul>
+    <table class="profile-chart-table" aria-label="Muskelgruppernas viktning i procent">
+      <colgroup><col><col span="${profiles.length}"></colgroup>
+      <thead><tr>
+        <th scope="col"><span class="profile-chart-heading">Muskelgrupp</span></th>
+        ${profiles.map(([,item])=>`<th scope="col"><span class="profile-chart-heading">${esc(item.name)}</span></th>`).join('')}
+      </tr></thead>
+      <tbody>${comparisonGroups.map(group=>`<tr>
+        <th scope="row">${esc(group)}</th>
+        ${profiles.map(([id,item])=>{
+          const value=item.weights[group];
+          return `<td class="profile-chart-color" data-profile="${id}">
+            <span class="profile-chart-track" aria-hidden="true"><span style="height:${100*value/comparisonScale}%"></span></span>${value} %
+          </td>`;
+        }).join('')}
+      </tr>`).join('')}</tbody>
+    </table>
   </details>`;
 }
 
@@ -815,13 +805,14 @@ function passDuration(pass,version){
   return sameExercises?(pass.duration||'Ca 10–15 min'):'Tid ej uppskattad';
 }
 function supportPassList(expanded){
-  const links=passes.filter(pass=>pass.routine).map(pass=>{
-    const version=latest(pass);
-    if(!version?.ids.length)return '';
-    const duration=passDuration(pass,version);
-    return `<li><button onclick="openPass(${version.id})">${esc(pass.name)} <small> · ${esc(duration)} · ${esc(pass.place)}</small></button></li>`;
-  }).join('');
-  return links?`<details class="support-passes" ${expanded?'open':''}><summary>Uppvärmning &amp; nedvarvning</summary><ul>${links}</ul></details>`:'';
+  const links=passes.filter(pass=>pass.routine&&latest(pass)?.ids.length);
+  return passbankDisclosure('Uppvärmning & nedvarvning','support-passes',links,expanded);
+}
+function passbankDisclosure(label,className,items,expanded=false){
+  return items.length?`<details class="${className}" ${expanded?'open':''}>
+    <summary class="passbank-tool-row">${esc(label)}<span class="passbank-chevron" aria-hidden="true"></span></summary>
+    <ul>${items.map(pass=>`<li>${suggestionButton(pass)}</li>`).join('')}</ul>
+  </details>`:'';
 }
 function passbankCard(pass){
   const version=latest(pass);
@@ -847,6 +838,7 @@ function passbankCard(pass){
 
 function home(showSupportPasses=false){
   active=null;
+  const [suggestion,...alternatives]=suggestedPasses();
   const workouts=matching().sort((a,b)=>score(ranked(b.id)[0])-score(ranked(a.id)[0]));
   app.innerHTML=`
     <header class="passbank-header">
@@ -858,10 +850,11 @@ function home(showSupportPasses=false){
         </select>
       </div>
     </header>
-    ${suggest()}
+    ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
+      ${passbankDisclosure('Fler passförslag','other-suggestions',alternatives)}
       ${supportPassList(showSupportPasses)}
-      <button class="library-link" onclick="library()">Övningsbibliotek →</button>
+      <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
     <section class="passbank-list" aria-labelledby="passbank-list-title">
       <div class="passbank-list-heading"><h2 id="passbank-list-title">Träningspass</h2><small>Efter skattning</small></div>
