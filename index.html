@@ -113,6 +113,8 @@ button.passbank-tool-row{border:0;border-radius:0}
 .library-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
 .library-filters label{display:block;margin-bottom:4px;font-size:13px}
 .library-filters select{width:100%;min-width:0;padding:7px;border:1px solid #ccc;border-radius:6px;color:inherit;background:white}
+.library-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.library-filter-summary button{min-height:44px}
 .library-tested{display:flex;align-items:center;gap:5px;font-size:12px}
 .library-row-actions{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
 .library-row-actions input[type=checkbox]{width:18px;height:18px;margin:0}
@@ -852,9 +854,9 @@ function changePassFilter(control){
   if(control.id==='pass-place')placeFilter=control.value;
   else if(control.id==='pass-category')categoryFilter=control.value;
   else timeFilter=control.value;
-  passFiltersOpen=true;
+  passFiltersOpen=false;
   home();
-  document.getElementById(control.id).focus({preventScroll:true});
+  document.querySelector('.pass-filters summary').focus({preventScroll:true});
 }
 
 function passSuggestions(first){
@@ -863,8 +865,8 @@ function passSuggestions(first){
   const activeFilters=Number(Boolean(categoryFilter))+Number(Boolean(timeFilter));
   const filterSummary=isActiveLife?(activeFilters?' · '+activeFilters+' valda':''):(filters?' · '+filters:'');
   return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
-    <h2 id="suggestions-title">Passförslag</h2>
-    <details class="pass-filters" ${passFiltersOpen?'open':''} ontoggle="passFiltersOpen=this.open">
+    <h2 id="suggestions-title">Nästa passförslag</h2>
+    <details class="pass-filters" ${passFiltersOpen?'open':''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
       <summary>Filter${esc(filterSummary)}</summary>
       <div class="pass-filter-fields">
         ${isActiveLife?`<div><label for="pass-category">Träningsform</label><select id="pass-category" onchange="changePassFilter(this)">
@@ -1445,8 +1447,8 @@ function exerciseTypes(exercise){
   const definitions={cardio:'Kondition',mobility:'Rörlighet & stretch',balance:'Balans & kontroll',power:'Explosivitet',conditioning:'Kondition'};
   return exercise.types??libraryExerciseTypes[exercise.id]??[definitions[exercise.category]||'Styrka'];
 }
-function libraryFilterOptions(values,placeholder){
-  return '<option value="">'+placeholder+'</option>'+[...new Set(values)]
+function libraryFilterOptions(values){
+  return [...new Set(values)]
     .sort((a,b)=>a.localeCompare(b,'sv'))
     .map(value=>'<option>'+esc(value)+'</option>').join('');
 }
@@ -1491,11 +1493,19 @@ function library(showArchived=false){
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
-      <div><label for="library-equipment">Redskap</label><select id="library-equipment" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseEquipment),'Alla redskap')}</select></div>
-      <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseMuscles),'Alla muskelgrupper')}</select></div>
-      <div><label for="library-type">Övningstyp</label><select id="library-type" onchange="filterLibrary()">${libraryFilterOptions(exercises.flatMap(exerciseTypes),'Alla typer')}</select></div>
+      <div><label for="library-category">Redskap eller typ</label>
+        <select id="library-category" onchange="filterLibrary()">
+          <option value="">Alla</option>
+          <optgroup label="Redskap" data-filter="equipment">${libraryFilterOptions(exercises.flatMap(exerciseEquipment))}</optgroup>
+          <optgroup label="Övningstyp" data-filter="types">${libraryFilterOptions(exercises.flatMap(exerciseTypes))}</optgroup>
+        </select>
+      </div>
+      <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
     </div>
-    <p><small id="library-matches" role="status"></small></p>
+    <div class="library-filter-summary">
+      <small id="library-matches" role="status"></small>
+      <button type="button" class="library-link" onclick="resetLibraryFilters()">Rensa filter</button>
+    </div>
     <div id="choices">${exercises.map(e=>{
       const equipment=exerciseEquipment(e);
       const tested=db.libraryTested?.[e.id]??completed.has(e.id);
@@ -1511,18 +1521,23 @@ function library(showArchived=false){
     <button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`;
   filterLibrary();
 }
+function resetLibraryFilters(){
+  for(const id of ['library-search','library-category','library-muscle']){
+    document.getElementById(id).value='';
+  }
+  filterLibrary();
+}
 function filterLibrary(){
   const query=document.getElementById('library-search').value.trim().toLocaleLowerCase('sv-SE');
-  const equipment=document.getElementById('library-equipment').value;
+  const category=document.getElementById('library-category').selectedOptions[0];
+  const categoryFilter=category.parentElement.dataset.filter;
   const muscle=document.getElementById('library-muscle').value;
-  const type=document.getElementById('library-type').value;
   const articles=document.querySelectorAll('.library-entry');
   let matches=0;
   for(const entry of articles){
     const show=entry.dataset.name.includes(query)
-      &&(!equipment||entry.dataset.equipment.split('|').includes(equipment))
-      &&(!muscle||entry.dataset.muscles.split('|').includes(muscle))
-      &&(!type||entry.dataset.types.split('|').includes(type));
+      &&(!category.value||entry.dataset[categoryFilter].split('|').includes(category.value))
+      &&(!muscle||entry.dataset.muscles.split('|').includes(muscle));
     entry.hidden=!show;
     if(show)matches++;
   }
