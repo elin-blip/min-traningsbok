@@ -33,9 +33,9 @@ html[data-profile="performance"],.profile-chart-color[data-profile="performance"
   --profile-pastel:#C6DEF6;
 }
 html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"]{
-  --profile-accent:#8f482f;
-  --profile-muscle:#b76546;
-  --profile-control:#f3dfd4;
+  --profile-accent:#705320;
+  --profile-muscle:#9a742d;
+  --profile-control:#FBE8C7;
   --profile-pastel:#FBE8C7;
 }
 .profile-select{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;flex-wrap:wrap}
@@ -47,13 +47,12 @@ html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"
 .about-book,.profile-comparison{font-size:13px;color:#666}
 .about-book>summary,.profile-comparison>summary{padding:7px 0}
 .about-book p{margin:8px 0}
-.profile-comparison p{margin:8px 0}
 .profile-overview{margin:4px 0 0;color:#252525;font-variant-numeric:tabular-nums}
 .profile-overview>div{padding:8px 0;border-top:1px solid #e8e8e8}
 .profile-overview dt{margin-bottom:5px;font-weight:600}
 .profile-overview dd{display:grid;gap:5px;margin:0}
 .profile-extreme{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
-.profile-extreme ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(103px,100%),1fr));gap:5px 8px;list-style:none;padding:0;margin:0}
+.profile-extreme ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
 .profile-extreme-caption{display:flex;justify-content:space-between;gap:4px;margin-bottom:3px;white-space:nowrap}
 .profile-chart-track{display:block;height:6px;background:#f3f3f3;border-radius:4px}
 .profile-chart-track span{display:block;height:100%;background:var(--profile-pastel);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--profile-pastel) 72%,#56494a);border-radius:4px}
@@ -135,6 +134,29 @@ button.passbank-tool-row{border:0;border-radius:0}
 .exercise-menu-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px;margin:4px 0 8px;border:1px solid #e4e4e4;border-radius:7px}
 .exercise-menu-actions button{min-height:36px;padding:5px 8px;text-align:left;font-size:13px;border:0}
 .exercise-menu-actions button:hover,.exercise-menu-actions button:focus-visible{background:#f2f2f2}
+.pass-completion{padding:10px 12px;margin:12px 0 0;border-left:3px solid var(--profile-accent);line-height:1.45}
+.pass-completion p{margin:2px 0 0}
+
+html[data-profile="active-life"] body{font-size:17px}
+html[data-profile="active-life"] #app small,
+html[data-profile="active-life"] #app .muted{color:#494234}
+html[data-profile="active-life"] #app small{font-size:15px}
+html[data-profile="active-life"] .exercise-check{min-height:44px;padding-right:52px;font-weight:600;font-size:19px}
+html[data-profile="active-life"] .exercise-menu summary{min-width:44px;min-height:44px;color:#332712}
+html[data-profile="active-life"] .exercise-menu[open] summary{background:var(--profile-control)}
+html[data-profile="active-life"] .exercise-menu-actions button{min-height:44px;font-size:15px}
+html[data-profile="active-life"] .tech{margin-top:5px}
+html[data-profile="active-life"] .tech summary{min-height:36px;padding:8px 0;color:#332712;font-size:16px;font-weight:600}
+html[data-profile="active-life"] .tech small{line-height:1.55}
+html[data-profile="active-life"] .library-filters label,
+html[data-profile="active-life"] .library-tested,
+html[data-profile="active-life"] .library-today,
+html[data-profile="active-life"] .archive-link{font-size:14px;color:#494234}
+html[data-profile="active-life"] .library-today{min-height:44px}
+html[data-profile="active-life"] .passbank-header .profile-select,
+html[data-profile="active-life"] .passbank-tool-row,
+html[data-profile="active-life"] .suggestion-open{font-size:15px}
+html[data-profile="active-life"] :is(button,select,input,summary,textarea):focus-visible{outline:2px solid var(--profile-accent);outline-offset:2px}
 </style><main id="app"></main>
 <dialog id="history-editor" aria-labelledby="history-editor-title">
   <form method="dialog" onsubmit="saveHistoryEdit(event)">
@@ -763,8 +785,17 @@ function exerciseVisual(exercise,lazy=false){
   return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>`;
 }
 
-function exerciseTechnique(exercise,expanded=false){
-  return `<details class="tech" ${expanded?'open':''}><summary>Teknik</summary><small>${esc(exercise.technique)}</small></details>`;
+const activeLifeNotes=new Map();
+
+function textDetail(label,body,expanded=false,note=''){
+  const track=isActiveLife&&note;
+  const open=track?(activeLifeNotes.get(note)??true):expanded;
+  const toggle=track?`data-note="${esc(note)}" onclick="activeLifeNotes.set(this.dataset.note,!this.parentElement.open)"`:'';
+  return `<details class="tech" ${open?'open':''}><summary ${toggle}>${esc(label)}</summary>${body}</details>`;
+}
+
+function exerciseTechnique(exercise,expanded=false,note=''){
+  return textDetail('Teknik',`<small>${esc(exercise.technique)}</small>`,expanded,note);
 }
 
 function muscleMap(ids){
@@ -797,7 +828,6 @@ function profileComparison(){
   const profiles=Object.entries(trainingProfiles);
   return `<details class="profile-comparison">
     <summary>Jämför träningsprofiler</summary>
-    <p>Muskelgruppernas vikt i passförslagen.</p>
     <dl class="profile-overview" aria-label="Högsta och lägsta viktning per muskelgrupp">
       ${comparisonGroups.map(group=>{
         const values=profiles.map(([,item])=>item.weights[group]);
@@ -950,6 +980,7 @@ function updateSessionExercise(index,done){
 function checkExercise(index,done){
   if(!ending)updateSessionExercise(index,done);
   render();
+  if(done)document.getElementById('pass-completion')?.focus();
 }
 
 function checkLibraryActivity(id,checkbox){
@@ -964,6 +995,7 @@ function checkLibraryActivity(id,checkbox){
 }
 
 function openPass(id){
+  activeLifeNotes.clear();
   active=db.versions.find(version=>version.id===id);
   session=active.ids.filter(id=>!sharedArchived.includes(id)).map(id=>{
     const checked=todayExerciseActivity(id,active.id);
@@ -973,7 +1005,7 @@ function openPass(id){
   rating=0;
   render();
 }
-function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>${pass.setup?`<details class="tech"><summary>Passupplägg</summary><p><small>${esc(pass.setup)}</small></p></details>`:''}`:pass.minutes?`<details class="tech"><summary>Passupplägg</summary><p><small>${pass.mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${pass.conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p></details>`:""}${session.map((s,i)=>{let e=get(s.id);const dose=pass.doses?.[e.id]??e.dose;const alternative=pass.alternatives?.[e.id];return `<article><div class="exercise-controls">
+function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category?esc(pass.category)+' · ':''}v${versionNumber(active)} · ${passDuration(pass,active)} · ${pass.place||'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan?`<p><small>${esc(pass.plan)}</small></p>${pass.setup?textDetail('Passupplägg',`<p><small>${esc(pass.setup)}</small></p>`,false,'setup'):''}`:pass.minutes?`<details class="tech"><summary>Passupplägg</summary><p><small>${pass.mobility?'Rörlighet: 1–2 lugna omgångar, bål: 2 set × 8–12 repetitioner.':(profile==='sculpt'||profile==='performance')?'Förslag: 2–3 set × 8–12 repetitioner, vila 90–120 sekunder (längre vid tunga set). Lämna 1–3 repetitioner i reserv. Efter uppehåll: börja med 1–2 lätta set.':'Förslag: 2 set × 8–12 repetitioner per styrkeövning, vila 60–90 sekunder. Kortare pass: 1–2 set. Rörlighet: lugna rörelser. Anpassa belastning efter dagsform.'} ${pass.conditioning?'Avsluta med 10 minuter cykel eller rodd i måttligt tempo.':''} ${profile==='male'?'Vid återstart: börja gärna med 1–2 lätta set och lämna flera repetitioner i reserv.':''}</small></p></details>`:""}${session.map((s,i)=>{let e=get(s.id);const dose=pass.doses?.[e.id]??e.dose;const alternative=pass.alternatives?.[e.id];return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done?'checked':''} ${s.skip||ending?'disabled':''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
   <details class="exercise-menu" name="exercise-actions">
     <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
@@ -988,7 +1020,13 @@ function render(){const pass=passes.find(p=>p.id===active.pass);app.innerHTML=`<
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${e.illustration||isActiveLife?exerciseVisual(e):''}${e.illustration||!isActiveLife?exerciseTechnique(e,pass.routine&&!e.illustration):''}${alternative?`<details class="tech"><summary>${esc(pass.alternativeLabel)}</summary><small>${esc(alternative)}</small></details>`:''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${e.illustration||isActiveLife?exerciseVisual(e):''}${e.illustration||!isActiveLife?exerciseTechnique(e,pass.routine&&!e.illustration,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel,`<small>${esc(alternative)}</small>`,false,'alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+function passCompletionMessage(){
+  return session.length&&session.every(entry=>entry.done&&!entry.skip)
+    ?'<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
+    :'';
+}
+
 function editHistory(index){
   const log=active?.logs[index];
   if(!log)return;
@@ -1165,7 +1203,7 @@ function library(showArchived=false){
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested?'checked':''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived?'Återställ':'Dölj för mig'}</button>
           </div>
-        </div>${exerciseVisual(e,true)}${e.illustration?exerciseTechnique(e):''}
+        </div>${exerciseVisual(e,true)}${e.illustration?exerciseTechnique(e,isActiveLife):''}
         ${showArchived?'':`<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id)?'checked disabled':todayExerciseActivity(e.id)?'checked':''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id)?' via pass':''}</label>`}</article>`;
     }).join('')}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`;
