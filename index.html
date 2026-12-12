@@ -221,7 +221,7 @@ html[data-profile="active-life"] :is(button,select,input,summary,textarea):focus
   <input type="hidden" name="Referens">
   <input type="hidden" name="Feedback">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off">
-</form><script src="training-program.js"></script><script src="illustration-assets.js"></script><script>
+</form><script src="training-program.js"></script><script src="illustration-assets.js?v=2"></script><script>
 const activeLifeProfile='active-life';
 const activeLifeCategories=['Mjuk gympa','Aktiv hemmagympa','Stark hela livet'];
 const activeLifeExercises=[
@@ -918,7 +918,7 @@ const profileArt={
   male:{map:'strength-build',folder:'strength-build'},
   sculpt:{map:'sculpt',folder:'sculpt'},
   performance:{map:'performance',folder:'performance'},
-  [activeLifeProfile]:{map:'strength-balance'}
+  [activeLifeProfile]:{map:'strength-balance',folder:'active-life'}
 }[profile];
 const muscleMapAsset='illustrationer/muskelkartor/'+profileArt.map;
 

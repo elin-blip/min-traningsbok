@@ -111,13 +111,13 @@ Balance har fler hemmapass än gympass, och hemmapassen är byggda utan hantlar.
 
 ## Övningar, teknik och illustrationer
 
-Alla 79 tidigare övnings-ID:n har granskade tekniktexter. Övningsnamnen skiljer bland annat mellan hantel- och skivstångsmarklyft, väggpress och press mot bänk samt vanlig och assisterad uppdragning. Befintliga illustrationer och muskelkartor har återanvänts. Nya övningar visas med **Tänk på…** och muskelkarta tills bilderna finns.
+Alla 79 tidigare övnings-ID:n har granskade tekniktexter. Övningsnamnen skiljer bland annat mellan hantel- och skivstångsmarklyft, väggpress och press mot bänk samt vanlig och assisterad uppdragning. Appen väljer profilens övningsbild när den finns och använder en gemensam bild för samma övnings-ID i övriga fall. Övningsbild, muskelkarta och **Tänk på…** visas tillsammans.
 
-### Nya övningar och bildbehov
+### Nya övningar och var de används
 
 Varje rad motsvarar ett separat bild-ID. Profilkolumnen visar vilka nuvarande program som använder bilden. Övningar utan en angiven profil finns i övningsbiblioteket.
 
-| ID | Övning | Bildbehov i aktuella pass |
+| ID | Övning | Profiler med övningen i aktuella pass |
 | --- | --- | --- |
 | E080 | Barbell Hip Thrust | Balance, Sculpt, Performance |
 | E081 | Dumbbell Bulgarian Split Squat | Sculpt, Performance |
@@ -152,12 +152,7 @@ Varje rad motsvarar ett separat bild-ID. Profilkolumnen visar vilka nuvarande pr
 | E110 | Miniband Pull-Apart | Balance |
 | E111 | Stående rodd med hantlar | Active Life |
 
-Följande befintliga övningar förekommer också i nya upplägg där en profilbild saknas.
-
-- **E036 Rumänska marklyft med hantlar** i Active Life.
-- **E043 Gång eller marsch** i Active Life.
-- **E044 Cykling på motionscykel** i Build Up, Sculpt.
-- **E045 Rodd på roddmaskin** i Performance.
+**E043–E046** har fått gemensamma bilder för gång eller marsch, motionscykel, roddmaskin och step jacks. Active Life har egna bilder för **E036**, **E043**, **E084**, **E088**, **E092** och **E111**. Illustrationen för **E011 Kneeling Hand Walkout with Block Squeeze** i Balance visar nu båda positionerna bredvid varandra.
 
 ### Möjliga framtida gallringar
 
