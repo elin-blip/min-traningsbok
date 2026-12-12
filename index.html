@@ -59,6 +59,7 @@ html[data-profile="performance"]{
 .library-row-actions .archive-link{padding:4px 0}
 .library-entry h2{margin:0 0 4px;overflow-wrap:anywhere}
 .library-entry .row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start}
+.exercise-visual-note{width:72%;min-width:0;margin:6px 0}
 #history-editor{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #history-editor h2{margin:0 0 8px}
 #history-note{margin-top:4px}
@@ -266,6 +267,15 @@ function exerciseIllustration(exercise,lazy=false){
   return '<img '+(lazy?'loading="lazy" ':'')+'src="'+src+'" alt="'+esc(exercise.name)+'">';
 }
 
+function exerciseVisual(exercise,lazy=false){
+  const content=exerciseIllustration(exercise,lazy)||`<p class="exercise-visual-note"><small>${esc(exercise.technique)}</small></p>`;
+  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>`;
+}
+
+function exerciseTechnique(exercise,expanded=false){
+  return `<details class="tech" ${expanded?'open':''}><summary>Teknik</summary><small>${esc(exercise.technique)}</small></details>`;
+}
+
 function muscleMap(ids){
   const exercises=ids.map(get).filter(Boolean);
   const primary=[...new Set(exercises.flatMap(e=>e.primary))];
@@ -331,7 +341,7 @@ function home(showSupportPasses=false){active=null;app.innerHTML=`<small>MIN TR�
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${e.illustration?`<div class="exercise-visual">${exerciseIllustration(e)}${muscleMap([e.id])}</div>`:""}<details class="tech" ${pass.routine&&!e.illustration?'open':''}><summary>Teknik</summary><small>${esc(e.technique)}</small></details>`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${e.illustration?exerciseVisual(e):''}${exerciseTechnique(e,pass.routine&&!e.illustration)}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
 function editHistory(index){
   const log=active?.logs[index];
   if(!log)return;
@@ -481,7 +491,7 @@ function library(showArchived=false){
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested?'checked':''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived?'Återställ':'Dölj för mig'}</button>
           </div>
-        </div>${exerciseIllustration(e,true)||`<p><small>${esc(e.technique)}</small></p>`}</article>`;
+        </div>${exerciseVisual(e,true)}${e.illustration?exerciseTechnique(e):''}</article>`;
     }).join('')}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived?'Visa bibliotek':'Borttagna övningar ('+(db.archived||[]).length+')'}</button>`;
   filterLibrary();
