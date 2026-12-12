@@ -59,7 +59,6 @@ html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
 .feedback-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#feedback-copy-area{margin-top:8px}
 
 .passbank-header{align-items:flex-end;margin-bottom:24px}
 .passbank-header h1{margin:3px 0 0}
@@ -168,12 +167,9 @@ button.passbank-tool-row{border:0;border-radius:0}
     <textarea id="feedback-text" rows="4" maxlength="2000" autofocus></textarea>
     <div class="feedback-actions">
       <button type="button" onclick="sendFeedback()">Skicka</button>
-      <button type="button" onclick="copyFeedback()">Kopiera feedback</button>
-      <button id="feedback-share" type="button" onclick="shareFeedback()" hidden>Dela</button>
       <button>Stäng</button>
     </div>
     <small id="feedback-status" role="status"></small>
-    <textarea id="feedback-copy-area" aria-label="Feedback med hänvisning" rows="4" readonly hidden></textarea>
   </form>
 </dialog>
 <form id="feedback-delivery" action="https://formsubmit.co/be85fba5ae2e49ba5ab7736979a324d1" method="post" target="_blank" rel="noopener" hidden>
@@ -1187,50 +1183,22 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
   document.getElementById('feedback-context').textContent=context;
   document.getElementById('feedback-text').value='';
   document.getElementById('feedback-status').textContent='';
-  document.getElementById('feedback-copy-area').hidden=true;
-  document.getElementById('feedback-share').hidden=!navigator.share;
   document.getElementById('feedback-dialog').showModal();
 }
-function feedbackMessage(){
-  const text=document.getElementById('feedback-text').value.trim();
-  if(!text){
-    document.getElementById('feedback-status').textContent='Skriv din feedback först.';
-    document.getElementById('feedback-text').focus();
-    return '';
-  }
-  return 'Feedback om Min träningsbok\n'+document.getElementById('feedback-context').textContent+'\n\n'+text;
-}
 function sendFeedback(){
-  if(!feedbackMessage())return;
+  const field=document.getElementById('feedback-text');
+  const text=field.value.trim();
+  const status=document.getElementById('feedback-status');
+  if(!text){
+    status.textContent='Skriv din feedback först.';
+    field.focus();
+    return;
+  }
   const form=document.getElementById('feedback-delivery');
   form.elements.Referens.value=document.getElementById('feedback-context').textContent;
-  form.elements.Feedback.value=document.getElementById('feedback-text').value.trim();
+  form.elements.Feedback.value=text;
   form.submit();
-  document.getElementById('feedback-status').textContent='Slutför inskickningen i fliken som öppnades.';
-}
-async function copyFeedback(){
-  const message=feedbackMessage();
-  if(!message)return;
-  const status=document.getElementById('feedback-status');
-  try{
-    await navigator.clipboard.writeText(message);
-    status.textContent='Feedback kopierad.';
-  }catch(e){
-    const copyArea=document.getElementById('feedback-copy-area');
-    copyArea.value=message;
-    copyArea.hidden=false;
-    copyArea.select();
-    status.textContent='Kopiera den markerade texten.';
-  }
-}
-async function shareFeedback(){
-  const text=feedbackMessage();
-  if(!text)return;
-  try{
-    await navigator.share({title:'Feedback om Min träningsbok',text});
-  }catch(e){
-    if(e.name!=='AbortError')document.getElementById('feedback-status').textContent='Delning är inte tillgänglig. Kopiera gärna texten.';
-  }
+  status.textContent='Slutför inskickningen i fliken som öppnades.';
 }
 function clearHistory(){
   const profileName=document.querySelector('#profile option:checked')?.textContent||'den valda profilen';
