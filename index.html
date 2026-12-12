@@ -1064,9 +1064,11 @@ function aboutTrainingBook(){
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Skicka önskemål</a></p>
   </details>`;
 }
+function hasStandardPassExercises(pass,version){
+  return [...pass.ids].sort().join() === [...version.ids].sort().join();
+}
 function passDuration(pass,version){
-  const sameExercises=[...pass.ids].sort().join() === [...version.ids].sort().join();
-  return sameExercises?(pass.duration||'Ca 10–15 min'):'Tid ej uppskattad';
+  return hasStandardPassExercises(pass,version)?(pass.duration||'Ca 10–15 min'):'Tid ej uppskattad';
 }
 function supportPassList(expanded){
   const links=passes.filter(pass=>pass.routine&&latest(pass)?.ids.length);
@@ -1100,7 +1102,11 @@ function home(showSupportPasses=false){
   active=null;
   const [suggestion,...alternatives]=suggestedPasses();
   const eligible=matching();
-  const workouts=eligible.filter(pass=>!pass.office).sort((a,b)=>score(ranked(b.id)[0])-score(ranked(a.id)[0]));
+  const workouts=eligible.filter(pass=>!pass.office).map(pass=>({
+    pass,
+    rating:score(ranked(pass.id)[0]),
+    minutes:hasStandardPassExercises(pass,latest(pass))?(pass.minutes||0):0
+  })).sort((a,b)=>b.rating-a.rating||b.minutes-a.minutes).map(item=>item.pass);
   const office=eligible.filter(pass=>pass.office);
   app.innerHTML=`
     <header class="passbank-header">
@@ -1119,7 +1125,7 @@ function home(showSupportPasses=false){
       <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
     <section class="passbank-list" aria-labelledby="passbank-list-title">
-      <div class="passbank-list-heading"><h2 id="passbank-list-title">Träningspass</h2><small>Efter skattning</small></div>
+      <div class="passbank-list-heading"><h2 id="passbank-list-title">Träningspass</h2><small>Efter betyg, sedan längd</small></div>
       ${isActiveLife?activeLifeCategories.map(category=>{
         const cards=workouts.filter(pass=>pass.category===category).map(passbankCard).join('');
         return cards?`<section class="passbank-group"><h3>${esc(category)}</h3>${cards}</section>`:'';
@@ -1486,7 +1492,8 @@ function markLibraryTested(id,checkbox){
 }
 function library(showArchived=false){
   active=null;
-  const exercises=bank.filter(e=>!sharedArchived.includes(e.id)&&showArchived===(db.archived||[]).includes(e.id));
+  const exercises=bank.filter(e=>!sharedArchived.includes(e.id)&&showArchived===(db.archived||[]).includes(e.id))
+    .sort((a,b)=>a.name.localeCompare(b.name,'sv'));
   const completed=completedExerciseIds();
   const doneInPassToday=exercisesDoneInPassToday();
   app.innerHTML=`<button onclick="home()">← Passbank</button>
