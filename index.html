@@ -151,28 +151,31 @@ button.passbank-tool-row{border:0;border-radius:0}
 .shared-history li{padding:6px 0;border-top:1px solid #e8e8e8;overflow-wrap:anywhere}
 .shared-history li small{display:block}
 
-html[data-profile="active-life"] body{font-size:17px}
+html[data-profile="active-life"] body{font-size:18px}
+html[data-profile="active-life"] h1{font-size:29px}
+html[data-profile="active-life"] .passbank-list .compact-pass :is(h3,h4){font-size:19px}
+html[data-profile="active-life"] .compact-pass p{font-size:15px}
 html[data-profile="active-life"] #app small,
 html[data-profile="active-life"] #app .muted{color:#494234}
-html[data-profile="active-life"] #app small{font-size:15px}
-html[data-profile="active-life"] .exercise-check{min-height:44px;padding-right:52px;font-weight:600;font-size:19px}
+html[data-profile="active-life"] #app small{font-size:16px}
+html[data-profile="active-life"] .exercise-check{min-height:44px;padding-right:52px;font-weight:600;font-size:21px}
 html[data-profile="active-life"] .exercise-menu summary{min-width:44px;min-height:44px;color:#332712}
 html[data-profile="active-life"] .exercise-menu[open] summary{background:var(--profile-control)}
-html[data-profile="active-life"] .exercise-menu-actions button{min-height:44px;font-size:15px}
+html[data-profile="active-life"] .exercise-menu-actions button{min-height:44px;font-size:16px}
 html[data-profile="active-life"] .tech{margin-top:5px}
-html[data-profile="active-life"] .tech summary{min-height:36px;padding:8px 0;color:#332712;font-size:16px;font-weight:600}
+html[data-profile="active-life"] .tech summary{min-height:44px;padding:10px 0;color:#332712;font-size:18px;font-weight:600}
 html[data-profile="active-life"] .tech small{line-height:1.55}
 html[data-profile="active-life"] .library-filters label,
 html[data-profile="active-life"] .library-tested,
 html[data-profile="active-life"] .library-today,
-html[data-profile="active-life"] .archive-link{font-size:14px;color:#494234}
+html[data-profile="active-life"] .archive-link{font-size:16px;color:#494234}
 html[data-profile="active-life"] .library-today{min-height:44px}
 html[data-profile="active-life"] .weight-entry summary,
 html[data-profile="active-life"] .weight-entry label,
-html[data-profile="active-life"] .shared-history>summary{font-size:15px}
+html[data-profile="active-life"] .shared-history>summary{font-size:16px}
 html[data-profile="active-life"] .passbank-header .profile-select,
 html[data-profile="active-life"] .passbank-tool-row,
-html[data-profile="active-life"] .suggestion-open{font-size:15px}
+html[data-profile="active-life"] .suggestion-open{font-size:16px}
 html[data-profile="active-life"] :is(button,select,input,summary,textarea):focus-visible{outline:2px solid var(--profile-accent);outline-offset:2px}
 </style><main id="app"></main>
 <dialog id="history-editor" aria-labelledby="history-editor-title">
@@ -991,7 +994,7 @@ const activeLifeNotes=new Map();
 
 function textDetail(label,body,expanded=false,note=''){
   const track=isActiveLife&&note;
-  const open=track?(activeLifeNotes.get(note)??true):expanded;
+  const open=track?(activeLifeNotes.get(note)??expanded):expanded;
   const toggle=track?`data-note="${esc(note)}" onclick="activeLifeNotes.set(this.dataset.note,!this.parentElement.open)"`:'';
   return `<details class="tech" ${open?'open':''}><summary ${toggle}>${esc(label)}</summary>${body}</details>`;
 }
@@ -1316,7 +1319,7 @@ function render(){const pass=passes.find(p=>p.id===active.pass);const weights=re
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${exerciseWeightControl(e,s,i,weights)}${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,false,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel||'Alternativ',`<small>${esc(alternative)}</small>`,false,'alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
+</div>${s.skip?'<small>Överhoppad</small>':`${dose?`<small>${esc(dose)}</small>`:''}${exerciseWeightControl(e,s,i,weights)}${exerciseVisual(e)}${e.illustration?exerciseTechnique(e,isActiveLife,'tech-'+e.id):''}${alternative?textDetail(pass.alternativeLabel||'Alternativ',`<small>${esc(alternative)}</small>`,isActiveLife&&pass.alternativeLabel!=='Sittande alternativ','alt-'+e.id):''}`}</article>`}).join('')}${ending?`<h2>Hur kändes passet?</h2><div class="rating">${[1,2,3,4,5].map(n=>`<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n<=rating?'★':'☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>`:`${passCompletionMessage()}<button class="primary" ${session.some(s=>s.done&&!s.skip)?'':'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s=>!s.skip).flatMap(s=>get(s.id).secondary))].filter(n=>!session.filter(s=>!s.skip).some(s=>get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs.slice().reverse().map((l,i)=>`<p>${esc(l.date)} · ${l.rating?l.rating+'/5':'Ej skattad'} · ${l.session.filter(s=>s.done&&!s.skip).length} övningar<br>${esc(l.note||'')}<br><button class="library-link" onclick="editHistory(${active.logs.length-1-i})">Redigera</button></p>`).join('')} ${active.logs.length?'<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>':''}</details>`}let historyEdit=null;
 function passCompletionMessage(){
   return session.length&&session.every(entry=>entry.done&&!entry.skip)
     ?'<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
