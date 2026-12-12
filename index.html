@@ -10,54 +10,38 @@ img[data-artwork],.muscle-map:not([data-mask-ready]) .muscle-region{visibility:h
 .muscle-region{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;mask-image:var(--muscle-mask);mask-size:100% var(--mask-height);mask-position:center var(--mask-row);mask-repeat:no-repeat}
 .muscle-region.primary{background:var(--profile-muscle)}
 .muscle-region.secondary{background:var(--profile-control)}
-.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html,.profile-chart-color[data-profile="female"]{
+.pass-map{width:116px;margin:6px 0}.map-legend{font-size:10px;color:#777}.compact-pass{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:4px 0;background:white}.compact-pass .pass-map{width:76px;flex-shrink:0;margin:0}.compact-pass h2{margin:0 0 4px}.compact-pass p{margin:3px 0;font-size:12px}.compact-pass .stars{font-size:20px}.compact-pass .info{flex:1;min-width:0}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pass-head .pass-map{width:78px;margin:0}.pass-head p{margin:4px 0}html{
   --profile-accent:#a55373;
   --profile-muscle:#bd788e;
   --profile-control:#f5dce3;
-  --profile-pastel:#F8E5EB;
 }
-html[data-profile="male"],.profile-chart-color[data-profile="male"]{
+html[data-profile="male"]{
   --profile-accent:#347D66;
   --profile-muscle:#4FA88B;
   --profile-control:#91DDBB;
-  --profile-pastel:#C5EFDF;
 }
-html[data-profile="sculpt"],.profile-chart-color[data-profile="sculpt"]{
+html[data-profile="sculpt"]{
   --profile-accent:#6c4696;
   --profile-muscle:#895bbb;
   --profile-control:#c9afe9;
-  --profile-pastel:#E1D2F3;
 }
-html[data-profile="performance"],.profile-chart-color[data-profile="performance"]{
+html[data-profile="performance"]{
   --profile-accent:#285b8f;
   --profile-muscle:#467fbc;
   --profile-control:#9ec5ed;
-  --profile-pastel:#C6DEF6;
 }
-html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"]{
+html[data-profile="active-life"]{
   --profile-accent:#705320;
   --profile-muscle:#9a742d;
   --profile-control:#FBE8C7;
-  --profile-pastel:#FBE8C7;
 }
 .profile-select{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;flex-wrap:wrap}
 .profile-select select{border:1px solid var(--profile-accent);border-radius:8px;padding:8px;background:var(--profile-control);color:#252525}
 .compact-pass{border-radius:6px}
 
-.footer-information{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:18px}
-.footer-information>details[open]{flex-basis:100%;min-width:0}
-.about-book,.profile-comparison{font-size:13px;color:#666}
-.about-book>summary,.profile-comparison>summary{padding:7px 0}
+.about-book{font-size:13px;color:#666}
+.about-book>summary{padding:7px 0}
 .about-book p{margin:8px 0}
-
-.profile-overview{margin:4px 0 0;color:#252525}
-.profile-overview>div{padding:8px 0;border-top:1px solid #e8e8e8}
-.profile-overview dt{margin-bottom:5px;font-weight:600}
-.profile-overview dd{margin:0;font-size:12px}
-.profile-overview ul{display:grid;gap:6px;list-style:none;padding:0;margin:0}
-.profile-chart-caption{display:block;margin-bottom:3px}
-.profile-chart-track{display:block;height:6px;background:#f3f3f3;border-radius:4px}
-.profile-chart-track span{display:block;height:100%;background:var(--profile-pastel);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--profile-pastel) 72%,#56494a);border-radius:4px}
 
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
@@ -1033,26 +1017,6 @@ function muscleMap(ids){
   return `<div class="muscle-map" role="img" aria-label="${esc(label)}" style="${style}">${picture}${highlights}</div>`;
 }
 function stars(v){return `<span class="stars">★★★★★<span style="width:${score(v)*20}%">★★★★★</span></span> ${count(v)?score(v).toFixed(1).replace('.',',')+'/5':'Ej skattad'} (${count(v)})`}
-function profileComparison(){
-  const profiles=Object.entries(trainingProfiles);
-  const comparisonScale=Math.max(...profiles.flatMap(([,item])=>Object.values(item.weights)));
-  return `<details class="profile-comparison">
-    <summary>Jämför träningsprofiler</summary>
-    <dl class="profile-overview" aria-label="Profiler som prioriterar varje muskelgrupp mest">
-      ${Object.keys(trainingProfiles.female.weights).map(group=>{
-        const highest=Math.max(...profiles.map(([,item])=>item.weights[group]));
-        return `<div><dt>${esc(group)}</dt><dd><ul>
-          ${profiles.filter(([,item])=>item.weights[group]===highest).map(([id,item])=>`
-            <li class="profile-chart-color" data-profile="${id}">
-              <span class="profile-chart-caption">${esc(item.name)}</span>
-              <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*highest/comparisonScale}%"></span></span>
-            </li>`).join('')}
-        </ul></dd></div>`;
-      }).join('')}
-    </dl>
-  </details>`;
-}
-
 function aboutTrainingBook(){
   return `<details class="about-book">
     <summary>Om Min träningsbok</summary>
@@ -1146,7 +1110,7 @@ function home(showSupportPasses=false){
       <small id="history-import-status" role="status"></small>
       <p><small>${storage?'Din historik sparas i den här webbläsaren.':'Lagring fungerar inte.'}</small></p>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled()?'hidden':''}>Lägg till på hemskärmen</button>
-      <div class="footer-information">${aboutTrainingBook()}${profileComparison()}</div>
+      ${aboutTrainingBook()}
     </footer>`;
 }
 function activityDay(value){
