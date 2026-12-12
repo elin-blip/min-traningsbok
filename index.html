@@ -12,26 +12,31 @@
   --profile-accent:#a55373;
   --profile-muscle:#bd788e;
   --profile-control:#f5dce3;
+  --profile-pastel:#F8E5EB;
 }
 html[data-profile="male"],.profile-chart-color[data-profile="male"]{
   --profile-accent:#347D66;
   --profile-muscle:#4FA88B;
   --profile-control:#91DDBB;
+  --profile-pastel:#C5EFDF;
 }
 html[data-profile="sculpt"],.profile-chart-color[data-profile="sculpt"]{
   --profile-accent:#6c4696;
   --profile-muscle:#895bbb;
   --profile-control:#c9afe9;
+  --profile-pastel:#E1D2F3;
 }
 html[data-profile="performance"],.profile-chart-color[data-profile="performance"]{
   --profile-accent:#285b8f;
   --profile-muscle:#467fbc;
   --profile-control:#9ec5ed;
+  --profile-pastel:#C6DEF6;
 }
 html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"]{
   --profile-accent:#8f482f;
   --profile-muscle:#b76546;
   --profile-control:#f3dfd4;
+  --profile-pastel:#FBE8C7;
 }
 .profile-select{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;flex-wrap:wrap}
 .profile-select select{border:1px solid var(--profile-accent);border-radius:8px;padding:8px;background:var(--profile-control);color:#252525}
@@ -43,19 +48,15 @@ html[data-profile="active-life"],.profile-chart-color[data-profile="active-life"
 .about-book>summary,.profile-comparison>summary{padding:7px 0}
 .about-book p{margin:8px 0}
 .profile-comparison p{margin:8px 0}
-.profile-chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:12px 0;list-style:none;color:#252525}
-.profile-chart-legend li{display:flex;align-items:center;gap:5px}
-.profile-chart-legend li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--profile-muscle)}
-.profile-chart{margin:0;color:#252525;font-variant-numeric:tabular-nums}
-.profile-chart-group{display:grid;grid-template-columns:minmax(76px,26%) minmax(0,1fr);align-items:center;gap:8px;padding:8px 0;border-top:1px solid #e8e8e8}
-.profile-chart-group dt{font-weight:500;overflow-wrap:anywhere}
-.profile-chart-group dd{margin:0}
-.profile-chart-group ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}
-.profile-chart-group li{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:6px;font-size:12px;line-height:1.15}
-.profile-chart-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.profile-chart-value{text-align:right;white-space:nowrap}
-.profile-chart-track{display:block;height:7px;background:#eee;border-radius:4px}
-.profile-chart-track span{display:block;height:100%;background:var(--profile-muscle);border-radius:4px}
+.profile-overview{margin:4px 0 0;color:#252525;font-variant-numeric:tabular-nums}
+.profile-overview>div{padding:8px 0;border-top:1px solid #e8e8e8}
+.profile-overview dt{margin-bottom:5px;font-weight:600}
+.profile-overview dd{display:grid;gap:5px;margin:0}
+.profile-extreme{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
+.profile-extreme ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(103px,100%),1fr));gap:5px 8px;list-style:none;padding:0;margin:0}
+.profile-extreme-caption{display:flex;justify-content:space-between;gap:4px;margin-bottom:3px;white-space:nowrap}
+.profile-chart-track{display:block;height:6px;background:#f3f3f3;border-radius:4px}
+.profile-chart-track span{display:block;height:100%;background:var(--profile-pastel);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--profile-pastel) 72%,#56494a);border-radius:4px}
 
 #feedback-dialog{width:min(440px,calc(100% - 32px));max-width:none;padding:18px;border:1px solid #ccc;border-radius:8px;color:#252525}
 #feedback-dialog h2{margin:0 0 8px}
@@ -796,24 +797,24 @@ function profileComparison(){
   const profiles=Object.entries(trainingProfiles);
   return `<details class="profile-comparison">
     <summary>Jämför träningsprofiler</summary>
-    <p>Viktningen visar hur varje profil prioriterar muskelgrupper i sina passförslag.</p>
-    <ul class="profile-chart-legend" aria-label="Profilernas färger">
-      ${profiles.map(([id,item])=>`<li class="profile-chart-color" data-profile="${id}">${esc(item.name)}</li>`).join('')}
-    </ul>
-    <dl class="profile-chart" aria-label="Muskelgruppernas viktning i procent">
-      ${comparisonGroups.map(group=>`<div class="profile-chart-group">
-        <dt>${esc(group)}</dt>
-        <dd><ul>
-        ${profiles.map(([id,item])=>{
-          const value=item.weights[group];
-          return `<li class="profile-chart-color" data-profile="${id}">
-            <span class="profile-chart-name">${esc(item.name)}</span>
-            <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*value/comparisonScale}%"></span></span>
-            <span class="profile-chart-value">${value} %</span>
-          </li>`;
-        }).join('')}
-        </ul></dd>
-      </div>`).join('')}
+    <p>Muskelgruppernas vikt i passförslagen.</p>
+    <dl class="profile-overview" aria-label="Högsta och lägsta viktning per muskelgrupp">
+      ${comparisonGroups.map(group=>{
+        const values=profiles.map(([,item])=>item.weights[group]);
+        const highest=Math.max(...values);
+        const lowest=Math.min(...values);
+        const extremes=highest===lowest?[['Samma',highest]]:[['Mest',highest],['Minst',lowest]];
+        return `<div><dt>${esc(group)}</dt><dd>
+          ${extremes.map(([label,value])=>`<div class="profile-extreme">
+            <span class="muted">${label}</span>
+            <ul aria-label="${label}">${profiles.filter(([,item])=>item.weights[group]===value).map(([id,item])=>`
+              <li class="profile-chart-color" data-profile="${id}">
+                <span class="profile-extreme-caption"><span>${esc(item.name)}</span><span>${value} %</span></span>
+                <span class="profile-chart-track" aria-hidden="true"><span style="width:${100*value/comparisonScale}%"></span></span>
+              </li>`).join('')}</ul>
+          </div>`).join('')}
+        </dd></div>`;
+      }).join('')}
     </dl>
   </details>`;
 }
