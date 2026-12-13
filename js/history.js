@@ -302,9 +302,9 @@ function workoutWeek() {
         <small class="week-day-label">${esc(workoutWeekDay.format(date))}</small></li>`;
       })
       .join('')}</ul><small class="week-total">Ca ${total} min träning den här veckan · ${passCount} pass${
-        exerciseCount ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'enskild övning' : 'enskilda övningar'}` : ''
+        exerciseCount ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}` : ''
       }</small>
-      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
+      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar (övningstillfällen). Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
   };
 }
 
