@@ -413,8 +413,8 @@ function home(showSupportPasses = false) {
     ${installBanner()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
-      ${passFiltersHtml}
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
+      ${passFiltersHtml}
     </nav>
     ${supportPassSection()}
     <section class="passbank-list" aria-labelledby="passbank-list-title">

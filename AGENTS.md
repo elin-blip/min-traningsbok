@@ -92,7 +92,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).
 5. "+ Lägg till egen träning", directly under the suggested pass (8 px gap).
-6. Rows below the section: Filter (Plats, Tid; Active Life also has Träningsform; left-aligned like the other rows; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning), then Alternativa pass.
+6. Rows below the section: Alternativa pass, then Filter (Plats, Tid; Active Life also has Träningsform; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning).
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
 9. "Enskilda övningar" with an Övningsbibliotek card styled like a pass card, with the book from the logo (`icons/book.svg`, white background) instead of a muscle map. It was moved out of the top area so that it only holds the next pass.
