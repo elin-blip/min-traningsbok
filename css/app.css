@@ -1954,3 +1954,13 @@ html[data-profile='active-life'] .manual-add {
 #app .snapshot-restore button {
   margin-top: 6px;
 }
+/* History tags: Pass darkest, Egen in between, Övning lightest. */
+#app .record-kind.kind-pass {
+  background: var(--profile-soft);
+}
+#app .record-kind.kind-own {
+  background: color-mix(in srgb, var(--profile-soft) 55%, #fff);
+}
+#app .record-kind.kind-exercise {
+  background: color-mix(in srgb, var(--profile-control) 55%, #fff);
+}
