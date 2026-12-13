@@ -124,6 +124,32 @@ function suggestedPasses() {
   );
   const restarting = now - lastStrength >= 21 * recommendationDay;
 
+  // How often this person trains: the target group's typical number of passes
+  // a week at first, then more and more what they actually do (full weight
+  // after three weeks of history).
+  const trainingDays = new Set(recent.filter(entry => entry.effort === 1).map(entry => activityDay(entry.time)));
+  const firstActivity = Math.min(now, ...recent.map(entry => entry.time));
+  const historyWeeks = Math.min(3, (now - firstActivity) / (7 * recommendationDay));
+  const actualPerWeek = historyWeeks >= 1 ? trainingDays.size / Math.max(historyWeeks, 1) : 0;
+  const trust = historyWeeks / 3;
+  const weeklyPasses =
+    (trainingProfiles[profile].weeklyPasses || 2.5) * (1 - trust) + actualPerWeek * trust;
+  const newUser = !recent.length && !db.versions.some(version => version.logs.length);
+  const lastPass = latestPasses[0] && passes.find(pass => pass.id === latestPasses[0].pass);
+  // Active Life: start in Mjuk gympa and open the next level after a few
+  // registered passes that did not feel too hard (rating 3 or more, or none).
+  const activeLifeLevel = (() => {
+    if (!isActiveLife) return 0;
+    const logs = db.versions.flatMap(version => version.logs);
+    const rated = logs.map(log => log.rating).filter(Boolean);
+    const happy = !rated.length || rated.reduce((a, b) => a + b, 0) / rated.length >= 3;
+    if (logs.length >= 8 && happy) return 2;
+    if (logs.length >= 3 && happy) return 1;
+    return 0;
+  })();
+  const passMinutes = pass =>
+    pass.minutes || Number(String(passDuration(pass, latest(pass))).match(/\d+/)?.[0]) || 30;
+
   function rank(pass) {
     const ids = latest(pass).ids;
     const balance =
@@ -143,8 +169,23 @@ function suggestedPasses() {
         );
         return sum + benefit + variety - (exerciseRepeat.get(id) || 0);
       }, 0) / ids.length;
-    const fullBody = pass.full ? (strengthDays <= 2 ? 22 : 5) : 0;
-    const split = ['upper', 'lower'].includes(pass.focus) && strengthDays >= 3 ? 10 : 0;
+    // Fewer than three passes a week: full body. Three or more: split passes,
+    // taking turns between upper and lower body.
+    const often = Math.max(weeklyPasses, strengthDays) >= 3;
+    const fullBody = pass.full ? (often ? 5 : 22) : 0;
+    const split = ['upper', 'lower'].includes(pass.focus) && often
+      ? 10 + (lastPass?.focus && lastPass.focus !== pass.focus ? 12 : 0)
+      : 0;
+    // Build Up is for one or two passes a week: full body first.
+    const buildUp = profile === 'male' && pass.full ? 8 : 0;
+    // Balance: take turns between home and gym for variety.
+    const placeTurn =
+      profile === 'female' && lastPass?.place && pass.place && pass.place !== lastPass.place ? 8 : 0;
+    // New user: start with a short, easy pass.
+    const firstPass = newUser ? Math.max(0, 20 - passMinutes(pass) / 2) : 0;
+    const level = isActiveLife ? activeLifeCategories.indexOf(pass.category) : -1;
+    const activeLifeFit =
+      level < 0 ? 0 : level === activeLifeLevel ? 15 : level < activeLifeLevel ? 4 : -20;
     const startingPreference = restarting
       ? pass.id === 'P026'
         ? 38
@@ -159,7 +200,18 @@ function suggestedPasses() {
       .filter(Boolean);
     const ratingBias =
       (8 * ratings.reduce((sum, rating) => sum + rating - 3, 0)) / (ratings.length + 3);
-    return balance + fullBody + split + startingPreference + ratingBias - recentPassPenalty;
+    return (
+      balance +
+      fullBody +
+      split +
+      buildUp +
+      placeTurn +
+      firstPass +
+      activeLifeFit +
+      startingPreference +
+      ratingBias -
+      recentPassPenalty
+    );
   }
 
   const eligible = matching();

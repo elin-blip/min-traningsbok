@@ -148,6 +148,15 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement. They are offered inside Active Life passes.
 - No seated alternatives are shown. Elin found them too much text.
 
+**Next-pass suggestion (`suggestedPasses` in `suggestions.js`)**
+
+- It adapts as the person trains: muscle-group and training-form gaps for the profile, recovery, variety, ratings and restart after three weeks off.
+- Training frequency starts from the target group's typical passes a week (`weeklyPasses` in `trainingProfiles`: Build Up 1.5, Balance 2.5, Active Life 2.5, Sculpt 3.5, Performance 3.5) and shifts to the person's actual frequency over their first three weeks of history. Nobody is asked how often they train.
+- Fewer than three passes a week favours full-body passes; three or more favours split passes, taking turns between upper and lower body.
+- Build Up favours full-body passes. Balance takes turns between home and gym.
+- New users get a short, easy first pass.
+- Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8, as long as the average rating is 3 or more (or there are no ratings).
+
 **Exercise order in passes**
 
 1. Group exercises with the same equipment next to each other, so nobody returns to a piece of equipment.

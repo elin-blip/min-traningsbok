@@ -650,6 +650,7 @@ const officeResets = {
 const trainingProfiles = {
   female: {
     level: 2.5,
+    weeklyPasses: 2.5,
     guide: 'Varierad träning för styrka, rörlighet och kroppskontroll, hemma och på gym.',
     name: 'Balance',
     weights: {
@@ -667,6 +668,7 @@ const trainingProfiles = {
   },
   male: {
     level: 2.5,
+    weeklyPasses: 1.5,
     guide: 'Helkroppsstyrka med tydliga steg för att börja eller komma tillbaka.',
     name: 'Build Up',
     weights: {
@@ -684,6 +686,7 @@ const trainingProfiles = {
   },
   sculpt: {
     level: 3.5,
+    weeklyPasses: 3.5,
     guide: 'Gympass för muskelutveckling, med högre träningsvolym och vissa superset.',
     name: 'Sculpt',
     weights: {
@@ -701,6 +704,7 @@ const trainingProfiles = {
   },
   performance: {
     level: 4.5,
+    weeklyPasses: 3.5,
     guide: 'Tyngre baslyft och mer tekniskt krävande och explosiva moment.',
     name: 'Performance',
     weights: {
@@ -718,6 +722,7 @@ const trainingProfiles = {
   },
   [activeLifeProfile]: {
     level: 2,
+    weeklyPasses: 2.5,
     guide: 'Från mjuk gympa till utmanande styrka och balans.',
     name: 'Active Life',
     weights: {
