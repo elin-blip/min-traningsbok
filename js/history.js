@@ -432,7 +432,7 @@ function workoutStats() {
         manualCount && `${manualCount} ${manualCount === 1 ? 'egen träning' : 'egna träningar'}`
       ]
         .filter(Boolean)
-        .join(' · ') || '0 pass'
+        .join(' & ') || '0 pass'
     } · ${statsMode === 'year' && total >= 120 ? Math.round(total / 60) + ' timmar' : total + ' min'} registrerad träning ${
       statsMode === 'year'
         ? 'under ' + label
