@@ -141,13 +141,24 @@ function home(showSupportPasses = false) {
     </footer>`;
 }
 
-// Floating "← Passbank" button: shown on other pages once you have scrolled
-// away from their own back button at the top.
+// Floating shortcut once you have scrolled down a page: "← Passbank" on other
+// pages, and the suggested pass on the Passbank itself.
 function updatePassbankShortcut() {
   const button = document.getElementById('passbank-shortcut');
   if (!button) return;
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
-  button.hidden = onPassbank || window.scrollY < 300;
+  const suggestion = app.querySelector('.suggestion-featured');
+  const name = suggestion?.querySelector('span')?.firstChild?.textContent.trim();
+  button.hidden = window.scrollY < 300 || (onPassbank && !name);
+  button.innerHTML = onPassbank
+    ? '<small>Föreslaget pass</small>' + esc(name) + ' ›'
+    : '← Passbank';
+}
+function usePassbankShortcut() {
+  const suggestion = app.querySelector('.passbank-header') && app.querySelector('.suggestion-featured');
+  if (suggestion) suggestion.click();
+  else home();
+  window.scrollTo(0, 0);
 }
 window.addEventListener('scroll', updatePassbankShortcut, { passive: true });
 new MutationObserver(updatePassbankShortcut).observe(app, { childList: true });
