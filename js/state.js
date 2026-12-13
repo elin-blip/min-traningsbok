@@ -744,9 +744,20 @@ function migrate4() {
         logs: []
       });
   }
-  db.archived = [...new Set([...(db.archived || []), ...Object.keys(swaps)])];
+  // These exercises used to be hidden here. They are part of today's passes,
+  // so they are no longer hidden (see restoreMigratedArchive).
   db.migrated4 = true;
+  db.restoredArchive4 = true;
   persist();
+}
+// Undo the hiding that older versions of migrate4 did. Only when all four are
+// hidden, which means the migration did it rather than the user.
+function restoreMigratedArchive() {
+  if (db.restoredArchive4) return;
+  const migrated = ['E001', 'E006', 'E015', 'E016'];
+  if (migrated.every(id => (db.archived || []).includes(id)))
+    db.archived = db.archived.filter(id => !migrated.includes(id));
+  db.restoredArchive4 = true;
 }
 function organize41() {
   if (db.organized41) return;

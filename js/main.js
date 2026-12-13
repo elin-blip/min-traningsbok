@@ -12,9 +12,11 @@ function updateWarmupExercise() {
 if (!isActiveLife) {
   if (hadSavedProgram) {
     migrate4();
+    restoreMigratedArchive();
     organize41();
   } else {
     db.migrated4 = true;
+    db.restoredArchive4 = true;
     db.organized41 = true;
   }
   updateWarmupExercise();
