@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo() + warmupSection(pass)}${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + warmupSection(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -348,6 +348,15 @@ function pickExercise(i, add) {
 // "Ca 60 min" -> "60 min (uppskattad tid)" in the pass header.
 function estimatedDuration(text) {
   return /^Ca /.test(text) ? text.replace(/^Ca /, '') + ' (uppskattad tid)' : text;
+}
+// Only the parts of the old "Passupplägg" text needed to do the pass right:
+// rounds and superset pairs. Warm-up, rest and progression live elsewhere.
+function passEssentials(pass) {
+  const text = (pass.setup || '')
+    .split(/(?<=\.)\s+/)
+    .filter(sentence => /varv|markerat par|Vila efter den andra/.test(sentence))
+    .join(' ');
+  return text ? `<p class="pass-essentials">${esc(text)}</p>` : '';
 }
 // Optional warm-up shown as the first part of a pass, with its extra time.
 let warmupOpen = false;
