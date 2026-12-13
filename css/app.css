@@ -1161,3 +1161,15 @@ html[data-profile='active-life'] .suggestion-featured,
 html[data-profile='active-life'] .manual-add {
   border-color: var(--profile-soft);
 }
+/* Same gap between all Passbank sections: each ends with a line, then 20px. */
+#app .passbank-list {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+#app .passbank-list:has(+ .passbank-list) > article:last-child,
+#app .passbank-list:has(+ .passbank-list) .passbank-group:last-child > article:last-child {
+  border-bottom: 1px solid #ddd;
+}
+#app .passbank-list + footer {
+  margin-top: 0;
+}

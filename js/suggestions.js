@@ -233,6 +233,6 @@ function passSuggestions(first) {
       </div>
     </details>
     ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
-    <button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button>
+    <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }
