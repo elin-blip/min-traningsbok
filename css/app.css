@@ -974,7 +974,7 @@ html[data-profile='active-life'] :is(button, select, input, summary, textarea):f
 }
 .passbank-shortcut {
   position: fixed;
-  left: 16px;
+  right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 10;
   border: 2px solid var(--profile-soft);
