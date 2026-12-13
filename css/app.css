@@ -1662,3 +1662,7 @@ html[data-profile='active-life'] .manual-add {
   font-size: 24px;
   font-weight: 400;
 }
+/* Suggested cool-down: same tinted box as the warm-up, after the last exercise. */
+#app .pass-cooldown {
+  margin: 16px 0 14px;
+}

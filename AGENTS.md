@@ -54,7 +54,7 @@ Read the whole file before you start.
    - Active Life exercises use the folder `active-life/`.
    - Profile-specific art uses `sculpt/`, `performance/` or `strength-build/`.
    - Shared art has no folder.
-3. Optional: in `js/passbank.js`, add the image to `supportImageCrops` as `[left, right]` fractions of the width around the last (end position) figure. This is only used for the warm-up and cool-down cards; without it the whole image is shown.
+3. Optional: in `js/passbank.js`, add the image to `supportImageCrops` as `[left, right]` fractions of the width around the last (end position) figure. It was only used for the warm-up and cool-down cards, which are no longer shown on the passbank.
 4. Once an exercise has an illustration, its muscle map appears automatically next to it.
 
 Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och skaka loss, E114 Armsvingar upp och ner, E115 Korsade armsvingar, E116 Vridsvingar med lösa armar, E117 Rulla ner och upp (all Active Life).
@@ -92,11 +92,10 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).
 5. "+ Lägg till egen träning", directly under the suggested pass: a small rounded button on the left, only as wide as its text, so it does not compete with the suggested pass.
-6. Rows below the section: Alternativa pass, then Filter (Plats, Tid; Active Life also has Träningsform; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning). When any filter is chosen, the row text changes to "1 filter valt" / "2 filter valda" (in all profiles), and the row gets a light blue frame (`#7cb9f8`) with a blue × on the right that clears all filters at once (Elin's choice).
-7. Uppvärmning & nedvarvning, with lower cards.
-8. Träningspass and Kontorspaus. When the filter leaves no training passes, Träningspass shows "Inga träningspass matchar mina filter." under its heading line.
-9. "Enskilda övningar" with an Övningsbibliotek card styled like a pass card, with the book from the logo (`icons/book.svg`, white background) instead of a muscle map. It was moved out of the top area so that it only holds the next pass.
-10. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+6. Rows below the section: Alternativa pass, then Filter (Plats, Tid; Active Life also has Träningsform; it filters the next pass and Alternativa pass). When any filter is chosen, the row text changes to "1 filter valt" / "2 filter valda" (in all profiles), and the row gets a light blue frame (`#7cb9f8`) with a blue × on the right that clears all filters at once (Elin's choice).
+7. Träningspass and Kontorspaus. When the filter leaves no training passes, Träningspass shows "Inga träningspass matchar mina filter." under its heading line.
+8. "Enskilda övningar" with an Övningsbibliotek card styled like a pass card, with the book from the logo (`icons/book.svg`, white background) instead of a muscle map. It was moved out of the top area so that it only holds the next pass.
+9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 
@@ -120,7 +119,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Active Life**
 
 - Same text sizes as the other profiles, but no text smaller than 14 px.
-- It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement.
+- It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement. They are offered inside Active Life passes.
 - No seated alternatives are shown. Elin found them too much text.
 
 **Exercise order in passes**
@@ -134,7 +133,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Places**
 
 - A pass is marked "Utomhus" automatically when every exercise works outdoors: no mat, band or weights, and no floor exercises. Wall, chair or bench, and steps are fine.
-- The place filter offers only places the profile actually has passes for. Warm-ups follow the filter.
+- The place filter offers only places the profile actually has passes for. A pass's suggested warm-up and cool-down follow the pass's own place.
 
 **Time estimates**
 
@@ -149,10 +148,10 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Other**
 
 - Exercises without an illustration show text only, without a muscle map.
-- Warm-up cards show the end position from one of the pass's own exercises, cropped with `supportImageCrops`.
+- The "Uppvärmning & nedvarvning" section was removed from the passbank because warm-up and cool-down are inside every pass (Elin's choice). `supportPassSection()` and `supportImageCrops` in `passbank.js` are kept unused in case it comes back.
 - A short "Bocka i rutan…" how-to shows in passes until the first pass is registered.
 - The collapsible "Passupplägg" was removed from the pass view (too much text next to each exercise). Only sentences about rounds ("Gör 3 varv.") and superset pairs are shown, as one short line under the header. The `setup` data is kept.
-- Every ordinary pass starts with an optional warm-up section, "Föreslagen uppvärmning". It uses a warm-up for the same place (the profile's own first) and is collapsed by default. Inside the box, chips list all the profile's warm-ups (the recommended one first, then same place) so another can be picked; the choice is saved per pass in `db.warmupChoice` (`{passId: warmupId}`). The heading then reads "Alternativ uppvärmning" instead of "Föreslagen uppvärmning". The box has a faint profile-tinted background so warm-up is clearly separate from the pass (Elin preferred this over a "Klar med uppvärmningen" button, which was removed). There is no rating or comment for the warm-up. The pass stars sit under the warm-up box. Each warm-up exercise shows its images, dose and "Tänk på…" like ordinary exercises. The header shows "50 min (uppskattad tid) + 6 min uppvärmning". Ticked warm-up exercises are saved as single exercises with the warm-up's version id, so they count in the statistics.
+- Every ordinary pass starts with an optional warm-up section, "Föreslagen uppvärmning". It uses a warm-up for the same place (the profile's own first) and is collapsed by default. Inside the box, chips list all the profile's warm-ups (the recommended one first, then same place) so another can be picked; the choice is saved per pass in `db.warmupChoice` (`{passId: warmupId}`). The heading then reads "Alternativ uppvärmning" instead of "Föreslagen uppvärmning". The box has a faint profile-tinted background so warm-up is clearly separate from the pass (Elin preferred this over a "Klar med uppvärmningen" button, which was removed). There is no rating or comment for the warm-up. The pass stars sit under the warm-up box. Each warm-up exercise shows its images, dose and "Tänk på…" like ordinary exercises. In the same way, every ordinary pass ends with "Föreslagen nedvarvning" after the last exercise, before "Avsluta passet": same tinted box, chips when the profile has more than one cool-down, choice saved in `db.cooldownChoice`. A cool-down for the same place is preferred, otherwise any of the profile's cool-downs. The code for both is shared (`routineSection(pass, kind)` in `workout.js`, `recommendedRoutine`/`routineOptions` in `suggestions.js`). The header shows "50 min (uppskattad tid) + 6 min uppvärmning + 6 min nedvarvning". Ticked warm-up exercises are saved as single exercises with the warm-up's version id, so they count in the statistics.
 
 **Working with Elin**
 

@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + warmupSection(pass)}<p class="pass-stars">${stars(active)}</p>${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${routineExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + routineSection(pass, 'warmup')}<p class="pass-stars">${stars(active)}</p>${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -208,7 +208,7 @@ function render() {
     })
     .join(
       ''
-    )}${ending ? `<h2>Hur kändes passet?</h2><div class="rating">${[1, 2, 3, 4, 5].map(n => `<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n <= rating ? '★' : '☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    )}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Hur kändes passet?</h2><div class="rating">${[1, 2, 3, 4, 5].map(n => `<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n <= rating ? '★' : '☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
     .slice()
     .reverse()
     .map(
@@ -359,39 +359,49 @@ function passEssentials(pass) {
   return text ? `<p class="pass-essentials">${esc(text)}</p>` : '';
 }
 // Optional warm-up shown as the first part of a pass, with its extra time.
-let warmupOpen = false;
-function passWarmup(pass) {
+// Optional warm-up (first) and cool-down (last) inside an ordinary pass.
+const routineWords = {
+  warmup: { noun: 'uppvärmning', choice: 'warmupChoice' },
+  cooldown: { noun: 'nedvarvning', choice: 'cooldownChoice' }
+};
+const routineOpen = { warmup: false, cooldown: false };
+function passRoutine(pass, kind) {
   if (!pass || pass.routine || pass.office) return null;
-  const options = warmupOptions(pass);
-  const chosen = db.warmupChoice?.[pass.id];
+  const options = routineOptions(pass, kind);
+  const chosen = db[routineWords[kind].choice]?.[pass.id];
   return options.find(item => item.id === chosen) || options[0] || null;
 }
-function chooseWarmup(passId, warmupId) {
-  db.warmupChoice = { ...(db.warmupChoice || {}), [passId]: warmupId };
+function chooseRoutine(passId, kind, routineId) {
+  const key = routineWords[kind].choice;
+  db[key] = { ...(db[key] || {}), [passId]: routineId };
   persist();
-  warmupOpen = true;
+  routineOpen[kind] = true;
   render();
 }
-function warmupChooser(pass, current) {
-  const options = warmupOptions(pass);
+function routineChooser(pass, kind, current) {
+  const options = routineOptions(pass, kind);
   if (options.length < 2) return '';
-  return `<div class="warmup-choices" role="group" aria-label="Välj uppvärmning">${options
+  return `<div class="warmup-choices" role="group" aria-label="Välj ${routineWords[kind].noun}">${options
     .map(
       item => `<button type="button" class="chip ${item === current ? 'selected' : ''}" aria-pressed="${
         item === current
-      }" onclick="chooseWarmup('${pass.id}','${item.id}')">${esc(item.name)} · ${esc(
+      }" onclick="chooseRoutine('${pass.id}','${kind}','${item.id}')">${esc(item.name)} · ${esc(
         listDuration(item.duration || '')
       )}</button>`
     )
     .join('')}</div>`;
 }
-function warmupExtra(pass) {
-  const warmup = passWarmup(pass);
-  return warmup ? ` + ${listDuration(warmup.duration || '')} uppvärmning` : '';
+function routineExtra(pass) {
+  return ['warmup', 'cooldown']
+    .map(kind => {
+      const routine = passRoutine(pass, kind);
+      return routine ? ` + ${listDuration(routine.duration || '')} ${routineWords[kind].noun}` : '';
+    })
+    .join('');
 }
-function warmupSection(pass) {
-  const warmup = passWarmup(pass);
-  const version = warmup && latest(warmup);
+function routineSection(pass, kind) {
+  const routine = passRoutine(pass, kind);
+  const version = routine && latest(routine);
   if (!version) return '';
   const rows = version.ids
     .map(get)
@@ -399,17 +409,18 @@ function warmupSection(pass) {
     .map(
       exercise => `<li><label class="exercise-check"><input type="checkbox" ${
         todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
-      } onchange="checkWarmupExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
-        ${exerciseVisual(exercise, 'warm-' + exercise.id, `<small class="exercise-dose">${esc(warmup.doses?.[exercise.id] || '')}</small>`)}</li>`
+      } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
+        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<small class="exercise-dose">${esc(routine.doses?.[exercise.id] || '')}</small>`)}</li>`
     )
     .join('');
-  return `<details class="pass-warmup" ${warmupOpen ? 'open' : ''} ontoggle="warmupOpen=this.open">
-    <summary><span>${warmup === recommendedWarmup(pass) ? 'Föreslagen' : 'Alternativ'} uppvärmning · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
-    ${warmupChooser(pass, warmup)}
+  const label = routine === recommendedRoutine(pass, kind) ? 'Föreslagen' : 'Alternativ';
+  return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
+    <summary><span>${label} ${routineWords[kind].noun} · ${esc(routine.name)}</span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
+    ${routineChooser(pass, kind, routine)}
     <ul>${rows}</ul>
   </details>`;
 }
-function checkWarmupExercise(id, versionId, checkbox) {
+function checkRoutineExercise(id, versionId, checkbox) {
   const previous = todayExerciseActivity(id, versionId);
   const at = recordExerciseActivity(id, checkbox.checked, versionId, previous?.at);
   if (at === undefined) checkbox.checked = Boolean(previous);

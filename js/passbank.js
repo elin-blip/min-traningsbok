@@ -49,6 +49,8 @@ function passDuration(pass, version) {
     : 'Tid ej uppskattad';
 }
 // Warm-up and cool-down passes, shown as ordinary pass cards in their own section.
+// Not shown on the passbank any more: warm-ups and cool-downs live inside each pass.
+// Kept in case the section comes back.
 function supportPassSection() {
   // Follows the place filter, like the other passes.
   const routines = passes.filter(
@@ -416,7 +418,6 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
-    ${supportPassSection()}
     <section class="passbank-list" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading" id="passbank-list-title">Träningspass</h2>
       ${

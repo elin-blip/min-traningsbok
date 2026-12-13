@@ -167,29 +167,25 @@ function suggestedPasses() {
   return (workouts.length ? workouts : eligible).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
 }
 
-// A warm-up to do before the suggested pass: one for the same place, preferring
-// the profile's own warm-up over the shared one.
-function recommendedWarmup(pass) {
+// A warm-up or cool-down for a pass: one for the same place, preferring the
+// profile's own over the shared one. Falls back to any of that kind.
+function recommendedRoutine(pass, kind = 'warmup') {
   if (!pass) return null;
   const place = (pass.place || '').includes('Gym') ? 'Gym' : 'Hemma';
-  const warmups = passes.filter(
-    item =>
-      item.routine === 'warmup' &&
-      latest(item)?.ids.length &&
-      (item.place || 'Hemma / Gym').includes(place)
-  );
-  return warmups.find(item => item.profiles) || warmups[0] || null;
+  const all = passes.filter(item => item.routine === kind && latest(item)?.ids.length);
+  const same = all.filter(item => (item.place || 'Hemma / Gym').includes(place));
+  return same.find(item => item.profiles) || same[0] || all.find(item => item.profiles) || all[0] || null;
 }
-// All warm-ups the profile has, the recommended one first, then same place.
-function warmupOptions(pass) {
-  const first = recommendedWarmup(pass);
+function recommendedWarmup(pass) {
+  return recommendedRoutine(pass, 'warmup');
+}
+// All of the profile's warm-ups (or cool-downs), the recommended one first, then same place.
+function routineOptions(pass, kind = 'warmup') {
+  const first = recommendedRoutine(pass, kind);
   if (!first) return [];
   const place = (pass.place || '').includes('Gym') ? 'Gym' : 'Hemma';
   const others = passes.filter(
-    item =>
-      item.routine === 'warmup' &&
-      item !== first &&
-      latest(item)?.ids.length
+    item => item.routine === kind && item !== first && latest(item)?.ids.length
   );
   const samePlace = item => ((item.place || 'Hemma / Gym').includes(place) ? 0 : 1);
   return [first, ...others.sort((a, b) => samePlace(a) - samePlace(b))];
