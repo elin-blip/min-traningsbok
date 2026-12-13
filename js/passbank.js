@@ -127,7 +127,7 @@ function home(showSupportPasses = false) {
       </div>
       <small id="history-import-status" role="status"></small>
       <p><small>${storage ? 'Din historik sparas i den här webbläsaren.' : 'Lagring fungerar inte.'}</small></p>
-      <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}>Lägg till på hemskärmen</button>
+      <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       ${aboutTrainingBook()}
     </footer>`;
 }

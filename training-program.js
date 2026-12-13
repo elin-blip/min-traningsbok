@@ -499,13 +499,15 @@ function defineProgram(pass,program,getExercise){
   let volume=0;
   const doses={};
   const exposures={};
+  const exerciseSeconds={};
   const stepIndex=new Map(steps.map((step,index)=>[step.id,index]));
   for(const [index,step] of steps.entries()){
     const paired=supersets.find(([first,second])=>first===step.id&&stepIndex.get(second)===index+1);
     const rest=paired?0:step.rest;
     const transition=index===steps.length-1?0:paired?15:Math.max(stationChange,Math.round(rest*.55));
-    work+=step.sets*step.work+(step.sets-1)*rest+transition;
-    if(rounds>1)work+=step.rest;
+    const stepWork=step.sets*step.work+(step.sets-1)*rest+transition+(rounds>1?step.rest:0);
+    work+=stepWork;
+    exerciseSeconds[step.id]=(exerciseSeconds[step.id]||0)+stepWork*rounds;
     const category=getExercise(step.id).category;
     exposures[step.id]={sets:step.sets*rounds,category};
     if(category==='strength'||category==='power')volume+=step.sets*rounds;
@@ -528,6 +530,7 @@ function defineProgram(pass,program,getExercise){
     program.cooldown?'Varva ned i '+program.cooldown+' min.':''].filter(Boolean).join(' ');
   return {
     ...changes,ids:steps.map(step=>step.id),doses,exposures,minutes,duration:'Ca '+minutes+' min',
+    exerciseSeconds,baseSeconds:program.warmup*60+(program.cooldown||0)*60,
     equipment:equipment.join(', '),setup,plan:pass.plan,focus:program.focus,
     full:program.focus==='full',programRevision,volume
   };

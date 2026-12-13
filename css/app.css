@@ -72,7 +72,7 @@ header,
 input[type='checkbox'] {
   width: 23px;
   height: 23px;
-  accent-color: var(--profile-accent);
+  accent-color: var(--profile-soft);
 }
 summary {
   cursor: pointer;
@@ -91,13 +91,13 @@ summary {
   left: 0;
   top: 0;
   overflow: hidden;
-  color: var(--profile-accent);
+  color: var(--profile-soft);
   white-space: nowrap;
 }
 .rating button {
   border: 0;
   font-size: 32px;
-  color: var(--profile-accent);
+  color: var(--profile-soft);
   padding: 4px;
 }
 textarea {
@@ -247,26 +247,31 @@ html {
   --profile-accent: #a55373;
   --profile-muscle: #bd788e;
   --profile-control: #f5dce3;
+  --profile-soft: #e8abbe;
 }
 html[data-profile='male'] {
   --profile-accent: #347d66;
   --profile-muscle: #4fa88b;
   --profile-control: #91ddbb;
+  --profile-soft: #86d3b4;
 }
 html[data-profile='sculpt'] {
   --profile-accent: #6c4696;
   --profile-muscle: #895bbb;
   --profile-control: #c9afe9;
+  --profile-soft: #b897de;
 }
 html[data-profile='performance'] {
   --profile-accent: #285b8f;
   --profile-muscle: #467fbc;
   --profile-control: #9ec5ed;
+  --profile-soft: #8dbbe8;
 }
 html[data-profile='active-life'] {
   --profile-accent: #705320;
   --profile-muscle: #9a742d;
   --profile-control: #fbe8c7;
+  --profile-soft: #ebc786;
 }
 .profile-select {
   display: flex;
@@ -448,7 +453,7 @@ html[data-profile='active-life'] {
 }
 .suggestion-featured {
   padding: 14px;
-  border: 1px solid var(--profile-accent);
+  border: 2px solid var(--profile-control);
   border-radius: 10px;
   font-weight: 600;
 }
@@ -546,7 +551,7 @@ button.passbank-tool-row {
   color: #666;
 }
 .pass-score span {
-  color: var(--profile-accent);
+  color: var(--profile-soft);
 }
 .passbank-footer-actions {
   display: flex;
@@ -752,7 +757,7 @@ button.passbank-tool-row {
 .pass-completion {
   padding: 10px 12px;
   margin: 12px 0 0;
-  border-left: 3px solid var(--profile-accent);
+  border-left: 3px solid var(--profile-soft);
   line-height: 1.45;
 }
 .pass-completion p {
@@ -804,7 +809,7 @@ button.passbank-tool-row {
 .week-day-bar span {
   width: 60%;
   max-width: 28px;
-  background: var(--profile-accent);
+  background: var(--profile-soft);
   border-radius: 4px 4px 0 0;
 }
 .week-day-label {
@@ -813,7 +818,26 @@ button.passbank-tool-row {
 }
 .week-total {
   display: block;
-  margin: 8px 0;
+  margin: 8px 0 2px;
+}
+.week-note {
+  display: block;
+  margin-bottom: 8px;
+  color: #777;
+  font-size: 12px;
+}
+#install-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#install-app[hidden] {
+  display: none;
+}
+#install-app img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
 }
 .weight-entry form {
   display: flex;

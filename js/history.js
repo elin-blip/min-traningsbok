@@ -71,6 +71,53 @@ const workoutWeekDates = new Intl.DateTimeFormat('sv-SE', {
 });
 const workoutWeekDay = new Intl.DateTimeFormat('sv-SE', { weekday: 'short' });
 
+const passTimeModels = new Map();
+
+// Estimated seconds per exercise for a pass, from the same model that gives
+// the pass its "Ca X min". Works for passes in every training profile.
+function passTimeModel(passId) {
+  if (passTimeModels.has(passId)) return passTimeModels.get(passId);
+  const definition = [
+    ...standardPasses,
+    ...additionalPasses,
+    ...supportPasses,
+    ...activeLifePasses,
+    ...Object.values(officeResets)
+  ].find(pass => pass.id === passId);
+  const program = revisedPrograms[passId];
+  let model = null;
+  if (definition && program) {
+    try {
+      const timing = defineProgram(definition, program, id => sharedCatalogById.get(id));
+      model = { base: timing.baseSeconds, each: timing.exerciseSeconds };
+    } catch (e) {}
+  }
+  if (!model && definition) {
+    const minutes =
+      definition.minutes || Number(String(definition.duration || '').match(/\d+/)?.[0]) || 0;
+    const ids = definition.ids || Object.keys(definition.doses || {});
+    if (minutes && ids.length)
+      model = {
+        base: 0,
+        each: Object.fromEntries(ids.map(id => [id, (minutes * 60) / ids.length]))
+      };
+  }
+  passTimeModels.set(passId, model);
+  return model;
+}
+
+// Estimated training time for a registered pass: only the exercises that were done count.
+function estimatedLogSeconds(passId, log) {
+  const done = (log.session || []).filter(entry => entry.done && !entry.skip);
+  if (!done.length) return 0;
+  const model = passTimeModel(passId);
+  const known = Object.values(model?.each || {});
+  const average = known.length ? known.reduce((sum, value) => sum + value, 0) / known.length : 180;
+  return (
+    (model?.base || 0) + done.reduce((sum, entry) => sum + (model?.each[entry.id] ?? average), 0)
+  );
+}
+
 function workoutWeek() {
   const monday = new Date();
   monday.setHours(12, 0, 0, 0);
@@ -80,26 +127,31 @@ function workoutWeek() {
     date.setDate(monday.getDate() + index);
     return date;
   });
-  const counts = new Map(days.map(date => [activityDay(date), 0]));
+  const seconds = new Map(days.map(date => [activityDay(date), 0]));
+  let passCount = 0;
   for (const source of Object.values(historyByProfile())) {
     for (const version of source.versions) {
       for (const log of version.logs) {
         const day = log.date;
-        if (counts.has(day)) counts.set(day, counts.get(day) + 1);
+        if (!seconds.has(day)) continue;
+        seconds.set(day, seconds.get(day) + estimatedLogSeconds(version.pass, log));
+        passCount++;
       }
     }
   }
-  const max = Math.max(1, ...counts.values());
-  const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
+  const minutes = new Map([...seconds].map(([day, value]) => [day, Math.round(value / 60)]));
+  const max = Math.max(1, ...minutes.values());
+  const total = [...minutes.values()].reduce((sum, value) => sum + value, 0);
   return {
     label: workoutWeekDates.formatRange(monday, days[6]),
     chart: `<ul class="week-days">${days
       .map(date => {
-        const count = counts.get(activityDay(date));
-        return `<li><strong>${count}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * count) / max}%"></span></div>
+        const value = minutes.get(activityDay(date));
+        return `<li><strong>${value || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * value) / max}%"></span></div>
         <small class="week-day-label">${esc(workoutWeekDay.format(date))}</small></li>`;
       })
-      .join('')}</ul><small class="week-total">${total} pass totalt den här veckan</small>`
+      .join('')}</ul><small class="week-total">Ca ${total} min träning den här veckan · ${passCount} pass</small>
+      <small class="week-note">Uppskattad tid för de övningar du bockat av i registrerade pass.</small>`
   };
 }
 
