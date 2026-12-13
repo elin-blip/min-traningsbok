@@ -1819,3 +1819,19 @@ html[data-profile='active-life'] .manual-add {
   font-size: 12px;
   text-align: right;
 }
+/* Warm-up and cool-down boxes: white with a thin border, no tint. */
+#app .pass-warmup {
+  border-color: #e5e5e5;
+  background: #fff;
+}
+#app .pass-warmup li {
+  border-top-color: #f0f0f0;
+}
+#app .routine-name {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 14px;
+}
+#app .pass-warmup > summary > span {
+  flex: 1;
+}

@@ -361,8 +361,8 @@ function passEssentials(pass) {
 // Optional warm-up shown as the first part of a pass, with its extra time.
 // Optional warm-up (first) and cool-down (last) inside an ordinary pass.
 const routineWords = {
-  warmup: { noun: 'uppvärmning', choice: 'warmupChoice' },
-  cooldown: { noun: 'nedvarvning', choice: 'cooldownChoice' }
+  warmup: { title: 'Uppvärmning', noun: 'uppvärmning', choice: 'warmupChoice' },
+  cooldown: { title: 'Nedvarvning', noun: 'nedvarvning', choice: 'cooldownChoice' }
 };
 const routineOpen = { warmup: false, cooldown: false };
 function passRoutine(pass, kind) {
@@ -413,10 +413,10 @@ function routineSection(pass, kind) {
         ${exerciseVisual(exercise, kind + '-' + exercise.id, `<small class="exercise-dose">${esc(routine.doses?.[exercise.id] || '')}</small>`)}</li>`
     )
     .join('');
-  const label = routine === recommendedRoutine(pass, kind) ? 'Föreslagen' : 'Alternativ';
+
   return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
-    <summary><span>${label} ${routineWords[kind].noun} · ${esc(routine.name)}</span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
-    ${routineChooser(pass, kind, routine)}
+    <summary><span>${routineWords[kind].title}</span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
+    ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routine.name)}</p>`}
     <ul>${rows}</ul>
   </details>`;
 }
