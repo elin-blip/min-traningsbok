@@ -404,7 +404,7 @@ function warmupSection(pass) {
     )
     .join('');
   return `<details class="pass-warmup" ${warmupOpen ? 'open' : ''} ontoggle="warmupOpen=this.open">
-    <summary><span>Föreslagen uppvärmning · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
+    <summary><span>${warmup === recommendedWarmup(pass) ? 'Föreslagen' : 'Alternativ'} uppvärmning · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
     ${warmupChooser(pass, warmup)}
     <ul>${rows}</ul>
     <button type="button" class="warmup-done" onclick="finishWarmup()">Klar med uppvärmningen</button>
