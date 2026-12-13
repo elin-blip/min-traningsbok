@@ -1835,3 +1835,11 @@ html[data-profile='active-life'] .manual-add {
 #app .pass-warmup > summary > span {
   flex: 1;
 }
+/* "Mitt pass" between the warm-up box and the exercises. */
+#app .pass-main-heading {
+  margin: 22px 0 0;
+  font-size: 20px;
+}
+#app .pass-main-heading + .pass-stars {
+  margin-top: 4px;
+}
