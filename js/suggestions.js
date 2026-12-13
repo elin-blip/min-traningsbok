@@ -211,6 +211,16 @@ function suggestionButton(pass, featured = false) {
   </button>`;
 }
 
+// The × next to the filter summary resets every filter without opening the box.
+function clearPassFilters(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  placeFilter = 'Alla';
+  categoryFilter = '';
+  timeFilter = '';
+  passFiltersOpen = false;
+  home();
+}
 function changePassFilter(control) {
   if (control.id === 'pass-place') placeFilter = control.value;
   else if (control.id === 'pass-category') categoryFilter = control.value;
@@ -253,7 +263,11 @@ function passSuggestions(first) {
       : '';
   passFiltersHtml = `
     <details class="pass-filters" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
-      <summary>Filter${esc(filterSummary)}</summary>
+      <summary><span>Filter${esc(filterSummary)}</span>${
+        activeFilters
+          ? '<button type="button" class="filter-clear" aria-label="Rensa alla filter" onclick="clearPassFilters(event)">×</button>'
+          : ''
+      }</summary>
       <div class="pass-filter-fields">
         ${
           isActiveLife
