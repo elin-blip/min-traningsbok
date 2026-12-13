@@ -1605,3 +1605,12 @@ html[data-profile='active-life'] .manual-add {
 #app .pass-filters > summary:focus:not(:focus-visible) {
   outline: none;
 }
+/* "+ Lägg till egen träning": small rounded button on the left, as wide as its text. */
+#app .pass-suggestions .manual-add {
+  width: auto;
+  justify-self: start;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  margin-top: 2px;
+}
