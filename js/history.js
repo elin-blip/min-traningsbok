@@ -388,11 +388,11 @@ function workoutStats() {
         (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
-      .join('')}</ul><small class="week-total">Ca ${statsMode === 'year' && total >= 120 ? Math.round(total / 60) + ' timmar' : total + ' min'} registrerad träning ${
+      .join('')}</ul><small class="week-total">${statsMode === 'year' && total >= 120 ? Math.round(total / 60) + ' timmar' : total + ' min'} registrerad träning ${
       statsMode === 'year'
         ? 'under ' + label
         : `den${statsOffset === 0 ? ' här' : ''} ${statsMode === 'week' ? 'veckan' : 'månaden'}`
-    } · ${
+    } (uppskattad tid) · ${
       [
         passCount && `${passCount} pass`,
         exerciseCount &&
