@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo()}${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo() + warmupSection(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -348,6 +348,39 @@ function pickExercise(i, add) {
 // "Ca 60 min" -> "60 min (uppskattad tid)" in the pass header.
 function estimatedDuration(text) {
   return /^Ca /.test(text) ? text.replace(/^Ca /, '') + ' (uppskattad tid)' : text;
+}
+// Optional warm-up shown as the first part of a pass, with its extra time.
+let warmupOpen = false;
+function passWarmup(pass) {
+  return pass && !pass.routine && !pass.office ? recommendedWarmup(pass) : null;
+}
+function warmupExtra(pass) {
+  const warmup = passWarmup(pass);
+  return warmup ? ` + ${listDuration(warmup.duration || '')} uppvärmning` : '';
+}
+function warmupSection(pass) {
+  const warmup = passWarmup(pass);
+  const version = warmup && latest(warmup);
+  if (!version) return '';
+  const rows = version.ids
+    .map(get)
+    .filter(Boolean)
+    .map(
+      exercise => `<li><label class="exercise-check"><input type="checkbox" ${
+        todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
+      } onchange="checkWarmupExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
+        <small>${esc(warmup.doses?.[exercise.id] || '')}</small></li>`
+    )
+    .join('');
+  return `<details class="pass-warmup" ${warmupOpen ? 'open' : ''} ontoggle="warmupOpen=this.open">
+    <summary><span>Uppvärmning (valfri) · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
+    <ul>${rows}</ul>
+  </details>`;
+}
+function checkWarmupExercise(id, versionId, checkbox) {
+  const previous = todayExerciseActivity(id, versionId);
+  const at = recordExerciseActivity(id, checkbox.checked, versionId, previous?.at);
+  if (at === undefined) checkbox.checked = Boolean(previous);
 }
 // Short how-to above the exercises until the first pass has been registered.
 function passHowTo() {

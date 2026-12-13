@@ -1408,3 +1408,59 @@ html[data-profile='active-life'] .manual-add {
   opacity: 0.45;
   pointer-events: none;
 }
+/* Optional warm-up as the first part of a pass. */
+.pass-warmup {
+  margin: 10px 0 4px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 0 12px;
+}
+.pass-warmup > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pass-warmup > summary small {
+  flex: none;
+  font-weight: 400;
+  color: #666;
+}
+.pass-warmup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+}
+.pass-warmup li {
+  padding: 6px 0;
+  border-top: 1px solid #f0f0f0;
+}
+.pass-warmup li small {
+  display: block;
+  padding-left: 32px;
+  color: #666;
+  font-size: 13px;
+}
+.pass-warmup > summary {
+  list-style: none;
+}
+.pass-warmup > summary::-webkit-details-marker {
+  display: none;
+}
+.pass-warmup > summary::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: -3px 4px 0 0;
+  border-right: 1.5px solid #666;
+  border-bottom: 1.5px solid #666;
+  transform: rotate(45deg);
+}
+.pass-warmup[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
