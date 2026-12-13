@@ -83,6 +83,7 @@ function home(showSupportPasses = false) {
         </select>
       </div>
     </header>
+    ${installBanner()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Fler passförslag', 'other-suggestions', alternatives)}

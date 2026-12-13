@@ -5,9 +5,38 @@ let installedThisVisit = false;
 function isTrainingBookInstalled() {
   return standaloneDisplay.matches || navigator.standalone === true || installedThisVisit;
 }
+const installBannerKey = 'min-traningsbok-install-dismissed';
+
+function installBannerDismissed() {
+  try {
+    return localStorage.getItem(installBannerKey) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+function installBanner() {
+  if (isTrainingBookInstalled() || installBannerDismissed()) return '';
+  return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
+      <img src="icons/app-192.png" alt="" width="52" height="52">
+      <div class="install-banner-text">
+        <strong>Ha träningsboken som app</strong>
+        <small>Öppna den direkt från hemskärmen.</small>
+      </div>
+      <button class="install-banner-add" onclick="installTrainingBook()">Lägg till</button>
+      <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>
+    </aside>`;
+}
+function dismissInstallBanner() {
+  try {
+    localStorage.setItem(installBannerKey, '1');
+  } catch (e) {}
+  document.getElementById('install-banner')?.remove();
+}
 function updateInstallButton() {
+  const installed = isTrainingBookInstalled();
   const button = document.getElementById('install-app');
-  if (button) button.hidden = isTrainingBookInstalled();
+  if (button) button.hidden = installed;
+  if (installed) document.getElementById('install-banner')?.remove();
 }
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();

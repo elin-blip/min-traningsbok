@@ -336,6 +336,48 @@ html[data-profile='active-life'] {
   background: #fff;
   border-color: #ccc;
 }
+.install-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -8px 0 24px;
+  padding: 12px 8px 12px 12px;
+  border-radius: 14px;
+  background: #b1f0e0;
+}
+.install-banner img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+.install-banner-text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.install-banner-text small {
+  color: #3d4a46;
+}
+.install-banner-add {
+  flex: none;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: #fff;
+  font-weight: 600;
+}
+.install-banner-close {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 6px 8px;
+  font-size: 22px;
+  line-height: 1;
+  color: #3d4a46;
+}
 .pass-suggestions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
