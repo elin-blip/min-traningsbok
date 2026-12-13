@@ -201,7 +201,7 @@ function home(showSupportPasses = false) {
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
-      <details class="settings-panel"><summary>Inställningar</summary>
+      <details class="settings-panel"><summary>Din data</summary>
         <div class="passbank-footer-actions">
         <button onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
