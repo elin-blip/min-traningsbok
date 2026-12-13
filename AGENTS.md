@@ -71,6 +71,32 @@ Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och sk
 - Never silently clear or replace saved training data.
 - Backup and restore must keep working. Importing merges with what is already saved and never overwrites; new fields must be merged in `mergeBackupProfile`.
 
+## Target groups (Elin's text, keep it as written)
+
+Use this when writing passes, texts and suggestions. Profile names stay gender and age neutral.
+
+### Målgrupper för Min Träningsbok
+
+Min Träningsbok har fem träningsprofiler. Åldrarna nedan är ungefärliga riktmärken som hjälper oss att förstå vem innehållet främst är tänkt för. Alla får välja och växla mellan profilerna utifrån sina mål, sin träningsvana och vad som passar i vardagen.
+
+**Balance · runt 40 år**
+För den som vill ha varierad träning som går att få in i vardagen. Profilen blandar gympass, hantelfria hemmapass och pilatesinspirerad träning. Fokus ligger på funktionell styrka, kroppskontroll, rörlighet och balans, med särskild uppmärksamhet på rygg, axlar och bål.
+
+**Build Up · runt 40 år**
+För den som vill börja styrketräna, komma tillbaka efter ett uppehåll eller få ut mycket av ett till två pass i veckan. Helkroppspass ger en tydlig struktur och gör det lätt att öka belastningen stegvis. Det finns kortare pass för återstart och kondition som fungerar utan löpning.
+
+**Sculpt · runt 30 år**
+För den gymvana som gärna tränar tre till fyra gånger i veckan och vill bygga muskler med extra fokus på säte, ben, rygg och axlar. Passen kombinerar fria vikter, kabel och maskiner för att utveckla hela kroppen och ge utrymme för variation.
+
+**Performance · runt 30 år**
+För den gymvana som gärna tränar tre till fyra gånger i veckan och vill utveckla styrka, muskelmassa och atletisk kapacitet. Baslyft, fria vikter, tydlig progression och inslag av explosivitet och kondition präglar passen.
+
+**Active Life · 65+**
+För pigga, aktiva äldre som vill utveckla styrka, kondition, balans och rörlighet. Profilen går från lugnare **Mjuk gympa**, via dynamisk **Aktiv hemmagympa**, till mer utmanande **Stark hela livet**. Träningsvana och fysisk förmåga styr vilken nivå som passar. Passen ska ge möjlighet att bli starkare och använda tyngre belastning över tid.
+
+**Gemensam princip**
+Träningsglädje framför prestation. Skillnaderna mellan profilerna bygger på träningsmål, erfarenhet och vardag. Profilnamnen ska fortsätta vara köns- och åldersneutrala.
+
 ## Product decisions (agreed with Elin, the owner)
 
 Follow these unless Elin asks for something else. Update this list when a decision changes.
@@ -87,7 +113,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Passbank (start page), top to bottom**
 
-1. Header with the profile selector. It is the app's own dropdown (not a native `<select>`) so each profile can show five dots in its own colour, right-aligned. The dots show the average of the profile's `levels` in `trainingProfiles` (Intensitet, Styrka, Kondition, Rörlighet & balans, each 1–5; part-filled dots for decimals), and the list is sorted by that average: Active Life 2,5 · Balance 2,75 · Build Up 2,75 · Sculpt 3,25 · Performance 4,0.
+1. Header with the profile selector. It is the app's own dropdown (not a native `<select>`) so each profile can show five dots in its own colour, right-aligned. The dots show intensity on one shared scale (`level` in `trainingProfiles`), and the list is sorted by it: Active Life 1, Balance 2, Build Up 3, Sculpt 4, Performance 5. The scale is backed by a rough estimate of weight lifted per pass for each target group (about 1, 3, 6.5, 6 and 9 tonnes) combined with how hard the work is relative to the target group (Build Up has fewer sets and a lighter set-up than Sculpt). An average of content categories was tried and rejected: it made Active Life and Performance look the same.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).

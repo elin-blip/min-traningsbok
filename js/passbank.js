@@ -69,15 +69,13 @@ function supportPassSection() {
 }
 // Intensity on one shared scale, shown in the profile list as five dots.
 // Profile list: own dropdown so the dots can be in each profile's colour.
-// Dots show the average of the profile's levels (intensity, strength,
-// conditioning, mobility & balance), with part-filled dots for decimals.
+// Dots show intensity on one shared scale (level 1–5).
 function profileAverage(item) {
-  const values = Object.values(item.levels || {});
-  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
+  return item.level || 0;
 }
 function profileDots(item) {
   const average = profileAverage(item);
-  return `<span class="profile-dots" aria-label="Snitt ${String(average).replace('.', ',')} av 5">${[1, 2, 3, 4, 5]
+  return `<span class="profile-dots" aria-label="Intensitet ${average} av 5">${[1, 2, 3, 4, 5]
     .map(n => {
       const fill = Math.round(Math.max(0, Math.min(1, average - (n - 1))) * 100);
       return `<span class="level-dot" style="--fill:${fill}%"></span>`;
