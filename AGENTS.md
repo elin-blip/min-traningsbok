@@ -99,7 +99,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Layout**
 
-- All sections on the Passbank have the same 32 px visible gap above their headings.
+- All section headings on the Passbank have the same air above them: about 53 px from the last text above to the heading text, and 6 px from the heading down to its line. When the last card above has a two-line subtitle, the gap is measured from the card, not the text, so it can look slightly smaller.
 - Every section heading on the Passbank has a thin line directly under it (Elin prefers this to no lines or lines above). This also holds when a list is empty and for Active Life's Träningspass above its categories. "Mitt nästa pass" is the exception, since its card has its own border.
 - Text inside expandable boxes is indented to line up with the summary text.
 - Everything that expands in place (Filter, Alternativa pass, and the footer sections) uses the same black triangle before the text: pointing right when closed, down when open. A thin chevron pointing right, on the right side, means going to another page (Övningsbibliotek, pass cards).

@@ -1691,3 +1691,10 @@ html[data-profile='active-life'] .manual-add {
 #app .library-section > h2 {
   margin: 0 0 6px;
 }
+/* Same air above every section heading (as above Kontorspaus). */
+#app .passbank-tools + .passbank-list {
+  margin-top: 52px;
+}
+#app .passbank-group:last-child > article:last-child {
+  padding-bottom: 22px;
+}
