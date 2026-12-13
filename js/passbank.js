@@ -6,6 +6,7 @@ function storageInfo() {
     <summary>Så sparas din historik</summary>
     <p>Historiken sparas bara här, på den här enheten och i den här webbläsaren. Den syns inte på andra enheter, och på iPhone är appen på hemskärmen skild från Safari.</p>
     <p>Rensar du webbläsardata eller tar bort appen försvinner historiken, så spara en säkerhetskopia då och då.</p>
+    <p>Vill du flytta pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</p>
   </details>`;
 }
 function aboutTrainingBook() {
