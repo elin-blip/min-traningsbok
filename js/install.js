@@ -104,3 +104,25 @@ async function installTrainingBook() {
   dialog.addEventListener('close', dismissInstallBanner, { once: true });
   dialog.showModal();
 }
+
+// Share the app: the phone's own share menu where available, otherwise copy the link.
+async function shareTrainingBook() {
+  const url = new URL('./', location.href).href;
+  const status = document.getElementById('share-status');
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Min Träningsbok',
+        text: 'Kolla in Min Träningsbok, en enkel träningsapp med färdiga pass.',
+        url
+      });
+    } catch (e) {}
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    if (status) status.textContent = 'Länken är kopierad. Klistra in den i ett meddelande.';
+  } catch (e) {
+    prompt('Kopiera länken och skicka till en vän:', url);
+  }
+}

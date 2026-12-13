@@ -987,3 +987,23 @@ html[data-profile='active-life'] :is(button, select, input, summary, textarea):f
 main {
   padding-bottom: 88px;
 }
+#share-app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+#share-app .share-icon {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  vertical-align: 0;
+}
+#install-app {
+  display: flex;
+}
+#share-status {
+  font-size: 13px;
+  display: block;
+  color: #555;
+}

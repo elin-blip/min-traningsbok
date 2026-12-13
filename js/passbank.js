@@ -135,6 +135,8 @@ function home(showSupportPasses = false) {
       <small id="history-import-status" role="status"></small>
       ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
+      <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2"/></svg>Dela appen med en vän</button>
+      <small id="share-status" role="status"></small>
       ${aboutTrainingBook()}
     </footer>`;
 }
