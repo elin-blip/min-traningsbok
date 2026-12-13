@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=3">
 <link rel="stylesheet" href="css/app.css">
 <main id="app"></main>
-<button id="passbank-shortcut" class="passbank-shortcut" onclick="usePassbankShortcut()" hidden>← Passbank</button>
+<button id="passbank-shortcut" class="passbank-shortcut" onclick="usePassbankShortcut()" hidden>← Min passbank</button>
 <dialog id="history-editor" aria-labelledby="history-editor-title">
   <form method="dialog" onsubmit="saveHistoryEdit(event)">
     <h2 id="history-editor-title">Redigera genomförande</h2>
@@ -27,7 +27,7 @@
 <dialog id="manual-editor" aria-labelledby="manual-editor-title">
   <form method="dialog" onsubmit="saveManualActivity(event)">
     <h2 id="manual-editor-title">Egen träning</h2>
-    <p>För träning utanför appen, t.ex. löpning ute, eller pass du inte hann registrera.</p>
+    <p>För träning utanför appen, t.ex. löpning ute, eller pass jag inte hann registrera.</p>
     <p><label for="manual-date">Datum</label><br><input id="manual-date" type="date" required></p>
     <p><label for="manual-minutes">Minuter</label><br><input id="manual-minutes" type="number" inputmode="numeric" min="1" max="600" step="1" required></p>
     <p><label for="manual-note">Namn på passet</label><br><input id="manual-note" type="text" maxlength="200" placeholder="T.ex. Löpning ute"></p>
@@ -73,7 +73,7 @@
     <h2 id="feedback-title">Skicka feedback</h2>
     <div id="feedback-fields">
       <p id="feedback-context"></p>
-      <label for="feedback-text">Din feedback</label>
+      <label for="feedback-text">Min feedback</label>
       <textarea id="feedback-text" rows="4" maxlength="2000" autofocus></textarea>
     </div>
     <div class="feedback-actions">

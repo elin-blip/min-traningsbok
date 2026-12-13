@@ -3,14 +3,14 @@ function stars(v) {
 }
 function storageText() {
   return `<p>Historiken sparas bara här, i appen på hemskärmen eller i den här webbläsaren. På iPhone har appen och Safari varsin historik.</p>
-    <p>Spara en säkerhetskopia ibland. När du läser in en kopia läggs nya pass till, och inget du redan har skrivs över.</p>`;
+    <p>Spara en säkerhetskopia ibland. När en kopia läses in läggs nya pass till, och inget som redan finns skrivs över.</p>`;
 }
 function aboutTrainingBook() {
   return `<details class="about-book">
     <summary>Om Min Träningsbok</summary>
     <p>Jag heter Elin och har skapat Min Träningsbok för att göra träningen lite enklare och roligare.</p>
     <p>Appen är framtagen med hjälp av AI och utvecklas löpande. Fel kan förekomma, så anpassa gärna träningen efter dina egna förutsättningar.</p>
-    <p>Din träningshistorik sparas på din enhet. Inget konto behövs.</p>
+    <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
     <p>Träningsglädje framför prestation.</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Skicka önskemål</a></p>
@@ -396,7 +396,7 @@ function home(showSupportPasses = false) {
   const office = eligible.filter(pass => pass.office);
   app.innerHTML = `
     <header class="passbank-header">
-      <div><small>MIN TRÄNINGSBOK</small><h1>Passbank</h1></div>
+      <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
       <div class="profile-select">
         <label for="profile">Träningsprofil</label>
         <select id="profile" onchange="switchProfile(this.value)">
@@ -413,7 +413,7 @@ function home(showSupportPasses = false) {
     ${installBanner()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
-      ${passbankDisclosure('Fler passförslag', 'other-suggestions', alternatives)}
+      ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
     ${supportPassSection()}
@@ -447,7 +447,7 @@ function home(showSupportPasses = false) {
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
-      <details class="settings-panel about-book"><summary>Din data</summary>
+      <details class="settings-panel about-book"><summary>Min data</summary>
         ${storage ? storageText() : '<p>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</p>'}
         <div class="passbank-footer-actions">
         <button class="backup-button" onclick="backup()">Spara säkerhetskopia</button>
@@ -475,7 +475,7 @@ function updatePassbankShortcut() {
   const footer = onPassbank && app.querySelector('footer');
   const inFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7;
   button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter));
-  button.textContent = onPassbank ? 'Gå till passförslag ›' : '← Passbank';
+  button.textContent = onPassbank ? 'Gå till mitt nästa pass ›' : '← Min passbank';
 }
 function usePassbankShortcut() {
   const suggestion = app.querySelector('.passbank-header') && app.querySelector('.suggestion-featured');

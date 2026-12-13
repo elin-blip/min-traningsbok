@@ -236,7 +236,7 @@ function passSuggestions(first) {
         </select></div>`
       : '';
   return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
-    <h2 id="suggestions-title">Ditt nästa pass</h2>
+    <h2 id="suggestions-title">Mitt nästa pass</h2>
     <details class="pass-filters" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
       <summary>Filter${esc(filterSummary)}</summary>
       <div class="pass-filter-fields">
@@ -259,7 +259,7 @@ function passSuggestions(first) {
         </select></div>
       </div>
     </details>
-    ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
+    ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar mina filter.</p>'}
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }

@@ -85,7 +85,7 @@ async function installTrainingBook() {
     // Safari, Chrome and Edge on iPhone can all do this from the share menu.
     const otherBrowser = /FxiOS|OPiOS|DuckDuckGo/.test(agent);
     instructions = `<ol><li>Tryck på ${shareIcon} <b>Dela</b>.</li><li>Välj <b>Lägg till på hemskärmen</b>.</li></ol>${
-      otherBrowser ? '<small>Ser du inte valet? Öppna sidan i Safari eller Chrome.</small>' : ''
+      otherBrowser ? '<small>Syns inte valet? Öppna sidan i Safari eller Chrome.</small>' : ''
     }`;
   } else if (/Android/i.test(agent)) {
     instructions =

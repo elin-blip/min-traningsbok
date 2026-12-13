@@ -79,31 +79,32 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - The app is called **Min Träningsbok**, with a capital T.
 - All UI text is Swedish, short and friendly.
+- UI text is written in first person from the user's point of view: "Min passbank", "Mitt nästa pass", "Min data", "Dölj för mig". Instructions avoid "du" where possible (e.g. "Bocka i rutan … när den är klar"). Exceptions are Elin's own texts: the notice and Om Min Träningsbok are written by Elin to the reader.
 - Exercise and pass names can stay in English.
 - In overview lists, times are shown without "Ca", e.g. "50 min". Inside a pass the header says "60 min (uppskattad tid)".
 - The button is "+ Lägg till egen träning". The field in its dialog is "Namn på passet".
-- The footer section with backup buttons is called "Din data".
+- The footer section with backup buttons is called "Min data". The start page heading is "Min passbank".
 
 **Passbank (start page), top to bottom**
 
 1. Header with the profile selector.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
-4. "Ditt nästa pass" (the suggested pass) with Filter (Plats, Tid; Active Life also has Träningsform).
+4. "Mitt nästa pass" (the suggested pass) with Filter (Plats, Tid; Active Life also has Träningsform).
 5. "+ Lägg till egen träning".
-6. Fler passförslag and Övningsbibliotek.
+6. Alternativa pass and Övningsbibliotek.
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
-9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 
 - All sections on the Passbank have the same 32 px visible gap above their headings.
 - Text inside expandable boxes is indented to line up with the summary text.
-- Expandable rows in the top area (Filter, Fler passförslag) use the same chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
+- Expandable rows in the top area (Filter, Alternativa pass) use the same chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
-- A floating button appears when scrolling: "Gå till passförslag ›" on the Passbank and "← Passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.
+- A floating button appears when scrolling: "Gå till mitt nästa pass ›" on the passbank and "← Min passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.
 - Opening a pass or the library always starts at the top.
 
 **Colours**

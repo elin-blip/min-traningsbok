@@ -22,7 +22,7 @@ function sendFeedback() {
   const text = field.value.trim();
   const status = document.getElementById('feedback-status');
   if (!text) {
-    status.textContent = 'Skriv din feedback först.';
+    status.textContent = 'Skriv feedbacken först.';
     field.focus();
     return;
   }
@@ -43,10 +43,10 @@ function showFeedbackReceipt() {
   if (url.searchParams.get('feedback') !== 'skickad') return;
   url.searchParams.delete('feedback');
   history.replaceState(history.state, '', url.href);
-  document.getElementById('feedback-title').textContent = 'Tack för din feedback';
+  document.getElementById('feedback-title').textContent = 'Tack för feedbacken';
   document.getElementById('feedback-fields').hidden = true;
   document.getElementById('feedback-send').hidden = true;
-  document.getElementById('feedback-status').textContent = 'Ditt meddelande har skickats.';
+  document.getElementById('feedback-status').textContent = 'Meddelandet har skickats.';
   document.getElementById('feedback-dialog').showModal();
 }
 
@@ -56,6 +56,6 @@ window.addEventListener('pageshow', event => {
   if (send.disabled) {
     send.disabled = false;
     document.getElementById('feedback-status').textContent =
-      'Din text finns kvar om du vill försöka igen.';
+      'Texten finns kvar, försök gärna igen.';
   }
 });

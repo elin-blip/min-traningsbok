@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo()}${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo()}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -222,7 +222,7 @@ function render() {
 let historyEdit = null;
 function passCompletionMessage() {
   return session.length && session.every(entry => entry.done && !entry.skip)
-    ? '<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
+    ? '<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Alla övningar är klara. Dags att avsluta passet?</p></div>'
     : '';
 }
 
@@ -280,7 +280,7 @@ function savePassExercises(ids) {
   if (
     ending ||
     !ids.length ||
-    !confirm('Spara ändringen i passet? Dina tidigare genomföranden bevaras.')
+    !confirm('Spara ändringen i passet? Mina tidigare genomföranden bevaras.')
   )
     return;
   const before = active.ids;
@@ -356,7 +356,7 @@ function passHowTo() {
   );
   return registered
     ? ''
-    : `<p class="pass-howto">Bocka i rutan vid varje övning när du är klar. Tryck på <b>Avsluta passet</b> längst ner när du är färdig.</p>`;
+    : `<p class="pass-howto">Bocka i rutan vid varje övning när den är klar. Tryck på <b>Avsluta passet</b> längst ner när passet är färdigt.</p>`;
 }
 function exerciseEquipment(exercise) {
   return exercise.equipment_required?.length ? exercise.equipment_required : ['Utan redskap'];

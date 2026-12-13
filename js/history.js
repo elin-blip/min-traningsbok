@@ -77,7 +77,7 @@ function sharedHistory() {
               ? `<button class="library-link history-more" onclick="historyShown+=10;home();document.querySelector('.shared-history').scrollIntoView()">Visa fler (${records.length - shown.length} till)</button>`
               : ''
           }`
-        : '<small>Här visas pass du har registrerat och övningar du har bockat av, oavsett profil.</small>'
+        : '<small>Här visas mina registrerade pass och övningar jag har bockat av, oavsett profil.</small>'
     }
   </details>`;
 }
