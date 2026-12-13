@@ -891,85 +891,36 @@ button.passbank-tool-row {
   display: block;
 }
 
-html[data-profile='active-life'] body {
-  font-size: 18px;
-}
-html[data-profile='active-life'] h1 {
-  font-size: 29px;
-}
-html[data-profile='active-life'] .passbank-list .compact-pass :is(h3, h4) {
-  font-size: 19px;
-}
-html[data-profile='active-life'] .compact-pass p {
-  font-size: 15px;
-}
-html[data-profile='active-life'] .exercise-visual > img {
-  max-height: 160px;
-  object-fit: contain;
-  object-position: left center;
-}
+/* Active Life: same sizes as the other profiles, but the smallest texts are a
+   little larger and darker so they are easy to read. */
 html[data-profile='active-life'] #app small,
-html[data-profile='active-life'] #app .muted {
-  color: #494234;
-}
-html[data-profile='active-life'] #app small {
-  font-size: 16px;
-}
-html[data-profile='active-life'] .exercise-check {
-  min-height: 44px;
-  padding-right: 52px;
-  font-weight: 600;
-  font-size: 21px;
-}
-html[data-profile='active-life'] .exercise-menu summary {
-  min-width: 44px;
-  min-height: 44px;
-  color: #332712;
-}
-html[data-profile='active-life'] .exercise-menu[open] summary {
-  background: var(--profile-control);
-}
-html[data-profile='active-life'] .exercise-menu-actions button {
-  min-height: 44px;
-  font-size: 16px;
-}
-html[data-profile='active-life'] .tech {
-  margin-top: 5px;
-}
-html[data-profile='active-life'] .tech summary {
-  min-height: 44px;
-  padding: 10px 0;
-  color: #332712;
-  font-size: 18px;
-  font-weight: 600;
-}
-html[data-profile='active-life'] .tech small {
-  line-height: 1.55;
-}
-html[data-profile='active-life'] .seated-alternative summary,
-html[data-profile='active-life'] #app .seated-alternative small {
-  color: #666;
-}
+html[data-profile='active-life'] #app .muted,
+html[data-profile='active-life'] .compact-pass p,
+html[data-profile='active-life'] .about-book,
 html[data-profile='active-life'] .library-filters label,
 html[data-profile='active-life'] .library-tested,
 html[data-profile='active-life'] .library-today,
-html[data-profile='active-life'] .archive-link {
-  font-size: 16px;
+html[data-profile='active-life'] .archive-link,
+html[data-profile='active-life'] .week-note {
+  font-size: 14px;
   color: #494234;
 }
+html[data-profile='active-life'] #app :is(label, select, .suggestion-open, .library-link, .exercise-menu-actions button),
+html[data-profile='active-life'] #app summary:not(.passbank-tool-row) {
+  font-size: 14px;
+}
+html[data-profile='active-life'] .tech small {
+  line-height: 1.5;
+}
+html[data-profile='active-life'] .exercise-visual img.illustration {
+  max-height: 110px;
+  object-fit: contain;
+  object-position: left center;
+}
+html[data-profile='active-life'] .exercise-menu summary,
+html[data-profile='active-life'] .exercise-menu-actions button,
 html[data-profile='active-life'] .library-today {
   min-height: 44px;
-}
-html[data-profile='active-life'] .weight-entry summary,
-html[data-profile='active-life'] .weight-entry label,
-html[data-profile='active-life'] .shared-history > summary,
-html[data-profile='active-life'] .weekly-history > summary {
-  font-size: 16px;
-}
-html[data-profile='active-life'] .passbank-header .profile-select,
-html[data-profile='active-life'] .passbank-tool-row,
-html[data-profile='active-life'] .suggestion-open {
-  font-size: 16px;
 }
 html[data-profile='active-life'] :is(button, select, input, summary, textarea):focus-visible {
   outline: 2px solid var(--profile-accent);
@@ -1135,17 +1086,14 @@ main {
 .support-passes {
   margin-bottom: 22px;
 }
-/* Overview cards: a little lower. */
-.passbank-list article {
+/* Warm-up and cool-down cards: lower than the other pass cards. */
+.support-passes article {
   padding: 2px 0;
 }
-.passbank-list .compact-pass {
+.support-passes .compact-pass {
   padding: 2px 0;
 }
-.passbank-list .compact-pass .pass-map {
-  width: 56px;
-}
-.passbank-list .compact-pass p {
+.support-passes .compact-pass p {
   margin: 2px 0;
 }
 .support-passes .compact-pass .pass-map {
