@@ -361,7 +361,29 @@ function passEssentials(pass) {
 // Optional warm-up shown as the first part of a pass, with its extra time.
 let warmupOpen = false;
 function passWarmup(pass) {
-  return pass && !pass.routine && !pass.office ? recommendedWarmup(pass) : null;
+  if (!pass || pass.routine || pass.office) return null;
+  const options = warmupOptions(pass);
+  const chosen = db.warmupChoice?.[pass.id];
+  return options.find(item => item.id === chosen) || options[0] || null;
+}
+function chooseWarmup(passId, warmupId) {
+  db.warmupChoice = { ...(db.warmupChoice || {}), [passId]: warmupId };
+  persist();
+  warmupOpen = true;
+  render();
+}
+function warmupChooser(pass, current) {
+  const options = warmupOptions(pass);
+  if (options.length < 2) return '';
+  return `<div class="warmup-choices" role="group" aria-label="Välj uppvärmning">${options
+    .map(
+      item => `<button type="button" class="chip ${item === current ? 'selected' : ''}" aria-pressed="${
+        item === current
+      }" onclick="chooseWarmup('${pass.id}','${item.id}')">${esc(item.name)} · ${esc(
+        listDuration(item.duration || '')
+      )}</button>`
+    )
+    .join('')}</div>`;
 }
 function warmupExtra(pass) {
   const warmup = passWarmup(pass);
@@ -383,6 +405,7 @@ function warmupSection(pass) {
     .join('');
   return `<details class="pass-warmup" ${warmupOpen ? 'open' : ''} ontoggle="warmupOpen=this.open">
     <summary><span>Föreslagen uppvärmning · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
+    ${warmupChooser(pass, warmup)}
     <ul>${rows}</ul>
   </details>`;
 }

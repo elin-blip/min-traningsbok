@@ -180,6 +180,20 @@ function recommendedWarmup(pass) {
   );
   return warmups.find(item => item.profiles) || warmups[0] || null;
 }
+// All warm-ups the profile has, the recommended one first, then same place.
+function warmupOptions(pass) {
+  const first = recommendedWarmup(pass);
+  if (!first) return [];
+  const place = (pass.place || '').includes('Gym') ? 'Gym' : 'Hemma';
+  const others = passes.filter(
+    item =>
+      item.routine === 'warmup' &&
+      item !== first &&
+      latest(item)?.ids.length
+  );
+  const samePlace = item => ((item.place || 'Hemma / Gym').includes(place) ? 0 : 1);
+  return [first, ...others.sort((a, b) => samePlace(a) - samePlace(b))];
+}
 function warmupTip(pass) {
   const warmup = recommendedWarmup(pass);
   if (!warmup) return '';
