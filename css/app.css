@@ -1519,3 +1519,13 @@ html[data-profile='active-life'] .manual-add {
   background: #fff;
   font-weight: 600;
 }
+/* Övningsbibliotek has its own section near the bottom; the heading line and
+   the footer line frame the row, like the other sections. */
+#app .library-section .passbank-tools {
+  margin: 0;
+  border-block: 0;
+}
+#app .library-section .passbank-tools {
+  margin-top: 10px;
+  border-top: 1px solid #e6e6e6;
+}

@@ -92,10 +92,11 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass) with Filter (Plats, Tid; Active Life also has Träningsform).
 5. "+ Lägg till egen träning".
-6. Alternativa pass and Övningsbibliotek.
+6. Alternativa pass.
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
-9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+9. "Enskilda övningar" with the Övningsbibliotek row (moved out of the top area so that it only holds the next pass).
+10. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 

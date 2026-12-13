@@ -414,7 +414,6 @@ function home(showSupportPasses = false) {
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
-      <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
     ${supportPassSection()}
     <section class="passbank-list" aria-labelledby="passbank-list-title">
@@ -443,6 +442,12 @@ function home(showSupportPasses = false) {
     </section>`
         : ''
     }
+    <section class="passbank-list library-section" aria-labelledby="library-section-title">
+      <h2 id="library-section-title">Enskilda övningar</h2>
+      <nav class="passbank-tools" aria-label="Övningar">
+        <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
+      </nav>
+    </section>
     <footer>
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
