@@ -68,7 +68,7 @@ function supportPassSection() {
 function passbankDisclosure(label, className, items, expanded = false) {
   return items.length
     ? `<details class="${className}" ${expanded ? 'open' : ''}>
-    <summary class="passbank-tool-row">${esc(label)}<span class="passbank-chevron" aria-hidden="true"></span></summary>
+    <summary class="passbank-tool-row"><span>${esc(label)}<span class="tool-count">${items.length}</span></span><span class="passbank-chevron" aria-hidden="true"></span></summary>
     <ul>${items.map(pass => `<li>${suggestionButton(pass)}</li>`).join('')}</ul>
   </details>`
     : '';
