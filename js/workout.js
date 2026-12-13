@@ -204,7 +204,7 @@ function render() {
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, 'tech-' + e.id, `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(dose)}</small>` : '<span></span>'}${exerciseThumbs(e.id, pass.id)}</div>`)}${exerciseWeightControl(e, s, i, weights)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, 'tech-' + e.id, `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(dose)}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`)}${exerciseWeightControl(e, s, i, weights)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
     })
     .join(
       ''
@@ -530,7 +530,7 @@ function routineSection(pass, kind) {
       exercise => `<li><label class="exercise-check"><input type="checkbox" ${
         todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
       } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
-        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<div class="dose-row"><small class="exercise-dose">${esc(routineDose(routine, exercise.id))}</small>${exerciseThumbs(exercise.id, routine.id)}</div>`)}</li>`
+        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<div class="dose-row"><small class="exercise-dose">${esc(routineDose(routine, exercise.id))}</small>${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(exercise.id, routine.id)}</div>`)}</li>`
     )
     .join('');
 

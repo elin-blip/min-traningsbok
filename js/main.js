@@ -25,7 +25,8 @@ markOutdoorPasses();
 initializeProgramUpdates();
 consolidateStoredPasses();
 applyReorderedPrograms();
-foldRoutineTicks();
+// Guarded: a phone can briefly hold an older passes.js from its cache.
+if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
 loadSharedArchive();
 showFeedbackReceipt();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
