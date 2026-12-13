@@ -1,12 +1,9 @@
 function stars(v) {
   return `<span class="stars">★★★★★<span style="width:${score(v) * 20}%">★★★★★</span></span> ${count(v) ? score(v).toFixed(1).replace('.', ',') + '/5' : 'Ej skattad'} (${count(v)})`;
 }
-function storageInfo() {
-  return `<details class="about-book storage-info">
-    <summary>Så sparas din historik</summary>
-    <p>Historiken sparas bara på den här enheten, i den här webbläsaren. På iPhone är appen på hemskärmen skild från Safari.</p>
-    <p>Spara en säkerhetskopia då och då. Läser du in en läggs passen till, utan att något skrivs över.</p>
-  </details>`;
+function storageText() {
+  return `<p>Historiken sparas bara på den här enheten, i den här webbläsaren. På iPhone är appen på hemskärmen skild från Safari.</p>
+    <p>Spara en säkerhetskopia då och då. Läser du in en läggs passen till, utan att något skrivs över.</p>`;
 }
 function aboutTrainingBook() {
   return `<details class="about-book">
@@ -201,7 +198,8 @@ function home(showSupportPasses = false) {
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
-      <details class="settings-panel"><summary>Din data</summary>
+      <details class="settings-panel about-book"><summary>Din data</summary>
+        ${storage ? storageText() : '<p>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</p>'}
         <div class="passbank-footer-actions">
         <button onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
@@ -210,7 +208,6 @@ function home(showSupportPasses = false) {
       </div>
       <small id="history-import-status" role="status"></small>
       </details>
-      ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2"/></svg>Dela appen med en vän</button>
       <small id="share-status" role="status"></small>
