@@ -372,7 +372,7 @@ function workoutStats() {
         .filter(Boolean)
         .join(' · ') || '0 pass'
     }</small>
-      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar (övningstillfällen), plus egen träning du lagt till. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
+      <small class="week-note">Uppskattad tid för allt du bockat av i pass och övningstillfällen, och egen träning du lagt till. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
   };
 }
 
