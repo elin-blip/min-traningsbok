@@ -185,7 +185,16 @@ function changePassFilter(control) {
 }
 
 function passSuggestions(first) {
-  const places = profile === 'female' ? ['Alla', 'Gym', 'Hemma'] : ['Alla', 'Gym'];
+  // Offer the places this profile actually has passes for.
+  const profilePasses = passes.filter(
+    pass => !pass.routine && !pass.office && pass.id >= 'P008' && profileCanUsePass(pass)
+  );
+  const places = [
+    'Alla',
+    ...['Gym', 'Hemma'].filter(place =>
+      profilePasses.some(pass => (pass.place || 'Hemma / Gym').includes(place))
+    )
+  ];
   const filters = [placeFilter === 'Alla' ? '' : placeFilter, passTimeBands[timeFilter]?.name]
     .filter(Boolean)
     .join(' · ');
