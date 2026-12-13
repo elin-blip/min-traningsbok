@@ -242,7 +242,24 @@ function estimatedExerciseSeconds(entry, versions) {
     const seconds = passTimeModel(id)?.each[entry.id];
     if (seconds) return seconds;
   }
-  return 180;
+  return typicalExerciseSeconds(recommendationBank.get(entry.id)?.category);
+}
+
+// Exercise in no current pass: use the median time of exercises of the same
+// type (strength, mobility ...) across all passes.
+const typicalSecondsByCategory = new Map();
+function typicalExerciseSeconds(category) {
+  if (!typicalSecondsByCategory.size) {
+    for (const id of Object.keys(revisedPrograms)) {
+      for (const [exerciseId, seconds] of Object.entries(passTimeModel(id)?.each || {})) {
+        const type = recommendationBank.get(exerciseId)?.category;
+        if (!typicalSecondsByCategory.has(type)) typicalSecondsByCategory.set(type, []);
+        typicalSecondsByCategory.get(type).push(seconds);
+      }
+    }
+  }
+  const values = (typicalSecondsByCategory.get(category) || []).sort((a, b) => a - b);
+  return values.length ? values[Math.floor(values.length / 2)] : 180;
 }
 
 function workoutWeek() {
