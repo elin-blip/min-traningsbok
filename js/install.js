@@ -2,10 +2,18 @@ const standaloneDisplay = window.matchMedia('(display-mode: standalone)');
 let installPrompt = null;
 let installedThisVisit = false;
 
+const installBannerKey = 'min-traningsbok-install-dismissed';
+
 function isTrainingBookInstalled() {
   return standaloneDisplay.matches || navigator.standalone === true || installedThisVisit;
 }
-const installBannerKey = 'min-traningsbok-install-dismissed';
+// Opened from the home screen: remember it, so the banner also stays hidden
+// in the browser (where the browser shares storage with the app, e.g. Android).
+if (isTrainingBookInstalled()) {
+  try {
+    localStorage.setItem(installBannerKey, '1');
+  } catch (e) {}
+}
 
 function installBannerDismissed() {
   try {
@@ -45,6 +53,7 @@ window.addEventListener('beforeinstallprompt', event => {
 window.addEventListener('appinstalled', () => {
   installPrompt = null;
   installedThisVisit = true;
+  dismissInstallBanner();
   updateInstallButton();
 });
 standaloneDisplay.addEventListener?.('change', updateInstallButton);
@@ -82,5 +91,9 @@ async function installTrainingBook() {
     instructions = 'Välj Arkiv → Lägg till i Dock i Safari.';
   }
   document.getElementById('install-instructions').textContent = instructions;
-  document.getElementById('install-dialog').showModal();
+  const dialog = document.getElementById('install-dialog');
+  // No install event exists for this manual route (e.g. iPhone): once the
+  // instructions have been shown, assume it is done and hide the banner.
+  dialog.addEventListener('close', dismissInstallBanner, { once: true });
+  dialog.showModal();
 }
