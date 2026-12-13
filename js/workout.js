@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${routineExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Mitt pass</h2><p class="pass-stars">${stars(active)}</p>${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>Mitt pass</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${routineExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + routineSection(pass, 'warmup')}<h2 class="pass-main-heading">${esc(pass.name)}</h2><p class="pass-stars">${stars(active)}</p>${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);

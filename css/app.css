@@ -1843,3 +1843,12 @@ html[data-profile='active-life'] .manual-add {
 #app .pass-main-heading + .pass-stars {
   margin-top: 4px;
 }
+/* Smaller stars under the pass name. */
+#app .pass-stars {
+  font-size: 14px;
+  color: #666;
+}
+#app .pass-stars .stars {
+  font-size: 18px;
+  vertical-align: -1px;
+}
