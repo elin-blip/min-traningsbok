@@ -2,8 +2,8 @@ function stars(v) {
   return `<span class="stars">★★★★★<span style="width:${score(v) * 20}%">★★★★★</span></span> ${count(v) ? score(v).toFixed(1).replace('.', ',') + '/5' : 'Ej skattad'} (${count(v)})`;
 }
 function storageText() {
-  return `<p>Historiken sparas bara på den här enheten, i den här webbläsaren. På iPhone är appen på hemskärmen skild från Safari.</p>
-    <p>Spara en säkerhetskopia då och då. Läser du in en läggs passen till, utan att något skrivs över.</p>`;
+  return `<p>Historiken sparas bara här, i appen på hemskärmen eller i den här webbläsaren. På iPhone har appen och Safari varsin historik.</p>
+    <p>Spara en säkerhetskopia ibland. När du läser in en kopia läggs nya pass till, och inget du redan har skrivs över.</p>`;
 }
 function aboutTrainingBook() {
   return `<details class="about-book">
