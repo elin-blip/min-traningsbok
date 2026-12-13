@@ -33,7 +33,7 @@ function supportPassSection() {
   return routines.length
     ? `<section class="passbank-list support-passes" aria-labelledby="support-passes-title">
       <h2 class="passbank-list-heading" id="support-passes-title">Uppvärmning & nedvarvning</h2>
-      ${routines.map(passbankCard).join('')}
+      ${routines.map(pass => passbankCard(pass, supportPassImage())).join('')}
     </section>`
     : '';
 }
@@ -45,7 +45,13 @@ function passbankDisclosure(label, className, items, expanded = false) {
   </details>`
     : '';
 }
-function passbankCard(pass) {
+// A calm stretching figure for warm-up and cool-down cards, in each profile's own
+// figure but always in the same soft mint colours.
+function supportPassImage() {
+  const figure = { male: 'male', sculpt: 'sculpt', performance: 'performance' }[profile] || 'female';
+  return `<img class="support-pass-image" src="illustrationer/bilder/stretch-${figure}.webp" alt="" width="76" height="72" loading="lazy">`;
+}
+function passbankCard(pass, image) {
   const version = latest(pass);
   const completions = db.versions
     .filter(item => item.pass === pass.id)
@@ -62,7 +68,7 @@ function passbankCard(pass) {
         <p class="muted">${esc(passDuration(pass, version))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
         ${completions ? `<p class="muted">${completions} ${completions === 1 ? 'genomförande' : 'genomföranden'}${history}</p>` : ''}
       </div>
-      <div class="pass-map">${muscleMap(version.ids)}</div><span aria-hidden="true">›</span>
+      <div class="pass-map">${image || muscleMap(version.ids)}</div><span aria-hidden="true">›</span>
     </button>
   </article>`;
 }
@@ -111,21 +117,21 @@ function home(showSupportPasses = false) {
               .map(category => {
                 const cards = workouts
                   .filter(pass => pass.category === category)
-                  .map(passbankCard)
+                  .map(pass => passbankCard(pass))
                   .join('');
                 return cards
                   ? `<section class="passbank-group"><h3>${esc(category)}</h3>${cards}</section>`
                   : '';
               })
               .join('')
-          : workouts.map(passbankCard).join('')
+          : workouts.map(pass => passbankCard(pass)).join('')
       }
     </section>
     ${
       office.length
         ? `<section class="passbank-list office-resets" aria-labelledby="office-resets-title">
       <h2 id="office-resets-title">Kontorspaus</h2>
-      ${office.map(passbankCard).join('')}
+      ${office.map(pass => passbankCard(pass)).join('')}
     </section>`
         : ''
     }

@@ -1137,10 +1137,24 @@ main {
 }
 /* Overview cards: a little lower. */
 .passbank-list article {
-  padding: 6px 0;
+  padding: 2px 0;
+}
+.passbank-list .compact-pass {
+  padding: 2px 0;
 }
 .passbank-list .compact-pass .pass-map {
-  width: 62px;
+  width: 56px;
+}
+.passbank-list .compact-pass p {
+  margin: 2px 0;
+}
+.support-passes .compact-pass .pass-map {
+  width: 64px;
+}
+.support-pass-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 /* Warm-up and cool-down: same soft mint palette in every profile (matches the logo). */
 .support-passes {
