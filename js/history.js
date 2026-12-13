@@ -42,7 +42,7 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','exercise',${index},0`,
           profile: trainingProfiles[name].name,
-          title: exercise.name,
+          title: '(Övning) ' + exercise.name,
           date: activityDay(entry.at),
           time: entry.at
         });
