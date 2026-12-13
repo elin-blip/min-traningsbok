@@ -225,7 +225,10 @@ function updatePassbankShortcut() {
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
   const suggestion = app.querySelector('.suggestion-featured');
   const name = suggestion?.querySelector('span')?.firstChild?.textContent.trim();
-  button.hidden = window.scrollY < 300 || (onPassbank && !name);
+  // Hidden down among the history and statistics, where it would cover text.
+  const footer = onPassbank && app.querySelector('footer');
+  const inFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7;
+  button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter));
   button.textContent = onPassbank ? 'Gå till passförslag ›' : '← Passbank';
 }
 function usePassbankShortcut() {
