@@ -566,6 +566,27 @@ button.passbank-tool-row {
   height: 56px;
   border-radius: 12px;
 }
+#install-instructions ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+#install-instructions small {
+  display: block;
+  margin-bottom: 12px;
+  color: #666;
+}
+.share-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: #007aff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 #install-dialog h2 {
   margin: 8px 0;
 }

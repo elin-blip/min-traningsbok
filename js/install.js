@@ -76,21 +76,28 @@ async function installTrainingBook() {
   const appleMobile =
     /iPhone|iPad|iPod/.test(agent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Share icon as drawn by iOS: a square with an arrow pointing up.
+  const shareIcon =
+    '<svg class="share-icon" viewBox="0 0 24 24" aria-label="Dela"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2"/></svg>';
   let instructions =
-    'Öppna webbläsarens meny och välj Installera app eller Lägg till på hemskärmen om alternativet visas.';
+    '<ol><li>Öppna webbläsarens meny.</li><li>Välj <b>Installera app</b> eller <b>Lägg till på hemskärmen</b>.</li></ol>';
   if (appleMobile) {
-    instructions =
-      'Öppna sidan i Safari. Tryck på Dela och välj Lägg till på hemskärmen. Låt Öppna som webbapp vara på om det valet visas. Tryck sedan på Lägg till.';
+    // Safari, Chrome and Edge on iPhone can all do this from the share menu.
+    const otherBrowser = /FxiOS|OPiOS|DuckDuckGo/.test(agent);
+    instructions = `<ol><li>Tryck på ${shareIcon} <b>Dela</b>.</li><li>Välj <b>Lägg till på hemskärmen</b>.</li></ol>${
+      otherBrowser ? '<small>Ser du inte valet? Öppna sidan i Safari eller Chrome.</small>' : ''
+    }`;
   } else if (/Android/i.test(agent)) {
-    instructions = 'Öppna Chrome-menyn ⋮ och välj Lägg till på startskärmen eller Installera app.';
+    instructions =
+      '<ol><li>Tryck på menyn <b>⋮</b>.</li><li>Välj <b>Lägg till på startskärmen</b> eller <b>Installera app</b>.</li></ol>';
   } else if (
     /Macintosh/.test(agent) &&
     /Safari/.test(agent) &&
     !/(Chrome|Chromium|Edg)/.test(agent)
   ) {
-    instructions = 'Välj Arkiv → Lägg till i Dock i Safari.';
+    instructions = '<ol><li>Välj <b>Arkiv</b> i menyraden.</li><li>Välj <b>Lägg till i Dock</b>.</li></ol>';
   }
-  document.getElementById('install-instructions').textContent = instructions;
+  document.getElementById('install-instructions').innerHTML = instructions;
   const dialog = document.getElementById('install-dialog');
   // No install event exists for this manual route (e.g. iPhone): once the
   // instructions have been shown, assume it is done and hide the banner.
