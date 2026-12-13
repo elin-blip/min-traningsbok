@@ -243,18 +243,8 @@ function passSuggestions(first) {
       profilePasses.some(pass => (pass.place || 'Hemma / Gym').includes(place))
     )
   ];
-  const filters = [placeFilter === 'Alla' ? '' : placeFilter, passTimeBands[timeFilter]?.name]
-    .filter(Boolean)
-    .join(' · ');
   const activeFilters =
     Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== 'Alla');
-  const filterSummary = isActiveLife
-    ? activeFilters
-      ? ' · ' + activeFilters + ' valda'
-      : ''
-    : filters
-      ? ' · ' + filters
-      : '';
   const placeSelect =
     places.length > 2
       ? `<div><label for="pass-place">Plats</label><select id="pass-place" onchange="changePassFilter(this)">
@@ -263,7 +253,7 @@ function passSuggestions(first) {
       : '';
   passFiltersHtml = `
     <details class="pass-filters${activeFilters ? ' has-filters' : ''}" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
-      <summary><span>Filter${esc(filterSummary)}</span>${
+      <summary><span>${activeFilters ? activeFilters + (activeFilters === 1 ? ' filter valt' : ' filter valda') : 'Filter'}</span>${
         activeFilters
           ? '<button type="button" class="filter-clear" aria-label="Rensa alla filter" onclick="clearPassFilters(event)">×</button>'
           : ''

@@ -92,7 +92,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).
 5. "+ Lägg till egen träning", directly under the suggested pass: a small rounded button on the left, only as wide as its text, so it does not compete with the suggested pass.
-6. Rows below the section: Alternativa pass, then Filter (Plats, Tid; Active Life also has Träningsform; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning). When any filter is chosen, the Filter row gets a light blue frame (`#7cb9f8`) with a blue × on the right that clears all filters at once (Elin's choice).
+6. Rows below the section: Alternativa pass, then Filter (Plats, Tid; Active Life also has Träningsform; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning). When any filter is chosen, the row text changes to "1 filter valt" / "2 filter valda" (in all profiles), and the row gets a light blue frame (`#7cb9f8`) with a blue × on the right that clears all filters at once (Elin's choice).
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus. When the filter leaves no training passes, Träningspass shows "Inga träningspass matchar mina filter." under its heading line.
 9. "Enskilda övningar" with an Övningsbibliotek card styled like a pass card, with the book from the logo (`icons/book.svg`, white background) instead of a muscle map. It was moved out of the top area so that it only holds the next pass.
