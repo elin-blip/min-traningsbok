@@ -1678,3 +1678,12 @@ html[data-profile='active-life'] .manual-add {
   align-self: flex-start;
   padding-top: 4px;
 }
+/* Övningsbibliotek card: same height as the pass cards, text centred, and the
+   footer line right under it like the line between pass cards. */
+#app .library-card .pass-map {
+  height: 86px;
+  align-items: center;
+}
+#app .passbank-list.library-section {
+  margin-bottom: 0;
+}
