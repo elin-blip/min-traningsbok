@@ -1687,3 +1687,7 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-list.library-section {
   margin-bottom: 0;
 }
+/* "Enskilda övningar": same tight gap down to its line as Kontorspaus. */
+#app .library-section > h2 {
+  margin: 0 0 6px;
+}
