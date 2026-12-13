@@ -267,6 +267,24 @@ function save() {
   const checked = new Map(
     session.filter(entry => entry.done && !entry.skip).map(entry => [entry.id, entry.at])
   );
+  // Warm-up and cool-down exercises ticked today become part of this pass, so
+  // they do not show up as single exercises in the history.
+  const routineVersions = new Map(
+    ['warmup', 'cooldown']
+      .map(kind => {
+        const routine = passRoutine(pass, kind);
+        const version = routine && latest(routine);
+        return version ? [version.id, { kind, pass: routine.id }] : null;
+      })
+      .filter(Boolean)
+  );
+  const isRoutineTick = entry =>
+    routineVersions.has(entry.versionId) && activityDay(entry.at) === activityDay(at);
+  const extras = (previousActivity || []).filter(isRoutineTick).map(entry => ({
+    id: entry.id,
+    at: entry.at,
+    ...routineVersions.get(entry.versionId)
+  }));
   active.logs.push({
     date: activityDay(at),
     at,
@@ -277,14 +295,16 @@ function save() {
         return { ...entry, plannedSets: plannedExposure(pass, active, get(entry.id)) };
       const { weightKg, weightAt, ...state } = entry;
       return state;
-    })
+    }),
+    ...(extras.length ? { extras } : {})
   });
   if (previousActivity)
     db.exerciseActivity = previousActivity.filter(
       entry =>
-        entry.versionId !== active.id ||
-        !checked.has(entry.id) ||
-        checked.get(entry.id) !== entry.at
+        !isRoutineTick(entry) &&
+        (entry.versionId !== active.id ||
+          !checked.has(entry.id) ||
+          checked.get(entry.id) !== entry.at)
     );
   if (previousTested) {
     db.libraryTested = { ...previousTested };

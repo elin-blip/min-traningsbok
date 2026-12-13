@@ -25,6 +25,7 @@ markOutdoorPasses();
 initializeProgramUpdates();
 consolidateStoredPasses();
 applyReorderedPrograms();
+foldRoutineTicks();
 loadSharedArchive();
 showFeedbackReceipt();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

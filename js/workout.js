@@ -391,8 +391,18 @@ function doseWithoutRounds(dose) {
 // Optional warm-up shown as the first part of a pass, with its extra time.
 // Optional warm-up (first) and cool-down (last) inside an ordinary pass.
 const routineWords = {
-  warmup: { title: 'Uppvärmning', noun: 'uppvärmning', choice: 'warmupChoice' },
-  cooldown: { title: 'Nedvarvning', noun: 'nedvarvning', choice: 'cooldownChoice' }
+  warmup: {
+    title: 'Uppvärmning',
+    noun: 'uppvärmning',
+    choice: 'warmupChoice',
+    why: 'Varma muskler och leder orkar mer och skadas mindre.'
+  },
+  cooldown: {
+    title: 'Nedvarvning',
+    noun: 'nedvarvning',
+    choice: 'cooldownChoice',
+    why: 'Lugnar pulsen och hjälper kroppen att återhämta sig.'
+  }
 };
 const routineOpen = { warmup: false, cooldown: false };
 function passRoutine(pass, kind) {
@@ -408,6 +418,13 @@ function chooseRoutine(passId, kind, routineId) {
   routineOpen[kind] = true;
   render();
 }
+// Equipment a warm-up or cool-down needs, shown next to its name.
+function routineEquipment(routine) {
+  const items = [
+    ...new Set(latest(routine)?.ids.flatMap(id => get(id)?.equipment_required || []) || [])
+  ];
+  return items.length ? items.join(', ').toLowerCase().replace(/^./, c => c.toUpperCase()) : 'Utan redskap';
+}
 function routineChooser(pass, kind, current) {
   const options = routineOptions(pass, kind);
   if (options.length < 2) return '';
@@ -416,7 +433,7 @@ function routineChooser(pass, kind, current) {
       item => `<button type="button" class="chip ${item === current ? 'selected' : ''}" aria-pressed="${
         item === current
       }" onclick="chooseRoutine('${pass.id}','${kind}','${item.id}')">${esc(item.name)} · ${esc(
-        listDuration(item.duration || '')
+        routineEquipment(item)
       )}</button>`
     )
     .join('')}</div>`;
@@ -445,8 +462,8 @@ function routineSection(pass, kind) {
     .join('');
 
   return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
-    <summary><span>${routineWords[kind].title}</span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
-    ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routine.name)}</p>`}
+    <summary><span>${routineWords[kind].title}<small class="routine-why">${routineWords[kind].why}</small></span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
+    ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routine.name)} · ${esc(routineEquipment(routine))}</p>`}
     <ul>${rows}</ul>
   </details>`;
 }

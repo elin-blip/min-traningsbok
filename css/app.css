@@ -1887,3 +1887,12 @@ html[data-profile='active-life'] .manual-add {
 #app .pass-main-heading ~ .pass-essentials {
   margin-bottom: 10px;
 }
+/* Short reason under "Uppvärmning"/"Nedvarvning". */
+#app .routine-why {
+  display: block;
+  margin-top: 2px;
+  color: #666;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+}

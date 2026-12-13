@@ -38,6 +38,7 @@ function recommendationActivity(now) {
           if (entry.done && !entry.skip)
             add(entry.id, entry.at || timestamp, effort, entry.plannedSets);
         }
+        for (const extra of log.extras || []) add(extra.id, extra.at, 0.25);
       }
     }
   }

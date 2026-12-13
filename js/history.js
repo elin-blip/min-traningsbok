@@ -32,6 +32,7 @@ function sharedHistory() {
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
           rating: log.rating,
+          extra: routineExtraText(log),
           note: log.note,
           time: log.at || log.date
         });
@@ -68,7 +69,7 @@ function sharedHistory() {
         ? `<ul>${shown
             .map(
               item => `<li><div class="record-text"><span class="record-kind">${esc(item.kind)}</span><strong>${esc(item.title)}</strong>
-      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}</small>
+      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
             )
@@ -283,6 +284,22 @@ function typicalExerciseSeconds(category) {
   return values.length ? values[Math.floor(values.length / 2)] : 180;
 }
 
+// A warm-up or cool-down exercise saved as part of a pass.
+function routineExtraSeconds(extra) {
+  return (
+    passTimeModel(extra.pass)?.each[extra.id] ||
+    typicalExerciseSeconds(recommendationBank.get(extra.id)?.category)
+  );
+}
+// "med uppvärmning" etc. for a pass in the history.
+function routineExtraText(log) {
+  const kinds = new Set((log.extras || []).map(extra => extra.kind));
+  if (kinds.has('warmup') && kinds.has('cooldown')) return 'med upp- och nedvarvning';
+  if (kinds.has('warmup')) return 'med uppvärmning';
+  if (kinds.has('cooldown')) return 'med nedvarvning';
+  return '';
+}
+
 // Estimated minutes per day for all registrations, plus counts per day.
 function trainingByDay() {
   const days = new Map();
@@ -295,7 +312,12 @@ function trainingByDay() {
   for (const source of Object.values(historyByProfile())) {
     for (const version of source.versions)
       for (const log of version.logs)
-        add(log.date, estimatedLogSeconds(version.pass, log), 'passes');
+        add(
+          log.date,
+          estimatedLogSeconds(version.pass, log) +
+            (log.extras || []).reduce((sum, extra) => sum + routineExtraSeconds(extra), 0),
+          'passes'
+        );
     for (const entry of source.exerciseActivity || [])
       if (recommendationBank.has(entry.id))
         add(activityDay(entry.at), estimatedExerciseSeconds(entry, source.versions), 'exercises');
@@ -563,7 +585,19 @@ function cleanBackupLog(log) {
     at: typeof log.at === 'string' && Number.isFinite(Date.parse(log.at)) ? log.at : undefined,
     rating,
     note: typeof log.note === 'string' ? log.note : '',
-    session: (Array.isArray(log.session) ? log.session : []).map(cleanBackupEntry).filter(Boolean)
+    session: (Array.isArray(log.session) ? log.session : []).map(cleanBackupEntry).filter(Boolean),
+    ...(Array.isArray(log.extras) && log.extras.length
+      ? {
+          extras: log.extras.filter(
+            extra =>
+              extra &&
+              recommendationBank.has(extra.id) &&
+              Number.isFinite(Date.parse(extra.at)) &&
+              ['warmup', 'cooldown'].includes(extra.kind) &&
+              typeof extra.pass === 'string'
+          )
+        }
+      : {})
   };
 }
 

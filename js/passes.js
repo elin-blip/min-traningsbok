@@ -270,3 +270,34 @@ function applyReorderedPrograms() {
   db.reorderedPrograms2026b = true;
   persist();
 }
+
+// One-time: warm-up and cool-down exercises ticked before this change are
+// moved into the pass registered later the same day, like new ones are.
+function foldRoutineTicks() {
+  if (db.foldedRoutineTicks1) return;
+  const routineVersions = new Map(
+    db.versions
+      .map(version => [version, supportPasses.find(pass => pass.id === version.pass)])
+      .filter(([, pass]) => pass?.routine)
+      .map(([version, pass]) => [version.id, { kind: pass.routine, pass: pass.id }])
+  );
+  const logs = db.versions
+    .filter(version => !routineVersions.has(version.id))
+    .flatMap(version => version.logs)
+    .filter(log => log.at)
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const keep = [];
+  for (const entry of db.exerciseActivity || []) {
+    const routine = routineVersions.get(entry.versionId);
+    const log =
+      routine &&
+      logs.find(
+        item => item.date === activityDay(entry.at) && Date.parse(item.at) >= Date.parse(entry.at)
+      );
+    if (log) (log.extras = log.extras || []).push({ id: entry.id, at: entry.at, ...routine });
+    else keep.push(entry);
+  }
+  if (db.exerciseActivity) db.exerciseActivity = keep;
+  db.foldedRoutineTicks1 = true;
+  persist();
+}
