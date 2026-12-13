@@ -53,9 +53,93 @@ Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och sk
 ## Data
 
 - Training data is stored in `localStorage` under `min-traningsbok-v1`. Other profiles use `min-traningsbok-<profile>-v1`, and the chosen profile is in `min-traningsbok-profile`.
-- Preserve the existing data shape and backward compatibility.
+- In each profile's `db`:
+  - `versions[].logs`: registered passes.
+  - `exerciseActivity`: single exercises ticked off outside a registered pass ("övningstillfällen").
+  - `manualActivity`: own training added by hand, as `{ at, minutes, note }`. The note is the pass name.
+- `min-traningsbok-install-dismissed` remembers that the home-screen banner was hidden.
+- Preserve the existing data shape and backward compatibility. One-time migrations go in `state.js` or `passes.js` with a flag in `db`, and are called from `main.js`.
 - Never silently clear or replace saved training data.
-- Backup and restore must keep working.
+- Backup and restore must keep working. Importing merges with what is already saved and never overwrites; new fields must be merged in `mergeBackupProfile`.
+
+## Product decisions (agreed with Elin, the owner)
+
+Follow these unless Elin asks for something else. Update this list when a decision changes.
+
+**Names and wording**
+
+- The app is called **Min Träningsbok**, with a capital T.
+- All UI text is Swedish, short and friendly.
+- Exercise and pass names can stay in English.
+- In overview lists, times are shown without "Ca", e.g. "50 min". Inside a pass the header says "60 min (uppskattad tid)".
+- The button is "+ Lägg till egen träning". The field in its dialog is "Namn på passet".
+- The footer section with backup buttons is called "Din data".
+
+**Passbank (start page), top to bottom**
+
+1. Header with the profile selector.
+2. Home-screen banner. It is hidden once the app is installed or dismissed.
+3. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform).
+4. "+ Lägg till egen träning".
+5. Fler passförslag and Övningsbibliotek.
+6. Uppvärmning & nedvarvning, with lower cards.
+7. Träningspass and Kontorspaus.
+8. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+
+**Layout**
+
+- All sections on the Passbank have the same 32 px visible gap above their headings.
+- Text inside expandable boxes is indented to line up with the summary text.
+- The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
+- Sets/reps are shown directly under the pictures.
+- A floating button appears when scrolling: "Gå till passförslag ›" on the Passbank and "← Passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.
+- Opening a pass or the library always starts at the top.
+
+**Colours**
+
+- Use the light profile tones (`--profile-control`, `--profile-soft`) for fills, bars, borders and stars.
+- Text stays dark for contrast.
+- Active Life uses a stronger gold (`#6b4a0e` / `#b07a1c` / `#f6dfb0` / `#d9a441`).
+- The logo is warm gold: a white book and darker gold check, tab and dumbbell on `#f8e7c4`. The same colour is used as `background_color` and for the banner.
+
+**Active Life**
+
+- Same text sizes as the other profiles, but no text smaller than 14 px.
+- It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement, with seated alternatives.
+
+**Exercise order in passes**
+
+1. Group exercises with the same equipment next to each other, so nobody returns to a piece of equipment.
+2. Order the groups by their heaviest exercise.
+3. Inside a group, put the heaviest exercise first: explosive, then barbell, free-weight/bodyweight compound, machine compound, isolation, carries/conditioning, core.
+4. Stretches always go last. Supersets stay together.
+5. When defaults change, saved versions still in an old default order are migrated. Versions the user changed are left alone.
+
+**Places**
+
+- A pass is marked "Utomhus" automatically when every exercise works outdoors: no mat, band or weights, and no floor exercises. Wall, chair or bench, and steps are fine.
+- The place filter offers only places the profile actually has passes for. Warm-ups follow the filter.
+
+**Time estimates**
+
+- `movementSeconds` in `training-program.js`:
+  - rep ranges count as the middle;
+  - about 3.6 s per rep for strength, 4 s for mobility and 2.5 s for power;
+  - slow tempo takes 40 % longer;
+  - per side counts both sides plus a switch;
+  - about 5 s of setup per set.
+- Statistics count the estimated time of ticked exercises in registered passes, plus single exercises and own training. Exercises in no pass use the median time for their type.
+
+**Other**
+
+- Exercises without an illustration show text only, without a muscle map.
+- Warm-up cards show the end position from one of the pass's own exercises, cropped with `supportImageCrops`.
+- A short "Bocka i rutan…" how-to shows in passes until the first pass is registered.
+
+**Working with Elin**
+
+- She works from her phone and does not paste code. Changes go straight to `main` on GitHub.
+- Test before pushing, then describe the result in plain Swedish.
 
 ## Changes
 
