@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Min träningsbok",
-  "short_name": "Träningsbok",
+  "name": "Min Träningsbok",
+  "short_name": "Min Träningsbok",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

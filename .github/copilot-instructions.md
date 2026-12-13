@@ -1,4 +1,4 @@
-# Min träningsbok
+# Min Träningsbok
 
 Follow the instructions in `AGENTS.md` at the repo root. They describe the file structure (`index.html`, `css/`, `js/`), the rules for the JS files, data handling and validation.
 

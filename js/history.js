@@ -389,7 +389,7 @@ async function importHistory(input) {
   } catch (e) {
     input.value = '';
     document.getElementById('history-import-status').textContent =
-      'Det gick inte att läsa in filen. Välj en säkerhetskopia från Min träningsbok.';
+      'Det gick inte att läsa in filen. Välj en säkerhetskopia från Min Träningsbok.';
   }
 }
 

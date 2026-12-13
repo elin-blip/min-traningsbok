@@ -1,4 +1,4 @@
-# Min träningsbok
+# Min Träningsbok
 
 Instructions for any AI assistant or developer working on this repo (Codex, ChatGPT, Copilot, Claude, people). `.github/copilot-instructions.md` points here.
 
