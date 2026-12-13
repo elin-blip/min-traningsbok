@@ -175,7 +175,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Exercise descriptions checked with Elin**
 
-- Prone Y–T–W Raise (E018): one round is 1 Y, 1 T and 1 W; dose "2 set × 5 varv · vila 60 sek" (no parenthesis; the "Tänk på" text says what a round is), progress to 6–8 rounds and then 3 sets. Hold 1–2 sek per lift. Main muscles: upper back and rear shoulders; secondary: back extensors. `movementSeconds` counts about 15 s per round for a dose that is just "N varv". Technique texts for E018 and E046 are kept short (Elin's wish).
+- Prone Y–T–W Raise (E018): one round is 1 Y, 1 T and 1 W; dose "2 set × 5 varv · vila 60 sek" (no parenthesis; the "Tänk på" text says what a round is). No progression is shown in the app (Elin's choice). Hold 1–2 sek per lift. Main muscles: upper back and rear shoulders; secondary: back extensors. `movementSeconds` counts about 15 s per round for a dose that is just "N varv". Technique texts for E018 and E046 are kept short (Elin's wish).
 - Step jacks (E046): side steps with arm raise, no jumping; dose in warm-ups "2 set × 30–45 sek · vila 20–30 sek". Main muscles: glutes (side), inner thigh, shoulders; secondary: front thigh, calves, core, upper back.
 
 **Exercise order in passes**
