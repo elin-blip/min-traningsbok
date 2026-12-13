@@ -217,7 +217,7 @@ function changePassFilter(control) {
   else timeFilter = control.value;
   passFiltersOpen = false;
   home();
-  document.querySelector('.pass-filters summary').focus({ preventScroll: true });
+  document.querySelector('.pass-filters summary').focus({ preventScroll: true, focusVisible: false });
 }
 
 // Filter markup is built with the suggestions but placed below the section.

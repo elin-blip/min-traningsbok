@@ -433,7 +433,7 @@ function home(showSupportPasses = false) {
               })
               .join('')
           : workouts.map(pass => passbankCard(pass)).join('')
-      }
+      }${workouts.length ? '' : '<p class="muted passbank-empty">Inga träningspass matchar mina filter.</p>'}
     </section>
     ${
       office.length

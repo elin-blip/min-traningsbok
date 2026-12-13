@@ -1595,3 +1595,13 @@ html[data-profile='active-life'] .manual-add {
 #app .other-suggestions:not([open]) > summary > span:first-child::before {
   margin-right: 2px;
 }
+/* Empty pass list still gets the line under its heading. */
+#app .passbank-empty {
+  margin: 0;
+  padding: 14px 0 20px;
+  border-top: 1px solid #e6e6e6;
+}
+/* No focus box on Filter after choosing (kept for keyboard users). */
+#app .pass-filters > summary:focus:not(:focus-visible) {
+  outline: none;
+}
