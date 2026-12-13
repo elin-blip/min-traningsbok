@@ -90,9 +90,9 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 1. Header with the profile selector.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
-4. "Mitt nästa pass" (the suggested pass) with Filter (Plats, Tid; Active Life also has Träningsform).
-5. "+ Lägg till egen träning".
-6. Alternativa pass.
+4. "Mitt nästa pass" (the suggested pass).
+5. "+ Lägg till egen träning", directly under the suggested pass (8 px gap).
+6. Rows below the section: Filter (Plats, Tid; Active Life also has Träningsform; left-aligned like the other rows; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning), then Alternativa pass.
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
 9. "Enskilda övningar" with the Övningsbibliotek row (moved out of the top area so that it only holds the next pass).

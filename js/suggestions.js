@@ -220,6 +220,8 @@ function changePassFilter(control) {
   document.querySelector('.pass-filters summary').focus({ preventScroll: true });
 }
 
+// Filter markup is built with the suggestions but placed below the section.
+let passFiltersHtml = '';
 function passSuggestions(first) {
   // Offer the places this profile actually has passes for.
   const profilePasses = passes.filter(
@@ -249,8 +251,7 @@ function passSuggestions(first) {
           ${places.map(place => `<option value="${place}" ${place === placeFilter ? 'selected' : ''}>${place === 'Alla' ? 'Alla platser' : place}</option>`).join('')}
         </select></div>`
       : '';
-  return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
-    <h2 id="suggestions-title">Mitt nästa pass</h2>
+  passFiltersHtml = `
     <details class="pass-filters" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
       <summary>Filter${esc(filterSummary)}</summary>
       <div class="pass-filter-fields">
@@ -273,6 +274,9 @@ function passSuggestions(first) {
         </select></div>
       </div>
     </details>
+`;
+  return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
+    <h2 id="suggestions-title">Mitt nästa pass</h2>
     ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar mina filter.</p>'}
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;

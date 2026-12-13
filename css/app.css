@@ -1541,3 +1541,23 @@ html[data-profile='active-life'] .manual-add {
   border-radius: 10px;
   overflow: hidden;
 }
+/* "+ Lägg till egen träning" sits close under the suggested pass. */
+#app .pass-suggestions .manual-add {
+  margin-top: 0;
+}
+/* Filter is a row below "Mitt nästa pass", styled like "Alternativa pass". */
+#app .passbank-tools .pass-filters > summary {
+  justify-content: space-between;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 10px 9px 2px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+#app .passbank-tools .pass-filters > summary::after {
+  margin-right: -2px;
+}
+#app .passbank-tools .pass-filter-fields {
+  padding: 2px 2px 12px;
+}
