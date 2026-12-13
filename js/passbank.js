@@ -201,7 +201,7 @@ function home(showSupportPasses = false) {
       <details class="settings-panel about-book"><summary>Din data</summary>
         ${storage ? storageText() : '<p>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</p>'}
         <div class="passbank-footer-actions">
-        <button onclick="backup()">Spara säkerhetskopia</button>
+        <button class="backup-button" onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
         <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || (data.manualActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>

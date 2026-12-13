@@ -1150,3 +1150,9 @@ main {
 .year-bars .week-day-label {
   font-size: 11px;
 }
+#app .backup-button {
+  background: var(--profile-control);
+  border: 2px solid var(--profile-soft);
+  font-weight: 600;
+  color: #252525;
+}
