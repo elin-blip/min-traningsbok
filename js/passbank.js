@@ -198,8 +198,8 @@ function home(showSupportPasses = false) {
         : ''
     }
     <footer>
-      ${sharedHistory()}
       ${weeklyWorkoutHistory()}
+      ${sharedHistory()}
       ${aboutTrainingBook()}
       <details class="settings-panel"><summary>Inställningar</summary>
         <div class="passbank-footer-actions">

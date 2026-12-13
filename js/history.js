@@ -51,30 +51,36 @@ function sharedHistory() {
       records.push({
         manual: `'${name}',${index}`,
         profile: trainingProfiles[name].name,
-        title: entry.note || 'Egen träning',
+        title: entry.note ? '(Egen) ' + entry.note : 'Egen träning',
         date: activityDay(entry.at),
         minutes: entry.minutes,
         time: entry.at
       });
   }
   records.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
-  return `<details class="shared-history"><summary>Träningshistorik${records.length ? ' (' + records.length + ')' : ''}</summary>
+  const shown = records.slice(0, historyShown);
+  return `<details class="shared-history"${historyOpen ? ' open' : ''} ontoggle="historyOpen=this.open"><summary>Träningshistorik${records.length ? ' (' + records.length + ')' : ''}</summary>
     ${
       records.length
-        ? `<ul>${records
-            .slice(0, 30)
+        ? `<ul>${shown
             .map(
-              item => `<li><strong>${esc(item.title)}</strong>
+              item => `<li><div class="record-text"><strong>${esc(item.title)}</strong>
       <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}</small>
-      ${item.note ? `<small>${esc(item.note)}</small>` : ''}
+      ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
             )
-            .join('')}</ul>`
+            .join('')}</ul>${
+            records.length > shown.length
+              ? `<button class="library-link history-more" onclick="historyShown+=10;home();document.querySelector('.shared-history').scrollIntoView()">Visa fler (${records.length - shown.length} till)</button>`
+              : ''
+          }`
         : '<small>Här visas pass du har registrerat och övningar du har bockat av, oavsett profil.</small>'
     }
   </details>`;
 }
 
+let historyShown = 5;
+let historyOpen = false;
 let recordEdit = null;
 
 function findHistoryRecord(edit) {
