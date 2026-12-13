@@ -132,7 +132,7 @@ function home(showSupportPasses = false) {
         <button onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
-        <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>
+        <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || (data.manualActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>
       </div>
       <small id="history-import-status" role="status"></small>
       </details>

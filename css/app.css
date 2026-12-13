@@ -669,7 +669,8 @@ button.passbank-tool-row {
   margin: 6px 0;
 }
 #history-editor,
-#record-editor {
+#record-editor,
+#manual-editor {
   width: min(440px, calc(100% - 32px));
   max-width: none;
   padding: 18px;
@@ -678,11 +679,13 @@ button.passbank-tool-row {
   color: #252525;
 }
 #history-editor h2,
-#record-editor h2 {
+#record-editor h2,
+#manual-editor h2 {
   margin: 0 0 8px;
 }
 #history-note,
-#record-note {
+#record-note,
+#manual-note {
   margin-top: 4px;
 }
 #history-exercises label,
@@ -1024,7 +1027,9 @@ main {
   text-decoration: underline;
   background: none;
 }
-#record-date {
+#record-date,
+#manual-date,
+#manual-minutes {
   margin-top: 4px;
   padding: 8px;
 }
@@ -1089,4 +1094,10 @@ main {
   background: var(--profile-control);
   border-color: var(--profile-soft);
   font-weight: 600;
+}
+.manual-add {
+  display: block;
+  margin: 4px 0 8px;
+  padding: 8px 14px;
+  font-size: 14px;
 }

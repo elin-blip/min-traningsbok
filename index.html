@@ -24,6 +24,21 @@
     </div>
   </form>
 </dialog>
+<dialog id="manual-editor" aria-labelledby="manual-editor-title">
+  <form method="dialog" onsubmit="saveManualActivity(event)">
+    <h2 id="manual-editor-title">Egen träning</h2>
+    <p>För träning utanför appen, t.ex. löpning ute, eller pass du inte hann registrera.</p>
+    <p><label for="manual-date">Datum</label><br><input id="manual-date" type="date" required></p>
+    <p><label for="manual-minutes">Minuter</label><br><input id="manual-minutes" type="number" inputmode="numeric" min="1" max="600" step="1" required></p>
+    <label for="manual-note">Kommentar</label>
+    <textarea id="manual-note" rows="2" placeholder="T.ex. löpning ute 5 km"></textarea>
+    <div class="history-edit-actions">
+      <button>Spara</button>
+      <button type="button" onclick="document.getElementById('manual-editor').close()">Avbryt</button>
+    </div>
+    <button type="button" id="manual-delete" class="record-delete" onclick="deleteManualActivity()">Ta bort</button>
+  </form>
+</dialog>
 <dialog id="record-editor" aria-labelledby="record-editor-title">
   <form method="dialog" onsubmit="saveHistoryRecord(event)">
     <h2 id="record-editor-title">Redigera registrering</h2>

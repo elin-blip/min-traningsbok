@@ -47,6 +47,15 @@ function sharedHistory() {
           time: entry.at
         });
     }
+    for (const [index, entry] of (source.manualActivity || []).entries())
+      records.push({
+        manual: `'${name}',${index}`,
+        profile: trainingProfiles[name].name,
+        title: entry.note || 'Egen träning',
+        date: activityDay(entry.at),
+        minutes: entry.minutes,
+        time: entry.at
+      });
   }
   records.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
   return `<details class="shared-history"><summary>Träningshistorik${records.length ? ' (' + records.length + ')' : ''}</summary>
@@ -56,9 +65,9 @@ function sharedHistory() {
             .slice(0, 30)
             .map(
               item => `<li><strong>${esc(item.title)}</strong>
-      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}</small>
+      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}
-      <button class="library-link record-edit" onclick="editHistoryRecord(${item.edit})">Redigera</button></li>`
+      <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
             )
             .join('')}</ul>`
         : '<small>Här visas pass du har registrerat och övningar du har bockat av, oavsett profil.</small>'
@@ -268,7 +277,7 @@ function typicalExerciseSeconds(category) {
 function trainingByDay() {
   const days = new Map();
   const add = (day, seconds, kind) => {
-    const item = days.get(day) || { seconds: 0, passes: 0, exercises: 0 };
+    const item = days.get(day) || { seconds: 0, passes: 0, exercises: 0, manual: 0 };
     item.seconds += seconds;
     item[kind]++;
     days.set(day, item);
@@ -280,6 +289,8 @@ function trainingByDay() {
     for (const entry of source.exerciseActivity || [])
       if (recommendationBank.has(entry.id))
         add(activityDay(entry.at), estimatedExerciseSeconds(entry, source.versions), 'exercises');
+    for (const entry of source.manualActivity || [])
+      add(activityDay(entry.at), entry.minutes * 60, 'manual');
   }
   return days;
 }
@@ -322,7 +333,8 @@ function workoutStats() {
         label: statsMode === 'week' ? workoutWeekDay.format(date) : key,
         seconds: 0,
         passes: 0,
-        exercises: 0
+        exercises: 0,
+        manual: 0
       };
       bars.push(bar);
     }
@@ -330,6 +342,7 @@ function workoutStats() {
       bar.seconds += item.seconds;
       bar.passes += item.passes;
       bar.exercises += item.exercises;
+      bar.manual += item.manual;
     }
   }
   const minutes = bars.map(bar => Math.round(bar.seconds / 60));
@@ -337,6 +350,7 @@ function workoutStats() {
   const total = minutes.reduce((sum, value) => sum + value, 0);
   const passCount = bars.reduce((sum, bar) => sum + bar.passes, 0);
   const exerciseCount = bars.reduce((sum, bar) => sum + bar.exercises, 0);
+  const manualCount = bars.reduce((sum, bar) => sum + bar.manual, 0);
   const firstDay = [...byDay.keys()].sort()[0];
   return {
     label,
@@ -346,14 +360,19 @@ function workoutStats() {
         (bar, index) => `<li><strong>${minutes[index] || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
-      .join('')}</ul><small class="week-total">Ca ${total} min träning den${statsOffset === 0 ? ' här' : ''} ${
+      .join('')}</ul><small class="week-total">Ca ${total} min registrerad träning den${statsOffset === 0 ? ' här' : ''} ${
       statsMode === 'week' ? 'veckan' : 'månaden'
-    } · ${passCount} pass${
-      exerciseCount
-        ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}`
-        : ''
+    } · ${
+      [
+        passCount && `${passCount} pass`,
+        exerciseCount &&
+          `${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}`,
+        manualCount && `${manualCount} ${manualCount === 1 ? 'egen träning' : 'egna träningar'}`
+      ]
+        .filter(Boolean)
+        .join(' · ') || '0 pass'
     }</small>
-      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar (övningstillfällen). Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
+      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar (övningstillfällen), plus egen träning du lagt till. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
   };
 }
 
@@ -364,6 +383,7 @@ function weeklyWorkoutHistory() {
       <button id="stats-month" onclick="setStatsMode('month')" aria-pressed="${statsMode === 'month'}">Månad</button>
     </div>
     <div id="workout-stats">${workoutStatsBody()}</div>
+    <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </details>`;
 }
 
@@ -394,6 +414,67 @@ function changeWorkoutWeek(step) {
   if (step < 0 && !workoutStats().canGoBack) return;
   statsOffset = Math.min(0, statsOffset + step);
   renderWorkoutStats();
+}
+
+let manualEdit = null;
+
+// Add (no arguments) or edit training done outside the app: date, minutes, comment.
+function editManualActivity(profileName, index) {
+  const entry =
+    profileName === undefined ? null : historyByProfile()[profileName]?.manualActivity?.[index];
+  manualEdit = entry ? { profileName, index } : null;
+  document.getElementById('manual-editor-title').textContent = entry
+    ? 'Redigera egen träning'
+    : 'Lägg till egen träning';
+  document.getElementById('manual-date').value = activityDay(entry ? entry.at : Date.now());
+  document.getElementById('manual-date').max = activityDay(Date.now());
+  document.getElementById('manual-minutes').value = entry ? entry.minutes : '';
+  document.getElementById('manual-note').value = entry?.note || '';
+  document.getElementById('manual-delete').hidden = !entry;
+  document.getElementById('manual-editor').showModal();
+}
+
+function writeManualActivity(change) {
+  const bundle = historyByProfile();
+  const name = manualEdit ? manualEdit.profileName : profile;
+  const data = bundle[name];
+  data.manualActivity = change([...(data.manualActivity || [])]);
+  data.historyRevision = (data.historyRevision ?? 0) + 1;
+  try {
+    writeHistoryBundle(bundle);
+    storage = true;
+  } catch (e) {
+    alert('Det gick inte att spara.');
+    return;
+  }
+  document.getElementById('manual-editor').close();
+  manualEdit = null;
+  home();
+}
+
+function saveManualActivity(event) {
+  event.preventDefault();
+  const day = document.getElementById('manual-date').value;
+  const minutes = Math.round(Number(document.getElementById('manual-minutes').value));
+  if (!day || !(minutes > 0)) return;
+  const old = manualEdit && historyByProfile()[manualEdit.profileName].manualActivity[manualEdit.index];
+  const entry = {
+    at: old ? moveToDay(old.at, day) : moveToDay(new Date().toISOString(), day),
+    minutes: Math.min(minutes, 600),
+    note: document.getElementById('manual-note').value.trim().slice(0, 200)
+  };
+  const index = manualEdit?.index;
+  writeManualActivity(list => {
+    if (index === undefined) list.push(entry);
+    else list[index] = entry;
+    return list;
+  });
+}
+
+function deleteManualActivity() {
+  if (!manualEdit || !confirm('Ta bort den här träningen?')) return;
+  const index = manualEdit.index;
+  writeManualActivity(list => list.filter((_, i) => i !== index));
 }
 
 function backup() {
@@ -545,6 +626,21 @@ function mergeBackupProfile(current, incoming) {
     if (!combined.has(identity)) combined.set(identity, item);
   }
   next.exerciseActivity = [...combined.values()];
+  const manual = new Map(
+    (next.manualActivity || []).map(entry => [[entry.at, entry.minutes, entry.note].join('|'), entry])
+  );
+  for (const old of Array.isArray(incoming.manualActivity) ? incoming.manualActivity : []) {
+    const minutes = Math.round(Number(old?.minutes));
+    if (!old || Number.isNaN(Date.parse(old.at)) || !(minutes > 0)) continue;
+    const entry = {
+      at: new Date(old.at).toISOString(),
+      minutes: Math.min(minutes, 600),
+      note: typeof old.note === 'string' ? old.note.slice(0, 200) : ''
+    };
+    const identity = [entry.at, entry.minutes, entry.note].join('|');
+    if (!manual.has(identity)) manual.set(identity, entry);
+  }
+  if (manual.size) next.manualActivity = [...manual.values()];
   const archived = Array.isArray(incoming.archived)
     ? incoming.archived.filter(id => recommendationBank.has(id))
     : [];
@@ -630,6 +726,7 @@ function clearHistory() {
         const data = { ...saved, versions, historyRevision: (saved.historyRevision ?? 0) + 1 };
         delete data.libraryTested;
         delete data.exerciseActivity;
+        delete data.manualActivity;
         return [name, data];
       })
     );
