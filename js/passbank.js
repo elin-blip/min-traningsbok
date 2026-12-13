@@ -18,23 +18,11 @@ function aboutTrainingBook() {
 }
 // Temporary notice while the app is being built. Set to false to remove it.
 const showBuildNotice = true;
-const buildNoticeKey = 'min-traningsbok-build-notice-dismissed';
 function buildNotice() {
-  let dismissed = false;
-  try {
-    dismissed = localStorage.getItem(buildNoticeKey) === '1';
-  } catch (e) {}
-  if (!showBuildNotice || dismissed) return '';
+  if (!showBuildNotice) return '';
   return `<aside class="build-notice" id="build-notice">
       <p><strong>Appen byggs fortfarande.</strong> Saknar du något, till exempel ett visst pass, eller har du idéer? <a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Tipsa gärna!</a></p>
-      <button class="build-notice-close" onclick="dismissBuildNotice()" aria-label="Dölj">×</button>
     </aside>`;
-}
-function dismissBuildNotice() {
-  try {
-    localStorage.setItem(buildNoticeKey, '1');
-  } catch (e) {}
-  document.getElementById('build-notice')?.remove();
 }
 function hasStandardPassExercises(pass, version) {
   return [...pass.ids].sort().join() === [...version.ids].sort().join();
