@@ -26,7 +26,13 @@ function passDuration(pass, version) {
 }
 // Warm-up and cool-down passes, shown as ordinary pass cards in their own section.
 function supportPassSection() {
-  const routines = passes.filter(pass => pass.routine && latest(pass)?.ids.length);
+  // Follows the place filter, like the other passes.
+  const routines = passes.filter(
+    pass =>
+      pass.routine &&
+      latest(pass)?.ids.length &&
+      (placeFilter === 'Alla' || (pass.place || 'Hemma / Gym').includes(placeFilter))
+  );
   const used = new Set();
   return routines.length
     ? `<section class="passbank-list support-passes" aria-labelledby="support-passes-title">
