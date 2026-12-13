@@ -509,7 +509,7 @@ button.passbank-tool-row {
 .passbank-tools summary .passbank-chevron {
   transform: rotate(45deg);
 }
-.passbank-tools details[open] .passbank-chevron {
+.passbank-tools details[open] > summary .passbank-chevron {
   transform: rotate(225deg);
 }
 .passbank-tools ul {
@@ -1568,13 +1568,30 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-tools .pass-filters > summary::after {
   content: none;
 }
-#app .passbank-tools .pass-filters > summary::before {
+#app .passbank-tools .pass-filters > summary::before,
+#app .other-suggestions > summary > span:first-child::before {
   content: '';
   border-style: solid;
   border-width: 5px 0 5px 8px;
   border-color: transparent transparent transparent #252525;
 }
-#app .passbank-tools .pass-filters[open] > summary::before {
+#app .passbank-tools .pass-filters[open] > summary::before,
+#app .other-suggestions[open] > summary > span:first-child::before {
   border-width: 8px 5px 0 5px;
   border-color: #252525 transparent transparent transparent;
+}
+/* Alternativa pass: same black triangle as Filter and the footer, before the text. */
+#app .other-suggestions > summary > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#app .other-suggestions > summary > span:first-child::before {
+  content: '';
+  border-style: solid;
+}
+/* Keep the text still when the triangle turns (8 px wide closed, 10 px open). */
+#app .passbank-tools .pass-filters:not([open]) > summary::before,
+#app .other-suggestions:not([open]) > summary > span:first-child::before {
+  margin-right: 2px;
 }

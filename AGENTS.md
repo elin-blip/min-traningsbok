@@ -102,7 +102,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - All sections on the Passbank have the same 32 px visible gap above their headings.
 - Text inside expandable boxes is indented to line up with the summary text.
-- Filter has a black disclosure triangle before the text (Elin's choice). Alternativa pass has the thin chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
+- Everything that expands in place (Filter, Alternativa pass, and the footer sections) uses the same black triangle before the text: pointing right when closed, down when open. A thin chevron pointing right, on the right side, means going to another page (Övningsbibliotek, pass cards).
 - The count bubble on "Alternativa pass" sits on the right, just left of the chevron.
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
