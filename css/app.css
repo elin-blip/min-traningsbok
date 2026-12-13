@@ -1185,3 +1185,30 @@ html[data-profile='active-life'] .manual-add {
   font-size: 14px;
   line-height: 1.4;
 }
+/* Rows under each exercise (sets, Tänk på, Ange vikt, Alternativ): one size,
+   one colour and the same spacing. */
+#app article > .exercise-dose,
+#app article > details.tech,
+#app article > details.weight-entry,
+#app article > details.seated-alternative {
+  margin: 0;
+}
+#app article > .exercise-dose,
+#app article > details.tech > summary,
+#app article > details.weight-entry > summary,
+#app article > details.seated-alternative > summary {
+  display: block;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #666;
+}
+#app article > details.tech > summary,
+#app article > details.weight-entry > summary,
+#app article > details.seated-alternative > summary {
+  display: list-item;
+}
+#app article > .exercise-dose {
+  padding-top: 8px;
+}
