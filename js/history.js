@@ -395,8 +395,6 @@ function workoutStats() {
     } (uppskattad tid) · ${
       [
         passCount && `${passCount} pass`,
-        exerciseCount &&
-          `${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}`,
         manualCount && `${manualCount} ${manualCount === 1 ? 'egen träning' : 'egna träningar'}`
       ]
         .filter(Boolean)
