@@ -1668,7 +1668,7 @@ html[data-profile='active-life'] .manual-add {
 }
 /* Nudge the blue × up and left, under the "Alternativa pass" count. */
 #app .filter-clear {
-  transform: translate(-5px, -2px);
+  transform: translateX(-5px);
 }
 /* "Redigera" sits level with the title, the same distance from the top on every row. */
 .shared-history li {
