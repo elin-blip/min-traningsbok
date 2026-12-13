@@ -1,0 +1,660 @@
+const standardBank = [
+  {
+    id: 'E001',
+    name: 'Split jumps',
+    illustration: 'illustrationer/E001.png',
+    technique: 'Hoppa från utfallsposition, byt ben i luften och landa mjukt.',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: ['Vader', 'Baksida lår', 'Bål'],
+    equipment_required: [],
+    category: 'Kroppsvikt',
+    muscle_map_status: 'Ej anatomiskt godkänd'
+  },
+  {
+    id: 'E002',
+    name: 'Curtsy squats',
+    illustration: 'illustrationer/E002.png',
+    technique: 'Kliv snett bakom stödbenet, böj knäna kontrollerat och återgå.',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: ['Höftstabilisatorer', 'Insida lår'],
+    equipment_required: [],
+    category: 'Kroppsvikt',
+    muscle_map_status: 'Ej anatomiskt godkänd'
+  },
+  {
+    id: 'E003',
+    name: 'Single leg reach',
+    illustration: 'illustrationer/E003.png',
+    technique: 'Fäll i höften på ett ben med lätt böjt stödknä och återgå kontrollerat.',
+    primary: ['Säte', 'Baksida lår'],
+    secondary: ['Bål', 'Höftstabilisatorer', 'Fotledsstabilisatorer'],
+    equipment_required: [],
+    category: 'Kroppsvikt',
+    muscle_map_status: 'Ej anatomiskt godkänd'
+  },
+  {
+    id: 'E004',
+    name: 'Psoas stretch – rear foot elevated',
+    technique: 'Tippa bäckenet lätt bakåt och för höften framåt utan att svanka.',
+    primary: ['Höftböjare (stretch)'],
+    secondary: ['Framsida lår', 'Bål'],
+    dose: '3 × 10',
+    illustration: 'illustrationer/E004.png',
+    equipment_required: ['Vägg']
+  },
+  {
+    id: 'E005',
+    name: 'Single-leg glute bridge – wall supported',
+    technique: 'Pressa ena foten mot väggen, håll andra benet lyft och lyft höften kontrollerat.',
+    primary: ['Säte', 'Baksida lår'],
+    secondary: ['Bål'],
+    dose: '3 × 10',
+    illustration: 'illustrationer/E005.png',
+    equipment_required: ['Vägg']
+  },
+  {
+    id: 'E006',
+    name: 'Squat jumps',
+    technique: 'Böj knäna, hoppa upp och landa mjukt.',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: ['Vader', 'Bål'],
+    dose: '',
+    illustration: 'illustrationer/E006.png',
+    equipment_required: []
+  },
+  {
+    id: 'E007',
+    name: 'Hip opener',
+    technique: 'Sitt med böjda ben, för ena foten lite framåt och lyft den strax över golvet.',
+    primary: ['Höftrotatorer'],
+    secondary: ['Bål', 'Höftböjare'],
+    dose: '',
+    illustration: 'illustrationer/E007.png',
+    equipment_required: []
+  },
+  {
+    id: 'E008',
+    name: 'Lateral squat taps',
+    technique: 'Håll stödknät böjt och för andra foten åt sidan, återgå.',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: ['Insida lår', 'Bål'],
+    dose: '',
+    illustration: 'illustrationer/E008.png',
+    equipment_required: []
+  },
+  {
+    id: 'E009',
+    name: 'Single-leg lateral reach & hold',
+    technique: 'Böj stödbenet, nå åt sidan med andra foten och håll några sekunder.',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: ['Höftstabilisatorer', 'Bål'],
+    dose: '',
+    illustration: 'illustrationer/E009.png',
+    equipment_required: []
+  },
+  {
+    id: 'E010',
+    name: 'Foam Roller Knee Tuck & Leg Extension',
+    technique: 'Gör små kontrollerade rörelser med bäcken och ben.',
+    primary: ['Bål'],
+    secondary: ['Höftböjare'],
+    dose: '',
+    illustration: 'illustrationer/E010.png',
+    equipment_required: ['Foam roller']
+  },
+  {
+    id: 'E011',
+    name: 'Kneeling Hand Walkout with Block Squeeze',
+    technique:
+      'Håll knäna stilla och pressa klossen lätt. Ta små steg med händerna fram och tillbaka.',
+    primary: ['Bål', 'Insida lår'],
+    secondary: ['Axlar'],
+    dose: '',
+    illustration: 'illustrationer/E011.png',
+    equipment_required: ['Kloss']
+  },
+  {
+    id: 'E012',
+    name: 'Lateral Hold + Crossbody Knee Drive',
+    technique: 'Håll ena armen ut åt sidan och för motsatt knä mot den böjda armbågen.',
+    primary: ['Bål', 'Axlar'],
+    secondary: ['Höftböjare'],
+    dose: '',
+    illustration: 'illustrationer/E012.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E013',
+    name: 'Shoulder Raise Combo',
+    technique: 'För hantlarna från sidan till axelhöjd, framåt och uppåt.',
+    primary: ['Axlar'],
+    secondary: ['Bål'],
+    dose: '1 min',
+    illustration: 'illustrationer/E013.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E014',
+    name: 'Glute Bridge Pullovers',
+    technique: 'Håll höften lyft och för hanteln kontrollerat bakom huvudet och tillbaka.',
+    primary: ['Säte', 'Bål'],
+    secondary: ['Baksida lår', 'Rygg'],
+    dose: '',
+    illustration: 'illustrationer/E014.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E015',
+    name: 'Weighted Leg Lowers',
+    technique: 'Håll vikten ovanför bröstet och sänk benen så långt du kan med kontroll.',
+    primary: ['Bål'],
+    secondary: ['Höftböjare'],
+    dose: '',
+    illustration: 'illustrationer/E015.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E016',
+    name: 'Bear Plank Step Outs',
+    technique: 'Håll knäna strax över golvet och kliv bakåt med ett ben i taget.',
+    primary: ['Bål'],
+    secondary: ['Axlar', 'Ben'],
+    dose: '',
+    illustration: 'illustrationer/E016.png',
+    equipment_required: []
+  },
+  {
+    id: 'E017',
+    name: 'Chest Opener',
+    technique: 'Stöd handen mot väggen och vrid kroppen varsamt bort.',
+    primary: ['Bröst (stretch)'],
+    secondary: ['Axlar'],
+    dose: '',
+    illustration: 'illustrationer/E017.png',
+    equipment_required: ['Vägg']
+  },
+  {
+    id: 'E018',
+    name: 'Prone Y–T–W Raise',
+    technique:
+      'Lyft bröstet lätt och titta ner. Y – sträck armarna i ett V med raka fingrar framåt och tummarna upp. T – lyft armarna brett och lätt bakåt, med händerna parallella med golvet. W – dra de böjda armbågarna bakåt mot revbenen.',
+    primary: ['Övre rygg', 'Axlar'],
+    secondary: ['Bål'],
+    dose: '',
+    illustration: 'illustrationer/E018.png',
+    equipment_required: []
+  },
+  {
+    id: 'E019',
+    name: 'Shoulder Rolls',
+    technique: 'Rulla axlarna långsamt runt.',
+    primary: ['Axlar'],
+    secondary: ['Övre rygg'],
+    dose: '',
+    illustration: 'illustrationer/E019.png',
+    equipment_required: []
+  },
+  {
+    id: 'E020',
+    name: 'Reverse Lunge',
+    primary: ['Säte', 'Framsida lår'],
+    secondary: [],
+    technique: 'Kliv bakåt och böj knäna kontrollerat.',
+    dose: '',
+    illustration: 'illustrationer/E020.png',
+    equipment_required: []
+  },
+  {
+    id: 'E021',
+    name: 'Squat to Calf Raise',
+    primary: ['Framsida lår', 'Säte', 'Vader'],
+    secondary: [],
+    technique: 'Knäböj följd av tåhävning utan hopp.',
+    dose: '',
+    illustration: 'illustrationer/E021.png',
+    equipment_required: []
+  },
+  {
+    id: 'E022',
+    name: 'Dead Bug – Heel Tap',
+    primary: ['Bål'],
+    secondary: [],
+    technique: 'Ligg på rygg med böjda knän, sänk en häl i taget.',
+    dose: '',
+    illustration: 'illustrationer/E022.png',
+    equipment_required: []
+  },
+  {
+    id: 'E023',
+    name: 'Bird Dog',
+    primary: ['Bål'],
+    secondary: [],
+    technique: 'Sträck motsatt arm och ben från fyrfota.',
+    dose: '',
+    illustration: 'illustrationer/E023.png',
+    equipment_required: []
+  },
+  {
+    id: 'E024',
+    name: 'Lateral Band Walk',
+    primary: ['Säte'],
+    secondary: [],
+    technique: 'Band ovanför knäna, ta sidosteg.',
+    dose: '',
+    illustration: 'illustrationer/E024.png',
+    equipment_required: ['Miniband']
+  },
+  {
+    id: 'E025',
+    name: 'Banded Glute Bridge',
+    primary: ['Säte'],
+    secondary: [],
+    technique: 'Band ovanför knäna, lyft höften.',
+    dose: '',
+    illustration: 'illustrationer/E025.png',
+    equipment_required: ['Miniband']
+  },
+  {
+    id: 'E026',
+    name: 'Banded Wall Slide',
+    primary: ['Axlar', 'Övre rygg'],
+    secondary: [],
+    technique: 'Band runt handlederna, glid upp längs väggen.',
+    dose: '',
+    illustration: 'illustrationer/E026.png',
+    equipment_required: ['Miniband', 'Vägg']
+  },
+  {
+    id: 'E027',
+    name: 'Incline Push-up',
+    primary: ['Bröst', 'Armar'],
+    secondary: [],
+    technique: 'Pressa från vägg eller stabilt stöd.',
+    dose: '',
+    illustration: 'illustrationer/E027.png',
+    equipment_required: ['Vägg']
+  },
+  {
+    id: 'E028',
+    name: 'Chair Squat',
+    primary: ['Framsida lår', 'Säte'],
+    secondary: [],
+    technique: 'Sätt dig kontrollerat och res dig.',
+    dose: '',
+    illustration: 'illustrationer/E028.png',
+    equipment_required: ['Stol']
+  },
+  {
+    id: 'E029',
+    name: 'Single-leg Calf Raise',
+    primary: ['Vader'],
+    secondary: [],
+    technique: 'Se mot väggen. Lyft hälen på stödbenet.',
+    dose: '',
+    illustration: 'illustrationer/E029.png',
+    equipment_required: ['Vägg']
+  },
+  {
+    id: 'E030',
+    name: 'Seated Row',
+    primary: ['Rygg'],
+    secondary: [],
+    technique: 'Dra handtaget mot bålen.',
+    dose: '',
+    illustration: 'illustrationer/E030.png',
+    equipment_required: ['Kabelmaskin']
+  },
+  {
+    id: 'E031',
+    name: 'Hip Thrust',
+    primary: ['Säte'],
+    secondary: [],
+    technique: 'Lyft höften med stöd för övre ryggen.',
+    dose: '',
+    illustration: 'illustrationer/E031.png',
+    equipment_required: ['Bänk']
+  },
+  {
+    id: 'E032',
+    name: 'Leg Press',
+    primary: ['Framsida lår', 'Säte'],
+    secondary: [],
+    technique: 'Pressa plattan kontrollerat.',
+    dose: '',
+    illustration: 'illustrationer/E032.png',
+    equipment_required: ['Gymmaskin']
+  },
+  {
+    id: 'E033',
+    name: 'Face Pull',
+    primary: ['Övre rygg', 'Axlar'],
+    secondary: [],
+    technique: 'Dra repet mot ansiktet.',
+    dose: '',
+    illustration: 'illustrationer/E033.png',
+    equipment_required: ['Kabelmaskin']
+  },
+  {
+    id: 'E034',
+    name: 'Chest Press',
+    primary: ['Bröst'],
+    secondary: [],
+    technique: 'Pressa handtagen framåt.',
+    dose: '',
+    illustration: 'illustrationer/E034.png',
+    equipment_required: ['Gymmaskin']
+  },
+  {
+    id: 'E035',
+    name: 'Lat Pulldown',
+    primary: ['Rygg'],
+    secondary: [],
+    technique: 'Dra stången mot övre bröstet.',
+    dose: '',
+    illustration: 'illustrationer/E035.png',
+    equipment_required: ['Kabelmaskin']
+  },
+  {
+    id: 'E036',
+    name: 'Romanian Deadlift',
+    primary: ['Baksida lår', 'Säte'],
+    secondary: [],
+    technique: 'Fäll i höften med lätt böjda knän.',
+    dose: '',
+    illustration: 'illustrationer/E036.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E037',
+    name: 'Lateral Raise',
+    primary: ['Axlar'],
+    secondary: [],
+    technique: 'Lyft hantlarna åt sidan.',
+    dose: '',
+    illustration: 'illustrationer/E037.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E038',
+    name: 'Triceps Pushdown',
+    primary: ['Armar'],
+    secondary: [],
+    technique: 'Sträck armbågarna.',
+    dose: '',
+    illustration: 'illustrationer/E038.png',
+    equipment_required: ['Kabelmaskin']
+  },
+  {
+    id: 'E039',
+    name: 'Pallof Press',
+    primary: ['Bål'],
+    secondary: [],
+    technique: 'Pressa kabelhandtaget framåt utan rotation.',
+    dose: '',
+    illustration: 'illustrationer/E039.png',
+    equipment_required: ['Kabelmaskin']
+  },
+  {
+    id: 'E040',
+    name: 'Leg Curl',
+    primary: ['Baksida lår'],
+    secondary: [],
+    technique: 'Böj knäna mot motstånd.',
+    dose: '',
+    illustration: 'illustrationer/E040.png',
+    equipment_required: ['Gymmaskin']
+  },
+  {
+    id: 'E041',
+    name: 'Biceps Curl',
+    primary: ['Armar'],
+    secondary: [],
+    technique: 'Böj armbågarna kontrollerat.',
+    dose: '',
+    illustration: 'illustrationer/E041.png',
+    equipment_required: ['Hantlar']
+  },
+  {
+    id: 'E042',
+    name: 'Thoracic Foam Roller Extension',
+    primary: ['Bröstrygg (rörlighet)'],
+    secondary: [],
+    technique: 'Stöd huvudet och sträck försiktigt över rullen.',
+    dose: '',
+    illustration: 'illustrationer/E042.png',
+    equipment_required: ['Foam roller']
+  },
+  {
+    id: 'E043',
+    name: 'Gång eller marsch',
+    primary: ['Ben'],
+    secondary: ['Säte'],
+    technique:
+      'Gå framåt eller marschera på stället. Anpassa stegtakten efter passet och låt armarna pendla.',
+    equipment_required: []
+  },
+  {
+    id: 'E044',
+    name: 'Cykling på motionscykel',
+    primary: ['Ben'],
+    secondary: ['Säte'],
+    technique:
+      'Ställ sadeln så att knät är lätt böjt när pedalen är längst ner. Börja med lätt motstånd och öka tempot gradvis.',
+    equipment_required: ['Motionscykel']
+  },
+  {
+    id: 'E045',
+    name: 'Rodd på roddmaskin',
+    primary: ['Ben', 'Rygg'],
+    secondary: ['Armar', 'Bål'],
+    technique:
+      'Tryck ifrån med benen, fäll lätt bakåt från höften och dra handtaget till nedre revbenen. På vägen tillbaka går händerna fram innan knäna böjs.',
+    equipment_required: ['Roddmaskin']
+  },
+  {
+    id: 'E046',
+    name: 'Step jacks',
+    primary: ['Ben', 'Axlar'],
+    secondary: ['Bål'],
+    technique:
+      'Ta ett steg åt sidan och lyft armarna i en båge. Kliv ihop och sänk armarna. Växla sida utan att hoppa.',
+    equipment_required: []
+  }
+];
+const supportPasses = [
+  {
+    id: 'U001',
+    name: 'Puls & rörlighet',
+    routine: 'warmup',
+    place: 'Hemma / Gym',
+    duration: 'Ca 6 min',
+    plan: 'Övningarna höjer pulsen gradvis och får igång axlar, höfter, knän och fotleder.',
+    doses: {
+      E046: '2–3 min · växla sida och öka tempot gradvis',
+      E019: '30–45 s · båda riktningarna',
+      E007: '5 lugna repetitioner per sida',
+      E021: '8 lugna repetitioner'
+    }
+  },
+  {
+    id: 'U002',
+    name: 'Cykel & aktivering',
+    routine: 'warmup',
+    profiles: ['female', 'male'],
+    place: 'Gym',
+    duration: 'Ca 7 min',
+    plan: 'Övningarna höjer pulsen gradvis och aktiverar benen och bålen inför styrkepasset.',
+    doses: {
+      E044: '4 min · lätt motstånd',
+      E021: '8 lugna repetitioner',
+      E023: '5 repetitioner per sida'
+    }
+  },
+  {
+    id: 'U003',
+    name: 'Inför ben & säte',
+    routine: 'warmup',
+    profiles: ['sculpt'],
+    place: 'Gym',
+    duration: 'Ca 8 min',
+    plan: 'Övningarna höjer pulsen gradvis och aktiverar ben och säte inför benpasset.',
+    doses: {
+      E044: '4 min · börja med lätt motstånd',
+      E007: '5 lugna repetitioner per sida',
+      E020: '5 repetitioner per ben',
+      E021: '8 lugna repetitioner'
+    }
+  },
+  {
+    id: 'U004',
+    name: 'Rodd & helkropp',
+    routine: 'warmup',
+    profiles: ['performance'],
+    place: 'Gym',
+    duration: 'Ca 8 min',
+    plan: 'Övningarna höjer pulsen gradvis och aktiverar ben, axlar och övre rygg.',
+    doses: {
+      E045: '4 min · lätt till måttligt tempo',
+      E020: '5 repetitioner per ben',
+      E019: '30–45 s · båda riktningarna',
+      E018: '3 lugna lyft i varje position'
+    }
+  },
+  {
+    id: 'U005',
+    name: 'Nedvarvning efter gymmet',
+    routine: 'cooldown',
+    place: 'Gym',
+    duration: 'Ca 6 min',
+    plan: 'Lugn gång sänker pulsen gradvis och följs av mjuk rörlighet för axlar, bröst och höfter.',
+    doses: {
+      E043: '3 min · gå långsammare mot slutet',
+      E019: '30–45 s · båda riktningarna',
+      E017: '20–30 s per sida',
+      E004: '20–30 s per sida'
+    }
+  }
+].map(pass => ({ ...pass, ids: Object.keys(pass.doses) }));
+const officeResets = {
+  female: {
+    id: 'P068',
+    name: 'Office Reset – höfter & ben',
+    equipment: 'Vägg',
+    plan: 'En kort paus med höftstretch, knäböj och rörelse för axlarna.',
+    doses: {
+      E019: '6 lugna varv åt varje håll',
+      E004: '20–30 sek per sida',
+      E021: '8–10 repetitioner'
+    }
+  },
+  male: {
+    id: 'P069',
+    name: 'Office Reset',
+    maleOnly: true,
+    equipment: 'Vägg',
+    plan: 'Lätta pressar och rörlighet för axlar och bröst efter en stund vid skrivbordet.',
+    doses: {
+      E019: '6 lugna varv åt varje håll',
+      E017: '20–30 sek per sida',
+      E027: '8–12 armhävningar mot väggen'
+    }
+  },
+  sculpt: {
+    id: 'P070',
+    name: 'Office Reset',
+    profileOnly: 'sculpt',
+    equipment: 'Vägg',
+    plan: 'En kort rörelsepaus för axlar, höfter och vader.',
+    doses: { E019: '6 lugna varv åt varje håll', E004: '20–30 sek per sida', E029: '8–10 per ben' }
+  },
+  performance: {
+    id: 'P071',
+    name: 'Office Reset',
+    profileOnly: 'performance',
+    equipment: 'Vägg',
+    plan: 'En paus med bröstöppning, lugna utfall och tåhävningar.',
+    doses: {
+      E017: '20–30 sek per sida',
+      E020: '5–6 lugna repetitioner per ben',
+      E029: '8–10 per ben'
+    }
+  }
+};
+
+const trainingProfiles = {
+  female: {
+    name: 'Balance',
+    weights: {
+      Rygg: 20,
+      Säte: 20,
+      Bål: 15,
+      Axlar: 10,
+      'Framsida lår': 10,
+      'Baksida lår': 8,
+      Vader: 5,
+      Armar: 5,
+      Bröst: 7
+    },
+    practice: { 'Balans & kontroll': 4, 'Rörlighet & stretch': 3, Styrka: 3 }
+  },
+  male: {
+    name: 'Build Up',
+    weights: {
+      Rygg: 20,
+      Säte: 8,
+      Bål: 12,
+      Axlar: 12,
+      'Framsida lår': 10,
+      'Baksida lår': 8,
+      Vader: 5,
+      Armar: 10,
+      Bröst: 15
+    },
+    practice: { Styrka: 4, 'Balans & kontroll': 2 }
+  },
+  sculpt: {
+    name: 'Sculpt',
+    weights: {
+      Rygg: 15,
+      Säte: 20,
+      Bål: 10,
+      Axlar: 10,
+      'Framsida lår': 15,
+      'Baksida lår': 12,
+      Vader: 5,
+      Armar: 6,
+      Bröst: 7
+    },
+    practice: { Styrka: 4, 'Balans & kontroll': 2 }
+  },
+  performance: {
+    name: 'Performance',
+    weights: {
+      Rygg: 18,
+      Säte: 10,
+      Bål: 10,
+      Axlar: 12,
+      'Framsida lår': 12,
+      'Baksida lår': 10,
+      Vader: 5,
+      Armar: 8,
+      Bröst: 15
+    },
+    practice: { Kondition: 4, Explosivitet: 3, Styrka: 4 }
+  },
+  [activeLifeProfile]: {
+    name: 'Active Life',
+    weights: {
+      Rygg: 12,
+      Säte: 16,
+      Bål: 14,
+      Axlar: 12,
+      'Framsida lår': 15,
+      'Baksida lår': 10,
+      Vader: 8,
+      Armar: 5,
+      Bröst: 8
+    },
+    practice: { Kondition: 4, 'Balans & kontroll': 5, 'Rörlighet & stretch': 4, Styrka: 3 }
+  }
+};

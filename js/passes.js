@@ -1,0 +1,189 @@
+const shortPassMax = isActiveLife ? 20 : 30;
+const longPassMin = isActiveLife ? 30 : 45;
+const passTimeBands = {
+  short: {
+    name: 'Korta',
+    label: 'Korta · högst ' + shortPassMax + ' min',
+    min: 0,
+    max: shortPassMax
+  },
+  medium: {
+    name: 'Mellanlånga',
+    label: 'Mellanlånga · ' + (shortPassMax + 1) + '–' + (longPassMin - 1) + ' min',
+    min: shortPassMax + 1,
+    max: longPassMin - 1
+  },
+  long: {
+    name: 'Längre',
+    label: 'Längre · ' + longPassMin + ' min eller mer',
+    min: longPassMin,
+    max: Infinity
+  }
+};
+function matchesPassTime(pass) {
+  const band = passTimeBands[timeFilter];
+  const minutes = pass.minutes || 15;
+  return !band || (minutes >= band.min && minutes <= band.max);
+}
+function chosenPassVersion(versions) {
+  const recent = versions.reduce(
+    (newest, version) => (!newest || version.id > newest.id ? version : newest),
+    undefined
+  );
+  return versions.find(version => version.id === recent?.preservedDefault) || recent;
+}
+
+function latest(pass) {
+  return chosenPassVersion(db.versions.filter(version => version.pass === pass.id));
+}
+
+function singlePassVersions(data, preferred = new Map()) {
+  const groups = new Map();
+  for (const version of data.versions) {
+    const group = groups.get(version.pass) || [];
+    group.push(version);
+    groups.set(version.pass, group);
+  }
+  if (groups.size === data.versions.length) return data;
+
+  const replacements = new Map();
+  const versions = [...groups].map(([pass, group]) => {
+    if (group.length === 1) return group[0];
+    const current =
+      group.find(version => version.id === preferred.get(pass)) || chosenPassVersion(group);
+    const logs = group
+      .slice()
+      .sort((a, b) => a.id - b.id)
+      .flatMap(version => version.logs);
+    logs.sort((a, b) => Date.parse(a.at || a.date) - Date.parse(b.at || b.date));
+    const { preservedDefault, ...kept } = current;
+    const revision = group.find(version => version.programRevision === programRevision);
+    if (revision) kept.appliedProgramRevision = programRevision;
+    for (const version of group) replacements.set(version.id, kept);
+    return { ...kept, logs };
+  });
+  const result = { ...data, versions };
+  if (data.exerciseActivity) {
+    result.exerciseActivity = data.exerciseActivity.map(entry => {
+      const current = replacements.get(entry.versionId);
+      return current
+        ? { ...entry, versionId: current.ids.includes(entry.id) ? current.id : undefined }
+        : entry;
+    });
+  }
+  return result;
+}
+
+function consolidateStoredPasses() {
+  const consolidated = {};
+  for (const [name, data] of Object.entries(historyByProfile())) {
+    const single = singlePassVersions(data);
+    if (single !== data)
+      consolidated[name] = { ...single, historyRevision: (data.historyRevision ?? 0) + 1 };
+  }
+  if (Object.keys(consolidated).length) {
+    try {
+      writeHistoryBundle(consolidated);
+    } catch (e) {
+      storage = false;
+    }
+  }
+}
+
+function initializeProgramUpdates() {
+  const swaps = { E001: 'E020', E006: 'E021', E015: 'E022', E016: 'E023' };
+  const additions = {
+    P009: ['E012'],
+    P010: ['E014'],
+    P011: ['E008'],
+    P012: ['E013'],
+    P016: ['E002'],
+    P022: ['E008'],
+    P023: ['E010']
+  };
+  let nextId = Math.max(0, ...db.versions.map(version => version.id)) + 1;
+  for (const pass of passes) {
+    if (!pass.programRevision || !profileCanUsePass(pass)) continue;
+    const versions = db.versions.filter(version => version.pass === pass.id);
+    if (
+      versions.some(
+        version =>
+          version.programRevision === pass.programRevision ||
+          version.appliedProgramRevision === pass.programRevision
+      )
+    )
+      continue;
+    const previous = latest(pass);
+    if (!previous) continue;
+    if (previous.ids.join() === pass.ids.join()) {
+      previous.programRevision = pass.programRevision;
+      continue;
+    }
+    const before = pass.previousIds || [];
+    const migrated = [...new Set(before.map(id => swaps[id] || id))];
+    const variants = [before, migrated].flatMap(ids => [
+      ids,
+      [
+        ...new Set([
+          ...ids,
+          ...(additions[pass.id] || []).filter(id => !(db.archived || []).includes(id))
+        ])
+      ]
+    ]);
+    const personal = !variants.some(ids => ids.join() === previous.ids.join());
+    const preset = {
+      id: nextId++,
+      pass: pass.id,
+      ids: [...pass.ids],
+      logs: [],
+      programRevision: pass.programRevision
+    };
+    if (personal) preset.preservedDefault = previous.id;
+    db.versions.push(preset);
+  }
+  persist();
+}
+
+function plannedDose(exercise, pass, version) {
+  if (
+    pass.doses?.[exercise.id] &&
+    (pass.programRevision === undefined || version.programRevision === pass.programRevision)
+  ) {
+    const dose = pass.doses[exercise.id];
+    const group = pass.category;
+    if (!pass.programRevision && group) {
+      const rest =
+        group === 'Mjuk gympa'
+          ? 'vila 20–40 sek vid behov'
+          : group === 'Aktiv hemmagympa'
+            ? 'vila 20–30 sek'
+            : 'vila 60–90 sek';
+      const rounds =
+        group === 'Mjuk gympa' ? '1–2 varv · ' : group === 'Aktiv hemmagympa' ? '3 varv · ' : '';
+      return rounds + dose + ' · ' + rest;
+    }
+    return dose;
+  }
+  if (pass.routine) return exercise.dose || '1 lugnt varv';
+  const ranges = {
+    strength: '2 set × 8–12 reps · vila 60–90 sek',
+    mobility: '1–2 set × 20–30 sek · vila vid behov',
+    cardio: '1 omgång × 3–5 min · jämnt tempo',
+    balance: '2 set × 20–30 sek per sida · vila 30 sek',
+    power: '2 set × 5–8 reps · vila 90 sek',
+    conditioning: '2 sträckor × 15–25 m · vila 75 sek'
+  };
+  return ranges[exercise.category] || ranges.strength;
+}
+function matching() {
+  return passes.filter(
+    p =>
+      !p.routine &&
+      p.id >= 'P008' &&
+      profileCanUsePass(p) &&
+      latest(p)?.ids.length &&
+      (placeFilter === 'Alla' || (p.place || 'Hemma / Gym').includes(placeFilter)) &&
+      matchesPassTime(p) &&
+      (!categoryFilter || p.category === categoryFilter)
+  );
+}

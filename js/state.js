@@ -1,0 +1,809 @@
+function profileStorageKey(name) {
+  return name === 'female' ? 'min-traningsbok-v1' : 'min-traningsbok-' + name + '-v1';
+}
+function profileCanUsePass(pass) {
+  if (profile === 'female') return !pass.maleOnly && !pass.profileOnly;
+  if (profile === 'male') return Boolean(pass.maleOnly);
+  return pass.profileOnly === profile;
+}
+let profile = 'female';
+try {
+  const savedProfile = localStorage.getItem('min-traningsbok-profile');
+  if (Object.hasOwn(trainingProfiles, savedProfile)) profile = savedProfile;
+} catch (e) {}
+const isActiveLife = profile === activeLifeProfile;
+const standardCatalog = [...standardBank, ...newExercises].map(revisedExercise);
+const activeCatalog = activeLifeExercises.map(revisedExercise);
+const bank = isActiveLife
+  ? [
+      ...activeCatalog,
+      ...standardCatalog
+        .filter(item => activeSharedNames[item.id])
+        .map(item => ({
+          ...item,
+          name: activeSharedNames[item.id],
+          illustration: null
+        }))
+    ]
+  : standardCatalog;
+const key = profileStorageKey(profile);
+document.documentElement.dataset.profile = profile;
+function switchProfile(value) {
+  if (value === profile) return;
+  try {
+    localStorage.setItem('min-traningsbok-profile', value);
+    location.reload();
+  } catch (e) {
+    alert('Profilvalet kunde inte sparas.');
+  }
+}
+let db = { versions: isActiveLife ? [] : [{ id: 1, ids: ['E001', 'E002', 'E003'], logs: [] }] };
+let storage = true,
+  hadSavedProgram = false;
+try {
+  const raw = localStorage.getItem(key);
+  if (raw) {
+    db = JSON.parse(raw);
+    hadSavedProgram = true;
+  }
+  localStorage.setItem(key, JSON.stringify(db));
+} catch (e) {
+  storage = false;
+}
+const standardPasses = [
+  { id: 'P001', name: 'Ben, balans & spänst', ids: ['E001', 'E002', 'E003'] },
+  { id: 'P002', name: 'Höftrörlighet & sätesstyrka', ids: ['E004', 'E005'], equipment: 'Vägg' },
+  { id: 'P003', name: 'Skidstyrka & höftkontroll', ids: ['E006', 'E007', 'E008', 'E009'] },
+  {
+    id: 'P004',
+    name: 'Bålkontroll & bäckenstabilitet',
+    ids: ['E010', 'E011'],
+    equipment: 'Foam roller, kloss',
+    duration: 'Tid ej angiven'
+  },
+  {
+    id: 'P005',
+    name: 'Axlar & stående bålstyrka',
+    ids: ['E012', 'E013'],
+    equipment: 'Hantlar',
+    duration: 'Tid ej angiven'
+  },
+  {
+    id: 'P006',
+    name: 'Bålstyrka med hantlar',
+    ids: ['E014', 'E015', 'E016'],
+    equipment: 'Hantel',
+    duration: '8 min · 3 varv'
+  },
+  {
+    id: 'P007',
+    name: 'Stretch – bröst, axlar & övre rygg',
+    ids: ['E017', 'E018', 'E019'],
+    equipment: 'Vägg',
+    duration: 'Ca 4–6 min'
+  },
+  {
+    id: 'P008',
+    name: 'Posture & Glutes',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E030', 'E031', 'E032', 'E033', 'E034', 'E029', 'E039'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P009',
+    name: 'Strength & Shape',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E035', 'E036', 'E020', 'E037', 'E034', 'E038', 'E022', 'E012'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P010',
+    name: 'Full Body Gym Strength',
+    minutes: 45,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 45 min',
+    ids: ['E032', 'E030', 'E031', 'E034', 'E041', 'E023', 'E014'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P011',
+    name: 'Running & Ski Strength',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E036', 'E020', 'E029', 'E035', 'E034', 'E039', 'E008'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P012',
+    name: 'Core & Upper Body',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E030', 'E032', 'E033', 'E034', 'E040', 'E022', 'E038', 'E013'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P013',
+    name: 'Full Body Express',
+    minutes: 30,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 30 min',
+    ids: ['E032', 'E035', 'E034', 'E031', 'E023'],
+    equipment: 'Gymutrustning'
+  },
+  {
+    id: 'P014',
+    name: 'Full Body Strength',
+    minutes: 35,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 35 min',
+    ids: ['E028', 'E025', 'E027', 'E018', 'E024', 'E029', 'E022'],
+    equipment: 'Stol, Miniband'
+  },
+  {
+    id: 'P015',
+    name: 'Pilates Inspired',
+    minutes: 30,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 30 min',
+    ids: ['E005', 'E024', 'E018', 'E027', 'E023', 'E011', 'E029'],
+    equipment: 'Miniband, Kloss, Vägg'
+  },
+  {
+    id: 'P016',
+    name: 'Strength & Balance',
+    minutes: 35,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 35 min',
+    ids: ['E020', 'E003', 'E027', 'E018', 'E029', 'E023', 'E002'],
+    equipment: ''
+  },
+  {
+    id: 'P017',
+    name: 'Full Body Flow',
+    minutes: 25,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 25 min',
+    ids: ['E021', 'E005', 'E027', 'E018', 'E022'],
+    equipment: 'Vägg'
+  },
+  {
+    id: 'P018',
+    name: 'Home Strength Express',
+    minutes: 15,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 15 min',
+    ids: ['E028', 'E025', 'E027', 'E018', 'E022'],
+    equipment: 'Stol, Miniband'
+  },
+  {
+    id: 'P019',
+    name: 'Slow & Controlled',
+    minutes: 35,
+    place: 'Hemma',
+    full: true,
+    duration: 'Ca 35 min',
+    ids: ['E020', 'E025', 'E003', 'E027', 'E026', 'E029', 'E023'],
+    equipment: 'Miniband'
+  },
+  {
+    id: 'P020',
+    name: 'Glutes & Core',
+    minutes: 20,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 20 min',
+    ids: ['E024', 'E025', 'E022', 'E023'],
+    equipment: 'Miniband'
+  },
+  {
+    id: 'P021',
+    name: 'Posture & Shoulders',
+    minutes: 15,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 15 min',
+    ids: ['E026', 'E018', 'E017'],
+    equipment: 'Miniband'
+  },
+  {
+    id: 'P022',
+    name: 'Running & Ski Balance',
+    minutes: 15,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 15 min',
+    ids: ['E024', 'E009', 'E003', 'E029', 'E008'],
+    equipment: 'Miniband'
+  },
+  {
+    id: 'P023',
+    name: 'Core & Control',
+    minutes: 15,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 15 min',
+    ids: ['E022', 'E023', 'E011', 'E010'],
+    equipment: 'Kloss, Foam roller'
+  },
+  {
+    id: 'P024',
+    name: 'Mobility & Recovery',
+    minutes: 15,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 15 min',
+    ids: ['E004', 'E007', 'E042', 'E017'],
+    equipment: 'Foam roller'
+  },
+  {
+    id: 'P025',
+    name: 'Office Reset',
+    office: true,
+    minutes: 5,
+    place: 'Hemma',
+    full: false,
+    duration: 'Ca 5 min',
+    ids: ['E019', 'E017', 'E028'],
+    equipment: 'Stol'
+  },
+  {
+    id: 'P026',
+    name: 'Full Body – Restart',
+    minutes: 35,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 35 min',
+    ids: ['E032', 'E030', 'E034', 'E040', 'E022'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P027',
+    name: 'Chest & Back',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E034', 'E030', 'E035', 'E038', 'E039'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P028',
+    name: 'Shoulders & Arms',
+    minutes: 45,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 45 min',
+    ids: ['E036', 'E034', 'E030', 'E037', 'E041', 'E038', 'E023'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P029',
+    name: 'Ski Strength',
+    minutes: 45,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 45 min',
+    ids: ['E032', 'E036', 'E029', 'E035', 'E034', 'E039'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P030',
+    name: 'Full Body – Strength',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E030', 'E034', 'E040', 'E037', 'E041', 'E022'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P031',
+    name: 'Full Body – Express',
+    minutes: 30,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 30 min',
+    ids: ['E032', 'E035', 'E034', 'E036', 'E023'],
+    equipment: 'Gymutrustning',
+    maleOnly: true
+  },
+  {
+    id: 'P032',
+    name: 'Glutes & Hamstrings',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E031', 'E036', 'E040', 'E020', 'E029', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P033',
+    name: 'Legs & Glutes',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E031', 'E020', 'E040', 'E029', 'E024'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P034',
+    name: 'Upper Body Sculpt',
+    minutes: 45,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 45 min',
+    ids: ['E030', 'E034', 'E035', 'E037', 'E038', 'E041'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P035',
+    name: 'Back & Shoulders',
+    minutes: 45,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 45 min',
+    ids: ['E035', 'E030', 'E033', 'E037', 'E034', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P036',
+    name: 'Full Body Strength',
+    minutes: 60,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 60 min',
+    ids: ['E032', 'E036', 'E034', 'E030', 'E031', 'E037', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P037',
+    name: 'Glute Focus',
+    minutes: 35,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 35 min',
+    ids: ['E031', 'E020', 'E024', 'E036'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P038',
+    name: 'Core & Upper Body',
+    minutes: 40,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 40 min',
+    ids: ['E030', 'E034', 'E037', 'E039', 'E022', 'E023'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P039',
+    name: 'Athletic Lower Body',
+    minutes: 45,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 45 min',
+    ids: ['E020', 'E032', 'E036', 'E029', 'E008', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P040',
+    name: 'Full Body Express',
+    minutes: 30,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 30 min',
+    ids: ['E032', 'E030', 'E034', 'E036', 'E022'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P041',
+    name: 'Arms & Shoulders',
+    minutes: 35,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 35 min',
+    ids: ['E037', 'E033', 'E041', 'E038', 'E034'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P042',
+    name: 'Strength & Conditioning',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E030', 'E034', 'E036', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: true,
+    mobility: false
+  },
+  {
+    id: 'P043',
+    name: 'Mobility & Core',
+    minutes: 20,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 20 min',
+    ids: ['E042', 'E004', 'E017', 'E022', 'E023'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'sculpt',
+    conditioning: false,
+    mobility: true
+  },
+  {
+    id: 'P044',
+    name: 'Push Strength',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E034', 'E037', 'E038', 'E027', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P045',
+    name: 'Pull Strength',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E035', 'E030', 'E033', 'E041', 'E023'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P046',
+    name: 'Lower Body Strength',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E036', 'E040', 'E020', 'E029', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P047',
+    name: 'Chest & Back',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E034', 'E030', 'E035', 'E027', 'E033', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P048',
+    name: 'Shoulders & Arms',
+    minutes: 45,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 45 min',
+    ids: ['E037', 'E033', 'E041', 'E038', 'E034', 'E035'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P049',
+    name: 'Full Body Strength',
+    minutes: 60,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 60 min',
+    ids: ['E032', 'E036', 'E034', 'E030', 'E035', 'E037', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P050',
+    name: 'Athletic Performance',
+    minutes: 45,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 45 min',
+    ids: ['E020', 'E032', 'E036', 'E029', 'E030', 'E034', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P051',
+    name: 'Posterior Chain',
+    minutes: 45,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 45 min',
+    ids: ['E036', 'E031', 'E040', 'E030', 'E029', 'E023'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P052',
+    name: 'Full Body Express',
+    minutes: 30,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 30 min',
+    ids: ['E032', 'E035', 'E034', 'E036', 'E022'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P053',
+    name: 'Upper Body Hypertrophy',
+    minutes: 50,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 50 min',
+    ids: ['E034', 'E030', 'E035', 'E037', 'E041', 'E038'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: false
+  },
+  {
+    id: 'P054',
+    name: 'Strength & Conditioning',
+    minutes: 50,
+    place: 'Gym',
+    full: true,
+    duration: 'Ca 50 min',
+    ids: ['E032', 'E036', 'E030', 'E034', 'E039'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: true,
+    mobility: false
+  },
+  {
+    id: 'P055',
+    name: 'Mobility & Core',
+    minutes: 20,
+    place: 'Gym',
+    full: false,
+    duration: 'Ca 20 min',
+    ids: ['E042', 'E004', 'E017', 'E022', 'E023'],
+    equipment: 'Gymutrustning',
+    profileOnly: 'performance',
+    conditioning: false,
+    mobility: true
+  }
+];
+const passes = isActiveLife ? [...activeLifePasses] : standardPasses;
+if (!isActiveLife) {
+  passes.push(...supportPasses.filter(pass => !pass.profiles || pass.profiles.includes(profile)));
+  const office = officeResets[profile];
+  passes.push({
+    ...office,
+    office: true,
+    minutes: 5,
+    duration: 'Ca 5 min',
+    place: 'Hemma',
+    ids: Object.keys(office.doses)
+  });
+}
+passes.push(...additionalPasses.filter(profileCanUsePass));
+const catalogById = new Map(bank.map(exercise => [exercise.id, exercise]));
+const sharedCatalogById = new Map(
+  [...standardCatalog, ...activeCatalog].map(exercise => [exercise.id, exercise])
+);
+for (const pass of passes) {
+  const program = revisedPrograms[pass.id];
+  if (!program || !profileCanUsePass(pass)) continue;
+  const previousIds = pass.ids;
+  Object.assign(
+    pass,
+    defineProgram(pass, program, id => catalogById.get(id)),
+    { previousIds }
+  );
+}
+db.versions.forEach(v => {
+  if (!v.pass) v.pass = 'P001';
+});
+for (const p of passes) {
+  if (!db.versions.some(v => v.pass === p.id))
+    db.versions.push({
+      id: Math.max(0, ...db.versions.map(v => v.id)) + 1,
+      pass: p.id,
+      ids: [...p.ids],
+      logs: [],
+      programRevision: p.programRevision
+    });
+}
+let active = null,
+  session = [],
+  rating = 0,
+  ending = false;
+const app = document.getElementById('app');
+const esc = s =>
+  String(s).replace(
+    /[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
+const get = id =>
+  catalogById.get(id) ||
+  (sharedCatalogById.has(id) ? { ...sharedCatalogById.get(id), illustration: null } : null);
+const score = v => {
+  let r = v.logs.filter(l => l.rating);
+  return r.length ? r.reduce((a, l) => a + l.rating, 0) / r.length : 0;
+};
+const count = v => v.logs.filter(l => l.rating).length;
+const ranked = id =>
+  db.versions
+    .filter(v => !id || v.pass === id)
+    .sort(
+      (a, b) =>
+        score(b) - score(a) ||
+        count(b) - count(a) ||
+        (b.logs.at(-1)?.date || '').localeCompare(a.logs.at(-1)?.date || '')
+    );
+function persist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if ((saved?.historyRevision ?? 0) !== (db.historyRevision ?? 0)) {
+      location.reload();
+      return false;
+    }
+    localStorage.setItem(key, JSON.stringify(db));
+    return true;
+  } catch (e) {
+    storage = false;
+    return false;
+  }
+}
+window.addEventListener('storage', event => {
+  if (event.storageArea !== localStorage || event.key !== key || !event.newValue) return;
+  try {
+    const saved = JSON.parse(event.newValue);
+    if ((saved?.historyRevision ?? 0) !== (db.historyRevision ?? 0)) location.reload();
+  } catch (e) {}
+});
+function migrate4() {
+  if (db.migrated4) return;
+  const swaps = { E001: 'E020', E006: 'E021', E015: 'E022', E016: 'E023' };
+  for (const p of passes) {
+    const v = db.versions.filter(x => x.pass === p.id).sort((a, b) => b.id - a.id)[0];
+    if (v && !v.programRevision && v.ids.some(id => swaps[id]))
+      db.versions.push({
+        id: Math.max(...db.versions.map(x => x.id)) + 1,
+        pass: p.id,
+        ids: [...new Set(v.ids.map(id => swaps[id] || id))],
+        logs: []
+      });
+  }
+  db.archived = [...new Set([...(db.archived || []), ...Object.keys(swaps)])];
+  db.migrated4 = true;
+  persist();
+}
+function organize41() {
+  if (db.organized41) return;
+  const additions = {
+    P009: ['E012'],
+    P010: ['E014'],
+    P011: ['E008'],
+    P012: ['E013'],
+    P016: ['E002'],
+    P022: ['E008'],
+    P023: ['E010']
+  };
+  for (const p of passes) {
+    if (!additions[p.id]) continue;
+    const v = latest(p);
+    if (v.programRevision) continue;
+    const ids = [
+      ...new Set([...v.ids, ...additions[p.id].filter(id => !(db.archived || []).includes(id))])
+    ];
+    if (ids.join() !== v.ids.join())
+      db.versions.push({
+        id: Math.max(...db.versions.map(x => x.id)) + 1,
+        pass: p.id,
+        ids,
+        logs: []
+      });
+  }
+  db.organized41 = true;
+  persist();
+}
+let sharedArchived = [];
+function applySharedArchive() {
+  for (const pass of passes) {
+    const version = latest(pass);
+    if (version) version.ids = version.ids.filter(id => !sharedArchived.includes(id));
+  }
+  persist();
+}
+async function loadSharedArchive() {
+  try {
+    const response = await fetch('shared-archive.json', { cache: 'no-store' });
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (!Array.isArray(data.archived)) throw Error();
+    sharedArchived = data.archived.filter(id => get(id));
+    try {
+      localStorage.setItem('min-traningsbok-shared-archive', JSON.stringify(sharedArchived));
+    } catch (e) {}
+  } catch (e) {
+    try {
+      sharedArchived = JSON.parse(localStorage.getItem('min-traningsbok-shared-archive') || '[]');
+    } catch (e) {}
+  }
+  applySharedArchive();
+  home();
+}
+let placeFilter = 'Alla',
+  timeFilter = '',
+  passFiltersOpen = false,
+  categoryFilter = '';

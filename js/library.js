@@ -1,0 +1,278 @@
+const libraryMuscleGroups = {
+  'Framsida lår': 'Ben',
+  'Baksida lår': 'Ben',
+  'Insida lår': 'Ben',
+  Vader: 'Ben',
+  Höftböjare: 'Höft',
+  Höftrotatorer: 'Höft',
+  Höftstabilisatorer: 'Höft',
+  Fotledsstabilisatorer: 'Ben',
+  'Övre rygg': 'Rygg',
+  Bröstrygg: 'Rygg'
+};
+function exerciseMuscles(exercise) {
+  return [
+    ...new Set(
+      exercise.primary.map(label => {
+        const name = label.replace(/ \(.*\)$/, '');
+        return libraryMuscleGroups[name] ?? name;
+      })
+    )
+  ];
+}
+const libraryExerciseTypes = {
+  E001: ['Explosivitet'],
+  E003: ['Balans & kontroll', 'Styrka'],
+  E004: ['Rörlighet & stretch'],
+  E006: ['Explosivitet'],
+  E007: ['Rörlighet & stretch'],
+  E008: ['Balans & kontroll', 'Styrka'],
+  E009: ['Balans & kontroll'],
+  E012: ['Balans & kontroll', 'Styrka'],
+  E016: ['Balans & kontroll', 'Styrka'],
+  E017: ['Rörlighet & stretch'],
+  E019: ['Rörlighet & stretch'],
+  E020: ['Balans & kontroll', 'Styrka'],
+  E022: ['Balans & kontroll', 'Styrka'],
+  E023: ['Balans & kontroll', 'Styrka'],
+  E026: ['Rörlighet & stretch', 'Styrka'],
+  E042: ['Rörlighet & stretch'],
+  E043: ['Kondition'],
+  E044: ['Kondition'],
+  E045: ['Kondition'],
+  E046: ['Kondition']
+};
+function exerciseTypes(exercise) {
+  const definitions = {
+    cardio: 'Kondition',
+    mobility: 'Rörlighet & stretch',
+    balance: 'Balans & kontroll',
+    power: 'Explosivitet',
+    conditioning: 'Kondition'
+  };
+  return (
+    exercise.types ??
+    libraryExerciseTypes[exercise.id] ?? [definitions[exercise.category] || 'Styrka']
+  );
+}
+function libraryFilterOptions(values) {
+  return [...new Set(values)]
+    .sort((a, b) => a.localeCompare(b, 'sv'))
+    .map(value => '<option>' + esc(value) + '</option>')
+    .join('');
+}
+function completedExerciseIds() {
+  const saved = db.versions.flatMap(version =>
+    version.logs.flatMap(log =>
+      (log.session || [])
+        .filter(exercise => exercise.done && !exercise.skip)
+        .map(exercise => exercise.id)
+    )
+  );
+  return new Set([...saved, ...(db.exerciseActivity || []).map(entry => entry.id)]);
+}
+function exercisesDoneInPassToday() {
+  const today = activityDay(Date.now());
+  const ids = new Set(
+    (db.exerciseActivity || [])
+      .filter(entry => entry.versionId !== undefined && activityDay(entry.at) === today)
+      .map(entry => entry.id)
+  );
+  for (const version of db.versions) {
+    for (const log of version.logs) {
+      for (const entry of log.session || []) {
+        if (entry.done && !entry.skip && (entry.at ? activityDay(entry.at) : log.date) === today)
+          ids.add(entry.id);
+      }
+    }
+  }
+  return ids;
+}
+function markLibraryTested(id, checkbox) {
+  const wasRecorded = completedExerciseIds().has(id);
+  db.libraryTested ??= {};
+  const previous = db.libraryTested[id];
+  if (checkbox.checked === wasRecorded) delete db.libraryTested[id];
+  else db.libraryTested[id] = checkbox.checked;
+  if (!persist()) {
+    if (previous === undefined) delete db.libraryTested[id];
+    else db.libraryTested[id] = previous;
+    checkbox.checked = previous ?? wasRecorded;
+    alert('Markeringen kunde inte sparas.');
+  }
+}
+function library(showArchived = false) {
+  active = null;
+  const exercises = bank
+    .filter(
+      e => !sharedArchived.includes(e.id) && showArchived === (db.archived || []).includes(e.id)
+    )
+    .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+  const completed = completedExerciseIds();
+  const doneInPassToday = exercisesDoneInPassToday();
+  app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till Passbanken"><button onclick="home();window.scrollTo(0,0)">← Passbank</button></nav>
+    <h1>Övningsbibliotek</h1>
+    <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
+    <div class="library-filters">
+      <div><label for="library-category">Redskap eller typ</label>
+        <select id="library-category" onchange="filterLibrary()">
+          <option value="">Alla</option>
+          <optgroup label="Redskap" data-filter="equipment">${libraryFilterOptions(exercises.flatMap(exerciseEquipment))}</optgroup>
+          <optgroup label="Övningstyp" data-filter="types">${libraryFilterOptions(exercises.flatMap(exerciseTypes))}</optgroup>
+        </select>
+      </div>
+      <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
+    </div>
+    <div class="library-filter-summary">
+      <small id="library-matches" role="status"></small>
+      <button type="button" class="library-link" onclick="resetLibraryFilters()">Rensa filter</button>
+    </div>
+    <div id="choices">${exercises
+      .map(e => {
+        const equipment = exerciseEquipment(e);
+        const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
+        return `<article class="library-entry" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        <div class="row"><div><h2>${esc(e.name)}</h2><small>${esc(equipment.join(' · '))}</small></div>
+          <div class="library-row-actions">
+            <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
+            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj för mig'}</button>
+          </div>
+        </div>${exerciseVisual(e)}
+        ${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}</article>`;
+      })
+      .join('')}</div>
+    <button class="library-link" onclick="library(${!showArchived})">${showArchived ? 'Visa bibliotek' : 'Borttagna övningar (' + (db.archived || []).length + ')'}</button>`;
+  filterLibrary();
+}
+function resetLibraryFilters() {
+  for (const id of ['library-search', 'library-category', 'library-muscle']) {
+    document.getElementById(id).value = '';
+  }
+  filterLibrary();
+}
+function filterLibrary() {
+  const query = document.getElementById('library-search').value.trim().toLocaleLowerCase('sv-SE');
+  const category = document.getElementById('library-category').selectedOptions[0];
+  const categoryFilter = category.parentElement.dataset.filter;
+  const muscle = document.getElementById('library-muscle').value;
+  const articles = document.querySelectorAll('.library-entry');
+  let matches = 0;
+  for (const entry of articles) {
+    const show =
+      entry.dataset.name.includes(query) &&
+      (!category.value || entry.dataset[categoryFilter].split('|').includes(category.value)) &&
+      (!muscle || entry.dataset.muscles.split('|').includes(muscle));
+    entry.hidden = !show;
+    if (show) matches++;
+  }
+  document.getElementById('library-matches').textContent = matches
+    ? matches + (matches === 1 ? ' övning' : ' övningar')
+    : articles.length
+      ? 'Inga övningar matchar filtren.'
+      : 'Inga övningar.';
+}
+function removeEverywhere(id) {
+  if (ending || !get(id)) return;
+  const affected = passes.map(latest).filter(version => version?.ids.includes(id));
+  if (
+    !confirm(
+      'Dölj ' + get(id).name + ' i biblioteket och ta bort övningen från den här profilens pass?'
+    )
+  )
+    return;
+  const previousArchive = db.archived;
+  const previousIds = affected.map(version => version.ids);
+  db.archived = [...new Set([...(previousArchive || []), id])];
+  affected.forEach(version => {
+    version.ids = version.ids.filter(exerciseId => exerciseId !== id);
+  });
+  if (!persist()) {
+    db.archived = previousArchive;
+    affected.forEach((version, index) => {
+      version.ids = previousIds[index];
+    });
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  home();
+}
+function archiveExercise(id, restore) {
+  if (!restore) {
+    removeEverywhere(id);
+    return;
+  }
+  if (!get(id)) return;
+  if (
+    !restore &&
+    !confirm(
+      'Ta bort ' +
+        get(id).name +
+        ' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'
+    )
+  )
+    return;
+  db.archived = restore
+    ? (db.archived || []).filter(x => x !== id)
+    : [...new Set([...(db.archived || []), id])];
+  persist();
+  library(restore);
+}
+function filterExercises(q) {
+  document
+    .querySelectorAll('#choices article')
+    .forEach(el => (el.hidden = !el.dataset.name.includes(q.toLowerCase())));
+}
+function chooseExercise(i, add, id) {
+  let ids = [...active.ids];
+  if (
+    ids.includes(id) ||
+    !get(id) ||
+    (db.archived || []).includes(id) ||
+    sharedArchived.includes(id)
+  )
+    return;
+  const position = ids.indexOf(session[i].id);
+  ids.splice(add ? position + 1 : position, add ? 0 : 1, id);
+  savePassExercises(ids);
+}
+function save() {
+  const pass = passes.find(pass => pass.id === active.pass);
+  const at = new Date().toISOString();
+  const previousActivity = db.exerciseActivity;
+  const previousTested = db.libraryTested;
+  const checked = new Map(
+    session.filter(entry => entry.done && !entry.skip).map(entry => [entry.id, entry.at])
+  );
+  active.logs.push({
+    date: activityDay(at),
+    at,
+    rating,
+    note: document.getElementById('note').value,
+    session: session.map(entry => {
+      if (entry.done && !entry.skip)
+        return { ...entry, plannedSets: plannedExposure(pass, active, get(entry.id)) };
+      const { weightKg, weightAt, ...state } = entry;
+      return state;
+    })
+  });
+  if (previousActivity)
+    db.exerciseActivity = previousActivity.filter(
+      entry =>
+        entry.versionId !== active.id ||
+        !checked.has(entry.id) ||
+        checked.get(entry.id) !== entry.at
+    );
+  if (previousTested) {
+    db.libraryTested = { ...previousTested };
+    for (const id of checked.keys())
+      if (db.libraryTested[id] === false) delete db.libraryTested[id];
+  }
+  if (!persist()) {
+    active.logs.pop();
+    db.exerciseActivity = previousActivity;
+    db.libraryTested = previousTested;
+    alert('Passet kunde inte sparas.');
+    return;
+  }
+  home(pass.place === 'Gym' && !pass.routine);
+}

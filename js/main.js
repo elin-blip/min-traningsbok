@@ -1,0 +1,32 @@
+function updateWarmupExercise() {
+  if (db.warmupStepJacks) return;
+  for (const version of db.versions) {
+    if (version.pass !== 'U001' || !version.ids.includes('E043')) continue;
+    version.ids = version.ids.includes('E046')
+      ? version.ids.filter(id => id !== 'E043')
+      : version.ids.map(id => (id === 'E043' ? 'E046' : id));
+  }
+  db.warmupStepJacks = true;
+}
+
+if (!isActiveLife) {
+  if (hadSavedProgram) {
+    migrate4();
+    organize41();
+  } else {
+    db.migrated4 = true;
+    db.organized41 = true;
+  }
+  updateWarmupExercise();
+}
+initializeProgramUpdates();
+consolidateStoredPasses();
+loadSharedArchive();
+showFeedbackReceipt();
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener(
+    'load',
+    () => navigator.serviceWorker.register('./illustration-cache.js').catch(() => {}),
+    { once: true }
+  );
+}

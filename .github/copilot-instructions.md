@@ -1,30 +1,9 @@
-# Min traningsbok
+# Min träningsbok
 
-## App
+Follow the instructions in `AGENTS.md` at the repo root. They describe the file structure (`index.html`, `css/`, `js/`), the rules for the JS files, data handling and validation.
 
-- This is a Swedish, mobile-first static training log.
-- The app is implemented as a single `index.html` file.
-- There is no package manager, build step, framework, or backend.
-- Use plain HTML, CSS, and JavaScript only.
-- Keep the existing Swedish text and UI tone.
+Summary:
 
-## Data
-
-- Training data is stored in browser `localStorage` under the key `min-traningsbok-v1`.
-- Preserve existing data shape and backward compatibility.
-- Do not silently clear or replace saved training data.
-- The app includes backup and restore behavior; updates must preserve it.
-
-## Changes
-
-- Prefer focused changes to `index.html`.
-- Keep changes responsive and usable at mobile and desktop widths.
-- Preserve keyboard, checkbox, details, and button behavior.
-- Avoid external dependencies unless explicitly requested.
-- Do not expose secrets or add server-side code.
-
-## Validation
-
-- Serve locally with `python3 -m http.server 4173`.
-- Open `http://localhost:4173/` and verify the pass list, opening a pass, checkboxes, ratings, backup, and restore.
-- Verify changes do not remove or corrupt existing `localStorage` data.
+- Swedish, mobile-first static training log. Plain HTML, CSS and JavaScript, with no build step or backend.
+- Styles are in `css/app.css`, and app logic is in `js/`, split by topic. `index.html` holds only the markup.
+- Training data is in `localStorage` (`min-traningsbok-v1`). Never clear or corrupt it, and keep backup and restore working.

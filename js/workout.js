@@ -1,0 +1,348 @@
+function activityDay(value) {
+  return new Date(value).toLocaleDateString('sv-SE');
+}
+
+function todayExerciseActivity(id, versionId) {
+  const today = activityDay(Date.now());
+  return (db.exerciseActivity || []).find(
+    item => item.id === id && item.versionId === versionId && activityDay(item.at) === today
+  );
+}
+
+function recordExerciseActivity(id, done, versionId, previousAt, data = {}) {
+  const previous = db.exerciseActivity;
+  const entries = previous || [];
+  const previousEntry = entries.find(
+    item => item.id === id && item.versionId === versionId && item.at === previousAt
+  );
+  const existing = previousEntry || (done ? todayExerciseActivity(id, versionId) : null);
+  if (!done && !existing) return null;
+  if (done && existing && Object.keys(data).every(key => existing[key] === data[key]))
+    return existing.at;
+  const at = existing?.at || new Date().toISOString();
+  const remaining = entries.filter(item => item !== existing);
+  db.exerciseActivity = done
+    ? [...remaining, { ...existing, id, at, versionId, ...data }]
+    : remaining;
+  if (!persist()) {
+    db.exerciseActivity = previous;
+    alert('Övningen kunde inte sparas.');
+    return undefined;
+  }
+  return done ? at : null;
+}
+
+function updateSessionExercise(index, done) {
+  const entry = session[index];
+  const pass = passes.find(item => item.id === active.pass);
+  const exercise = get(entry.id);
+  const data = { plannedSets: plannedExposure(pass, active, exercise) };
+  if (entry.weightKg !== undefined) {
+    data.weightKg = entry.weightKg;
+    data.weightAt = entry.weightAt;
+  }
+  const at = recordExerciseActivity(entry.id, done, active.id, entry.at, data);
+  if (at === undefined) return false;
+  entry.done = done;
+  if (at) entry.at = at;
+  else delete entry.at;
+  return true;
+}
+
+function checkExercise(index, done) {
+  if (!ending) updateSessionExercise(index, done);
+  render();
+  if (done) document.getElementById('pass-completion')?.focus();
+}
+
+function checkLibraryActivity(id, checkbox) {
+  const previous = todayExerciseActivity(id);
+  const at = recordExerciseActivity(id, checkbox.checked, undefined, previous?.at);
+  if (at === undefined) {
+    checkbox.checked = Boolean(previous);
+    return;
+  }
+  checkbox.closest('article').querySelector('.library-tested input').checked =
+    db.libraryTested?.[id] ?? completedExerciseIds().has(id);
+}
+
+function openPass(id) {
+  activeLifeNotes.clear();
+  active = db.versions.find(version => version.id === id);
+  session = active.ids
+    .filter(id => !sharedArchived.includes(id))
+    .map(id => {
+      const checked = todayExerciseActivity(id, active.id);
+      return checked
+        ? {
+            id,
+            done: true,
+            skip: false,
+            at: checked.at,
+            weightKg: checked.weightKg,
+            weightAt: checked.weightAt
+          }
+        : { id, done: false, skip: false };
+    });
+  ending = false;
+  rating = 0;
+  render();
+}
+const weightUnits = {
+  dumbbell: 'kg per hantel',
+  barbell: 'kg inklusive stång',
+  machine: 'kg',
+  assistance: 'kg assistans',
+  kettlebell: 'kg',
+  sled: 'kg last på släden',
+  load: 'kg last'
+};
+
+function recentWeights() {
+  const latest = new Map();
+  function add(id, kg, stamp) {
+    const time = Date.parse(stamp);
+    if (!Number.isFinite(kg) || kg < 0 || !Number.isFinite(time)) return;
+    if (time >= (latest.get(id)?.time ?? -Infinity)) latest.set(id, { kg, time });
+  }
+  for (const source of recommendationProfiles()) {
+    for (const entry of source.exerciseActivity || [])
+      add(entry.id, entry.weightKg, entry.weightAt || entry.at);
+    for (const version of source.versions) {
+      for (const log of version.logs) {
+        for (const entry of log.session || []) {
+          if (entry.done && !entry.skip)
+            add(entry.id, entry.weightKg, entry.weightAt || entry.at || log.at || log.date);
+        }
+      }
+    }
+  }
+  return latest;
+}
+
+function recordConfirmedWeight(index, form, event) {
+  event.preventDefault();
+  const field = form.elements.weight;
+  const raw = field.value.trim();
+  const value = /^\d+(?:[,.]\d{1,2})?$/.test(raw) ? Number(raw.replace(',', '.')) : NaN;
+  if (!Number.isFinite(value) || value < 0 || value > 1000) {
+    field.setCustomValidity('Ange en vikt mellan 0 och 1 000 kg.');
+    field.reportValidity();
+    return;
+  }
+  field.setCustomValidity('');
+  const entry = session[index];
+  const previous = { ...entry };
+  entry.weightKg = value;
+  entry.weightAt = new Date().toISOString();
+  if (entry.done && !entry.skip && !updateSessionExercise(index, true)) {
+    Object.assign(entry, previous);
+    if (previous.weightKg === undefined) {
+      delete entry.weightKg;
+      delete entry.weightAt;
+    }
+    return;
+  }
+  render();
+}
+
+function exerciseWeightControl(exercise, entry, index, last) {
+  if (!exercise.weight || ending) return '';
+  const latest = last.get(exercise.id);
+  const known = entry.weightKg ?? latest?.kg;
+  const shown = known === undefined ? '' : String(known).replace('.', ',');
+  const unit = weightUnits[exercise.weight];
+  const caption =
+    entry.weightKg !== undefined
+      ? 'Idag: ' + shown + ' ' + unit
+      : latest
+        ? 'Senast ' + shown + ' ' + unit
+        : exercise.weight === 'assistance'
+          ? 'Ange assistans'
+          : 'Ange vikt';
+  return `<details class="weight-entry"><summary>${esc(caption)}</summary>
+    <form onsubmit="recordConfirmedWeight(${index},this,event)">
+      <label>Vikt · ${esc(unit)}<input name="weight" type="text" inputmode="decimal" value="${shown}" oninput="this.setCustomValidity('')" required></label>
+      <button>Bekräfta</button>
+    </form>
+  </details>`;
+}
+
+function plannedExposure(pass, version, exercise) {
+  if (pass.exposures?.[exercise.id] && version.programRevision === pass.programRevision)
+    return pass.exposures[exercise.id].sets;
+  if (pass.routine) return 1;
+  if (pass.category === 'Mjuk gympa') return 1;
+  if (pass.category === 'Aktiv hemmagympa') return 3;
+  const setText = pass.doses?.[exercise.id]?.match(/^(\d+)(?:[–-](\d+))? set/);
+  if (setText) return Number(setText[1]);
+  return exercise.category === 'strength' ? 2 : 1;
+}
+
+function render() {
+  const pass = passes.find(p => p.id === active.pass);
+  const weights = recentWeights();
+  app.innerHTML = `<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${passDuration(pass, active)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${session
+    .map((s, i) => {
+      let e = get(s.id);
+      const dose = plannedDose(e, pass, active);
+      const alternative = pass.alternatives?.[e.id] ?? technicalAlternatives[e.id];
+      return `<article><div class="exercise-controls">
+  <label class="exercise-check"><input type="checkbox" ${s.done ? 'checked' : ''} ${s.skip || ending ? 'disabled' : ''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
+  <details class="exercise-menu" name="exercise-actions">
+    <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
+    <div class="exercise-menu-actions">
+      <button onclick="pickExercise(${i},false)" aria-label="Byt ut övning">Byt</button>
+      <button onclick="pickExercise(${i},true)" aria-label="Lägg till övning efter denna">Lägg till</button>
+      <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
+      <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
+      <button onclick="change(${i},false)" aria-label="${s.skip ? 'Återställ' : 'Hoppa över idag'}">${s.skip ? 'Återställ' : 'Hoppa över'}</button>
+      <button onclick="change(${i},true)" aria-label="Ta bort från passet" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
+      <button onclick="removeEverywhere('${s.id}')" aria-label="Dölj i min träningsbok">Dölj för mig</button>
+      <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
+    </div>
+  </details>
+</div>${s.skip ? '<small>Överhoppad</small>' : `${dose ? `<small>${esc(dose)}</small>` : ''}${exerciseWeightControl(e, s, i, weights)}${exerciseVisual(e, 'tech-' + e.id)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
+    })
+    .join(
+      ''
+    )}${ending ? `<h2>Hur kändes passet?</h2><div class="rating">${[1, 2, 3, 4, 5].map(n => `<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n <= rating ? '★' : '☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles"><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><button class="library-link" onclick="openFeedback()">Skicka feedback om passet</button><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    .slice()
+    .reverse()
+    .map(
+      (l, i) =>
+        `<p>${esc(l.date)} · ${l.rating ? l.rating + '/5' : 'Ej skattad'} · ${l.session.filter(s => s.done && !s.skip).length} övningar<br>${esc(l.note || '')}<br><button class="library-link" onclick="editHistory(${active.logs.length - 1 - i})">Redigera</button></p>`
+    )
+    .join(
+      ''
+    )} ${active.logs.length ? '<button onclick="if(confirm(&quot;Ångra senaste registreringen?&quot;)){active.logs.pop();persist();render()}">Ångra senaste</button>' : ''}</details>`;
+}
+let historyEdit = null;
+function passCompletionMessage() {
+  return session.length && session.every(entry => entry.done && !entry.skip)
+    ? '<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Du är nu klar med alla övningar. Vill du avsluta passet?</p></div>'
+    : '';
+}
+
+function editHistory(index) {
+  const log = active?.logs[index];
+  if (!log) return;
+  historyEdit = { version: active, log };
+  const pass = passes.find(item => item.id === active.pass);
+  document.getElementById('history-edit-context').textContent =
+    (pass?.name || 'Pass') + ' · ' + log.date;
+  document.getElementById('history-rating').value = String(log.rating || 0);
+  document.getElementById('history-note').value = log.note || '';
+  document.getElementById('history-exercises').innerHTML = (log.session || [])
+    .map(
+      entry =>
+        '<label><input type="checkbox" ' +
+        (entry.done && !entry.skip ? 'checked' : '') +
+        '> ' +
+        esc(get(entry.id)?.name || entry.id) +
+        '</label>'
+    )
+    .join('');
+  document.getElementById('history-editor').showModal();
+}
+function saveHistoryEdit(event) {
+  event.preventDefault();
+  const { version, log } = historyEdit || {};
+  if (version !== active || !version?.logs.includes(log)) return;
+  const entries = document.querySelectorAll('#history-exercises input');
+  const index = version.logs.indexOf(log);
+  version.logs[index] = {
+    ...log,
+    rating: Number(document.getElementById('history-rating').value),
+    note: document.getElementById('history-note').value,
+    session: (log.session || []).map((entry, i) =>
+      entries[i].checked
+        ? { ...entry, done: true, skip: false }
+        : entry.done && !entry.skip
+          ? { ...entry, done: false }
+          : entry
+    )
+  };
+  if (!persist()) {
+    version.logs[index] = log;
+    alert('Ändringarna kunde inte sparas.');
+    return;
+  }
+  document.getElementById('history-editor').close();
+  historyEdit = null;
+  render();
+  document.querySelector('.pass-history').open = true;
+}
+
+function savePassExercises(ids) {
+  if (
+    ending ||
+    !ids.length ||
+    !confirm('Spara ändringen i passet? Dina tidigare genomföranden bevaras.')
+  )
+    return;
+  const before = active.ids;
+  active.ids = ids;
+  if (!persist()) {
+    active.ids = before;
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  const byId = new Map(session.map(entry => [entry.id, entry]));
+  session = ids
+    .filter(id => !sharedArchived.includes(id))
+    .map(id => byId.get(id) || { id, done: false, skip: false });
+  render();
+}
+function change(i, remove) {
+  if (ending) return;
+  if (!remove) {
+    if (!updateSessionExercise(i, false)) return;
+    session[i].skip = !session[i].skip;
+    render();
+    return;
+  }
+  if (active.ids.length > 1) savePassExercises(active.ids.filter(id => id !== session[i].id));
+}
+function moveExercise(index, direction) {
+  const destination = index + direction;
+  if (ending || !session[index] || !session[destination]) return;
+
+  const previousIds = active.ids;
+  const ids = [...previousIds];
+  const from = ids.indexOf(session[index].id);
+  const to = ids.indexOf(session[destination].id);
+  [ids[from], ids[to]] = [ids[to], ids[from]];
+  active.ids = ids;
+  if (!persist()) {
+    active.ids = previousIds;
+    alert('Den nya ordningen kunde inte sparas.');
+    return;
+  }
+
+  [session[index], session[destination]] = [session[destination], session[index]];
+  render();
+  const menu = app.querySelectorAll('.exercise-menu')[destination];
+  menu.open = true;
+  menu.querySelector('summary').focus({ preventScroll: true });
+}
+function pickExercise(i, add) {
+  if (ending) return;
+  app.innerHTML = `<button onclick="render()">← Tillbaka till passet</button><h1>${add ? 'Lägg till övning' : 'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
+    bank
+      .filter(
+        e =>
+          !active.ids.includes(e.id) &&
+          !(db.archived || []).includes(e.id) &&
+          !sharedArchived.includes(e.id)
+      )
+      .map(
+        e =>
+          `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`
+      )
+      .join('') || '<p>Alla övningar finns redan i passet.</p>'
+  }</div>`;
+}
+function exerciseEquipment(exercise) {
+  return exercise.equipment_required?.length ? exercise.equipment_required : ['Utan redskap'];
+}
