@@ -69,13 +69,13 @@ function supportPassSection() {
 }
 // Intensity on one shared scale, shown in the profile list as five dots.
 // Profile list: own dropdown so the dots can be in each profile's colour.
-// Dots show intensity on one shared scale (level 1–5).
+// Dots show "Passens kravnivå" on one shared scale (level 0–5 in half steps).
 function profileAverage(item) {
   return item.level || 0;
 }
 function profileDots(item) {
   const average = profileAverage(item);
-  return `<span class="profile-dots" aria-label="Intensitet ${average} av 5">${[1, 2, 3, 4, 5]
+  return `<span class="profile-dots" aria-label="Kravnivå ${String(average).replace('.', ',')} av 5">${[1, 2, 3, 4, 5]
     .map(n => {
       const fill = Math.round(Math.max(0, Math.min(1, average - (n - 1))) * 100);
       return `<span class="level-dot" style="--fill:${fill}%"></span>`;
@@ -88,7 +88,9 @@ function profileMenu() {
     .map(
       ([id, item]) => `<li><button type="button" role="option" class="profile-option" data-p="${id}" aria-selected="${
         id === profile
-      }" onclick="closeProfileMenu();switchProfile('${id}')"><span>${esc(item.name)}</span>${profileDots(item)}</button></li>`
+      }" onclick="closeProfileMenu();switchProfile('${id}')"><span class="profile-option-name">${esc(item.name)}</span>${profileDots(item)}${
+        item.guide ? `<small class="profile-guide">${esc(item.guide)}</small>` : ''
+      }</button></li>`
     )
     .join('');
 }
@@ -451,7 +453,7 @@ function home(showSupportPasses = false) {
       <div class="profile-select">
         <span id="profile-label">Träningsprofil</span>
         <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
-        <ul id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden>${profileMenu()}</ul>
+        <ul id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden><li class="profile-menu-caption" aria-hidden="true">Passens kravnivå</li>${profileMenu()}</ul>
       </div>
     </header>
     ${buildNotice()}
