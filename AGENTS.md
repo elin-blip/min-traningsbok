@@ -71,6 +71,7 @@ Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och sk
   - `versions[].logs[].extras`: warm-up and cool-down exercises ticked the same day as a registered pass, saved as part of that pass when "Avsluta passet" is pressed: `{ id, at, kind: 'warmup' | 'cooldown', pass }` (`pass` is the warm-up/cool-down pass id). They count in the pass's estimated time, and the history shows the pass "med uppvärmning" instead of listing them as single exercises. `foldedRoutineTicks1` marks the one-time move of older ticks into the pass registered later that day. Kept by backup and restore (`cleanBackupLog`).
 - `min-traningsbok-install-dismissed` remembers that the home-screen banner was hidden.
 - Next to the thumbs is a "?" button: "Något konstigt med övningen?". It opens the feedback dialog for that exercise (title and placeholder adapted) and is sent like other feedback.
+- A thumb down means the exercise is bad or dull (Elin's definition), not that it is too hard. It lowers suggestions of passes with that exercise but never the Active Life level.
 - Thumbs per exercise: `db.exerciseThumbs` (`{ exerciseId: { thumb: 'up' | 'down', at } }`, the latest opinion) and `db.thumbsQueue` (thumbs not yet sent, max 200). When a pass is registered, the queue is sent anonymously and emptied: by default as one e-mail per pass through the feedback's FormSubmit address (AJAX endpoint, subject "Min Träningsbok: tummar"). If `thumbsForm` in `js/feedback.js` is filled in (Google Form `formResponse` URL and four `entry.…` field names), each thumb goes as a form row instead, which is better for statistics. Cloudflare Web Analytics (the beacon in `index.html`) only counts page views and cannot take custom data. Backup/restore merges `exerciseThumbs` (newest per exercise; the queue is not restored). Sharing is on by default (Elin's choice) and can be turned off in Min data with the checkbox "Anonym datainsamling av mina tummar" (`min-traningsbok-share-thumbs` = `off`).
 - Preserve the existing data shape and backward compatibility. One-time migrations go in `state.js` or `passes.js` with a flag in `db`, and are called from `main.js`.
 - Never silently clear or replace saved training data.
@@ -165,12 +166,12 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Build Up favours full-body passes. Balance takes turns between home and gym.
 - New users get a short, easy first pass.
 - Nobody starts over when switching profile: frequency, recovery and "new user" are based on history from all profiles.
-- Active Life: someone who has registered at least one pass in another profile gets suggestions from all three levels straight away, with no level preferred. A person who only trains Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8, unless there are more thumbs down than up.
+- Active Life: someone who has registered at least one pass in another profile gets suggestions from all three levels straight away, with no level preferred. A person who only trains Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8. Thumbs do not slow this down.
 
 **Ratings**
 
 - The 1–5 star rating of passes was removed (Elin's choice): no stars in the pass, on pass cards, in the history or in the edit dialogs (the rating fields are hidden but keep old values). Thumbs up/down per exercise replace it. Old `rating` values stay in saved logs.
-- Suggestions use thumbs instead: each liked exercise in a pass adds 2, each disliked one subtracts 4 (capped between −15 and +10). A pass also gets +2 per time it has been done (max +8), since passes done often are probably liked; the penalty for the latest passes keeps it from repeating too soon. Active Life moves up a level unless there are more thumbs down than up.
+- Suggestions use thumbs instead: each liked exercise in a pass adds 2, each disliked one subtracts 4 (capped between −15 and +10). A pass also gets +2 per time it has been done (max +8), since passes done often are probably liked; the penalty for the latest passes keeps it from repeating too soon.
 
 **Exercise descriptions checked with Elin**
 

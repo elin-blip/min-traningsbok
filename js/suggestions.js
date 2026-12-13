@@ -138,7 +138,7 @@ function suggestedPasses() {
   const newUser = !recent.length && !db.versions.some(version => version.logs.length);
   const lastPass = latestPasses[0] && passes.find(pass => pass.id === latestPasses[0].pass);
   // Active Life: start in Mjuk gympa and open the next level after a few
-  // registered passes, unless there are more thumbs down than up.
+  // registered passes. Thumbs do not affect the level: a thumb down means a dull or bad exercise, not too hard.
   // Anyone who has registered a pass in another profile has already started:
   // they get suggestions from all three levels straight away.
   const startedElsewhere = Object.entries(historyByProfile()).some(
@@ -147,11 +147,8 @@ function suggestedPasses() {
   const activeLifeLevel = (() => {
     if (!isActiveLife || startedElsewhere) return null;
     const logs = db.versions.flatMap(version => version.logs);
-    const thumbs = Object.values(db.exerciseThumbs || {}).map(item => item.thumb);
-    const happy =
-      thumbs.filter(thumb => thumb === 'down').length <= thumbs.filter(thumb => thumb === 'up').length;
-    if (logs.length >= 8 && happy) return 2;
-    if (logs.length >= 3 && happy) return 1;
+    if (logs.length >= 8) return 2;
+    if (logs.length >= 3) return 1;
     return 0;
   })();
   const passMinutes = pass =>
