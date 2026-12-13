@@ -1331,3 +1331,18 @@ html[data-profile='active-life'] .manual-add {
   line-height: 20px;
   text-align: center;
 }
+/* "Testad tidigare" sits under "Gjort idag", same style. */
+#app .library-entry > .library-tested {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  margin: 0;
+  font-size: 13px;
+}
+#app .library-entry > .library-tested input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+}
