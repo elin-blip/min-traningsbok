@@ -1,12 +1,21 @@
 function stars(v) {
   return `<span class="stars">★★★★★<span style="width:${score(v) * 20}%">★★★★★</span></span> ${count(v) ? score(v).toFixed(1).replace('.', ',') + '/5' : 'Ej skattad'} (${count(v)})`;
 }
+function storageInfo() {
+  return `<details class="about-book storage-info">
+    <summary>Så sparas din historik</summary>
+    <p>Allt du registrerar sparas bara på den här enheten, i den här webbläsaren. Historiken skickas inte någonstans och inget konto behövs.</p>
+    <p>Därför syns historiken inte på andra enheter eller i andra webbläsare. På iPhone har appen på hemskärmen dessutom en egen lagring, skild från Safari.</p>
+    <p>Historiken försvinner om du rensar webbläsarens data eller tar bort appen från hemskärmen. I Safari kan den också raderas om sidan inte har öppnats på ungefär en vecka. Appen på hemskärmen påverkas inte av det.</p>
+    <p><b>Spara en säkerhetskopia</b> då och då. Med den kan du flytta historiken till en annan enhet eller få tillbaka den om den försvinner.</p>
+  </details>`;
+}
 function aboutTrainingBook() {
   return `<details class="about-book">
     <summary>Om Min träningsbok</summary>
     <p>Jag heter Elin och har skapat Min träningsbok för att göra träningen lite enklare och roligare.</p>
     <p>Appen är framtagen med hjälp av AI och utvecklas löpande. Fel kan förekomma, så anpassa gärna träningen efter dina egna förutsättningar.</p>
-    <p>Din träningshistorik sparas i din webbläsare. Inget konto behövs.</p>
+    <p>Din träningshistorik sparas på din enhet. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
     <p>Träningsglädje framför prestation.</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Skicka önskemål</a></p>
@@ -126,7 +135,7 @@ function home(showSupportPasses = false) {
         <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>
       </div>
       <small id="history-import-status" role="status"></small>
-      <p><small>${storage ? 'Din historik sparas i den här webbläsaren.' : 'Lagring fungerar inte.'}</small></p>
+      ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       ${aboutTrainingBook()}
     </footer>`;
