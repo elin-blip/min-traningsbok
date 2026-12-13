@@ -87,13 +87,14 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Passbank (start page), top to bottom**
 
 1. Header with the profile selector.
-2. Home-screen banner. It is hidden once the app is installed or dismissed.
-3. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform).
-4. "+ Lägg till egen träning".
-5. Fler passförslag and Övningsbibliotek.
-6. Uppvärmning & nedvarvning, with lower cards.
-7. Träningspass and Kontorspaus.
-8. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+2. Temporary notice "Appen byggs fortfarande … Tipsa gärna!". It can be dismissed. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
+3. Home-screen banner. It is hidden once the app is installed or dismissed.
+4. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform).
+5. "+ Lägg till egen träning".
+6. Fler passförslag and Övningsbibliotek.
+7. Uppvärmning & nedvarvning, with lower cards.
+8. Träningspass and Kontorspaus.
+9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 
