@@ -1370,3 +1370,28 @@ html[data-profile='active-life'] .manual-add {
   margin-top: 3px;
   transform: rotate(225deg);
 }
+/* Warm-up recommendation above the suggested pass. */
+.warmup-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 9px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  font-size: 15px;
+  color: #252525;
+}
+.warmup-tip small {
+  display: block;
+  font-size: 12px;
+  color: #777;
+}
+.compact-pass .passbank-chevron,
+.suggestion-pass .passbank-chevron {
+  margin: 0 4px;
+}

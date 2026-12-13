@@ -89,7 +89,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 1. Header with the profile selector.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It cannot be dismissed. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
-4. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform).
+4. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform). Above the suggested pass is a "Börja med uppvärmning" row with a warm-up for the same place (the profile's own warm-up first).
 5. "+ Lägg till egen träning".
 6. Fler passförslag and Övningsbibliotek.
 7. Uppvärmning & nedvarvning, with lower cards.
@@ -100,7 +100,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - All sections on the Passbank have the same 32 px visible gap above their headings.
 - Text inside expandable boxes is indented to line up with the summary text.
-- Expandable rows in the top area (Filter, Fler passförslag) use the same chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek).
+- Expandable rows in the top area (Filter, Fler passförslag) use the same chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
 - A floating button appears when scrolling: "Gå till passförslag ›" on the Passbank and "← Passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.

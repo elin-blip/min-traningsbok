@@ -167,11 +167,33 @@ function suggestedPasses() {
   return (workouts.length ? workouts : eligible).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
 }
 
+// A warm-up to do before the suggested pass: one for the same place, preferring
+// the profile's own warm-up over the shared one.
+function recommendedWarmup(pass) {
+  if (!pass) return null;
+  const place = (pass.place || '').includes('Gym') ? 'Gym' : 'Hemma';
+  const warmups = passes.filter(
+    item =>
+      item.routine === 'warmup' &&
+      latest(item)?.ids.length &&
+      (item.place || 'Hemma / Gym').includes(place)
+  );
+  return warmups.find(item => item.profiles) || warmups[0] || null;
+}
+function warmupTip(pass) {
+  const warmup = recommendedWarmup(pass);
+  if (!warmup) return '';
+  const version = latest(warmup);
+  return `<button class="warmup-tip" onclick="openPass(${version.id})">
+    <span><small>Börja med uppvärmning</small>${esc(warmup.name)} · ${esc(listDuration(passDuration(warmup, version)))}</span>
+    <span class="passbank-chevron" aria-hidden="true"></span>
+  </button>`;
+}
 function suggestionButton(pass, featured = false) {
   const version = latest(pass);
   return `<button class="suggestion-pass ${featured ? 'suggestion-featured' : ''}" onclick="openPass(${version.id})">
     <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</small></span>
-    ${featured ? '<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>' : '<span aria-hidden="true">›</span>'}
+    ${featured ? '<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>' : '<span class="passbank-chevron" aria-hidden="true"></span>'}
   </button>`;
 }
 
@@ -237,7 +259,7 @@ function passSuggestions(first) {
         </select></div>
       </div>
     </details>
-    ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
+    ${first ? warmupTip(first) + suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }

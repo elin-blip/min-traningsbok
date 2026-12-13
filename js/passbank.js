@@ -363,7 +363,7 @@ function passbankCard(pass, image) {
         <p class="muted">${esc(listDuration(passDuration(pass, version)))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
         ${completions ? `<p class="muted">${completions} ${completions === 1 ? 'genomförande' : 'genomföranden'}${history}</p>` : ''}
       </div>
-      ${image === '' ? '' : `<div class="pass-map">${image || muscleMap(version.ids)}</div>`}<span aria-hidden="true">›</span>
+      ${image === '' ? '' : `<div class="pass-map">${image || muscleMap(version.ids)}</div>`}<span class="passbank-chevron" aria-hidden="true"></span>
     </button>
   </article>`;
 }
