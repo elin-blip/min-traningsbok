@@ -522,7 +522,7 @@ const supportPasses = [
   },
   {
     id: 'U005',
-    name: 'Nedvarvning efter gymmet',
+    name: 'Nedvarvning',
     routine: 'cooldown',
     place: 'Gym',
     duration: 'Ca 6 min',
