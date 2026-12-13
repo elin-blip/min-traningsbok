@@ -150,7 +150,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Warm-up cards show the end position from one of the pass's own exercises, cropped with `supportImageCrops`.
 - A short "Bocka i rutan…" how-to shows in passes until the first pass is registered.
 - The collapsible "Passupplägg" was removed from the pass view (too much text next to each exercise). Only sentences about rounds ("Gör 3 varv.") and superset pairs are shown, as one short line under the header. The `setup` data is kept.
-- Every ordinary pass starts with an optional warm-up section, "Uppvärmning (valfri)". It uses a warm-up for the same place (the profile's own first) and is collapsed by default. Each warm-up exercise shows its images, dose and "Tänk på…" like ordinary exercises. The header shows "50 min (uppskattad tid) + 6 min uppvärmning". Ticked warm-up exercises are saved as single exercises with the warm-up's version id, so they count in the statistics.
+- Every ordinary pass starts with an optional warm-up section, "Föreslagen uppvärmning". It uses a warm-up for the same place (the profile's own first) and is collapsed by default. Each warm-up exercise shows its images, dose and "Tänk på…" like ordinary exercises. The header shows "50 min (uppskattad tid) + 6 min uppvärmning". Ticked warm-up exercises are saved as single exercises with the warm-up's version id, so they count in the statistics.
 
 **Working with Elin**
 
