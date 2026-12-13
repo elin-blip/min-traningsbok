@@ -2,6 +2,51 @@ const activeLifeProfile = 'active-life';
 const activeLifeCategories = ['Mjuk gympa', 'Aktiv hemmagympa', 'Stark hela livet'];
 const activeLifeExercises = [
   {
+    id: 'E113',
+    name: 'Studsa och skaka loss',
+    primary: ['Ben', 'Axlar'],
+    secondary: ['Vader'],
+    types: ['Kondition', 'Rörlighet'],
+    technique:
+      'Stå med fötterna höftbrett. Studsa mjukt i knäna med hälarna kvar i golvet och låt armarna hänga och skaka löst.'
+  },
+  {
+    id: 'E114',
+    name: 'Armsvingar upp och ner',
+    primary: ['Axlar'],
+    secondary: ['Ben'],
+    types: ['Kondition', 'Rörlighet'],
+    technique:
+      'Svinga armarna upp över huvudet och låt dem falla ner igen. Följ med i en mjuk knäböj när armarna går ner.'
+  },
+  {
+    id: 'E115',
+    name: 'Korsade armsvingar',
+    primary: ['Axlar', 'Bröst (stretch)'],
+    secondary: ['Övre rygg'],
+    types: ['Rörlighet'],
+    technique:
+      'Öppna armarna brett åt sidorna och svinga dem sedan i kors framför kroppen. Byt vilken arm som är överst.'
+  },
+  {
+    id: 'E116',
+    name: 'Vridsvingar med lösa armar',
+    primary: ['Bål'],
+    secondary: ['Axlar', 'Höfter'],
+    types: ['Rörlighet'],
+    technique:
+      'Vrid överkroppen lugnt från sida till sida och låt armarna svinga löst runt kroppen. Låt händerna slå lätt mot kroppen.'
+  },
+  {
+    id: 'E117',
+    name: 'Rulla ner och upp',
+    primary: ['Rygg (rörlighet)'],
+    secondary: ['Baksida lår'],
+    types: ['Rörlighet'],
+    technique:
+      'Böj knäna och rulla ner med hakan mot bröstet, kota för kota, så långt det känns bra. Stöd gärna händerna mot låren. Rulla upp långsamt för att undvika yrsel.'
+  },
+  {
     id: 'E112',
     name: 'Lugn andning',
     primary: ['Bål'],
