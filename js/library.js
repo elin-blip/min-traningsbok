@@ -114,11 +114,12 @@ function library(showArchived = false) {
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
-      <div><label for="library-category">Redskap, typ eller testat</label>
+      <div><label for="library-category">Redskap, typ, plats eller testat</label>
         <select id="library-category" onchange="filterLibrary()">
           <option value="">Alla</option>
           <optgroup label="Redskap" data-filter="equipment">${libraryFilterOptions(exercises.flatMap(exerciseEquipment))}</optgroup>
           <optgroup label="Övningstyp" data-filter="types">${libraryFilterOptions(exercises.flatMap(exerciseTypes))}</optgroup>
+          <optgroup label="Plats" data-filter="outdoor"><option value="yes">Utomhus</option></optgroup>
           <optgroup label="Testat" data-filter="tested"><option value="yes">Har testat</option><option value="no">Ej testat</option></optgroup>
         </select>
       </div>
@@ -132,7 +133,7 @@ function library(showArchived = false) {
       .map(e => {
         const equipment = exerciseEquipment(e);
         const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-        return `<article class="library-entry" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        return `<article class="library-entry" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(e.name)}</h2><small>${esc(equipment.join(' · '))}</small></div>
           <div class="library-row-actions">
             <label class="library-tested"><input type="checkbox" aria-label="Testad: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad</label>
@@ -162,7 +163,9 @@ function filterLibrary() {
     const show =
       entry.dataset.name.includes(query) &&
       (!category.value ||
-        (categoryFilter === 'tested'
+        (categoryFilter === 'outdoor'
+          ? entry.dataset.outdoor === 'yes'
+          : categoryFilter === 'tested'
           ? entry.querySelector('.library-tested input').checked === (category.value === 'yes')
           : entry.dataset[categoryFilter].split('|').includes(category.value))) &&
       (!muscle || entry.dataset.muscles.split('|').includes(muscle));

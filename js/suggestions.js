@@ -187,24 +187,31 @@ function changePassFilter(control) {
 function passSuggestions(first) {
   // Offer the places this profile actually has passes for.
   const profilePasses = passes.filter(
-    pass => !pass.routine && !pass.office && pass.id >= 'P008' && profileCanUsePass(pass)
+    pass => pass.id >= 'P008' && profileCanUsePass(pass) && latest(pass)?.ids.length
   );
   const places = [
     'Alla',
-    ...['Gym', 'Hemma'].filter(place =>
+    ...['Gym', 'Hemma', 'Utomhus'].filter(place =>
       profilePasses.some(pass => (pass.place || 'Hemma / Gym').includes(place))
     )
   ];
   const filters = [placeFilter === 'Alla' ? '' : placeFilter, passTimeBands[timeFilter]?.name]
     .filter(Boolean)
     .join(' · ');
-  const activeFilters = Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter));
+  const activeFilters =
+    Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== 'Alla');
   const filterSummary = isActiveLife
     ? activeFilters
       ? ' · ' + activeFilters + ' valda'
       : ''
     : filters
       ? ' · ' + filters
+      : '';
+  const placeSelect =
+    places.length > 2
+      ? `<div><label for="pass-place">Plats</label><select id="pass-place" onchange="changePassFilter(this)">
+          ${places.map(place => `<option value="${place}" ${place === placeFilter ? 'selected' : ''}>${place === 'Alla' ? 'Alla platser' : place}</option>`).join('')}
+        </select></div>`
       : '';
   return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
     <h2 id="suggestions-title">Nästa passförslag</h2>
@@ -216,10 +223,8 @@ function passSuggestions(first) {
             ? `<div><label for="pass-category">Träningsform</label><select id="pass-category" onchange="changePassFilter(this)">
           <option value="">Alla träningsformer</option>
           ${activeLifeCategories.map(category => `<option value="${esc(category)}" ${category === categoryFilter ? 'selected' : ''}>${esc(category)}</option>`).join('')}
-        </select></div>`
-            : `<div><label for="pass-place">Plats</label><select id="pass-place" onchange="changePassFilter(this)">
-          ${places.map(place => `<option value="${place}" ${place === placeFilter ? 'selected' : ''}>${place === 'Alla' ? 'Alla platser' : place}</option>`).join('')}
-        </select></div>`
+        </select></div>${placeSelect}`
+            : placeSelect
         }
         <div><label for="pass-time">Tid</label><select id="pass-time" onchange="changePassFilter(this)">
           <option value="">Alla längder</option>

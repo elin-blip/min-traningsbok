@@ -187,3 +187,32 @@ function matching() {
       (!categoryFilter || p.category === categoryFilter)
   );
 }
+
+// Outdoors: exercises that need no mat, band or weights. A wall, a chair (a park
+// bench works) or a step is fine. Floor exercises (lying, sitting, on all fours)
+// are left out even when no mat is listed.
+const outdoorEquipment = new Set(['Vägg', 'Stol', 'Trappsteg', 'Pall']);
+const floorExercise =
+  /fyrfota|ligg|på rygg|på mage|planka|plank|knästående|sidliggande|sitt stadigt|sitt med|sittande|på golvet/i;
+function canDoOutdoors(exercise) {
+  return (
+    Boolean(exercise) &&
+    (exercise.equipment_required || []).every(item => outdoorEquipment.has(item)) &&
+    !floorExercise.test(exercise.technique || '')
+  );
+}
+function markOutdoorPasses() {
+  const all = [
+    ...standardPasses,
+    ...additionalPasses,
+    ...supportPasses,
+    ...activeLifePasses,
+    ...Object.values(officeResets)
+  ];
+  for (const pass of new Set(all)) {
+    const ids = pass.ids || [];
+    if (!ids.length || (pass.place || '').includes('Utomhus')) continue;
+    if (ids.every(id => canDoOutdoors(get(id))))
+      pass.place = (pass.place ? pass.place + ' / ' : '') + 'Utomhus';
+  }
+}

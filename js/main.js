@@ -21,6 +21,7 @@ if (!isActiveLife) {
   }
   updateWarmupExercise();
 }
+markOutdoorPasses();
 initializeProgramUpdates();
 consolidateStoredPasses();
 loadSharedArchive();
