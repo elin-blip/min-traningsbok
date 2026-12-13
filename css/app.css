@@ -1132,3 +1132,6 @@ main {
 .record-delete[hidden] {
   display: none;
 }
+.support-passes {
+  margin-bottom: 22px;
+}

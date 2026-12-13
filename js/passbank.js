@@ -27,9 +27,15 @@ function passDuration(pass, version) {
     ? pass.duration || 'Ca 10–15 min'
     : 'Tid ej uppskattad';
 }
-function supportPassList(expanded) {
-  const links = passes.filter(pass => pass.routine && latest(pass)?.ids.length);
-  return passbankDisclosure('Uppvärmning & nedvarvning', 'support-passes', links, expanded);
+// Warm-up and cool-down passes, shown as ordinary pass cards in their own section.
+function supportPassSection() {
+  const routines = passes.filter(pass => pass.routine && latest(pass)?.ids.length);
+  return routines.length
+    ? `<section class="passbank-list support-passes" aria-labelledby="support-passes-title">
+      <h2 class="passbank-list-heading" id="support-passes-title">Uppvärmning & nedvarvning</h2>
+      ${routines.map(passbankCard).join('')}
+    </section>`
+    : '';
 }
 function passbankDisclosure(label, className, items, expanded = false) {
   return items.length
@@ -94,9 +100,9 @@ function home(showSupportPasses = false) {
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Fler passförslag', 'other-suggestions', alternatives)}
-      ${supportPassList(showSupportPasses)}
       <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
     </nav>
+    ${supportPassSection()}
     <section class="passbank-list" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading" id="passbank-list-title">Träningspass</h2>
       ${
