@@ -55,6 +55,18 @@ function exerciseTypes(exercise) {
     libraryExerciseTypes[exercise.id] ?? [definitions[exercise.category] || 'Styrka']
   );
 }
+// A group of tick-able filter chips; several can be chosen.
+function libraryChips(label, filter, values) {
+  const items = values
+    .map(value => (Array.isArray(value) ? value : [value, value]))
+    .sort((a, b) => (filter === 'tested' ? 0 : a[1].localeCompare(b[1], 'sv')));
+  return `<fieldset class="library-chips" data-filter="${filter}"><legend>${esc(label)}</legend>${items
+    .map(
+      ([value, text]) =>
+        `<label class="chip"><input type="checkbox" value="${esc(value)}" onchange="filterLibrary()"><span>${esc(text)}</span></label>`
+    )
+    .join('')}</fieldset>`;
+}
 function libraryFilterOptions(values) {
   return [...new Set(values)]
     .sort((a, b) => a.localeCompare(b, 'sv'))
@@ -114,16 +126,13 @@ function library(showArchived = false) {
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
-      <div><label for="library-category">Redskap, typ, plats eller testat</label>
-        <select id="library-category" onchange="filterLibrary()">
-          <option value="">Alla</option>
-          <optgroup label="Redskap" data-filter="equipment">${libraryFilterOptions(exercises.flatMap(exerciseEquipment))}</optgroup>
-          <optgroup label="Övningstyp" data-filter="types">${libraryFilterOptions(exercises.flatMap(exerciseTypes))}</optgroup>
-          <optgroup label="Plats" data-filter="outdoor"><option value="yes">Utomhus</option></optgroup>
-          <optgroup label="Testat" data-filter="tested"><option value="yes">Har testat</option><option value="no">Ej testat</option></optgroup>
-        </select>
-      </div>
-      <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
+      <details class="library-filter-menu"><summary>Filter<span id="library-filter-count"></span></summary>
+        ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
+        ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
+        ${libraryChips('Plats', 'outdoor', [['yes', 'Utomhus']])}
+        ${libraryChips('Testat', 'tested', [['yes', 'Har testat'], ['no', 'Ej testat']])}
+      </details>
+      <div><label for="library-muscle" class="visually-hidden">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla muskelgrupper</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
     </div>
     <div class="library-filter-summary">
       <small id="library-matches" role="status"></small>
@@ -147,27 +156,35 @@ function library(showArchived = false) {
   filterLibrary();
 }
 function resetLibraryFilters() {
-  for (const id of ['library-search', 'library-category', 'library-muscle']) {
-    document.getElementById(id).value = '';
-  }
+  document.getElementById('library-search').value = '';
+  document.getElementById('library-muscle').value = '';
+  for (const box of document.querySelectorAll('.library-chips input')) box.checked = false;
   filterLibrary();
 }
 function filterLibrary() {
   const query = document.getElementById('library-search').value.trim().toLocaleLowerCase('sv-SE');
-  const category = document.getElementById('library-category').selectedOptions[0];
-  const categoryFilter = category.parentElement.dataset.filter;
+  // Within a group any ticked choice matches; all groups with choices must match.
+  const chosen = [...document.querySelectorAll('.library-chips')]
+    .map(group => ({
+      filter: group.dataset.filter,
+      values: [...group.querySelectorAll('input:checked')].map(box => box.value)
+    }))
+    .filter(group => group.values.length);
+  const count = chosen.reduce((sum, group) => sum + group.values.length, 0);
+  document.getElementById('library-filter-count').textContent = count ? ` · ${count} valda` : '';
   const muscle = document.getElementById('library-muscle').value;
   const articles = document.querySelectorAll('.library-entry');
   let matches = 0;
   for (const entry of articles) {
     const show =
       entry.dataset.name.includes(query) &&
-      (!category.value ||
-        (categoryFilter === 'outdoor'
+      chosen.every(({ filter, values }) =>
+        filter === 'outdoor'
           ? entry.dataset.outdoor === 'yes'
-          : categoryFilter === 'tested'
-          ? entry.querySelector('.library-tested input').checked === (category.value === 'yes')
-          : entry.dataset[categoryFilter].split('|').includes(category.value))) &&
+          : filter === 'tested'
+            ? values.includes(entry.querySelector('.library-tested input').checked ? 'yes' : 'no')
+            : entry.dataset[filter].split('|').some(value => values.includes(value))
+      ) &&
       (!muscle || entry.dataset.muscles.split('|').includes(muscle));
     entry.hidden = !show;
     if (show) matches++;
