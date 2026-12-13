@@ -1,6 +1,29 @@
 function profileStorageKey(name) {
   return name === 'female' ? 'min-traningsbok-v1' : 'min-traningsbok-' + name + '-v1';
 }
+// Safety net: the first time a new app version starts, a copy of every
+// profile's saved data is kept (the 3 latest copies), before any migration
+// runs. "Återställ" in Min data merges a copy back without removing anything.
+const appVersion = (document.currentScript?.src.match(/[?&]v=([^&]+)/) || [])[1] || '';
+const snapshotsKey = 'min-traningsbok-snapshots';
+(function snapshotBeforeUpdate() {
+  try {
+    const last = localStorage.getItem('min-traningsbok-app-version');
+    if (!appVersion || last === appVersion) return;
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const storageKey = localStorage.key(i);
+      if (/^min-traningsbok(-[a-z-]+)?-v1$/.test(storageKey))
+        data[storageKey] = localStorage.getItem(storageKey);
+    }
+    if (Object.keys(data).length) {
+      const list = JSON.parse(localStorage.getItem(snapshotsKey) || '[]');
+      list.unshift({ at: new Date().toISOString(), from: last || '', data });
+      localStorage.setItem(snapshotsKey, JSON.stringify(list.slice(0, 3)));
+    }
+    localStorage.setItem('min-traningsbok-app-version', appVersion);
+  } catch (e) {}
+})();
 function profileCanUsePass(pass) {
   if (profile === 'female') return !pass.maleOnly && !pass.profileOnly;
   if (profile === 'male') return Boolean(pass.maleOnly);

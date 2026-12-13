@@ -1948,3 +1948,9 @@ html[data-profile='active-life'] .manual-add {
   font-size: 16px;
   font-weight: 600;
 }
+#app .snapshot-restore {
+  margin-top: 14px;
+}
+#app .snapshot-restore button {
+  margin-top: 6px;
+}

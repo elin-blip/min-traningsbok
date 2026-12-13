@@ -511,6 +511,7 @@ function home(showSupportPasses = false) {
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
         <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || (data.manualActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>
       </div>
+      ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
       ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Anonym datainsamling av mina tummar</label>
       <small class="share-thumbs-note">Bara övning, tumme, profil och pass skickas, inget om mig. Det hjälper Elin att göra passen bättre.</small>` : ''}

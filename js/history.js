@@ -827,3 +827,48 @@ function clearHistory() {
     alert('Träningshistoriken kunde inte raderas.');
   }
 }
+
+// Copies of the saved data taken before app updates (see state.js).
+function savedSnapshots() {
+  try {
+    return JSON.parse(localStorage.getItem(snapshotsKey) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+function snapshotRestore() {
+  const list = savedSnapshots();
+  if (!list.length) return '';
+  return `<p class="snapshot-restore"><small>Före varje uppdatering sparas en kopia av historiken här i appen. Saknas något kan jag lägga tillbaka det, inget raderas.</small><br>${list
+    .map(
+      (item, index) =>
+        `<button onclick="restoreSnapshot(${index})">Återställ från ${esc(
+          new Date(item.at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })
+        )}</button>`
+    )
+    .join(' ')}</p>`;
+}
+function restoreSnapshot(index) {
+  const item = savedSnapshots()[index];
+  if (!item) return;
+  const status = () => document.getElementById('history-import-status');
+  try {
+    const current = historyByProfile();
+    const merged = {};
+    for (const name of Object.keys(trainingProfiles)) {
+      const raw = item.data[profileStorageKey(name)];
+      const data = raw && JSON.parse(raw);
+      if (Array.isArray(data?.versions)) merged[name] = mergeBackupProfile(current[name], data);
+    }
+    if (!Object.keys(merged).length) return;
+    writeHistoryBundle(merged);
+    initializeProgramUpdates();
+    consolidateStoredPasses();
+    home();
+    document.querySelector('.settings-panel').open = true;
+    status().textContent = 'Historiken från kopian har lagts tillbaka.';
+  } catch (e) {
+    document.querySelector('.settings-panel').open = true;
+    status().textContent = 'Kopian kunde inte läsas in.';
+  }
+}
