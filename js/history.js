@@ -177,13 +177,15 @@ function deleteHistoryRecord() {
   writeEditedHistory(found);
 }
 
-let workoutWeekOffset = 0;
+let statsMode = 'week';
+let statsOffset = 0;
 const workoutWeekDates = new Intl.DateTimeFormat('sv-SE', {
   day: 'numeric',
   month: 'short',
   year: 'numeric'
 });
 const workoutWeekDay = new Intl.DateTimeFormat('sv-SE', { weekday: 'short' });
+const workoutMonthName = new Intl.DateTimeFormat('sv-SE', { month: 'long', year: 'numeric' });
 
 const passTimeModels = new Map();
 
@@ -262,70 +264,136 @@ function typicalExerciseSeconds(category) {
   return values.length ? values[Math.floor(values.length / 2)] : 180;
 }
 
-function workoutWeek() {
-  const monday = new Date();
-  monday.setHours(12, 0, 0, 0);
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7) + 7 * workoutWeekOffset);
-  const days = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + index);
-    return date;
-  });
-  const seconds = new Map(days.map(date => [activityDay(date), 0]));
-  let passCount = 0;
-  let exerciseCount = 0;
+// Estimated minutes per day for all registrations, plus counts per day.
+function trainingByDay() {
+  const days = new Map();
+  const add = (day, seconds, kind) => {
+    const item = days.get(day) || { seconds: 0, passes: 0, exercises: 0 };
+    item.seconds += seconds;
+    item[kind]++;
+    days.set(day, item);
+  };
   for (const source of Object.values(historyByProfile())) {
-    for (const version of source.versions) {
-      for (const log of version.logs) {
-        const day = log.date;
-        if (!seconds.has(day)) continue;
-        seconds.set(day, seconds.get(day) + estimatedLogSeconds(version.pass, log));
-        passCount++;
-      }
+    for (const version of source.versions)
+      for (const log of version.logs)
+        add(log.date, estimatedLogSeconds(version.pass, log), 'passes');
+    for (const entry of source.exerciseActivity || [])
+      if (recommendationBank.has(entry.id))
+        add(activityDay(entry.at), estimatedExerciseSeconds(entry, source.versions), 'exercises');
+  }
+  return days;
+}
+
+function isoWeek(date) {
+  const day = new Date(date);
+  day.setDate(day.getDate() + 3 - ((day.getDay() + 6) % 7));
+  const firstThursday = new Date(day.getFullYear(), 0, 4);
+  return 1 + Math.round(((day - firstThursday) / 86400000 - 3 + ((firstThursday.getDay() + 6) % 7)) / 7);
+}
+
+// The period shown: a week (bars per day) or a month (bars per week).
+function statsPeriod(offset = statsOffset) {
+  const start = new Date();
+  start.setHours(12, 0, 0, 0);
+  if (statsMode === 'week') {
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7) + 7 * offset);
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+    return { start, end, label: workoutWeekDates.formatRange(start, end) };
+  }
+  start.setDate(1);
+  start.setMonth(start.getMonth() + offset);
+  const end = new Date(start.getFullYear(), start.getMonth() + 1, 0, 12);
+  const label = workoutMonthName.format(start);
+  return { start, end, label: label[0].toUpperCase() + label.slice(1) };
+}
+
+function workoutStats() {
+  const byDay = trainingByDay();
+  const { start, end, label } = statsPeriod();
+  const bars = [];
+  for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+    const item = byDay.get(activityDay(date));
+    const key = statsMode === 'week' ? activityDay(date) : 'v ' + isoWeek(date);
+    let bar = bars.find(entry => entry.key === key);
+    if (!bar) {
+      bar = {
+        key,
+        label: statsMode === 'week' ? workoutWeekDay.format(date) : key,
+        seconds: 0,
+        passes: 0,
+        exercises: 0
+      };
+      bars.push(bar);
     }
-    for (const entry of source.exerciseActivity || []) {
-      const day = activityDay(entry.at);
-      if (!seconds.has(day) || !recommendationBank.has(entry.id)) continue;
-      seconds.set(day, seconds.get(day) + estimatedExerciseSeconds(entry, source.versions));
-      exerciseCount++;
+    if (item) {
+      bar.seconds += item.seconds;
+      bar.passes += item.passes;
+      bar.exercises += item.exercises;
     }
   }
-  const minutes = new Map([...seconds].map(([day, value]) => [day, Math.round(value / 60)]));
-  const max = Math.max(1, ...minutes.values());
-  const total = [...minutes.values()].reduce((sum, value) => sum + value, 0);
+  const minutes = bars.map(bar => Math.round(bar.seconds / 60));
+  const max = Math.max(1, ...minutes);
+  const total = minutes.reduce((sum, value) => sum + value, 0);
+  const passCount = bars.reduce((sum, bar) => sum + bar.passes, 0);
+  const exerciseCount = bars.reduce((sum, bar) => sum + bar.exercises, 0);
+  const firstDay = [...byDay.keys()].sort()[0];
   return {
-    label: workoutWeekDates.formatRange(monday, days[6]),
-    chart: `<ul class="week-days">${days
-      .map(date => {
-        const value = minutes.get(activityDay(date));
-        return `<li><strong>${value || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * value) / max}%"></span></div>
-        <small class="week-day-label">${esc(workoutWeekDay.format(date))}</small></li>`;
-      })
-      .join('')}</ul><small class="week-total">Ca ${total} min träning den här veckan · ${passCount} pass${
-        exerciseCount ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}` : ''
-      }</small>
+    label,
+    canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
+    chart: `<ul class="week-days" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
+      .map(
+        (bar, index) => `<li><strong>${minutes[index] || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
+        <small class="week-day-label">${esc(bar.label)}</small></li>`
+      )
+      .join('')}</ul><small class="week-total">Ca ${total} min träning den${statsOffset === 0 ? ' här' : ''} ${
+      statsMode === 'week' ? 'veckan' : 'månaden'
+    } · ${passCount} pass${
+      exerciseCount
+        ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'övningstillfälle' : 'övningstillfällen'}`
+        : ''
+    }</small>
       <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar (övningstillfällen). Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
   };
 }
 
 function weeklyWorkoutHistory() {
-  const week = workoutWeek();
-  return `<details class="weekly-history"><summary>Träningsstatistik</summary>
-    <div class="week-nav">
-      <button onclick="changeWorkoutWeek(-1)" aria-label="Föregående vecka">‹</button>
-      <small id="workout-week-label" aria-live="polite">${esc(week.label)}</small>
-      <button id="workout-week-next" onclick="changeWorkoutWeek(1)" aria-label="Nästa vecka" ${workoutWeekOffset === 0 ? 'disabled' : ''}>›</button>
+  return `<details class="weekly-history" open><summary>Träningsstatistik</summary>
+    <div class="stats-mode" role="group" aria-label="Visa per">
+      <button id="stats-week" onclick="setStatsMode('week')" aria-pressed="${statsMode === 'week'}">Vecka</button>
+      <button id="stats-month" onclick="setStatsMode('month')" aria-pressed="${statsMode === 'month'}">Månad</button>
     </div>
-    <div id="workout-week-chart">${week.chart}</div>
+    <div id="workout-stats">${workoutStatsBody()}</div>
   </details>`;
 }
 
+function workoutStatsBody() {
+  const stats = workoutStats();
+  return `<div class="week-nav">
+      <button onclick="changeWorkoutWeek(-1)" aria-label="${statsMode === 'week' ? 'Föregående vecka' : 'Föregående månad'}" ${stats.canGoBack ? '' : 'disabled'}>‹</button>
+      <small aria-live="polite">${esc(stats.label)}</small>
+      <button onclick="changeWorkoutWeek(1)" aria-label="${statsMode === 'week' ? 'Nästa vecka' : 'Nästa månad'}" ${statsOffset === 0 ? 'disabled' : ''}>›</button>
+    </div>
+    ${stats.chart}`;
+}
+
+function renderWorkoutStats() {
+  document.getElementById('workout-stats').innerHTML = workoutStatsBody();
+  document.getElementById('stats-week').setAttribute('aria-pressed', statsMode === 'week');
+  document.getElementById('stats-month').setAttribute('aria-pressed', statsMode === 'month');
+}
+
+function setStatsMode(mode) {
+  if (mode === statsMode) return;
+  statsMode = mode;
+  statsOffset = 0;
+  renderWorkoutStats();
+}
+
 function changeWorkoutWeek(step) {
-  workoutWeekOffset = Math.min(0, workoutWeekOffset + step);
-  const week = workoutWeek();
-  document.getElementById('workout-week-label').textContent = week.label;
-  document.getElementById('workout-week-chart').innerHTML = week.chart;
-  document.getElementById('workout-week-next').disabled = workoutWeekOffset === 0;
+  if (step < 0 && !workoutStats().canGoBack) return;
+  statsOffset = Math.min(0, statsOffset + step);
+  renderWorkoutStats();
 }
 
 function backup() {
@@ -538,9 +606,11 @@ async function importHistory(input) {
     initializeProgramUpdates();
     consolidateStoredPasses();
     home();
+    document.querySelector('.settings-panel').open = true;
     document.getElementById('history-import-status').textContent = 'Historiken har lagts till.';
   } catch (e) {
     input.value = '';
+    document.querySelector('.settings-panel').open = true;
     document.getElementById('history-import-status').textContent =
       'Det gick inte att läsa in filen. Välj en säkerhetskopia från Min Träningsbok.';
   }

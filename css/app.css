@@ -1068,9 +1068,25 @@ main {
 #app footer > .library-link[hidden] {
   display: none;
 }
-#app footer > .passbank-footer-actions {
-  margin: 8px 0 12px;
+#app footer .passbank-footer-actions {
+  margin: 4px 0 8px;
 }
 #app footer > details[open] {
   padding-bottom: 8px;
+}
+.stats-mode {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+.stats-mode button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.stats-mode button[aria-pressed='true'] {
+  background: var(--profile-control);
+  border-color: var(--profile-soft);
+  font-weight: 600;
 }

@@ -127,13 +127,15 @@ function home(showSupportPasses = false) {
     <footer>
       ${sharedHistory()}
       ${weeklyWorkoutHistory()}
-      <div class="passbank-footer-actions">
+      <details class="settings-panel"><summary>Inställningar</summary>
+        <div class="passbank-footer-actions">
         <button onclick="backup()">Spara säkerhetskopia</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
         <button onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera träningshistorik</button>
       </div>
       <small id="history-import-status" role="status"></small>
+      </details>
       ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
       ${aboutTrainingBook()}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
