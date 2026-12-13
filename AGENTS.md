@@ -159,6 +159,11 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Nobody starts over when switching profile: frequency, recovery and "new user" are based on history from all profiles.
 - Active Life: someone who has registered at least one pass in another profile gets suggestions from all three levels straight away, with no level preferred. A person who only trains Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8, as long as the average rating is 3 or more (or there are no ratings).
 
+**Exercise descriptions checked with Elin**
+
+- Prone Y–T–W Raise (E018): one round is 1 Y, 1 T and 1 W; dose "2 set × 5 varv (1 Y, 1 T, 1 W)", rest 60 sek, progress to 6–8 rounds and then 3 sets. Hold 1–2 sek per lift. Main muscles: upper back and rear shoulders; secondary: back extensors. `movementSeconds` counts about 15 s per round.
+- Step jacks (E046): side steps with arm raise, no jumping; dose in warm-ups "2 set × 30–45 sek · vila 20–30 sek". Main muscles: glutes (side), inner thigh, shoulders; secondary: front thigh, calves, core, upper back.
+
 **Exercise order in passes**
 
 1. Group exercises with the same equipment next to each other, so nobody returns to a piece of equipment.

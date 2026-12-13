@@ -177,9 +177,9 @@ const standardBank = [
     id: 'E018',
     name: 'Prone Y–T–W Raise',
     technique:
-      'Lyft bröstet lätt och titta ner. Y – sträck armarna i ett V med raka fingrar framåt och tummarna upp. T – lyft armarna brett och lätt bakåt, med händerna parallella med golvet. W – dra de böjda armbågarna bakåt mot revbenen.',
+      'Ligg på mage med benen i golvet, blicken nedåt och nacken i linje med ryggen. Lyft övre delen av bröstet lätt utan att svanka. Y: armarna snett framåt i ett V, tummarna upp. T: armarna rakt ut i axelhöjd, handflatorna mot golvet. W: böj armbågarna ca 90° och för dem snett bakåt så att skulderbladen närmar sig varandra. Andas ut när du lyfter, håll 1–2 sek och sänk långsamt. Gör lyftet lägre om nacken spänns eller ländryggen tar över.',
     primary: ['Övre rygg', 'Axlar'],
-    secondary: ['Bål'],
+    secondary: ['Rygg'],
     dose: '',
     illustration: 'illustrationer/E018.png',
     equipment_required: []
@@ -454,10 +454,10 @@ const standardBank = [
   {
     id: 'E046',
     name: 'Step jacks',
-    primary: ['Ben', 'Axlar'],
-    secondary: ['Bål'],
+    primary: ['Säte', 'Insida lår', 'Axlar'],
+    secondary: ['Framsida lår', 'Vader', 'Bål', 'Övre rygg'],
     technique:
-      'Ta ett steg åt sidan och lyft armarna i en båge. Kliv ihop och sänk armarna. Växla sida utan att hoppa.',
+      'Stå med fötterna nära varandra och mjuka knän. Ta ett steg ut åt höger och för armarna ut och upp, vänster fot stannar kvar. För tillbaka foten, sänk armarna och växla sida. Sätt ner foten mjukt med knät i tårnas riktning och håll överkroppen upprätt. Lyft armarna till axelhöjd om det känns bättre. Inga hopp.',
     equipment_required: []
   }
 ];
@@ -470,7 +470,7 @@ const supportPasses = [
     duration: 'Ca 6 min',
     plan: 'Övningarna höjer pulsen gradvis och får igång axlar, höfter, knän och fotleder.',
     doses: {
-      E046: '2–3 min · växla sida och öka tempot gradvis',
+      E046: '2 set × 30–45 sek · vila 20–30 sek · öka takten gradvis',
       E019: '30–45 s · båda riktningarna',
       E007: '5 lugna repetitioner per sida',
       E021: '8 lugna repetitioner'
@@ -517,7 +517,7 @@ const supportPasses = [
       E045: '4 min · lätt till måttligt tempo',
       E020: '5 repetitioner per ben',
       E019: '30–45 s · båda riktningarna',
-      E018: '3 lugna lyft i varje position'
+      E018: '5 lugna varv (1 Y, 1 T, 1 W)'
     }
   },
   {

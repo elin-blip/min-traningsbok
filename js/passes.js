@@ -165,6 +165,9 @@ function plannedDose(exercise, pass, version) {
     return dose;
   }
   if (pass.routine) return exercise.dose || '1 lugnt varv';
+  // Exercises with their own dose shape, used when the pass has no dose for them.
+  const ownDoses = { E018: '2 set × 5 varv (1 Y, 1 T, 1 W) · vila 60 sek' };
+  if (ownDoses[exercise.id]) return ownDoses[exercise.id];
   const ranges = {
     strength: '2 set × 8–12 reps · vila 60–90 sek',
     mobility: '1–2 set × 20–30 sek · vila vid behov',
