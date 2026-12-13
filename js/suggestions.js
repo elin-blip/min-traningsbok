@@ -236,7 +236,7 @@ function passSuggestions(first) {
         </select></div>`
       : '';
   return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
-    <h2 id="suggestions-title">Nästa passförslag</h2>
+    <h2 id="suggestions-title">Ditt nästa pass</h2>
     <details class="pass-filters" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
       <summary>Filter${esc(filterSummary)}</summary>
       <div class="pass-filter-fields">
