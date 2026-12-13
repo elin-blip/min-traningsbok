@@ -533,6 +533,74 @@ const supportPasses = [
       E017: '20–30 s per sida',
       E004: '20–30 s per sida'
     }
+  },
+  // Active Life: gentle, standing warm-ups that get the circulation going, and a calm cool-down.
+  {
+    id: 'U006',
+    name: 'Igång med cirkulationen',
+    routine: 'warmup',
+    profiles: ['active-life'],
+    place: 'Hemma',
+    duration: 'Ca 6 min',
+    plan: 'Lugna, stående rörelser som får igång blodcirkulationen och värmer upp leder och muskler. Öka tempot lite i taget.',
+    doses: {
+      E043: '2 min · marschera på stället och öka tempot gradvis',
+      E055: '30–45 sek · rulla mellan häl och tå',
+      E056: '6–8 varv framåt och bakåt',
+      E066: '30–45 sek · jämn rytm',
+      E060: '6–8 per sida'
+    },
+    alternatives: {
+      E043: 'Marschera sittande på en stol och pumpa med armarna.',
+      E055: 'Sitt och växla mellan att lyfta tår och hälar.',
+      E056: 'Rulla axlarna sittande.',
+      E066: 'Sitt och sträck fram en häl i taget.'
+    },
+    alternativeLabel: 'Sittande alternativ'
+  },
+  {
+    id: 'U007',
+    name: 'Inför styrka',
+    routine: 'warmup',
+    profiles: ['active-life'],
+    place: 'Hemma',
+    duration: 'Ca 6 min',
+    plan: 'Pulsen höjs gradvis och benen, höfterna och axlarna förbereds inför styrkeövningarna.',
+    doses: {
+      E043: '2 min · rask marsch',
+      E052: '30–45 sek',
+      E051: '6–8 per sida',
+      E047: '6–8 lugna, grunda knäböj',
+      E056: '6 varv åt varje håll'
+    },
+    alternatives: {
+      E043: 'Marschera sittande på en stol och pumpa med armarna.',
+      E047: 'Res dig från en stol och sätt dig igen.'
+    },
+    alternativeLabel: 'Sittande alternativ'
+  },
+  {
+    id: 'U008',
+    name: 'Lugn nedvarvning',
+    routine: 'cooldown',
+    profiles: ['active-life'],
+    place: 'Hemma',
+    duration: 'Ca 6 min',
+    plan: 'Lugn gång sänker pulsen, vadpumpen håller igång cirkulationen i benen och mjuk rörlighet och andning avslutar.',
+    doses: {
+      E043: '2 min · gå allt långsammare',
+      E055: '30 sek · lugnt',
+      E057: '20–30 sek',
+      E058: '4–5 per sida',
+      E059: '4–5 per sida',
+      E112: '5 lugna andetag'
+    },
+    alternatives: {
+      E057: 'Gör övningen sittande.',
+      E058: 'Gör övningen sittande.',
+      E059: 'Gör övningen sittande.'
+    },
+    alternativeLabel: 'Sittande alternativ'
   }
 ].map(pass => ({ ...pass, ids: Object.keys(pass.doses) }));
 const officeResets = {

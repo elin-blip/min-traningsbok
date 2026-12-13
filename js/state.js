@@ -643,6 +643,7 @@ const standardPasses = [
   }
 ];
 const passes = isActiveLife ? [...activeLifePasses] : standardPasses;
+if (isActiveLife) passes.push(...supportPasses.filter(pass => pass.profiles?.includes(profile)));
 if (!isActiveLife) {
   passes.push(...supportPasses.filter(pass => !pass.profiles || pass.profiles.includes(profile)));
   const office = officeResets[profile];

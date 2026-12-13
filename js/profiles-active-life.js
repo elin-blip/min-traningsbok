@@ -2,6 +2,15 @@ const activeLifeProfile = 'active-life';
 const activeLifeCategories = ['Mjuk gympa', 'Aktiv hemmagympa', 'Stark hela livet'];
 const activeLifeExercises = [
   {
+    id: 'E112',
+    name: 'Lugn andning',
+    primary: ['Bål'],
+    secondary: [],
+    types: ['Rörlighet'],
+    technique:
+      'Stå eller sitt bekvämt med avslappnade axlar. Andas in lugnt genom näsan och ut lite längre genom munnen.'
+  },
+  {
     id: 'E047',
     name: 'Knäböj',
     primary: ['Framsida lår', 'Säte'],
