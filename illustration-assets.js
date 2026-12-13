@@ -1,4 +1,13 @@
 const illustrationAssets = {
+  "illustrationer/E126.png": ["8bd1dbcb35f69b26d877.webp", 1000, 559],
+  "illustrationer/E125.png": ["3414143cc8b4520f1ac0.webp", 1000, 535],
+  "illustrationer/E124.png": ["e0825bc7a1b1f315d19c.webp", 1000, 224],
+  "illustrationer/E123.png": ["c7006ef24904d3c10042.webp", 1000, 373],
+  "illustrationer/E122.png": ["3555955708a2feb10d4e.webp", 1000, 314],
+  "illustrationer/E121.png": ["dedeb0c94e1dd9643b07.webp", 1000, 544],
+  "illustrationer/E120.png": ["3092b7a84c53352aa9fd.webp", 1000, 431],
+  "illustrationer/E119.png": ["4e504ca5c5172d82440e.webp", 1000, 609],
+  "illustrationer/E118.png": ["cacf5bf4ab00e87a0d2f.webp", 1000, 474],
   "illustrationer/E001.png": ["39cb46a43013b792ace2.webp", 1000, 318],
   "illustrationer/E002.png": ["e35f777de3702a147023.webp", 805, 307],
   "illustrationer/E003.png": ["717a7094e041126b8ca1.webp", 845, 290],

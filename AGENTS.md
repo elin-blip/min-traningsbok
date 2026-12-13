@@ -59,7 +59,7 @@ Read the whole file before you start.
 3. Optional: in `js/passbank.js`, add the image to `supportImageCrops` as `[left, right]` fractions of the width around the last (end position) figure. It was only used for the warm-up and cool-down cards, which are no longer shown on the passbank.
 4. Once an exercise has an illustration, its muscle map appears automatically next to it.
 
-Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och skaka loss, E114 Armsvingar upp och ner, E115 Korsade armsvingar, E116 Vridsvingar med lösa armar, E117 Rulla ner och upp (all Active Life); E118 Armcirklar, E119 Knälyft i marsch, E120 Utfall med rotation, E121 Höftcirklar, E122 Katt och ko, E123 Barnets position, E124 Sätesstretch liggande, E125 Stående baksida lår-stretch, E126 Stående framsida lår-stretch (standard profiles, used in U010 Rörlighet & aktivering and U011 Stretch på mattan).
+Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och skaka loss, E114 Armsvingar upp och ner, E115 Korsade armsvingar, E116 Vridsvingar med lösa armar, E117 Rulla ner och upp (all Active Life). E118–E126 have shared images (pink Balance figure) but no profile variants for Build Up, Sculpt or Performance yet.
 
 ## Data
 
