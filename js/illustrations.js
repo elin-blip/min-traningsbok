@@ -112,8 +112,9 @@ function exerciseIllustration(exercise) {
 function exerciseVisual(exercise, note = '', underImage = '') {
   const illustration = exerciseIllustration(exercise);
   const technique = exerciseTechnique(exercise, isActiveLife, note);
-  const content = illustration || `<div class="exercise-visual-note">${technique}</div>`;
-  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>${underImage}${illustration ? technique : ''}`;
+  // Without an illustration the muscle map is left out too; the text takes its place.
+  if (!illustration) return `${underImage}${technique}`;
+  return `<div class="exercise-visual">${illustration}${muscleMap([exercise.id])}</div>${underImage}${technique}`;
 }
 
 const activeLifeNotes = new Map();
