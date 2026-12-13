@@ -1149,15 +1149,17 @@ main {
   margin: 2px 0;
 }
 .support-passes .compact-pass .pass-map {
-  width: 64px;
+  width: 84px;
+  display: flex;
+  justify-content: center;
 }
 .support-pass-image {
-  display: block;
-  width: 100%;
-  height: auto;
+  height: 60px;
+  max-width: 100%;
+  overflow: hidden;
 }
-/* Warm-up and cool-down: same soft mint palette in every profile (matches the logo). */
-.support-passes {
-  --profile-muscle: #7fcfb9;
-  --profile-control: #d5f3ea;
+.support-pass-image img {
+  display: block;
+  max-width: none;
+  height: auto;
 }

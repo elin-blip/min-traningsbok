@@ -30,10 +30,11 @@ function passDuration(pass, version) {
 // Warm-up and cool-down passes, shown as ordinary pass cards in their own section.
 function supportPassSection() {
   const routines = passes.filter(pass => pass.routine && latest(pass)?.ids.length);
+  const used = new Set();
   return routines.length
     ? `<section class="passbank-list support-passes" aria-labelledby="support-passes-title">
       <h2 class="passbank-list-heading" id="support-passes-title">Uppvärmning & nedvarvning</h2>
-      ${routines.map(pass => passbankCard(pass, supportPassImage())).join('')}
+      ${routines.map(pass => passbankCard(pass, supportPassImage(pass, used))).join('')}
     </section>`
     : '';
 }
@@ -45,11 +46,72 @@ function passbankDisclosure(label, className, items, expanded = false) {
   </details>`
     : '';
 }
-// A calm stretching figure for warm-up and cool-down cards, in each profile's own
-// figure but always in the same soft mint colours.
-function supportPassImage() {
-  const figure = { male: 'male', sculpt: 'sculpt', performance: 'performance' }[profile] || 'female';
-  return `<img class="support-pass-image" src="illustrationer/bilder/stretch-${figure}.webp" alt="" width="76" height="72" loading="lazy">`;
+// Warm-up and cool-down cards show the end position of one of the pass's own
+// exercises, in the profile's original artwork. Each card gets a different exercise.
+// Where the last (end position) figure sits in each warm-up illustration, as
+// [left, right] fractions of the image width. Measured from the images.
+const supportImageCrops = {
+  '0598ae58b67fad413d9d.webp': [0.3837, 0.6446],
+  '164a6b965dd7f0a80922.webp': [0.6083, 0.825],
+  '2412829574fb0044bc1b.webp': [0.7424, 0.9946],
+  '2ab49613e3324d79be3c.webp': [0.4891, 0.7815],
+  '2fe7a688766b4539b4b8.webp': [0.6163, 0.9457],
+  '309c529cb23ccb64ba61.webp': [0.622, 0.9751],
+  '33627e4fde35dbea5093.webp': [0.6115, 0.7812],
+  '4168822a8fab9ec78779.webp': [0.6891, 0.9522],
+  '43b79dbd095761d9fe47.webp': [0.525, 0.8185],
+  '49007755abaa8bdbeb78.webp': [0.5902, 0.9033],
+  '4d2ba0788fd1aad72114.webp': [0.5913, 0.8391],
+  '51a0366ee0f1c16a8045.webp': [0.5891, 0.837],
+  '61b4db04005d47e51dff.webp': [0.3967, 0.6446],
+  '6631dbc2b4bd0b5157eb.webp': [0.437, 0.9961],
+  '6793a95978a04035b930.webp': [0.682, 0.9407],
+  '6e41ed5fb3e311dda013.webp': [0.7413, 0.9957],
+  '77544f89c9bc5df9a4b6.webp': [0.3848, 0.6467],
+  '798e3fa392c4f65124cc.webp': [0.6065, 0.8761],
+  '82ee756a30dbc8d027a4.jpg': [0.628, 0.936],
+  '8741796e228e913a00d3.webp': [0.5348, 0.988],
+  '9e94065cdefcdb1cbb16.webp': [0.5598, 0.9946],
+  'a018f7f142ea7295a1d7.webp': [0.7511, 0.9554],
+  'ab35798fdcb14bd33cf8.webp': [0.5229, 0.976],
+  'aeec7a95ea13c49bc04d.webp': [0.5587, 0.9946],
+  'c782654018a4745d1aaa.jpg': [0.5293, 0.9093],
+  'cf8366060750110cd45f.webp': [0.6152, 0.9478],
+  'e8d397dc9b4d63f338e9.webp': [0.438, 0.9946],
+  'ef466a3e2cacedc57401.webp': [0.624, 0.8052],
+  'ff0bc3f43e76720e16e2.webp': [0.4212, 0.6164]
+};
+const supportImagePreference = [
+  'Psoas stretch',
+  'Hip opener',
+  'Reverse Lunge',
+  'Chest Opener',
+  'Bird Dog',
+  'Squat to Calf Raise',
+  'Prone Y–T–W Raise',
+  'Step jacks',
+  'Shoulder Rolls'
+];
+function supportPassImage(pass, used) {
+  const exercises = latest(pass).ids.map(get).filter(Boolean);
+  const rank = exercise => {
+    const index = supportImagePreference.findIndex(name => exercise.name.startsWith(name));
+    return index < 0 ? supportImagePreference.length : index;
+  };
+  const choice = exercises
+    .filter(exercise => !used.has(exercise.id) && exerciseIllustration(exercise))
+    .sort((a, b) => rank(a) - rank(b))[0];
+  if (!choice) return '';
+  used.add(choice.id);
+  const markup = exerciseIllustration(choice);
+  const [name, width, height] =
+    Object.values(illustrationAssets).find(asset => markup.includes('"' + asset[0] + '"')) || [];
+  const [left, right] = supportImageCrops[name] || [0, 1];
+  const share = right - left;
+  return `<div class="support-pass-image" style="aspect-ratio:${((share * width) / height).toFixed(3)}">${markup.replace(
+    '<img ',
+    `<img style="width:${(100 / share).toFixed(2)}%;margin-left:${((-100 * left) / share).toFixed(2)}%" `
+  )}</div>`;
 }
 function passbankCard(pass, image) {
   const version = latest(pass);
