@@ -1404,7 +1404,7 @@ html[data-profile='active-life'] .manual-add {
   left: -2px;
   right: -2px;
   height: 0;
-  border-top: 1.5px dashed var(--profile-accent);
-  opacity: 0.6;
+  border-top: 1px solid var(--profile-accent);
+  opacity: 0.45;
   pointer-events: none;
 }

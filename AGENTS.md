@@ -94,7 +94,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 6. Fler passförslag and Övningsbibliotek.
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
-9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; dashed average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
+9. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Din data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 
