@@ -318,5 +318,6 @@ function save() {
     alert('Passet kunde inte sparas.');
     return;
   }
+  sendThumbs();
   home(pass.place === 'Gym' && !pass.routine);
 }

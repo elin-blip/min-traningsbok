@@ -732,6 +732,18 @@ function mergeBackupProfile(current, incoming) {
       (next.libraryTested ??= {})[id] = value;
     }
   }
+  // Thumbs: keep the newest opinion per exercise.
+  for (const [id, value] of Object.entries(incoming.exerciseThumbs || {})) {
+    if (
+      !recommendationBank.has(id) ||
+      !['up', 'down'].includes(value?.thumb) ||
+      Number.isNaN(Date.parse(value.at))
+    )
+      continue;
+    const mine = next.exerciseThumbs?.[id];
+    if (!mine || Date.parse(mine.at) < Date.parse(value.at))
+      (next.exerciseThumbs ??= {})[id] = { thumb: value.thumb, at: value.at };
+  }
   return next;
 }
 

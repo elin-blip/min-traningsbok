@@ -59,3 +59,111 @@ window.addEventListener('pageshow', event => {
       'Texten finns kvar, försök gärna igen.';
   }
 });
+
+// Thumbs up/down per exercise. Saved on the device (db.exerciseThumbs, latest
+// opinion per exercise) and queued (db.thumbsQueue) to be sent anonymously to
+// Elin when a pass is registered: by e-mail through FormSubmit (like the
+// feedback), or to a Google Form if one is filled in below (the URL ends in
+// /formResponse and each field is its "entry.123…" name). Sharing is on by
+// default and can be turned off in Min data.
+const thumbsForm = {
+  url: '',
+  fields: { profile: '', pass: '', exercise: '', thumb: '' }
+};
+const shareThumbsKey = 'min-traningsbok-share-thumbs';
+function shareThumbs() {
+  try {
+    return localStorage.getItem(shareThumbsKey) !== 'off';
+  } catch (e) {
+    return false;
+  }
+}
+function setShareThumbs(on) {
+  try {
+    localStorage.setItem(shareThumbsKey, on ? 'on' : 'off');
+  } catch (e) {}
+}
+function exerciseThumbs(id, passId) {
+  const current = db.exerciseThumbs?.[id]?.thumb;
+  return `<span class="thumbs" data-id="${id}">${[
+    ['up', '👍', 'Bra övning'],
+    ['down', '👎', 'Inte min övning']
+  ]
+    .map(
+      ([value, icon, label]) =>
+        `<button type="button" class="thumb${current === value ? ' selected' : ''}" aria-pressed="${
+          current === value
+        }" aria-label="${label}" onclick="setThumb('${id}','${passId}','${value}')">${icon}</button>`
+    )
+    .join('')}</span>`;
+}
+function setThumb(id, passId, value) {
+  const thumbs = { ...(db.exerciseThumbs || {}) };
+  const next = thumbs[id]?.thumb === value ? null : value;
+  const at = new Date().toISOString();
+  if (next) thumbs[id] = { thumb: next, at };
+  else delete thumbs[id];
+  const previous = { thumbs: db.exerciseThumbs, queue: db.thumbsQueue };
+  db.exerciseThumbs = thumbs;
+  db.thumbsQueue = [
+    ...(db.thumbsQueue || []).filter(item => item.id !== id),
+    ...(next ? [{ id, thumb: next, at, pass: passId }] : [])
+  ].slice(-200);
+  if (!persist()) {
+    db.exerciseThumbs = previous.thumbs;
+    db.thumbsQueue = previous.queue;
+    return;
+  }
+  document.querySelectorAll(`.thumbs[data-id="${id}"] .thumb`).forEach(button => {
+    const on = button.getAttribute('onclick').includes(`'${next}'`);
+    button.classList.toggle('selected', Boolean(next) && on);
+    button.setAttribute('aria-pressed', String(Boolean(next) && on));
+  });
+}
+// Called after a pass is saved. Without a Google Form the thumbs go as one
+// e-mail per pass through the same FormSubmit address as the feedback.
+function sendThumbs() {
+  const queue = db.thumbsQueue || [];
+  if (!queue.length || !shareThumbs()) return;
+  if (!thumbsForm.url) {
+    const action = document.getElementById('feedback-delivery')?.action || '';
+    const ajax = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+    if (!ajax.includes('/ajax/')) return;
+    const lines = queue.map(
+      item =>
+        `${item.thumb === 'up' ? 'Upp' : 'Ner'} · ${get(item.id)?.name || item.id} · ${
+          passes.find(pass => pass.id === item.pass)?.name || item.pass
+        }`
+    );
+    const sent = [...queue];
+    fetch(ajax, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Min Träningsbok: tummar',
+        _template: 'box',
+        Referens: 'Tummar · ' + (trainingProfiles[profile]?.name || profile),
+        Feedback: lines.join('\n')
+      })
+    })
+      .then(response => {
+        if (!response.ok) return;
+        db.thumbsQueue = (db.thumbsQueue || []).filter(item => !sent.includes(item));
+        persist();
+      })
+      .catch(() => {});
+    return;
+  }
+  const { fields } = thumbsForm;
+  for (const item of queue) {
+    const body = new URLSearchParams({
+      [fields.profile]: trainingProfiles[profile]?.name || profile,
+      [fields.pass]: passes.find(pass => pass.id === item.pass)?.name || item.pass,
+      [fields.exercise]: get(item.id)?.name || item.id,
+      [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
+    });
+    fetch(thumbsForm.url, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+  }
+  db.thumbsQueue = [];
+  persist();
+}
