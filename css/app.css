@@ -981,12 +981,13 @@ main {
 #share-app .share-icon {
   width: 24px;
   height: 24px;
-  padding: 4px;
+  padding: 3px;
   box-sizing: border-box;
+  border: 1px solid #ddd;
   border-radius: 6px;
-  background: #f8e7c4;
+  background: #fff;
   stroke: #8a5f12;
-  stroke-width: 2.2;
+  stroke-width: 2;
   vertical-align: 0;
 }
 #install-app {
