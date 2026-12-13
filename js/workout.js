@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${passMetaLine(pass)}</small>${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${pass.plan ? `<p class="pass-plan">${esc(pass.plan)}</p>` : ''}${ending ? '' : passEssentials(pass)}${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${passMetaLine(pass)}</small>${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = doseWithoutRounds(plannedDose(e, pass, active));
@@ -380,7 +380,7 @@ function passEssentials(pass) {
   // Say plainly that a round is all exercises in a row, repeated.
   const rounds = text.match(/(?:Gör )?(\d+(?:–\d+)?) varv(?: i lugn takt)?\.\s*/);
   const clear = rounds
-    ? `Gör alla övningar i följd. Upprepa så att det blir ${rounds[1]} varv. ${text.replace(rounds[0], '')}`.trim()
+    ? `${rounds[1]} varv av alla övningar i följd. ${text.replace(rounds[0], '')}`.trim()
     : text;
   return clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '';
 }

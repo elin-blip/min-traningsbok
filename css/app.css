@@ -1881,3 +1881,9 @@ html[data-profile='active-life'] .manual-add {
   font-size: 14px;
   line-height: 1.4;
 }
+#app .pass-plan-top {
+  margin: 6px 0 12px;
+}
+#app .pass-main-heading ~ .pass-essentials {
+  margin-bottom: 10px;
+}
