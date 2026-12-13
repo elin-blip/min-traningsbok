@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>Mitt pass</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${routineExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + routineSection(pass, 'warmup')}<h2 class="pass-main-heading">${esc(pass.name)}</h2><p class="pass-stars">${stars(active)}</p>${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${passMetaLine(pass)}</small>${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${pass.plan ? `<p class="pass-plan">${esc(pass.plan)}</p>` : ''}${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -349,6 +349,27 @@ function pickExercise(i, add) {
 function estimatedDuration(text) {
   return /^Ca /.test(text) ? text.replace(/^Ca /, '') + ' (uppskattad tid)' : text;
 }
+// Short line under the pass name: category, time, place and rating.
+function passMetaLine(pass) {
+  const rating = count(active)
+    ? ` · <span class="meta-star">★</span> ${score(active).toFixed(1).replace('.', ',')}`
+    : '';
+  return `${pass.category ? esc(pass.category) + ' · ' : ''}${esc(listDuration(passDuration(pass, active)))} · ${esc(pass.place || 'Hemma / gym')}${rating}`;
+}
+function durationMinutes(text) {
+  const numbers = String(text || '').match(/\d+/g)?.map(Number) || [];
+  return numbers.length ? numbers.reduce((a, b) => a + b, 0) / numbers.length : 0;
+}
+// Total time with the suggested warm-up and cool-down, shown under "Övningar".
+function passTotalLine(pass) {
+  const parts = [passRoutine(pass, 'warmup'), passRoutine(pass, 'cooldown')].filter(Boolean);
+  if (!parts.length) return '';
+  const total = Math.round(
+    durationMinutes(passDuration(pass, active)) +
+      parts.reduce((sum, item) => sum + durationMinutes(item.duration), 0)
+  );
+  return `<p class="pass-total">Totalt ca ${total} min med upp- och nedvarvning</p>`;
+}
 // Only the parts of the old "Passupplägg" text needed to do the pass right:
 // rounds and superset pairs. Warm-up, rest and progression live elsewhere.
 function passEssentials(pass) {
@@ -432,7 +453,7 @@ function passHowTo() {
   );
   return registered
     ? ''
-    : `<p class="pass-howto">Bocka i rutan vid varje övning när den är klar. Tryck på <b>Avsluta passet</b> längst ner när passet är färdigt.</p>`;
+    : `<p class="pass-howto">Bocka i rutan vid varje övning när den är klar. Tryck på Avsluta passet längst ner när passet är färdigt.</p>`;
 }
 function exerciseEquipment(exercise) {
   return exercise.equipment_required?.length ? exercise.equipment_required : ['Utan redskap'];

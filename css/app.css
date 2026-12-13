@@ -1852,3 +1852,32 @@ html[data-profile='active-life'] .manual-add {
   font-size: 18px;
   vertical-align: -1px;
 }
+/* Pass page: name, short meta line, warm-up, "Övningar (n)" with grey notes. */
+#app .version-meta .meta-star {
+  color: var(--profile-soft);
+}
+#app .pass-main-heading {
+  margin: 24px 0 2px;
+  font-size: 20px;
+}
+#app .pass-total,
+#app .pass-howto {
+  margin: 2px 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#app .pass-main-heading ~ .pass-essentials {
+  margin: 2px 0;
+  color: #444;
+  font-size: 14px;
+}
+#app .pass-plan {
+  margin: 2px 0 10px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
