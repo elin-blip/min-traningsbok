@@ -24,8 +24,9 @@ function sharedHistory() {
         ...activeLifePasses,
         ...additionalPasses
       ].find(item => item.id === version.pass);
-      for (const log of version.logs) {
+      for (const [index, log] of version.logs.entries()) {
         records.push({
+          edit: `'${name}','log',${version.id},${index}`,
           profile: trainingProfiles[name].name,
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
@@ -35,10 +36,11 @@ function sharedHistory() {
         });
       }
     }
-    for (const entry of source.exerciseActivity || []) {
+    for (const [index, entry] of (source.exerciseActivity || []).entries()) {
       const exercise = recommendationBank.get(entry.id);
       if (exercise)
         records.push({
+          edit: `'${name}','exercise',${index},0`,
           profile: trainingProfiles[name].name,
           title: exercise.name,
           date: activityDay(entry.at),
@@ -55,12 +57,124 @@ function sharedHistory() {
             .map(
               item => `<li><strong>${esc(item.title)}</strong>
       <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}</small>
-      ${item.note ? `<small>${esc(item.note)}</small>` : ''}</li>`
+      ${item.note ? `<small>${esc(item.note)}</small>` : ''}
+      <button class="library-link record-edit" onclick="editHistoryRecord(${item.edit})">Redigera</button></li>`
             )
             .join('')}</ul>`
         : '<small>Här visas pass du har registrerat och övningar du har bockat av, oavsett profil.</small>'
     }
   </details>`;
+}
+
+let recordEdit = null;
+
+function findHistoryRecord(edit) {
+  const bundle = historyByProfile();
+  const data = bundle[edit?.profileName];
+  if (!data) return null;
+  if (edit.kind === 'log') {
+    const version = data.versions.find(item => item.id === edit.a);
+    const log = version?.logs[edit.b];
+    return log ? { bundle, data, version, log } : null;
+  }
+  const entry = (data.exerciseActivity || [])[edit.a];
+  return entry ? { bundle, data, entry } : null;
+}
+
+// Edit a registration from the training history, in any profile.
+function editHistoryRecord(profileName, kind, a, b) {
+  recordEdit = { profileName, kind, a, b };
+  const found = findHistoryRecord(recordEdit);
+  if (!found) return;
+  const isLog = kind === 'log';
+  const title = isLog
+    ? planChanges[found.version.pass]?.name ||
+      passes.find(item => item.id === found.version.pass)?.name ||
+      'Pass'
+    : recommendationBank.get(found.entry.id)?.name || 'Övning';
+  document.getElementById('record-edit-context').textContent =
+    title + ' · ' + trainingProfiles[profileName].name;
+  document.getElementById('record-date').value = isLog
+    ? found.log.date
+    : activityDay(found.entry.at);
+  document.getElementById('record-date').max = activityDay(Date.now());
+  document.getElementById('record-pass-fields').hidden = !isLog;
+  if (isLog) {
+    document.getElementById('record-rating').value = String(found.log.rating || 0);
+    document.getElementById('record-note').value = found.log.note || '';
+    document.getElementById('record-exercises').innerHTML = (found.log.session || [])
+      .map(
+        entry =>
+          `<label><input type="checkbox" ${entry.done && !entry.skip ? 'checked' : ''}> ${esc(
+            recommendationBank.get(entry.id)?.name || entry.id
+          )}</label>`
+      )
+      .join('');
+  }
+  document.getElementById('record-editor').showModal();
+}
+
+// Move a timestamp to another day, keeping the time of day.
+function moveToDay(value, day) {
+  if (!value) return value;
+  const old = new Date(value);
+  const moved = new Date(day + 'T12:00:00');
+  moved.setHours(old.getHours(), old.getMinutes(), old.getSeconds());
+  return moved.toISOString();
+}
+
+function writeEditedHistory(found) {
+  found.data.historyRevision = (found.data.historyRevision ?? 0) + 1;
+  try {
+    writeHistoryBundle(found.bundle);
+    storage = true;
+  } catch (e) {
+    alert('Ändringen kunde inte sparas.');
+    return false;
+  }
+  document.getElementById('record-editor').close();
+  recordEdit = null;
+  home();
+  document.querySelector('.shared-history').open = true;
+  return true;
+}
+
+function saveHistoryRecord(event) {
+  event.preventDefault();
+  const found = findHistoryRecord(recordEdit);
+  const day = document.getElementById('record-date').value;
+  if (!found || !day) return;
+  if (recordEdit.kind === 'log') {
+    const { log } = found;
+    const shift = (log.at ? Date.parse(moveToDay(log.at, day)) - Date.parse(log.at) : 0) || 0;
+    const boxes = document.querySelectorAll('#record-exercises input');
+    const shifted = value => (value && shift ? new Date(Date.parse(value) + shift).toISOString() : value);
+    found.version.logs[recordEdit.b] = {
+      ...log,
+      date: day,
+      at: log.at ? moveToDay(log.at, day) : log.at,
+      rating: Number(document.getElementById('record-rating').value),
+      note: document.getElementById('record-note').value,
+      session: (log.session || []).map((entry, i) => {
+        const next = { ...entry, at: shifted(entry.at), weightAt: shifted(entry.weightAt) };
+        if (boxes[i]?.checked) return { ...next, done: true, skip: false };
+        return entry.done && !entry.skip ? { ...next, done: false } : next;
+      })
+    };
+    found.version.logs.sort((x, y) => Date.parse(x.at || x.date) - Date.parse(y.at || y.date));
+  } else {
+    found.entry.at = moveToDay(found.entry.at, day);
+    if (found.entry.weightAt) found.entry.weightAt = moveToDay(found.entry.weightAt, day);
+  }
+  writeEditedHistory(found);
+}
+
+function deleteHistoryRecord() {
+  const found = findHistoryRecord(recordEdit);
+  if (!found || !confirm('Ta bort den här registreringen från historiken?')) return;
+  if (recordEdit.kind === 'log') found.version.logs.splice(recordEdit.b, 1);
+  else found.data.exerciseActivity.splice(recordEdit.a, 1);
+  writeEditedHistory(found);
 }
 
 let workoutWeekOffset = 0;

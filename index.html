@@ -24,6 +24,28 @@
     </div>
   </form>
 </dialog>
+<dialog id="record-editor" aria-labelledby="record-editor-title">
+  <form method="dialog" onsubmit="saveHistoryRecord(event)">
+    <h2 id="record-editor-title">Redigera registrering</h2>
+    <p id="record-edit-context"></p>
+    <p><label for="record-date">Datum</label><br><input id="record-date" type="date" required></p>
+    <div id="record-pass-fields">
+      <p><label for="record-rating">Skattning</label> <select id="record-rating">
+        <option value="0">Ingen skattning</option>
+        <option value="1">1 av 5</option><option value="2">2 av 5</option>
+        <option value="3">3 av 5</option><option value="4">4 av 5</option><option value="5">5 av 5</option>
+      </select></p>
+      <label for="record-note">Anteckning</label>
+      <textarea id="record-note" rows="3"></textarea>
+      <details><summary>Genomförda övningar</summary><div id="record-exercises"></div></details>
+    </div>
+    <div class="history-edit-actions">
+      <button>Spara ändringar</button>
+      <button type="button" onclick="document.getElementById('record-editor').close()">Avbryt</button>
+    </div>
+    <button type="button" class="record-delete" onclick="deleteHistoryRecord()">Ta bort registreringen</button>
+  </form>
+</dialog>
 <dialog id="install-dialog" aria-labelledby="install-title">
   <form method="dialog">
     <img src="icons/app-192.png" alt="" width="56" height="56" loading="lazy">
