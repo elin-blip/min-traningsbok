@@ -441,10 +441,13 @@ function home(showSupportPasses = false) {
     .filter(pass => !pass.office)
     .map(pass => ({
       pass,
-      rating: score(ranked(pass.id)[0]),
+      // Most done first, then the longest.
+      done: db.versions
+        .filter(version => version.pass === pass.id)
+        .reduce((sum, version) => sum + version.logs.length, 0),
       minutes: hasStandardPassExercises(pass, latest(pass)) ? pass.minutes || 0 : 0
     }))
-    .sort((a, b) => b.rating - a.rating || b.minutes - a.minutes)
+    .sort((a, b) => b.done - a.done || b.minutes - a.minutes)
     .map(item => item.pass);
   const office = eligible.filter(pass => pass.office);
   app.innerHTML = `
