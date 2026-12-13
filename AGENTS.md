@@ -212,6 +212,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - She works from her phone and does not paste code. Changes go straight to `main` on GitHub.
 - Test before pushing, then describe the result in plain Swedish.
+- GitHub Pages deploys can take several minutes, and a new push cancels the deploy still running. Do not push many small commits in a row; group changes, and check that the last deploy finished before telling Elin something is live.
 
 ## Changes
 
