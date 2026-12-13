@@ -10,7 +10,12 @@ function openFeedback(exerciseId) {
   document.getElementById('feedback-context').textContent = context;
   document.getElementById('feedback-text').value = '';
   document.getElementById('feedback-status').textContent = '';
-  document.getElementById('feedback-title').textContent = 'Skicka feedback';
+  document.getElementById('feedback-title').textContent = exercise
+    ? 'Något konstigt med övningen?'
+    : 'Skicka feedback';
+  document.getElementById('feedback-text').placeholder = exercise
+    ? 'Vad var konstigt? T.ex. bilden, texten eller dosen.'
+    : '';
   document.getElementById('feedback-fields').hidden = false;
   const send = document.getElementById('feedback-send');
   send.hidden = false;
@@ -95,7 +100,7 @@ function exerciseThumbs(id, passId) {
           current === value
         }" aria-label="${label}" onclick="setThumb('${id}','${passId}','${value}')">${icon}</button>`
     )
-    .join('')}</span>`;
+    .join('')}<button type="button" class="thumb flag" aria-label="Något konstigt med övningen?" onclick="openFeedback('${id}')">?</button></span>`;
 }
 function setThumb(id, passId, value) {
   const thumbs = { ...(db.exerciseThumbs || {}) };

@@ -1940,3 +1940,11 @@ html[data-profile='active-life'] .manual-add {
   margin-top: 2px;
   color: #666;
 }
+/* "?" next to the thumbs: report something odd about the exercise. */
+#app .thumb.flag {
+  filter: none;
+  opacity: 0.75;
+  color: #444;
+  font-size: 16px;
+  font-weight: 600;
+}
