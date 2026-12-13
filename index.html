@@ -30,8 +30,7 @@
     <p>För träning utanför appen, t.ex. löpning ute, eller pass du inte hann registrera.</p>
     <p><label for="manual-date">Datum</label><br><input id="manual-date" type="date" required></p>
     <p><label for="manual-minutes">Minuter</label><br><input id="manual-minutes" type="number" inputmode="numeric" min="1" max="600" step="1" required></p>
-    <label for="manual-note">Kommentar</label>
-    <textarea id="manual-note" rows="2" placeholder="T.ex. löpning ute 5 km"></textarea>
+    <p><label for="manual-note">Namn på passet</label><br><input id="manual-note" type="text" maxlength="200" placeholder="T.ex. Löpning ute"></p>
     <div class="history-edit-actions">
       <button>Spara</button>
       <button type="button" onclick="document.getElementById('manual-editor').close()">Avbryt</button>

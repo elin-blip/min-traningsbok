@@ -1029,7 +1029,8 @@ main {
 }
 #record-date,
 #manual-date,
-#manual-minutes {
+#manual-minutes,
+#manual-note {
   margin-top: 4px;
   padding: 8px;
 }
@@ -1123,4 +1124,11 @@ main {
 #app .install-banner-close {
   min-height: 0;
   padding: 4px 6px;
+}
+#manual-note {
+  width: 100%;
+  box-sizing: border-box;
+}
+.record-delete[hidden] {
+  display: none;
 }
