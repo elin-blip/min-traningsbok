@@ -418,6 +418,64 @@ function chooseRoutine(passId, kind, routineId) {
   routineOpen[kind] = true;
   render();
 }
+// The exercises shown in a pass's warm-up or cool-down. An exercise that is
+// already in the pass (or, for the cool-down, in the warm-up) is swapped for a
+// similar one from the profile's other warm-ups and cool-downs, so nobody is
+// asked to do the same exercise twice in one pass.
+function routineIds(pass, kind) {
+  const routine = passRoutine(pass, kind);
+  const version = routine && latest(routine);
+  if (!version) return [];
+  const taken = new Set(active?.pass === pass.id ? session.map(entry => entry.id) : latest(pass).ids);
+  if (kind === 'cooldown') routineIds(pass, 'warmup').forEach(id => taken.add(id));
+  // The warm-up does not borrow what the cool-down itself starts with.
+  const cooldown = kind === 'warmup' && passRoutine(pass, 'cooldown');
+  const reserved = new Set(cooldown ? latest(cooldown)?.ids || [] : []);
+  const gear = new Set(version.ids.flatMap(id => get(id)?.equipment_required || []));
+  // A cool-down may also use a wall or a mat, like most stretches.
+  if (kind === 'cooldown') ['Vägg', 'Matta'].forEach(item => gear.add(item));
+  const pool = [
+    ...passes
+      .filter(item => item.routine && item !== routine)
+      .sort((a, b) => (a.routine === kind ? 0 : 1) - (b.routine === kind ? 0 : 1))
+      .flatMap(item => latest(item)?.ids || []),
+    // Then calm exercises from the profile's own passes.
+    ...passes
+      .filter(item => !item.routine && latest(item))
+      .flatMap(item => latest(item).ids)
+      .filter(id => get(id)?.category === 'mobility')
+  ];
+  const chosen = [];
+  for (const id of version.ids) {
+    if (!taken.has(id) && !chosen.includes(id)) {
+      chosen.push(id);
+      continue;
+    }
+    const category = get(id)?.category;
+    const fits = candidate =>
+      get(candidate) &&
+      // A cool-down only takes calm exercises (mobility), never pulse-raising ones.
+      (kind !== 'cooldown' || get(candidate).category === 'mobility') &&
+      !taken.has(candidate) &&
+      !chosen.includes(candidate) &&
+      !version.ids.includes(candidate) &&
+      !reserved.has(candidate) &&
+      (get(candidate).equipment_required || []).every(item => gear.has(item));
+    const swap =
+      pool.find(candidate => fits(candidate) && get(candidate).category === category) ||
+      pool.find(fits);
+    if (swap) chosen.push(swap);
+  }
+  return chosen;
+}
+// Dose for an exercise in a warm-up or cool-down, also when it was swapped in.
+function routineDose(routine, id) {
+  if (routine.doses?.[id]) return routine.doses[id];
+  const source = passes.find(item => item.routine && item.doses?.[id]);
+  if (source) return source.doses[id];
+  const fromPass = passes.find(item => !item.routine && latest(item)?.ids.includes(id));
+  return fromPass ? doseWithoutRounds(plannedDose(get(id), fromPass, latest(fromPass))) : '';
+}
 // Equipment a warm-up or cool-down needs, shown next to its name.
 function routineEquipment(routine) {
   const items = [
@@ -446,23 +504,35 @@ function routineExtra(pass) {
     })
     .join('');
 }
+// Minutes for the warm-up or cool-down as shown, fewer if exercises were left out.
+function routineMinutesText(pass, kind) {
+  const routine = passRoutine(pass, kind);
+  const base = latest(routine)?.ids.length || 1;
+  const shown = routineIds(pass, kind).length;
+  const text = listDuration(routine.duration || '');
+  if (shown >= base) return text;
+  const scaled = text.replace(/\d+/g, number => Math.max(1, Math.round((number * shown) / base)));
+  return scaled.replace(/^(\d+)–\1 /, '$1 ');
+}
 function routineSection(pass, kind) {
   const routine = passRoutine(pass, kind);
   const version = routine && latest(routine);
   if (!version) return '';
-  const rows = version.ids
+  const ids = routineIds(pass, kind);
+  if (!ids.length) return '';
+  const rows = ids
     .map(get)
     .filter(Boolean)
     .map(
       exercise => `<li><label class="exercise-check"><input type="checkbox" ${
         todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
       } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
-        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<small class="exercise-dose">${esc(routine.doses?.[exercise.id] || '')}</small>`)}</li>`
+        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<small class="exercise-dose">${esc(routineDose(routine, exercise.id))}</small>`)}</li>`
     )
     .join('');
 
   return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
-    <summary><span>${routineWords[kind].title}<small class="routine-why">${routineWords[kind].why}</small></span><small>+ ${esc(listDuration(routine.duration || ''))}</small></summary>
+    <summary><span>${routineWords[kind].title}<small class="routine-why">${routineWords[kind].why}</small></span><small>+ ${esc(routineMinutesText(pass, kind))}</small></summary>
     ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routine.name)} · ${esc(routineEquipment(routine))}</p>`}
     <ul>${rows}</ul>
   </details>`;
