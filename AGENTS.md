@@ -87,9 +87,9 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Passbank (start page), top to bottom**
 
 1. Header with the profile selector.
-2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It cannot be dismissed. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
+2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
-4. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform). Above the suggested pass is a "Börja med uppvärmning" row with a warm-up for the same place (the profile's own warm-up first).
+4. Nästa passförslag with Filter (Plats, Tid; Active Life also has Träningsform).
 5. "+ Lägg till egen träning".
 6. Fler passförslag and Övningsbibliotek.
 7. Uppvärmning & nedvarvning, with lower cards.

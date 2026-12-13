@@ -259,7 +259,7 @@ function passSuggestions(first) {
         </select></div>
       </div>
     </details>
-    ${first ? warmupTip(first) + suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
+    ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar dina filter.</p>'}
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }
