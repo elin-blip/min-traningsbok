@@ -87,6 +87,8 @@ function openPass(id) {
   ending = false;
   rating = 0;
   render();
+  // A newly opened pass always starts at the top.
+  window.scrollTo(0, 0);
 }
 const weightUnits = {
   dumbbell: 'kg per hantel',
