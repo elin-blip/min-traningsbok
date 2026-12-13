@@ -649,7 +649,7 @@ const officeResets = {
 
 const trainingProfiles = {
   female: {
-    level: 2,
+    levels: { Intensitet: 2, Styrka: 3, Kondition: 2, 'Rörlighet & balans': 4 },
     name: 'Balance',
     weights: {
       Rygg: 20,
@@ -665,7 +665,7 @@ const trainingProfiles = {
     practice: { 'Balans & kontroll': 4, 'Rörlighet & stretch': 3, Styrka: 3 }
   },
   male: {
-    level: 3,
+    levels: { Intensitet: 3, Styrka: 4, Kondition: 2, 'Rörlighet & balans': 2 },
     name: 'Build Up',
     weights: {
       Rygg: 20,
@@ -681,7 +681,7 @@ const trainingProfiles = {
     practice: { Styrka: 4, 'Balans & kontroll': 2 }
   },
   sculpt: {
-    level: 4,
+    levels: { Intensitet: 4, Styrka: 4, Kondition: 3, 'Rörlighet & balans': 2 },
     name: 'Sculpt',
     weights: {
       Rygg: 15,
@@ -697,7 +697,7 @@ const trainingProfiles = {
     practice: { Styrka: 4, 'Balans & kontroll': 2 }
   },
   performance: {
-    level: 5,
+    levels: { Intensitet: 5, Styrka: 4, Kondition: 5, 'Rörlighet & balans': 2 },
     name: 'Performance',
     weights: {
       Rygg: 18,
@@ -713,7 +713,7 @@ const trainingProfiles = {
     practice: { Kondition: 4, Explosivitet: 3, Styrka: 4 }
   },
   [activeLifeProfile]: {
-    level: 1,
+    levels: { Intensitet: 1, Styrka: 2, Kondition: 2, 'Rörlighet & balans': 5 },
     name: 'Active Life',
     weights: {
       Rygg: 12,

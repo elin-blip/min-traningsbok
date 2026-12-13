@@ -68,14 +68,55 @@ function supportPassSection() {
     : '';
 }
 // Intensity on one shared scale, shown in the profile list as five dots.
-// The dots show only while the list is open; the closed box shows just the name.
-function showProfileDots(select, open) {
-  [...select.options].forEach(option => {
-    option.textContent = open ? option.dataset.dots : option.dataset.name;
-  });
+// Profile list: own dropdown so the dots can be in each profile's colour.
+// Dots show the average of the profile's levels (intensity, strength,
+// conditioning, mobility & balance), with part-filled dots for decimals.
+function profileAverage(item) {
+  const values = Object.values(item.levels || {});
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
 }
-function profileLevelDots(item) {
-  return item.level ? ' ' + '●'.repeat(item.level) + '○'.repeat(5 - item.level) : '';
+function profileDots(item) {
+  const average = profileAverage(item);
+  return `<span class="profile-dots" aria-label="Snitt ${String(average).replace('.', ',')} av 5">${[1, 2, 3, 4, 5]
+    .map(n => {
+      const fill = Math.round(Math.max(0, Math.min(1, average - (n - 1))) * 100);
+      return `<span class="level-dot" style="--fill:${fill}%"></span>`;
+    })
+    .join('')}</span>`;
+}
+function profileMenu() {
+  return Object.entries(trainingProfiles)
+    .sort(([, a], [, b]) => profileAverage(a) - profileAverage(b))
+    .map(
+      ([id, item]) => `<li><button type="button" role="option" class="profile-option" data-p="${id}" aria-selected="${
+        id === profile
+      }" onclick="closeProfileMenu();switchProfile('${id}')"><span>${esc(item.name)}</span>${profileDots(item)}</button></li>`
+    )
+    .join('');
+}
+function toggleProfileMenu(event) {
+  event?.stopPropagation();
+  const menu = document.getElementById('profile-menu');
+  const open = menu.hidden;
+  menu.hidden = !open;
+  document.getElementById('profile').setAttribute('aria-expanded', open);
+  if (open) {
+    document.addEventListener('click', closeProfileMenu, { once: true });
+    document.addEventListener('keydown', profileMenuKey);
+    menu.querySelector('[aria-selected="true"]')?.focus();
+  }
+}
+function profileMenuKey(event) {
+  if (event.key === 'Escape') {
+    closeProfileMenu();
+    document.getElementById('profile')?.focus();
+  }
+}
+function closeProfileMenu() {
+  const menu = document.getElementById('profile-menu');
+  if (menu) menu.hidden = true;
+  document.getElementById('profile')?.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('keydown', profileMenuKey);
 }
 function passbankDisclosure(label, className, items, expanded = false) {
   return items.length
@@ -410,16 +451,9 @@ function home(showSupportPasses = false) {
     <header class="passbank-header">
       <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
       <div class="profile-select">
-        <label for="profile">Träningsprofil</label>
-        <select id="profile" onfocus="showProfileDots(this,true)" onpointerdown="showProfileDots(this,true)" onblur="showProfileDots(this,false)" onchange="showProfileDots(this,false);switchProfile(this.value)">
-          ${Object.entries(trainingProfiles)
-            .sort(([, a], [, b]) => (a.level || 0) - (b.level || 0))
-            .map(
-              ([id, item]) =>
-                `<option value="${id}" data-name="${esc(item.name)}" data-dots="${esc(item.name + profileLevelDots(item))}" ${id === profile ? 'selected' : ''}>${esc(item.name)}</option>`
-            )
-            .join('')}
-        </select>
+        <span id="profile-label">Träningsprofil</span>
+        <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
+        <ul id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden>${profileMenu()}</ul>
       </div>
     </header>
     ${buildNotice()}

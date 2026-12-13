@@ -87,7 +87,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Passbank (start page), top to bottom**
 
-1. Header with the profile selector. The list is sorted by intensity on one shared scale (`level` 1–5 in `trainingProfiles`: Active Life 1, Balance 2, Build Up 3, Sculpt 4, Performance 5). While the list is open each option shows dots, e.g. "Balance ●●○○○"; the closed box shows only the name so the header stays on one line.
+1. Header with the profile selector. It is the app's own dropdown (not a native `<select>`) so each profile can show five dots in its own colour, right-aligned. The dots show the average of the profile's `levels` in `trainingProfiles` (Intensitet, Styrka, Kondition, Rörlighet & balans, each 1–5; part-filled dots for decimals), and the list is sorted by that average: Active Life 2,5 · Balance 2,75 · Build Up 2,75 · Sculpt 3,25 · Performance 4,0.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).

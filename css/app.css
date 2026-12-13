@@ -1698,7 +1698,103 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-group:last-child > article:last-child {
   padding-bottom: 22px;
 }
-/* Fixed width so the box does not grow while the list (with dots) is open. */
-#app #profile {
-  width: 9.4em;
+/* Profile dropdown with dots in each profile's colour, right-aligned. */
+#app .passbank-header .profile-select {
+  position: relative;
+}
+#profile-label {
+  color: #666;
+}
+#app .profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: auto;
+  min-width: 128px;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #252525;
+  font-size: 15px;
+  font-weight: 400;
+}
+.profile-caret {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid #444;
+  border-bottom: 1.5px solid #444;
+  transform: rotate(45deg);
+}
+#app .profile-button[aria-expanded='true'] .profile-caret {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  min-width: 230px;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+.profile-menu[hidden] {
+  display: none;
+}
+#app .profile-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #252525;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+}
+#app .profile-option[aria-selected='true'] {
+  background: #f3f3f3;
+  font-weight: 600;
+}
+.profile-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.profile-option {
+  --dot: #e8abbe;
+}
+.profile-option[data-p='male'] {
+  --dot: #86d3b4;
+}
+.profile-option[data-p='sculpt'] {
+  --dot: #b897de;
+}
+.profile-option[data-p='performance'] {
+  --dot: #8dbbe8;
+}
+.profile-option[data-p='active-life'] {
+  --dot: #d9a441;
+}
+.level-dot {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--dot);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: linear-gradient(to right, var(--dot) var(--fill), #fff var(--fill));
 }
