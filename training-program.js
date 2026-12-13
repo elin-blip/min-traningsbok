@@ -474,13 +474,27 @@ function revisedExercise(exercise){
   };
 }
 
+// Estimated seconds for one set. Reviewed 2026-12:
+// - a rep range counts as its middle, where most sets land
+// - controlled strength/mobility reps ~3.6/4 s, explosive (power) reps ~2.5 s
+// - slow tempo ("lugn", "paus", "sänkning") takes ~40 % longer per rep
+// - per side: both sides plus a few seconds to switch
+// - about 5 s per set to get into position
+// Units are matched with explicit word edges, since \b does not treat å/ä/ö as letters
+// ("sänkning" must not read as seconds).
 function movementSeconds(dose,category){
-  const count=Number(dose.match(/^(\d+)(?:[–-](\d+))?/)?.slice(1).filter(Boolean).at(-1))||8;
-  const seconds=/\b(?:sek|s)\b/.test(dose)?count
-    :/\bm\b/.test(dose)?count*1.35:count*(category==='mobility'?4:3.6);
-  if(/i varje position/.test(dose))return Math.round(seconds*3+6);
-  if(/per (?:ben|sida|arm)|\/ ?(?:sida|arm|ben)/.test(dose))return Math.round(seconds*2+6);
-  return Math.round(seconds);
+  const range=dose.match(/^(\d+)(?:[–-](\d+))?/);
+  const low=Number(range?.[1])||8;
+  const count=(low+(Number(range?.[2])||low))/2;
+  const unit=word=>new RegExp('(?:^|[\\s\\d])'+word+'(?![\\wåäö])').test(dose);
+  const timed=unit('sek')||unit('s');
+  const meters=!timed&&unit('m');
+  let seconds=timed?count:meters?count*1.35
+    :count*(category==='mobility'?4:category==='power'?2.5:3.6);
+  if(!timed&&!meters&&/lugn|paus|sänkning/.test(dose))seconds*=1.4;
+  if(/i varje position/.test(dose))seconds=seconds*3+6;
+  else if(/per (?:ben|sida|arm)|\/ ?(?:sida|arm|ben)/.test(dose))seconds=seconds*2+6;
+  return Math.round(seconds+5);
 }
 
 function defineProgram(pass,program,getExercise){

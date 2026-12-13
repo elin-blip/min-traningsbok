@@ -10,12 +10,12 @@ Gympassen har fler dragvinklar, axelövningar och val mellan fria vikter och mas
 | --- | --- | ---: |
 | P008 | Posture & Glutes | ca 50 min |
 | P009 | Strength & Shape | ca 50 min |
-| P010 | Full Body Gym Strength | ca 50 min |
+| P010 | Full Body Gym Strength | ca 45 min |
 | P011 | Running & Ski Strength | ca 50 min |
 | P012 | Core & Upper Body | ca 50 min |
 | P013 | Full Body Express | ca 30 min |
-| P014 | Full Body Strength | ca 35 min |
-| P015 | Pilates Inspired | ca 30 min |
+| P014 | Full Body Strength | ca 30 min |
+| P015 | Pilates Inspired | ca 25 min |
 | P016 | Strength & Balance | ca 30 min |
 | P017 | Full Body Flow | ca 25 min |
 | P018 | Home Strength Express | ca 14 min |
@@ -36,11 +36,11 @@ Helkropp är utgångspunkten. Två pass tillkommer, ett med hantlar och ett med 
 | P026 | Full Body – Restart | ca 25 min |
 | P027 | Full Body – Chest & Back | ca 45 min |
 | P028 | Full Body – Shoulders & Arms | ca 45 min |
-| P029 | Ski Strength | ca 50 min |
+| P029 | Ski Strength | ca 45 min |
 | P030 | Full Body – Strength | ca 45 min |
 | P031 | Full Body – Express | ca 25 min |
 | P072 | Full Body – Hantlar | ca 50 min |
-| P073 | Styrka & kondition – cykel | ca 50 min |
+| P073 | Styrka & kondition – cykel | ca 45 min |
 
 ### Sculpt
 
@@ -53,7 +53,7 @@ Alla tolv huvudpass har uppdaterats. Tyngre höft- och knädominanta övningar v
 | P034 | Upper Body Sculpt | ca 50 min |
 | P035 | Back & Shoulders | ca 45 min |
 | P036 | Full Body Strength | ca 50 min |
-| P037 | Glute Focus | ca 50 min |
+| P037 | Glute Focus | ca 45 min |
 | P038 | Core & Upper Body | ca 50 min |
 | P039 | Athletic Lower Body | ca 50 min |
 | P040 | Full Body Express | ca 30 min |
@@ -75,7 +75,7 @@ Alla tolv huvudpass har uppdaterats. Helkropp, Upper/Lower och Push/Pull/Legs fi
 | P049 | Full Body Strength | ca 60 min |
 | P050 | Athletic Performance | ca 50 min |
 | P051 | Lower Body – Posterior Chain | ca 50 min |
-| P052 | Full Body Express | ca 30 min |
+| P052 | Full Body Express | ca 25 min |
 | P053 | Upper Body Hypertrophy | ca 55 min |
 | P054 | Strength & Conditioning | ca 55 min |
 | P055 | Mobility & Core | ca 25 min |
