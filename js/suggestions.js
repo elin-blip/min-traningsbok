@@ -262,7 +262,7 @@ function passSuggestions(first) {
         </select></div>`
       : '';
   passFiltersHtml = `
-    <details class="pass-filters" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
+    <details class="pass-filters${activeFilters ? ' has-filters' : ''}" ${passFiltersOpen ? 'open' : ''} ontoggle="if(this.isConnected)passFiltersOpen=this.open">
       <summary><span>Filter${esc(filterSummary)}</span>${
         activeFilters
           ? '<button type="button" class="filter-clear" aria-label="Rensa alla filter" onclick="clearPassFilters(event)">×</button>'

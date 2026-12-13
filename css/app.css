@@ -1643,3 +1643,22 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-list > h2 + .passbank-group > h3 {
   margin-top: 14px;
 }
+/* With filters chosen, the Filter row gets a blue frame and a blue × that clears them. */
+#app .pass-filters.has-filters > summary {
+  border: 3px solid #7cb9f8;
+  border-radius: 6px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+#app .pass-filters.has-filters[open] > summary {
+  margin-bottom: 8px;
+}
+#app .filter-clear {
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px -4px 0;
+  background: none;
+  color: #1f7ae0;
+  font-size: 24px;
+  font-weight: 400;
+}
