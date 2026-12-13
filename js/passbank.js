@@ -445,9 +445,12 @@ function home(showSupportPasses = false) {
     }
     <section class="passbank-list library-section" aria-labelledby="library-section-title">
       <h2 id="library-section-title">Enskilda övningar</h2>
-      <nav class="passbank-tools" aria-label="Övningar">
-        <button class="passbank-tool-row" onclick="library()">Övningsbibliotek<span class="passbank-chevron" aria-hidden="true"></span></button>
-      </nav>
+      <article>
+        <button class="compact-pass library-card" onclick="library()">
+          <div class="info"><h3>Övningsbibliotek</h3><p class="muted">Alla övningar · bocka av enskilda</p></div>
+          <div class="pass-map"><img src="icons/book.svg" alt="" width="120" height="90"></div><span class="passbank-chevron" aria-hidden="true"></span>
+        </button>
+      </article>
     </section>
     <footer>
       ${weeklyWorkoutHistory()}

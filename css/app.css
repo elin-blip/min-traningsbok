@@ -1519,16 +1519,6 @@ html[data-profile='active-life'] .manual-add {
   background: #fff;
   font-weight: 600;
 }
-/* Övningsbibliotek has its own section near the bottom; the heading line and
-   the footer line frame the row, like the other sections. */
-#app .library-section .passbank-tools {
-  margin: 0;
-  border-block: 0;
-}
-#app .library-section .passbank-tools {
-  margin-top: 10px;
-  border-top: 1px solid #e6e6e6;
-}
 /* The warm-up box is lightly tinted so it is clearly separate from the pass. */
 #app .pass-warmup {
   border-color: var(--profile-soft);
@@ -1560,4 +1550,31 @@ html[data-profile='active-life'] .manual-add {
 }
 #app .passbank-tools .pass-filter-fields {
   padding: 2px 2px 12px;
+}
+/* Övningsbibliotek card: like a pass card, with the book from the logo. */
+#app .library-card .pass-map {
+  display: flex;
+  justify-content: center;
+  width: 84px;
+}
+#app .library-card .pass-map img {
+  width: 72px;
+  height: auto;
+}
+/* Filter keeps the black disclosure triangle, before the text. */
+#app .passbank-tools .pass-filters > summary {
+  justify-content: flex-start;
+}
+#app .passbank-tools .pass-filters > summary::after {
+  content: none;
+}
+#app .passbank-tools .pass-filters > summary::before {
+  content: '';
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent #252525;
+}
+#app .passbank-tools .pass-filters[open] > summary::before {
+  border-width: 8px 5px 0 5px;
+  border-color: #252525 transparent transparent transparent;
 }

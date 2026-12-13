@@ -95,14 +95,14 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 6. Rows below the section: Filter (Plats, Tid; Active Life also has Träningsform; left-aligned like the other rows; it filters the next pass, Alternativa pass and Uppvärmning & nedvarvning), then Alternativa pass.
 7. Uppvärmning & nedvarvning, with lower cards.
 8. Träningspass and Kontorspaus.
-9. "Enskilda övningar" with the Övningsbibliotek row (moved out of the top area so that it only holds the next pass).
+9. "Enskilda övningar" with an Övningsbibliotek card styled like a pass card, with the book from the logo (`icons/book.svg`, white background) instead of a muscle map. It was moved out of the top area so that it only holds the next pass.
 10. Footer: Träningsstatistik (open by default; Vecka/Månad/År, cannot go back before the first registration; thin solid average line over elapsed days/weeks/months), Träningshistorik (open by default; 5 latest plus "Visa fler"; tags Pass/Övning/Egen; "Redigera" on the right), Om Min Träningsbok, Min data, then "Lägg till på hemskärmen" and "Dela appen med en vän" at the very bottom.
 
 **Layout**
 
 - All sections on the Passbank have the same 32 px visible gap above their headings.
 - Text inside expandable boxes is indented to line up with the summary text.
-- Expandable rows in the top area (Filter, Alternativa pass) use the same chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
+- Filter has a black disclosure triangle before the text (Elin's choice). Alternativa pass has the thin chevron, pointing down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek, pass cards). It is the same thin chevron everywhere.
 - The count bubble on "Alternativa pass" sits on the right, just left of the chevron.
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
