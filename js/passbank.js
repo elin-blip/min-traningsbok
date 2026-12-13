@@ -138,3 +138,14 @@ function home(showSupportPasses = false) {
       ${aboutTrainingBook()}
     </footer>`;
 }
+
+// Floating "← Passbank" button: shown on other pages once you have scrolled
+// away from their own back button at the top.
+function updatePassbankShortcut() {
+  const button = document.getElementById('passbank-shortcut');
+  if (!button) return;
+  const onPassbank = Boolean(app.querySelector('.passbank-header'));
+  button.hidden = onPassbank || window.scrollY < 300;
+}
+window.addEventListener('scroll', updatePassbankShortcut, { passive: true });
+new MutationObserver(updatePassbankShortcut).observe(app, { childList: true });

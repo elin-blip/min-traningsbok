@@ -114,11 +114,12 @@ function library(showArchived = false) {
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
-      <div><label for="library-category">Redskap eller typ</label>
+      <div><label for="library-category">Redskap, typ eller testat</label>
         <select id="library-category" onchange="filterLibrary()">
           <option value="">Alla</option>
           <optgroup label="Redskap" data-filter="equipment">${libraryFilterOptions(exercises.flatMap(exerciseEquipment))}</optgroup>
           <optgroup label="Övningstyp" data-filter="types">${libraryFilterOptions(exercises.flatMap(exerciseTypes))}</optgroup>
+          <optgroup label="Testat" data-filter="tested"><option value="yes">Har testat</option><option value="no">Ej testat</option></optgroup>
         </select>
       </div>
       <div><label for="library-muscle">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
@@ -160,7 +161,10 @@ function filterLibrary() {
   for (const entry of articles) {
     const show =
       entry.dataset.name.includes(query) &&
-      (!category.value || entry.dataset[categoryFilter].split('|').includes(category.value)) &&
+      (!category.value ||
+        (categoryFilter === 'tested'
+          ? entry.querySelector('.library-tested input').checked === (category.value === 'yes')
+          : entry.dataset[categoryFilter].split('|').includes(category.value))) &&
       (!muscle || entry.dataset.muscles.split('|').includes(muscle));
     entry.hidden = !show;
     if (show) matches++;
