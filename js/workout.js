@@ -187,7 +187,7 @@ function render() {
   app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${passMetaLine(pass)}</small>${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${pass.plan ? `<p class="pass-plan">${esc(pass.plan)}</p>` : ''}${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
-      const dose = plannedDose(e, pass, active);
+      const dose = doseWithoutRounds(plannedDose(e, pass, active));
       const alternative = pass.alternatives?.[e.id] ?? technicalAlternatives[e.id];
       return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done ? 'checked' : ''} ${s.skip || ending ? 'disabled' : ''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
@@ -377,7 +377,16 @@ function passEssentials(pass) {
     .split(/(?<=\.)\s+/)
     .filter(sentence => /varv|markerat par|Vila efter den andra/.test(sentence))
     .join(' ');
-  return text ? `<p class="pass-essentials">${esc(text)}</p>` : '';
+  // Say plainly that a round is all exercises in a row, repeated.
+  const rounds = text.match(/(?:Gör )?(\d+(?:–\d+)?) varv(?: i lugn takt)?\.\s*/);
+  const clear = rounds
+    ? `Gör alla övningar i följd. Upprepa så att det blir ${rounds[1]} varv. ${text.replace(rounds[0], '')}`.trim()
+    : text;
+  return clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '';
+}
+// The round count is said once above the exercises, so it is left out of each dose.
+function doseWithoutRounds(dose) {
+  return String(dose || '').replace(/^\d+(?:–\d+)? varv (?:×|·) /, '');
 }
 // Optional warm-up shown as the first part of a pass, with its extra time.
 // Optional warm-up (first) and cool-down (last) inside an ordinary pass.
