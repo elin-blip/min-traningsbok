@@ -358,6 +358,7 @@ function workoutStats() {
     if (!bar) {
       bar = {
         key,
+        start: activityDay(date),
         label: statsMode === 'week' ? workoutWeekDay.format(date) : key,
         seconds: 0,
         passes: 0,
@@ -375,6 +376,21 @@ function workoutStats() {
   }
   const minutes = bars.map(bar => Math.round(bar.seconds / 60));
   const max = Math.max(1, ...minutes);
+  // Average over the days/weeks/months that have started (not future ones),
+  // counted from the one with the first registration.
+  const today = activityDay(Date.now());
+  const first = [...byDay.keys()].sort()[0] || today;
+  const firstIndex = Math.max(0, bars.findLastIndex(bar => bar.start <= first));
+  const elapsed = minutes.filter(
+    (_, index) => index >= firstIndex && bars[index].start <= today
+  );
+  const average = elapsed.length
+    ? Math.round(elapsed.reduce((sum, value) => sum + value, 0) / elapsed.length)
+    : 0;
+  const unit = { week: 'dag', month: 'vecka', year: 'månad' }[statsMode];
+  const averageLine = average
+    ? `<i class="avg-line" style="bottom:${((100 * average) / max).toFixed(1)}%"></i>`
+    : '';
   const total = minutes.reduce((sum, value) => sum + value, 0);
   const passCount = bars.reduce((sum, bar) => sum + bar.passes, 0);
   const exerciseCount = bars.reduce((sum, bar) => sum + bar.exercises, 0);
@@ -385,7 +401,7 @@ function workoutStats() {
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
     chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
+        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span>${averageLine}</div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
       .join('')}</ul><small class="week-total">${
@@ -399,7 +415,7 @@ function workoutStats() {
       statsMode === 'year'
         ? 'under ' + label
         : `den${statsOffset === 0 ? ' här' : ''} ${statsMode === 'week' ? 'veckan' : 'månaden'}`
-    } (uppskattad tid)</small>`
+    } (uppskattad tid)${average ? ` · snitt ${average} min per ${unit}` : ''}</small>`
   };
 }
 

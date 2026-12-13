@@ -1395,3 +1395,16 @@ html[data-profile='active-life'] .manual-add {
 .suggestion-pass .passbank-chevron {
   margin: 0 4px;
 }
+/* Average line across the chart. */
+.week-day-bar {
+  position: relative;
+}
+.avg-line {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 0;
+  border-top: 1.5px dashed var(--profile-accent);
+  opacity: 0.6;
+  pointer-events: none;
+}
