@@ -73,15 +73,22 @@ function libraryFilterOptions(values) {
     .map(value => '<option>' + esc(value) + '</option>')
     .join('');
 }
+// "Testad tidigare": done on an earlier day. Today's ticks show as "Gjort idag".
 function completedExerciseIds() {
+  const today = activityDay(Date.now());
+  const before = (at, fallback) => (at ? activityDay(at) : fallback) < today;
   const saved = db.versions.flatMap(version =>
-    version.logs.flatMap(log =>
-      (log.session || [])
-        .filter(exercise => exercise.done && !exercise.skip)
-        .map(exercise => exercise.id)
-    )
+    version.logs.flatMap(log => [
+      ...(log.session || [])
+        .filter(exercise => exercise.done && !exercise.skip && before(exercise.at, log.date))
+        .map(exercise => exercise.id),
+      ...(log.extras || []).filter(extra => before(extra.at, log.date)).map(extra => extra.id)
+    ])
   );
-  return new Set([...saved, ...(db.exerciseActivity || []).map(entry => entry.id)]);
+  return new Set([
+    ...saved,
+    ...(db.exerciseActivity || []).filter(entry => before(entry.at, '')).map(entry => entry.id)
+  ]);
 }
 function exercisesDoneInPassToday() {
   const today = activityDay(Date.now());

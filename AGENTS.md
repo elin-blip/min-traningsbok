@@ -77,6 +77,7 @@ Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och sk
 - Never silently clear or replace saved training data.
 - Safety copies: the first time a new app version (the `?v=` in `index.html`) starts, `state.js` copies every profile's raw data to `min-traningsbok-snapshots` (the 3 latest) before any migration runs; `min-traningsbok-app-version` holds the version. Min data shows "Återställ från <datum>" buttons that merge a copy back with `mergeBackupProfile` (nothing current is removed). Keep this working; it is what saves users when an update goes wrong.
 - Note: the home-screen app and Safari keep separate data on iPhone.
+- In the library, "Testad tidigare" means done on an earlier day (a pass, a single tick or a warm-up/cool-down in a pass), or marked by hand. Exercises done only today show just "Gjort idag".
 - Backup and restore must keep working. Importing merges with what is already saved and never overwrites; new fields must be merged in `mergeBackupProfile`.
 
 ## Target groups (Elin's text, keep it as written)
