@@ -550,13 +550,6 @@ const supportPasses = [
       E066: '30–45 sek · jämn rytm',
       E060: '6–8 per sida'
     },
-    alternatives: {
-      E043: 'Marschera sittande på en stol och pumpa med armarna.',
-      E055: 'Sitt och växla mellan att lyfta tår och hälar.',
-      E056: 'Rulla axlarna sittande.',
-      E066: 'Sitt och sträck fram en häl i taget.'
-    },
-    alternativeLabel: 'Sittande alternativ'
   },
   {
     id: 'U007',
@@ -573,11 +566,6 @@ const supportPasses = [
       E047: '6–8 lugna, grunda knäböj',
       E056: '6 varv åt varje håll'
     },
-    alternatives: {
-      E043: 'Marschera sittande på en stol och pumpa med armarna.',
-      E047: 'Res dig från en stol och sätt dig igen.'
-    },
-    alternativeLabel: 'Sittande alternativ'
   },
   {
     id: 'U009',
@@ -594,14 +582,6 @@ const supportPasses = [
       E116: '30–45 sek · lugn rytm',
       E117: '3–5 lugna repetitioner'
     },
-    alternatives: {
-      E113: 'Sitt och skaka loss armarna och vippa med fötterna.',
-      E114: 'Svinga armarna sittande.',
-      E115: 'Svinga armarna sittande.',
-      E116: 'Vrid överkroppen sittande med händerna på axlarna.',
-      E117: 'Sitt och rulla ner med händerna mot knäna.'
-    },
-    alternativeLabel: 'Sittande alternativ'
   },
   {
     id: 'U008',
@@ -619,12 +599,6 @@ const supportPasses = [
       E059: '4–5 per sida',
       E112: '5 lugna andetag'
     },
-    alternatives: {
-      E057: 'Gör övningen sittande.',
-      E058: 'Gör övningen sittande.',
-      E059: 'Gör övningen sittande.'
-    },
-    alternativeLabel: 'Sittande alternativ'
   }
 ].map(pass => ({ ...pass, ids: Object.keys(pass.doses) }));
 const officeResets = {

@@ -603,8 +603,12 @@ const activeLifePasses = [
   setup: [format, activeLifeSetup[group], progression].filter(Boolean).join(' '),
   ids: steps.map(([id]) => id),
   doses: Object.fromEntries(steps.map(([id, dose]) => [id, dose])),
-  alternatives: Object.fromEntries(
-    steps.filter(step => step[2]).map(([id, , alternative]) => [id, alternative])
-  ),
-  alternativeLabel: group === 0 ? 'Sittande alternativ' : 'Alternativ'
+  // Seated alternatives (Mjuk gympa) are not shown; too much text.
+  alternatives:
+    group === 0
+      ? {}
+      : Object.fromEntries(
+          steps.filter(step => step[2]).map(([id, , alternative]) => [id, alternative])
+        ),
+  alternativeLabel: 'Alternativ'
 }));

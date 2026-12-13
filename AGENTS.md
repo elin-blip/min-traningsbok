@@ -2,6 +2,15 @@
 
 Instructions for any AI assistant or developer working on this repo (Codex, ChatGPT, Copilot, Claude, people). `.github/copilot-instructions.md` points here.
 
+**Keep this file up to date.** Several assistants (ChatGPT/Codex and Claude) work on the app in turn, and this file is their shared memory. In the same commit as your change, update this file whenever you:
+
+- make or change a product decision (see "Product decisions" below);
+- change the file structure;
+- add a data field;
+- add a new rule Elin asks for.
+
+Read the whole file before you start.
+
 ## App
 
 - A Swedish, mobile-first static training log, hosted on GitHub Pages.
@@ -105,7 +114,8 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Active Life**
 
 - Same text sizes as the other profiles, but no text smaller than 14 px.
-- It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement, with seated alternatives.
+- It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement.
+- No seated alternatives are shown. Elin found them too much text.
 
 **Exercise order in passes**
 

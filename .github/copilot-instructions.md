@@ -1,6 +1,6 @@
 # Min Träningsbok
 
-Follow the instructions in `AGENTS.md` at the repo root. They describe the file structure (`index.html`, `css/`, `js/`), the rules for the JS files, data handling and validation.
+Follow the instructions in `AGENTS.md` at the repo root, and update `AGENTS.md` in the same commit whenever you change a product decision, the file structure or the data. They describe the file structure (`index.html`, `css/`, `js/`), the rules for the JS files, data handling and validation.
 
 Summary:
 
