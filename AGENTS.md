@@ -100,7 +100,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - All sections on the Passbank have the same 32 px visible gap above their headings.
 - Text inside expandable boxes is indented to line up with the summary text.
-- Expandable rows in the top area (Filter, Fler passförslag) use a chevron that points down when closed and up when open. A chevron pointing right means going to another page (Övningsbibliotek).
+- Expandable rows in the top area point down when closed and up when open: Filter uses a small triangle, Fler passförslag a chevron. The styles may differ; the direction must match. A chevron pointing right means going to another page (Övningsbibliotek).
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
 - A floating button appears when scrolling: "Gå till passförslag ›" on the Passbank and "← Passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.
