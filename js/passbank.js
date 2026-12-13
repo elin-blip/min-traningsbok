@@ -153,7 +153,7 @@ function updatePassbankShortcut() {
   const suggestion = app.querySelector('.suggestion-featured');
   const name = suggestion?.querySelector('span')?.firstChild?.textContent.trim();
   button.hidden = window.scrollY < 300 || (onPassbank && !name);
-  button.textContent = onPassbank ? 'Gå till föreslaget pass ›' : '← Passbank';
+  button.textContent = onPassbank ? 'Gå till passförslag ›' : '← Passbank';
 }
 function usePassbankShortcut() {
   const suggestion = app.querySelector('.passbank-header') && app.querySelector('.suggestion-featured');
