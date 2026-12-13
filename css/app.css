@@ -1173,3 +1173,7 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-list + footer {
   margin-top: 0;
 }
+.exercise-dose {
+  display: block;
+  margin: 4px 0 2px;
+}

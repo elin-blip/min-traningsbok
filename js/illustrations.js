@@ -108,11 +108,12 @@ function exerciseIllustration(exercise) {
   return source ? artworkMarkup(source, exercise.name) : '';
 }
 
-function exerciseVisual(exercise, note = '') {
+// underImage: markup placed directly below the pictures (e.g. sets and reps).
+function exerciseVisual(exercise, note = '', underImage = '') {
   const illustration = exerciseIllustration(exercise);
   const technique = exerciseTechnique(exercise, isActiveLife, note);
   const content = illustration || `<div class="exercise-visual-note">${technique}</div>`;
-  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>${illustration ? technique : ''}`;
+  return `<div class="exercise-visual">${content}${muscleMap([exercise.id])}</div>${underImage}${illustration ? technique : ''}`;
 }
 
 const activeLifeNotes = new Map();

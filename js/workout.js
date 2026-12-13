@@ -202,7 +202,7 @@ function render() {
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${dose ? `<small>${esc(dose)}</small>` : ''}${exerciseWeightControl(e, s, i, weights)}${exerciseVisual(e, 'tech-' + e.id)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, 'tech-' + e.id, dose ? `<small class="exercise-dose">${esc(dose)}</small>` : '')}${exerciseWeightControl(e, s, i, weights)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
     })
     .join(
       ''
