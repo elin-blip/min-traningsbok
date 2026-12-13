@@ -503,7 +503,7 @@ function home(showSupportPasses = false) {
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
-      <details class="settings-panel about-book"><summary>Min data</summary>
+      <details class="settings-panel about-book"><summary onclick="typeof markOwnerDevice === 'function' && markOwnerDevice()">Min data</summary>
         ${storage ? storageText() : '<p>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</p>'}
         <div class="passbank-footer-actions">
         <button class="backup-button" onclick="backup()">Spara säkerhetskopia</button>

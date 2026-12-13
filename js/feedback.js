@@ -125,36 +125,71 @@ function setThumb(id, passId, value) {
     button.setAttribute('aria-pressed', String(Boolean(next) && on));
   });
 }
-// Called after a pass is saved. Without a Google Form the thumbs go as one
-// e-mail per pass through the same FormSubmit address as the feedback.
+// Thumbs are collected on the device and sent at most once a week, as one
+// e-mail through the same FormSubmit address as the feedback. Elin's own
+// device is marked (five quick taps on "Min data", see markOwnerDevice) so her
+// thumbs arrive under a separate heading. If a Google Form is filled in above,
+// each thumb is sent there as a row instead.
+const thumbsSentKey = 'min-traningsbok-thumbs-sent';
+const ownerKey = 'min-traningsbok-owner';
+function isOwnerDevice() {
+  try {
+    return localStorage.getItem(ownerKey) === 'elin';
+  } catch (e) {
+    return false;
+  }
+}
+let ownerTaps = [];
+function markOwnerDevice() {
+  const now = Date.now();
+  ownerTaps = [...ownerTaps.filter(time => now - time < 3000), now];
+  if (ownerTaps.length < 5) return;
+  ownerTaps = [];
+  const owner = isOwnerDevice();
+  if (!confirm(owner ? 'Ta bort markeringen att detta är Elins enhet?' : 'Markera den här enheten som Elins? Dina tummar skickas då under en egen rubrik.')) return;
+  try {
+    if (owner) localStorage.removeItem(ownerKey);
+    else localStorage.setItem(ownerKey, 'elin');
+  } catch (e) {}
+}
 function sendThumbs() {
   const queue = db.thumbsQueue || [];
   if (!queue.length || !shareThumbs()) return;
   if (!thumbsForm.url) {
+    let lastSent = 0;
+    try {
+      lastSent = Number(localStorage.getItem(thumbsSentKey)) || 0;
+    } catch (e) {}
+    if (Date.now() - lastSent < 7 * 24 * 3600 * 1000) return;
     const action = document.getElementById('feedback-delivery')?.action || '';
     const ajax = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
     if (!ajax.includes('/ajax/')) return;
-    const lines = queue.map(
-      item =>
-        `${item.thumb === 'up' ? 'Upp' : 'Ner'} · ${get(item.id)?.name || item.id} · ${
-          passes.find(pass => pass.id === item.pass)?.name || item.pass
-        }`
-    );
+    const line = item =>
+      `${get(item.id)?.name || item.id} (${passes.find(pass => pass.id === item.pass)?.name || item.pass})`;
+    const group = (value, title) => {
+      const items = queue.filter(item => item.thumb === value);
+      return items.length ? `${title} (${items.length}):\n${items.map(line).join('\n')}` : '';
+    };
     const sent = [...queue];
+    const owner = isOwnerDevice();
     fetch(ajax, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: 'Min Träningsbok: tummar',
+        _subject: owner ? 'Min Träningsbok: Elins egna tummar' : 'Min Träningsbok: veckans tummar',
         _template: 'box',
-        Referens: 'Tummar · ' + (trainingProfiles[profile]?.name || profile),
-        Feedback: lines.join('\n')
+        Referens: (owner ? 'Elins egna tummar · ' : 'Tummar från en användare · ') +
+          (trainingProfiles[profile]?.name || profile),
+        Feedback: [group('up', 'Tumme upp'), group('down', 'Tumme ner')].filter(Boolean).join('\n\n')
       })
     })
       .then(response => {
         if (!response.ok) return;
         db.thumbsQueue = (db.thumbsQueue || []).filter(item => !sent.includes(item));
         persist();
+        try {
+          localStorage.setItem(thumbsSentKey, String(Date.now()));
+        } catch (e) {}
       })
       .catch(() => {});
     return;

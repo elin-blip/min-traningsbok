@@ -27,6 +27,8 @@ consolidateStoredPasses();
 applyReorderedPrograms();
 // Guarded: a phone can briefly hold an older passes.js from its cache.
 if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
+// Thumbs waiting for the weekly e-mail go out when the app is opened, too.
+if (typeof sendThumbs === 'function') sendThumbs();
 loadSharedArchive();
 showFeedbackReceipt();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
