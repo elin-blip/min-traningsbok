@@ -143,7 +143,10 @@ const exerciseCategories={
   E017:'mobility',E019:'mobility',E042:'mobility',E043:'cardio',E044:'cardio',E045:'cardio',E046:'cardio',
   E051:'cardio',E052:'cardio',E055:'mobility',E056:'mobility',E057:'mobility',E058:'mobility',E059:'mobility',
   E060:'balance',E061:'cardio',E062:'balance',E064:'mobility',E066:'cardio',E067:'cardio',E070:'balance',
-  E106:'power',E107:'conditioning'
+  E106:'power',E107:'conditioning',
+  E112:'mobility',E113:'cardio',E114:'mobility',E115:'mobility',E116:'mobility',E117:'mobility',
+  E118:'mobility',E119:'cardio',E120:'mobility',E121:'mobility',E122:'mobility',E123:'mobility',
+  E124:'mobility',E125:'mobility',E126:'mobility'
 };
 const technicalAlternatives={
   E080:'Höftlyft på golv eller Hip Thrust utan stång.',

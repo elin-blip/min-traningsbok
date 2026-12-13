@@ -459,6 +459,79 @@ const standardBank = [
     technique:
       'Kliv ut åt sidan och för armarna upp, kliv ihop och sänk dem. Växla sida, mjuka knän och inga hopp.',
     equipment_required: []
+  },
+  // Extra warm-up and cool-down exercises (no illustrations yet).
+  {
+    id: 'E118',
+    name: 'Armcirklar',
+    primary: ['Axlar'],
+    secondary: ['Övre rygg'],
+    technique: 'Stå med mjuka knän och rita stora, lugna cirklar med raka armar. Byt riktning halvvägs.',
+    equipment_required: []
+  },
+  {
+    id: 'E119',
+    name: 'Knälyft i marsch',
+    primary: ['Framsida lår'],
+    secondary: ['Bål', 'Vader'],
+    technique: 'Marschera på stället och lyft knäna mot höfthöjd. Pendla med armarna och öka takten gradvis.',
+    equipment_required: []
+  },
+  {
+    id: 'E120',
+    name: 'Utfall med rotation',
+    primary: ['Höftböjare (stretch)', 'Bröstrygg (rörlighet)'],
+    secondary: ['Säte', 'Framsida lår'],
+    technique: 'Kliv fram i ett utfall och vrid överkroppen mot det främre benet. Kliv tillbaka och byt ben.',
+    equipment_required: []
+  },
+  {
+    id: 'E121',
+    name: 'Höftcirklar',
+    primary: ['Höftrotatorer'],
+    secondary: ['Bål'],
+    technique: 'Händerna på höfterna och fötterna höftbrett. Rita lugna cirklar med bäckenet, åt båda hållen.',
+    equipment_required: []
+  },
+  {
+    id: 'E122',
+    name: 'Katt och ko',
+    primary: ['Bröstrygg (rörlighet)'],
+    secondary: ['Bål'],
+    technique: 'Stå på alla fyra. Runda ryggen och titta ner, sänk sedan magen lätt och titta fram. Följ andningen.',
+    equipment_required: ['Matta']
+  },
+  {
+    id: 'E123',
+    name: 'Barnets position',
+    primary: ['Rygg'],
+    secondary: ['Säte', 'Axlar'],
+    technique: 'Sitt på hälarna och för händerna långt fram längs golvet. Slappna av i nacken och andas lugnt.',
+    equipment_required: ['Matta']
+  },
+  {
+    id: 'E124',
+    name: 'Sätesstretch liggande',
+    primary: ['Säte'],
+    secondary: ['Höftrotatorer'],
+    technique: 'Ligg på rygg, lägg ena foten över andra knät och dra lätt benen mot bröstet. Byt sida.',
+    equipment_required: ['Matta']
+  },
+  {
+    id: 'E125',
+    name: 'Stående baksida lår-stretch',
+    primary: ['Baksida lår'],
+    secondary: ['Vader'],
+    technique: 'Sätt ena hälen framför dig med rakt ben och fäll fram från höften med rak rygg. Byt ben.',
+    equipment_required: []
+  },
+  {
+    id: 'E126',
+    name: 'Stående framsida lår-stretch',
+    primary: ['Framsida lår'],
+    secondary: ['Höftböjare (stretch)'],
+    technique: 'Håll i väggen, ta tag om foten och för hälen mot sätet. Håll knäna ihop och byt ben.',
+    equipment_required: ['Vägg']
   }
 ];
 const supportPasses = [
@@ -532,6 +605,35 @@ const supportPasses = [
       E019: '30–45 s · båda riktningarna',
       E017: '20–30 s per sida',
       E004: '20–30 s per sida'
+    }
+  },
+  {
+    id: 'U010',
+    name: 'Rörlighet & aktivering',
+    routine: 'warmup',
+    place: 'Hemma / Gym',
+    duration: 'Ca 6 min',
+    plan: 'Rörelser utan redskap som höjer pulsen och väcker axlar, höfter och bröstrygg.',
+    doses: {
+      E119: '45–60 sek · öka takten gradvis',
+      E118: '10 framåt och 10 bakåt',
+      E121: '6 per riktning',
+      E120: '3 per ben'
+    }
+  },
+  {
+    id: 'U011',
+    name: 'Stretch på mattan',
+    routine: 'cooldown',
+    place: 'Hemma / Gym',
+    duration: 'Ca 7 min',
+    plan: 'Lugna stretchövningar som sänker pulsen och mjukar upp lår, rygg, säte och höfter.',
+    doses: {
+      E125: '30 sek per ben',
+      E126: '30 sek per ben',
+      E122: '6–8 lugna',
+      E124: '30 sek per sida',
+      E123: '30–45 sek · andas lugnt'
     }
   },
   // Active Life: gentle, standing warm-ups that get the circulation going, and a calm cool-down.

@@ -481,7 +481,12 @@ function routineEquipment(routine) {
   const items = [
     ...new Set(latest(routine)?.ids.flatMap(id => get(id)?.equipment_required || []) || [])
   ];
-  return items.length ? items.join(', ').toLowerCase().replace(/^./, c => c.toUpperCase()) : 'Utan redskap';
+  return items.length ? items.join(', ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '';
+}
+// "Name · Equipment", or just the name when nothing is needed.
+function routineLabel(routine) {
+  const gear = routineEquipment(routine);
+  return gear ? `${routine.name} · ${gear}` : routine.name;
 }
 function routineChooser(pass, kind, current) {
   const options = routineOptions(pass, kind);
@@ -490,9 +495,7 @@ function routineChooser(pass, kind, current) {
     .map(
       item => `<button type="button" class="chip ${item === current ? 'selected' : ''}" aria-pressed="${
         item === current
-      }" onclick="chooseRoutine('${pass.id}','${kind}','${item.id}')">${esc(item.name)} · ${esc(
-        routineEquipment(item)
-      )}</button>`
+      }" onclick="chooseRoutine('${pass.id}','${kind}','${item.id}')">${esc(routineLabel(item))}</button>`
     )
     .join('')}</div>`;
 }
@@ -533,7 +536,7 @@ function routineSection(pass, kind) {
 
   return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
     <summary><span>${routineWords[kind].title}<small class="routine-why">${routineWords[kind].why}</small></span><small>+ ${esc(routineMinutesText(pass, kind))}</small></summary>
-    ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routine.name)} · ${esc(routineEquipment(routine))}</p>`}
+    ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routineLabel(routine))}</p>`}
     <ul>${rows}</ul>
   </details>`;
 }
