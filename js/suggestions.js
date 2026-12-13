@@ -138,7 +138,7 @@ function suggestedPasses() {
   const newUser = !recent.length && !db.versions.some(version => version.logs.length);
   const lastPass = latestPasses[0] && passes.find(pass => pass.id === latestPasses[0].pass);
   // Active Life: start in Mjuk gympa and open the next level after a few
-  // registered passes that did not feel too hard (rating 3 or more, or none).
+  // registered passes, unless there are more thumbs down than up.
   // Anyone who has registered a pass in another profile has already started:
   // they get suggestions from all three levels straight away.
   const startedElsewhere = Object.entries(historyByProfile()).some(
@@ -147,8 +147,9 @@ function suggestedPasses() {
   const activeLifeLevel = (() => {
     if (!isActiveLife || startedElsewhere) return null;
     const logs = db.versions.flatMap(version => version.logs);
-    const rated = logs.map(log => log.rating).filter(Boolean);
-    const happy = !rated.length || rated.reduce((a, b) => a + b, 0) / rated.length >= 3;
+    const thumbs = Object.values(db.exerciseThumbs || {}).map(item => item.thumb);
+    const happy =
+      thumbs.filter(thumb => thumb === 'down').length <= thumbs.filter(thumb => thumb === 'up').length;
     if (logs.length >= 8 && happy) return 2;
     if (logs.length >= 3 && happy) return 1;
     return 0;
@@ -206,12 +207,24 @@ function suggestedPasses() {
           : 0
       : 0;
     const recentPassPenalty = latestPasses.some(log => log.pass === pass.id) ? 25 : 0;
-    const ratings = db.versions
+    // A pass done many times is probably liked (up to +8); the penalty for the
+    // latest passes still keeps it from coming back too soon.
+    const timesDone = db.versions
       .filter(version => version.pass === pass.id)
-      .flatMap(version => version.logs.map(log => log.rating))
-      .filter(Boolean);
-    const ratingBias =
-      (8 * ratings.reduce((sum, rating) => sum + rating - 3, 0)) / (ratings.length + 3);
+      .reduce((sum, version) => sum + version.logs.length, 0);
+    const habitBias = Math.min(8, timesDone * 2);
+    // Thumbs on the pass's exercises: liked exercises pull the pass up, disliked
+    // ones push it down more (thumbs replaced the 1–5 pass rating).
+    const ratingBias = habitBias + Math.max(
+      -15,
+      Math.min(
+        10,
+        (latest(pass)?.ids || []).reduce((sum, id) => {
+          const thumb = db.exerciseThumbs?.[id]?.thumb;
+          return sum + (thumb === 'up' ? 2 : thumb === 'down' ? -4 : 0);
+        }, 0)
+      )
+    );
     return (
       balance +
       fullBody +

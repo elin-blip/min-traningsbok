@@ -208,12 +208,12 @@ function render() {
     })
     .join(
       ''
-    )}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Hur kändes passet?</h2><div class="rating">${[1, 2, 3, 4, 5].map(n => `<button onclick="rating=${n};document.querySelectorAll('.rating button').forEach((b,i)=>b.textContent=i<rating?'★':'☆')">${n <= rating ? '★' : '☆'}</button>`).join('')}</div><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    )}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
     .slice()
     .reverse()
     .map(
       (l, i) =>
-        `<p>${esc(l.date)} · ${l.rating ? l.rating + '/5' : 'Ej skattad'} · ${l.session.filter(s => s.done && !s.skip).length} övningar<br>${esc(l.note || '')}<br><button class="library-link" onclick="editHistory(${active.logs.length - 1 - i})">Redigera</button></p>`
+        `<p>${esc(l.date)} · ${l.session.filter(s => s.done && !s.skip).length} övningar<br>${esc(l.note || '')}<br><button class="library-link" onclick="editHistory(${active.logs.length - 1 - i})">Redigera</button></p>`
     )
     .join(
       ''
@@ -349,12 +349,9 @@ function pickExercise(i, add) {
 function estimatedDuration(text) {
   return /^Ca /.test(text) ? text.replace(/^Ca /, '') + ' (uppskattad tid)' : text;
 }
-// Short line under the pass name: category, time, place and rating.
+// Short line under the pass name: category, time and place.
 function passMetaLine(pass) {
-  const rating = count(active)
-    ? ` · <span class="meta-star">★</span> ${score(active).toFixed(1).replace('.', ',')}`
-    : '';
-  return `${pass.category ? esc(pass.category) + ' · ' : ''}${esc(listDuration(passDuration(pass, active)))} · ${esc(pass.place || 'Hemma / gym')}${rating}`;
+  return `${pass.category ? esc(pass.category) + ' · ' : ''}${esc(listDuration(passDuration(pass, active)))} · ${esc(pass.place || 'Hemma / gym')}`;
 }
 function durationMinutes(text) {
   const numbers = String(text || '').match(/\d+/g)?.map(Number) || [];

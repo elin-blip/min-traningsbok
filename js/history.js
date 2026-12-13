@@ -69,7 +69,7 @@ function sharedHistory() {
         ? `<ul>${shown
             .map(
               item => `<li><div class="record-text"><span class="record-kind">${esc(item.kind)}</span><strong>${esc(item.title)}</strong>
-      <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
+      <small>${esc(item.date)} · ${esc(item.profile)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
             )

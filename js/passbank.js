@@ -416,9 +416,7 @@ function passbankCard(pass, image) {
   const completions = db.versions
     .filter(item => item.pass === pass.id)
     .reduce((total, item) => total + item.logs.length, 0);
-  const rating = count(version)
-    ? `<small class="pass-score"><span aria-hidden="true">★</span> ${score(version).toFixed(1).replace('.', ',')}/5</small>`
-    : '';
+  const rating = ''; // Pass ratings were replaced by thumbs per exercise.
   const heading = pass.category ? 'h4' : 'h3';
   const history = version.logs.length ? ` · Senast ${esc(version.logs.at(-1).date)}` : '';
 
