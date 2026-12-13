@@ -1478,3 +1478,12 @@ html[data-profile='active-life'] .manual-add {
 .pass-warmup li small.exercise-dose {
   padding-left: 0;
 }
+/* Count sits on the right, next to the chevron. */
+.tool-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.tool-end .tool-count {
+  margin-left: 0;
+}
