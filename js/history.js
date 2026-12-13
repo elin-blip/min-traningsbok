@@ -28,7 +28,8 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','log',${version.id},${index}`,
           profile: trainingProfiles[name].name,
-          title: '(Pass) ' + (planChanges[version.pass]?.name || pass?.name || version.pass),
+          kind: 'Pass',
+          title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
           rating: log.rating,
           note: log.note,
@@ -42,7 +43,8 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','exercise',${index},0`,
           profile: trainingProfiles[name].name,
-          title: '(Övning) ' + exercise.name,
+          kind: 'Övning',
+          title: exercise.name,
           date: activityDay(entry.at),
           time: entry.at
         });
@@ -51,7 +53,8 @@ function sharedHistory() {
       records.push({
         manual: `'${name}',${index}`,
         profile: trainingProfiles[name].name,
-        title: entry.note ? '(Egen) ' + entry.note : 'Egen träning',
+        kind: 'Egen',
+        title: entry.note || 'Egen träning',
         date: activityDay(entry.at),
         minutes: entry.minutes,
         time: entry.at
@@ -64,7 +67,7 @@ function sharedHistory() {
       records.length
         ? `<ul>${shown
             .map(
-              item => `<li><div class="record-text"><strong>${esc(item.title)}</strong>
+              item => `<li><div class="record-text"><span class="record-kind">${esc(item.kind)}</span><strong>${esc(item.title)}</strong>
       <small>${esc(item.date)} · ${esc(item.profile)}${item.rating ? ' · ' + esc(item.rating) + '/5' : ''}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
