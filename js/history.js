@@ -232,6 +232,19 @@ function estimatedLogSeconds(passId, log) {
   );
 }
 
+// Estimated seconds for one exercise ticked off outside a registered pass:
+// its time in the pass it was ticked in, otherwise its time in any pass.
+function estimatedExerciseSeconds(entry, versions) {
+  const version = versions.find(item => item.id === entry.versionId);
+  const fromPass = version && passTimeModel(version.pass)?.each[entry.id];
+  if (fromPass) return fromPass;
+  for (const id of Object.keys(revisedPrograms)) {
+    const seconds = passTimeModel(id)?.each[entry.id];
+    if (seconds) return seconds;
+  }
+  return 180;
+}
+
 function workoutWeek() {
   const monday = new Date();
   monday.setHours(12, 0, 0, 0);
@@ -243,6 +256,7 @@ function workoutWeek() {
   });
   const seconds = new Map(days.map(date => [activityDay(date), 0]));
   let passCount = 0;
+  let exerciseCount = 0;
   for (const source of Object.values(historyByProfile())) {
     for (const version of source.versions) {
       for (const log of version.logs) {
@@ -251,6 +265,12 @@ function workoutWeek() {
         seconds.set(day, seconds.get(day) + estimatedLogSeconds(version.pass, log));
         passCount++;
       }
+    }
+    for (const entry of source.exerciseActivity || []) {
+      const day = activityDay(entry.at);
+      if (!seconds.has(day) || !recommendationBank.has(entry.id)) continue;
+      seconds.set(day, seconds.get(day) + estimatedExerciseSeconds(entry, source.versions));
+      exerciseCount++;
     }
   }
   const minutes = new Map([...seconds].map(([day, value]) => [day, Math.round(value / 60)]));
@@ -264,8 +284,10 @@ function workoutWeek() {
         return `<li><strong>${value || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * value) / max}%"></span></div>
         <small class="week-day-label">${esc(workoutWeekDay.format(date))}</small></li>`;
       })
-      .join('')}</ul><small class="week-total">Ca ${total} min träning den här veckan · ${passCount} pass</small>
-      <small class="week-note">Uppskattad tid för avbockade övningar i registrerade pass. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
+      .join('')}</ul><small class="week-total">Ca ${total} min träning den här veckan · ${passCount} pass${
+        exerciseCount ? ` · ${exerciseCount} ${exerciseCount === 1 ? 'enskild övning' : 'enskilda övningar'}` : ''
+      }</small>
+      <small class="week-note">Uppskattad tid för allt du bockat av, i pass och som enskilda övningar. Saknas pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</small>`
   };
 }
 
