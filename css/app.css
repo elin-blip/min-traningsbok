@@ -1212,3 +1212,10 @@ html[data-profile='active-life'] .manual-add {
 #app article > .exercise-dose {
   padding-top: 8px;
 }
+/* Expandable texts: content lines up with the summary text, after the arrow. */
+#app details:is(.tech, .about-book, .settings-panel, .seated-alternative, .weight-entry, .storage-info)
+  > :not(summary),
+#app .shared-history > small {
+  display: block;
+  padding-left: 16px;
+}

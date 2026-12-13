@@ -19,6 +19,10 @@ function aboutTrainingBook() {
 function hasStandardPassExercises(pass, version) {
   return [...pass.ids].sort().join() === [...version.ids].sort().join();
 }
+// Overview lists show the time without "Ca".
+function listDuration(text) {
+  return text.replace(/^Ca /, '');
+}
 function passDuration(pass, version) {
   return hasStandardPassExercises(pass, version)
     ? pass.duration || 'Ca 10–15 min'
@@ -348,7 +352,7 @@ function passbankCard(pass, image) {
   return `<article>
     <button class="compact-pass" onclick="openPass(${version.id})">
       <div class="info"><${heading}>${esc(pass.name)}</${heading}>${rating}
-        <p class="muted">${esc(passDuration(pass, version))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
+        <p class="muted">${esc(listDuration(passDuration(pass, version)))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
         ${completions ? `<p class="muted">${completions} ${completions === 1 ? 'genomförande' : 'genomföranden'}${history}</p>` : ''}
       </div>
       <div class="pass-map">${image || muscleMap(version.ids)}</div><span aria-hidden="true">›</span>

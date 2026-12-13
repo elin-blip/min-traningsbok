@@ -170,7 +170,7 @@ function suggestedPasses() {
 function suggestionButton(pass, featured = false) {
   const version = latest(pass);
   return `<button class="suggestion-pass ${featured ? 'suggestion-featured' : ''}" onclick="openPass(${version.id})">
-    <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(passDuration(pass, version))}</small></span>
+    <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</small></span>
     ${featured ? '<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>' : '<span aria-hidden="true">›</span>'}
   </button>`;
 }
