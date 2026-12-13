@@ -1511,3 +1511,11 @@ html[data-profile='active-life'] .manual-add {
   background: var(--profile-control);
   font-weight: 600;
 }
+#app .warmup-done {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+  border: 1px solid var(--profile-soft);
+  background: #fff;
+  font-weight: 600;
+}

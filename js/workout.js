@@ -184,7 +184,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + warmupSection(pass)}${session
+  app.innerHTML = `<button onclick="home()">← Min passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${estimatedDuration(passDuration(pass, active))}${warmupExtra(pass)} · ${pass.place || 'Hemma / gym'}</small>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${passEssentials(pass)}${ending ? '' : passHowTo() + warmupSection(pass)}<p class="pass-stars">${stars(active)}</p>${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -407,7 +407,22 @@ function warmupSection(pass) {
     <summary><span>Föreslagen uppvärmning · ${esc(warmup.name)}</span><small>+ ${esc(listDuration(warmup.duration || ''))}</small></summary>
     ${warmupChooser(pass, warmup)}
     <ul>${rows}</ul>
+    <button type="button" class="warmup-done" onclick="finishWarmup()">Klar med uppvärmningen</button>
   </details>`;
+}
+// Ticks the remaining warm-up exercises, folds the box and goes to the pass.
+// No rating or comment: the point is to get to the exercises quickly.
+function finishWarmup() {
+  const pass = passes.find(p => p.id === active.pass);
+  const warmup = passWarmup(pass);
+  const version = warmup && latest(warmup);
+  if (version)
+    version.ids.forEach(id => {
+      if (get(id) && !todayExerciseActivity(id, version.id)) recordExerciseActivity(id, true, version.id);
+    });
+  warmupOpen = false;
+  render();
+  document.querySelector('.pass-warmup')?.nextElementSibling?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 function checkWarmupExercise(id, versionId, checkbox) {
   const previous = todayExerciseActivity(id, versionId);
