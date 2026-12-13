@@ -25,7 +25,7 @@ function installBannerDismissed() {
 function installBanner() {
   if (isTrainingBookInstalled() || installBannerDismissed()) return '';
   return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
-      <img src="icons/app-192.png?v=2" alt="" width="52" height="52">
+      <img src="icons/app-192.png?v=3" alt="" width="52" height="52">
       <div class="install-banner-text">
         <strong>Ha den som app</strong>
         <small>Öppna Min Träningsbok direkt från hemskärmen.</small>
