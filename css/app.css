@@ -1161,14 +1161,14 @@ html[data-profile='active-life'] .suggestion-featured,
 html[data-profile='active-life'] .manual-add {
   border-color: var(--profile-soft);
 }
-/* Same gap between all Passbank sections: each ends with a line, then 20px. */
+/* Same visible gap above every section heading on the Passbank. Measured from
+   the bottom of the last card's content, so cards with less padding get more margin. */
 #app .passbank-list {
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
-#app .passbank-list:has(+ .passbank-list) > article:last-child,
-#app .passbank-list:has(+ .passbank-list) .passbank-group:last-child > article:last-child {
-  border-bottom: 1px solid #ddd;
+#app .passbank-list.support-passes {
+  margin-bottom: 28px;
 }
 #app .passbank-list + footer {
   margin-top: 0;
