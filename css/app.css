@@ -1347,3 +1347,26 @@ html[data-profile='active-life'] .manual-add {
   flex-shrink: 0;
   margin: 0;
 }
+/* Filter uses the same chevron as "Fler passförslag": down when closed, up when open. */
+.pass-filters > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.pass-filters > summary::-webkit-details-marker {
+  display: none;
+}
+.pass-filters > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid #666;
+  border-bottom: 1.5px solid #666;
+  transform: rotate(45deg);
+}
+.pass-filters[open] > summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
