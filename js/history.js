@@ -204,6 +204,7 @@ const workoutWeekDates = new Intl.DateTimeFormat('sv-SE', {
 });
 const workoutWeekDay = new Intl.DateTimeFormat('sv-SE', { weekday: 'short' });
 const workoutMonthName = new Intl.DateTimeFormat('sv-SE', { month: 'long', year: 'numeric' });
+const workoutMonthShort = new Intl.DateTimeFormat('sv-SE', { month: 'short' });
 
 const passTimeModels = new Map();
 
@@ -321,11 +322,24 @@ function statsPeriod(offset = statsOffset) {
     end.setDate(start.getDate() + 6);
     return { start, end, label: workoutWeekDates.formatRange(start, end) };
   }
+  if (statsMode === 'year') {
+    const year = start.getFullYear() + offset;
+    return {
+      start: new Date(year, 0, 1, 12),
+      end: new Date(year, 11, 31, 12),
+      label: String(year)
+    };
+  }
   start.setDate(1);
   start.setMonth(start.getMonth() + offset);
   const end = new Date(start.getFullYear(), start.getMonth() + 1, 0, 12);
   const label = workoutMonthName.format(start);
   return { start, end, label: label[0].toUpperCase() + label.slice(1) };
+}
+
+// Year bars hold a month each, so long totals are shown in hours.
+function barValue(minutes) {
+  return statsMode === 'year' && minutes >= 60 ? Math.round(minutes / 60) + ' h' : minutes;
 }
 
 function workoutStats() {
@@ -334,7 +348,12 @@ function workoutStats() {
   const bars = [];
   for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
     const item = byDay.get(activityDay(date));
-    const key = statsMode === 'week' ? activityDay(date) : 'v ' + isoWeek(date);
+    const key =
+      statsMode === 'week'
+        ? activityDay(date)
+        : statsMode === 'year'
+          ? workoutMonthShort.format(date).replace('.', '').slice(0, 3)
+          : 'v ' + isoWeek(date);
     let bar = bars.find(entry => entry.key === key);
     if (!bar) {
       bar = {
@@ -364,13 +383,15 @@ function workoutStats() {
   return {
     label,
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
-    chart: `<ul class="week-days" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
+    chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] || ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
+        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span></div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
-      .join('')}</ul><small class="week-total">Ca ${total} min registrerad träning den${statsOffset === 0 ? ' här' : ''} ${
-      statsMode === 'week' ? 'veckan' : 'månaden'
+      .join('')}</ul><small class="week-total">Ca ${statsMode === 'year' && total >= 120 ? Math.round(total / 60) + ' timmar' : total + ' min'} registrerad träning ${
+      statsMode === 'year'
+        ? 'under ' + label
+        : `den${statsOffset === 0 ? ' här' : ''} ${statsMode === 'week' ? 'veckan' : 'månaden'}`
     } · ${
       [
         passCount && `${passCount} pass`,
@@ -389,6 +410,7 @@ function weeklyWorkoutHistory() {
     <div class="stats-mode" role="group" aria-label="Visa per">
       <button id="stats-week" onclick="setStatsMode('week')" aria-pressed="${statsMode === 'week'}">Vecka</button>
       <button id="stats-month" onclick="setStatsMode('month')" aria-pressed="${statsMode === 'month'}">Månad</button>
+      <button id="stats-year" onclick="setStatsMode('year')" aria-pressed="${statsMode === 'year'}">År</button>
     </div>
     <div id="workout-stats">${workoutStatsBody()}</div>
   </details>`;
@@ -397,9 +419,9 @@ function weeklyWorkoutHistory() {
 function workoutStatsBody() {
   const stats = workoutStats();
   return `<div class="week-nav">
-      <button onclick="changeWorkoutWeek(-1)" aria-label="${statsMode === 'week' ? 'Föregående vecka' : 'Föregående månad'}" ${stats.canGoBack ? '' : 'disabled'}>‹</button>
+      <button onclick="changeWorkoutWeek(-1)" aria-label="${{ week: 'Föregående vecka', month: 'Föregående månad', year: 'Föregående år' }[statsMode]}" ${stats.canGoBack ? '' : 'disabled'}>‹</button>
       <small aria-live="polite">${esc(stats.label)}</small>
-      <button onclick="changeWorkoutWeek(1)" aria-label="${statsMode === 'week' ? 'Nästa vecka' : 'Nästa månad'}" ${statsOffset === 0 ? 'disabled' : ''}>›</button>
+      <button onclick="changeWorkoutWeek(1)" aria-label="${{ week: 'Nästa vecka', month: 'Nästa månad', year: 'Nästa år' }[statsMode]}" ${statsOffset === 0 ? 'disabled' : ''}>›</button>
     </div>
     ${stats.chart}`;
 }
@@ -408,6 +430,7 @@ function renderWorkoutStats() {
   document.getElementById('workout-stats').innerHTML = workoutStatsBody();
   document.getElementById('stats-week').setAttribute('aria-pressed', statsMode === 'week');
   document.getElementById('stats-month').setAttribute('aria-pressed', statsMode === 'month');
+  document.getElementById('stats-year').setAttribute('aria-pressed', statsMode === 'year');
 }
 
 function setStatsMode(mode) {

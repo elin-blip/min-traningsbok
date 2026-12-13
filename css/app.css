@@ -1143,3 +1143,10 @@ main {
   font-weight: 600;
   vertical-align: 2px;
 }
+.year-bars strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.year-bars .week-day-label {
+  font-size: 11px;
+}
