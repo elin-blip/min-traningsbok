@@ -37,6 +37,19 @@ Instructions for any AI assistant or developer working on this repo (Codex, Chat
 - Put new code in the file for its topic. Create a new file in `js/` if no topic fits, and add a script tag in the right place in `index.html`.
 - Formatting: Prettier style with single quotes and a max line width of 100.
 
+## Adding an exercise illustration
+
+1. Save the image as `.webp` in `illustrationer/bilder/` with a new unique file name. The layout is start position on the left, an arrow, and end position on the right, on a white background.
+2. In `illustration-assets.js`, add an entry with the image's width and height in pixels:
+   `"illustrationer/active-life/E113.png": ["<file>.webp", <width>, <height>],`
+   - Active Life exercises use the folder `active-life/`.
+   - Profile-specific art uses `sculpt/`, `performance/` or `strength-build/`.
+   - Shared art has no folder.
+3. Optional: in `js/passbank.js`, add the image to `supportImageCrops` as `[left, right]` fractions of the width around the last (end position) figure. This is only used for the warm-up and cool-down cards; without it the whole image is shown.
+4. Once an exercise has an illustration, its muscle map appears automatically next to it.
+
+Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och skaka loss, E114 Armsvingar upp och ner, E115 Korsade armsvingar, E116 Vridsvingar med lösa armar, E117 Rulla ner och upp (all Active Life).
+
 ## Data
 
 - Training data is stored in `localStorage` under `min-traningsbok-v1`. Other profiles use `min-traningsbok-<profile>-v1`, and the chosen profile is in `min-traningsbok-profile`.
