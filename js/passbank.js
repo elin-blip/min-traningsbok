@@ -26,7 +26,7 @@ function buildNotice() {
   } catch (e) {}
   if (!showBuildNotice || dismissed) return '';
   return `<aside class="build-notice" id="build-notice">
-      <p><strong>Appen byggs fortfarande.</strong> Saknar du något eller har idéer? <a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Tipsa gärna!</a></p>
+      <p><strong>Appen byggs fortfarande.</strong> Saknar du något, till exempel ett visst pass, eller har du idéer? <a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Tipsa gärna!</a></p>
       <button class="build-notice-close" onclick="dismissBuildNotice()" aria-label="Dölj">×</button>
     </aside>`;
 }
