@@ -825,7 +825,7 @@ const trainingProfiles = {
   [activeLifeProfile]: {
     level: 2,
     weeklyPasses: 2.5,
-    guide: 'Från mjuk gympa till utmanande styrka och balans.',
+    guide: 'Från mjuk gympa till starkare ben och bättre balans.',
     name: 'Active Life',
     weights: {
       Rygg: 12,
