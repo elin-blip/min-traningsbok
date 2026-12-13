@@ -268,10 +268,10 @@ html[data-profile='performance'] {
   --profile-soft: #8dbbe8;
 }
 html[data-profile='active-life'] {
-  --profile-accent: #705320;
-  --profile-muscle: #9a742d;
-  --profile-control: #fbe8c7;
-  --profile-soft: #ebc786;
+  --profile-accent: #6b4a0e;
+  --profile-muscle: #b07a1c;
+  --profile-control: #f6dfb0;
+  --profile-soft: #d9a441;
 }
 .profile-select {
   display: flex;
@@ -1155,4 +1155,9 @@ main {
   border: 2px solid var(--profile-soft);
   font-weight: 600;
   color: #252525;
+}
+/* Active Life: card frames in the stronger tone so they are easy to see. */
+html[data-profile='active-life'] .suggestion-featured,
+html[data-profile='active-life'] .manual-add {
+  border-color: var(--profile-soft);
 }
