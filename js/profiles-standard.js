@@ -177,7 +177,7 @@ const standardBank = [
     id: 'E018',
     name: 'Prone Y–T–W Raise',
     technique:
-      'Ligg på mage med benen i golvet, blicken nedåt och nacken i linje med ryggen. Lyft övre delen av bröstet lätt utan att svanka. Y: armarna snett framåt i ett V, tummarna upp. T: armarna rakt ut i axelhöjd, handflatorna mot golvet. W: böj armbågarna ca 90° och för dem snett bakåt så att skulderbladen närmar sig varandra. Andas ut när du lyfter, håll 1–2 sek och sänk långsamt. Gör lyftet lägre om nacken spänns eller ländryggen tar över.',
+      'Ligg på mage med blicken nedåt och lyft bröstet lätt. Ett varv är ett lyft i Y, ett i T och ett i W. Håll 1–2 sek och sänk långsamt. Lyft lägre om nacken spänns.',
     primary: ['Övre rygg', 'Axlar'],
     secondary: ['Rygg'],
     dose: '',
@@ -457,7 +457,7 @@ const standardBank = [
     primary: ['Säte', 'Insida lår', 'Axlar'],
     secondary: ['Framsida lår', 'Vader', 'Bål', 'Övre rygg'],
     technique:
-      'Stå med fötterna nära varandra och mjuka knän. Ta ett steg ut åt höger och för armarna ut och upp, vänster fot stannar kvar. För tillbaka foten, sänk armarna och växla sida. Sätt ner foten mjukt med knät i tårnas riktning och håll överkroppen upprätt. Lyft armarna till axelhöjd om det känns bättre. Inga hopp.',
+      'Kliv ut åt sidan och för armarna upp, kliv ihop och sänk dem. Växla sida, mjuka knän och inga hopp.',
     equipment_required: []
   }
 ];
@@ -517,7 +517,7 @@ const supportPasses = [
       E045: '4 min · lätt till måttligt tempo',
       E020: '5 repetitioner per ben',
       E019: '30–45 s · båda riktningarna',
-      E018: '5 lugna varv (1 Y, 1 T, 1 W)'
+      E018: '5 lugna varv'
     }
   },
   {

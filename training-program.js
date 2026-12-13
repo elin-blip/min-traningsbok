@@ -54,7 +54,7 @@ const techniqueUpdates={
   E015:'Håll vikten stabil ovanför bröstet. Sänk benen bara så långt du kan hålla bäckenet stilla. Andas ut under sänkningen.',
   E016:'Håll knäna strax över golvet. Korta steget om bäckenet börjar vrida sig. Håll axlarna över händerna.',
   E017:'Stöd handen och håll axeln mjuk. Vrid kroppen försiktigt från väggen. Stanna vid en lätt sträckning i bröstet.',
-  E018:'Ligg på mage med benen i golvet, blicken nedåt och nacken i linje med ryggen. Lyft övre delen av bröstet lätt utan att svanka. Y: armarna snett framåt i ett V, tummarna upp. T: armarna rakt ut i axelhöjd, handflatorna mot golvet. W: böj armbågarna ca 90° och för dem snett bakåt så att skulderbladen närmar sig varandra. Andas ut när du lyfter, håll 1–2 sek och sänk långsamt. Gör lyftet lägre om nacken spänns eller ländryggen tar över.',
+  E018:'Ligg på mage med blicken nedåt och lyft bröstet lätt. Ett varv är ett lyft i Y, ett i T och ett i W. Håll 1–2 sek och sänk långsamt. Lyft lägre om nacken spänns.',
   E019:'Rulla axlarna i lugna cirklar. Låt armarna hänga avslappnat. Byt riktning utan att spänna nacken.',
   E020:'Sätt hela framfoten i golvet. Låt främre knät följa tårna. Tryck dig upp genom främre benet.',
   E021:'Håll hälarna nere under knäböjen. Res dig först och lyft sedan hälarna. Sänk hälarna långsamt.',
@@ -82,7 +82,7 @@ const techniqueUpdates={
   E043:'Landa mjukt och håll blicken framåt. Låt armarna pendla. Öka takten gradvis.',
   E044:'Ställ sadeln så att knät är lätt böjt längst ned. Trampa jämnt genom hela varvet. Öka motståndet gradvis.',
   E045:'Tryck först ifrån med benen. Dra handtaget mot de nedre revbenen. För fram händerna innan knäna böjs.',
-  E046:'Stå med fötterna nära varandra och mjuka knän. Ta ett steg ut åt höger och för armarna ut och upp, vänster fot stannar kvar. För tillbaka foten, sänk armarna och växla sida. Sätt ner foten mjukt med knät i tårnas riktning och håll överkroppen upprätt. Lyft armarna till axelhöjd om det känns bättre. Inga hopp.',
+  E046:'Kliv ut åt sidan och för armarna upp, kliv ihop och sänk dem. Växla sida, mjuka knän och inga hopp.',
   E047:'Håll hela foten i golvet. Låt knäna följa tårna. Vänd där du kan resa dig stadigt.',
   E048:'Håll kroppen i linje från nacke till häl. För armbågarna snett bakåt. Bromsa när bröstet närmar sig väggen.',
   E049:'Pressa jämnt genom båda fötterna. Lyft höften utan att svanka. Sänk bäckenet kontrollerat.',
@@ -219,7 +219,7 @@ const revisedPrograms={
   ]},
   P015:{focus:"full",warmup:5,exercises:[
     ["E005",3,"8–12 per ben",45],["E024",2,"10–12 steg per sida",45],
-    ["E018",2,"5 varv (1 Y, 1 T, 1 W)",60],["E023",2,"6–8 per sida",45],
+    ["E018",2,"5 varv",60],["E023",2,"6–8 per sida",45],
     ["E011",3,"6–10",45],["E042",2,"6 lugna repetitioner",30]
   ]},
   P016:{focus:"full",warmup:5,exercises:[
@@ -230,7 +230,7 @@ const revisedPrograms={
   P017:{focus:"full",warmup:5,exercises:[
     ["E021",3,"10–14",60],["E005",2,"8–12 per ben",45],
     ["E027",2,"8–14",60],["E110",2,"10–14",45],
-    ["E018",2,"5 varv (1 Y, 1 T, 1 W)",60],["E022",2,"6–8 per sida",30]
+    ["E018",2,"5 varv",60],["E022",2,"6–8 per sida",30]
   ]},
   P018:{focus:"full",warmup:3,exercises:[
     ["E028",2,"10–15",45],["E025",2,"12–15",45],
@@ -248,7 +248,7 @@ const revisedPrograms={
   ]},
   P021:{focus:"upper",warmup:4,exercises:[
     ["E027",3,"8–14",60],["E026",3,"8–12",45],
-    ["E110",3,"10–15",45],["E018",2,"5 varv (1 Y, 1 T, 1 W)",60],
+    ["E110",3,"10–15",45],["E018",2,"5 varv",60],
     ["E017",2,"25 sek per sida",30]
   ]},
   P022:{focus:"lower",warmup:5,exercises:[
@@ -492,7 +492,7 @@ function movementSeconds(dose,category){
   let seconds=timed?count:meters?count*1.35
     :count*(category==='mobility'?4:category==='power'?2.5:3.6);
   if(!timed&&!meters&&/lugn|paus|sänkning/.test(dose))seconds*=1.4;
-  if(/1 Y, 1 T/.test(dose))seconds=count*15;
+  if(/^\d+(?:[–-]\d+)? varv$/.test(dose))seconds=count*15;
   else if(/i varje position/.test(dose))seconds=seconds*3+6;
   else if(/per (?:ben|sida|arm)|\/ ?(?:sida|arm|ben)/.test(dose))seconds=seconds*2+6;
   return Math.round(seconds+5);
