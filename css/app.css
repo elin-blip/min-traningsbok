@@ -1666,3 +1666,7 @@ html[data-profile='active-life'] .manual-add {
 #app .pass-cooldown {
   margin: 16px 0 14px;
 }
+/* Nudge the blue × up and left, under the "Alternativa pass" count. */
+#app .filter-clear {
+  transform: translate(-5px, -2px);
+}
