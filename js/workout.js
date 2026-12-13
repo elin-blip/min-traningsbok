@@ -378,7 +378,7 @@ function warmupSection(pass) {
       exercise => `<li><label class="exercise-check"><input type="checkbox" ${
         todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
       } onchange="checkWarmupExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
-        <small>${esc(warmup.doses?.[exercise.id] || '')}</small></li>`
+        ${exerciseVisual(exercise, 'warm-' + exercise.id, `<small class="exercise-dose">${esc(warmup.doses?.[exercise.id] || '')}</small>`)}</li>`
     )
     .join('');
   return `<details class="pass-warmup" ${warmupOpen ? 'open' : ''} ontoggle="warmupOpen=this.open">

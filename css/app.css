@@ -1469,3 +1469,12 @@ html[data-profile='active-life'] .manual-add {
   font-size: 15px;
   font-weight: 600;
 }
+.pass-warmup li {
+  padding: 10px 0;
+}
+.pass-warmup li .exercise-visual {
+  margin-top: 8px;
+}
+.pass-warmup li small.exercise-dose {
+  padding-left: 0;
+}
