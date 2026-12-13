@@ -216,3 +216,51 @@ function markOutdoorPasses() {
       pass.place = (pass.place ? pass.place + ' / ' : '') + 'Utomhus';
   }
 }
+
+// 2026-12: exercises reordered (heaviest and most technical first, same equipment
+// next to each other). Saved passes still in the previous default order get the
+// new order; passes the user has rearranged themselves are left alone.
+const previousDefaultOrder = {
+  P008: ["E030", "E080", "E032", "E033", "E109", "E029", "E037"],
+  P009: ["E036", "E035", "E109", "E020", "E037", "E033", "E022"],
+  P010: ["E032", "E094", "E034", "E031", "E041", "E040", "E023"],
+  P011: ["E084", "E036", "E035", "E109", "E029", "E094", "E039"],
+  P012: ["E094", "E091", "E033", "E092", "E108", "E039", "E022"],
+  P013: ["E032", "E035", "E034", "E031", "E023"],
+  P015: ["E005", "E011", "E018", "E023", "E024", "E042"],
+  P019: ["E020", "E025", "E027", "E026", "E023", "E029"],
+  P021: ["E026", "E110", "E018", "E027", "E017"],
+  P022: ["E024", "E009", "E003", "E029", "E008"],
+  P026: ["E032", "E030", "E034", "E040", "E022"],
+  P027: ["E032", "E091", "E030", "E035", "E038", "E105"],
+  P028: ["E036", "E032", "E094", "E108", "E099", "E038"],
+  P030: ["E032", "E030", "E109", "E040", "E037", "E041", "E023"],
+  P031: ["E032", "E035", "E034", "E036", "E023"],
+  P033: ["E084", "E032", "E086", "E089", "E029", "E024"],
+  P034: ["E091", "E094", "E100", "E038", "E099", "E103", "E035"],
+  P035: ["E095", "E035", "E092", "E033", "E037", "E034", "E039"],
+  P036: ["E083", "E090", "E030", "E031", "E037", "E102"],
+  P037: ["E080", "E088", "E087", "E089", "E081", "E040"],
+  P038: ["E034", "E097", "E092", "E104", "E094", "E033", "E037", "E022"],
+  P039: ["E036", "E081", "E088", "E029", "E101", "E032"],
+  P041: ["E092", "E100", "E099", "E038", "E033", "E030", "E109"],
+  P045: ["E096", "E095", "E094", "E033", "E099", "E101", "E035", "E105"],
+  P047: ["E090", "E035", "E091", "E094", "E098", "E092", "E038"],
+  P048: ["E092", "E037", "E099", "E038", "E103", "E033", "E109", "E039"],
+  P049: ["E085", "E090", "E094", "E081", "E097", "E092", "E102"],
+  P050: ["E083", "E088", "E034", "E096", "E101", "E104", "E107"],
+  P051: ["E082", "E080", "E040", "E089", "E032", "E029", "E102"],
+  P053: ["E091", "E094", "E097", "E100", "E098", "E099", "E092", "E038"],
+  P073: ["E032", "E034", "E030", "E036", "E022"],
+  P076: ["E068", "E069", "E088", "E053", "E070"]
+};
+function applyReorderedPrograms() {
+  if (db.reorderedPrograms2026) return;
+  for (const version of db.versions) {
+    const before = previousDefaultOrder[version.pass];
+    const pass = passes.find(item => item.id === version.pass);
+    if (before && pass && version.ids.join() === before.join()) version.ids = [...pass.ids];
+  }
+  db.reorderedPrograms2026 = true;
+  persist();
+}
