@@ -40,6 +40,8 @@ Read the whole file before you start.
 
 ## Rules for the JS files
 
+- **Cache busting:** every `<script>` and the stylesheet in `index.html` have `?v=<version>` (e.g. `?v=20261213-1`). Change that version (all of them, same value) in every commit that changes a JS or CSS file. Otherwise phones can mix old and new files from the cache, and the app can go blank (this happened once). An inline script in `index.html` shows a "Ladda om" button if a script fails before anything is drawn.
+
 - These are classic scripts (not modules) sharing one global scope. Inline `onclick="..."` handlers call global functions, so keep functions global.
 - Code that runs immediately when a file loads may only call functions from the same file or an earlier one. A function in a later file does not exist yet. Put new startup calls in `main.js`.
 - Paths inside `url(...)` set from JS resolve against `css/app.css`. Build an absolute URL with `new URL(path, document.baseURI)`.

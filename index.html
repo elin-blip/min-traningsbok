@@ -3,7 +3,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=3">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=20261213-1">
 <main id="app"></main>
 <button id="passbank-shortcut" class="passbank-shortcut" onclick="usePassbankShortcut()" hidden>← Min passbank</button>
 <dialog id="history-editor" aria-labelledby="history-editor-title">
@@ -90,21 +90,33 @@
   <input type="hidden" name="Feedback">
   <input type="text" name="_honey" tabindex="-1" autocomplete="off">
 </form>
-<script src="training-program.js"></script>
-<script src="illustration-assets.js?v=3"></script>
-<script src="js/profiles-active-life.js"></script>
-<script src="js/profiles-standard.js"></script>
-<script src="js/state.js"></script>
-<script src="js/passes.js"></script>
-<script src="js/suggestions.js"></script>
-<script src="js/illustrations.js"></script>
-<script src="js/passbank.js"></script>
-<script src="js/workout.js"></script>
-<script src="js/library.js"></script>
-<script src="js/history.js"></script>
-<script src="js/feedback.js"></script>
-<script src="js/install.js"></script>
-<script src="js/main.js"></script>
+<script>
+// If a script fails (often a half-updated cache right after a new version),
+// show a reload button instead of a blank page.
+window.addEventListener('error', function () {
+  setTimeout(function () {
+    var app = document.getElementById('app');
+    if (app && !app.children.length)
+      app.innerHTML =
+        '<p>Appen kunde inte starta. Det beror oftast på att en ny version håller på att laddas.</p><button onclick="location.reload()">Ladda om</button>';
+  }, 0);
+});
+</script>
+<script src="training-program.js?v=20261213-1"></script>
+<script src="illustration-assets.js?v=20261213-1"></script>
+<script src="js/profiles-active-life.js?v=20261213-1"></script>
+<script src="js/profiles-standard.js?v=20261213-1"></script>
+<script src="js/state.js?v=20261213-1"></script>
+<script src="js/passes.js?v=20261213-1"></script>
+<script src="js/suggestions.js?v=20261213-1"></script>
+<script src="js/illustrations.js?v=20261213-1"></script>
+<script src="js/passbank.js?v=20261213-1"></script>
+<script src="js/workout.js?v=20261213-1"></script>
+<script src="js/library.js?v=20261213-1"></script>
+<script src="js/history.js?v=20261213-1"></script>
+<script src="js/feedback.js?v=20261213-1"></script>
+<script src="js/install.js?v=20261213-1"></script>
+<script src="js/main.js?v=20261213-1"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c1675022d094ce0bc2e1d723fb489e5"}'></script>
 <!-- End Cloudflare Web Analytics -->
