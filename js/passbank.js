@@ -4,9 +4,8 @@ function stars(v) {
 function storageInfo() {
   return `<details class="about-book storage-info">
     <summary>Så sparas din historik</summary>
-    <p>Historiken sparas bara här, på den här enheten och i den här webbläsaren. Den syns inte på andra enheter, och på iPhone är appen på hemskärmen skild från Safari.</p>
-    <p>Rensar du webbläsardata eller tar bort appen försvinner historiken, så spara en säkerhetskopia då och då.</p>
-    <p>Vill du flytta pass från en annan enhet eller webbläsare? Spara en säkerhetskopia där och läs in den här. Inget som redan finns sparat skrivs över.</p>
+    <p>Historiken sparas bara på den här enheten, i den här webbläsaren. På iPhone är appen på hemskärmen skild från Safari.</p>
+    <p>Spara en säkerhetskopia då och då. Läser du in en läggs passen till, utan att något skrivs över.</p>
   </details>`;
 }
 function aboutTrainingBook() {
@@ -127,6 +126,7 @@ function home(showSupportPasses = false) {
     <footer>
       ${sharedHistory()}
       ${weeklyWorkoutHistory()}
+      ${aboutTrainingBook()}
       <details class="settings-panel"><summary>Inställningar</summary>
         <div class="passbank-footer-actions">
         <button onclick="backup()">Spara säkerhetskopia</button>
@@ -136,11 +136,10 @@ function home(showSupportPasses = false) {
       </div>
       <small id="history-import-status" role="status"></small>
       </details>
-      ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
-      ${aboutTrainingBook()}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2"/></svg>Dela appen med en vän</button>
       <small id="share-status" role="status"></small>
+      ${storage ? storageInfo() : '<p><small>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</small></p>'}
     </footer>`;
 }
 
