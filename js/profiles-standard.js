@@ -649,6 +649,7 @@ const officeResets = {
 
 const trainingProfiles = {
   female: {
+    level: 2,
     name: 'Balance',
     weights: {
       Rygg: 20,
@@ -664,6 +665,7 @@ const trainingProfiles = {
     practice: { 'Balans & kontroll': 4, 'Rörlighet & stretch': 3, Styrka: 3 }
   },
   male: {
+    level: 3,
     name: 'Build Up',
     weights: {
       Rygg: 20,
@@ -679,6 +681,7 @@ const trainingProfiles = {
     practice: { Styrka: 4, 'Balans & kontroll': 2 }
   },
   sculpt: {
+    level: 4,
     name: 'Sculpt',
     weights: {
       Rygg: 15,
@@ -694,6 +697,7 @@ const trainingProfiles = {
     practice: { Styrka: 4, 'Balans & kontroll': 2 }
   },
   performance: {
+    level: 5,
     name: 'Performance',
     weights: {
       Rygg: 18,
@@ -709,6 +713,7 @@ const trainingProfiles = {
     practice: { Kondition: 4, Explosivitet: 3, Styrka: 4 }
   },
   [activeLifeProfile]: {
+    level: 1,
     name: 'Active Life',
     weights: {
       Rygg: 12,

@@ -1698,3 +1698,7 @@ html[data-profile='active-life'] .manual-add {
 #app .passbank-group:last-child > article:last-child {
   padding-bottom: 22px;
 }
+/* Fixed width so the box does not grow while the list (with dots) is open. */
+#app #profile {
+  width: 9.4em;
+}

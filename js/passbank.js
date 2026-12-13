@@ -67,6 +67,16 @@ function supportPassSection() {
     </section>`
     : '';
 }
+// Intensity on one shared scale, shown in the profile list as five dots.
+// The dots show only while the list is open; the closed box shows just the name.
+function showProfileDots(select, open) {
+  [...select.options].forEach(option => {
+    option.textContent = open ? option.dataset.dots : option.dataset.name;
+  });
+}
+function profileLevelDots(item) {
+  return item.level ? ' ' + '●'.repeat(item.level) + '○'.repeat(5 - item.level) : '';
+}
 function passbankDisclosure(label, className, items, expanded = false) {
   return items.length
     ? `<details class="${className}" ${expanded ? 'open' : ''}>
@@ -401,11 +411,12 @@ function home(showSupportPasses = false) {
       <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
       <div class="profile-select">
         <label for="profile">Träningsprofil</label>
-        <select id="profile" onchange="switchProfile(this.value)">
+        <select id="profile" onfocus="showProfileDots(this,true)" onpointerdown="showProfileDots(this,true)" onblur="showProfileDots(this,false)" onchange="showProfileDots(this,false);switchProfile(this.value)">
           ${Object.entries(trainingProfiles)
+            .sort(([, a], [, b]) => (a.level || 0) - (b.level || 0))
             .map(
               ([id, item]) =>
-                `<option value="${id}" ${id === profile ? 'selected' : ''}>${esc(item.name)}</option>`
+                `<option value="${id}" data-name="${esc(item.name)}" data-dots="${esc(item.name + profileLevelDots(item))}" ${id === profile ? 'selected' : ''}>${esc(item.name)}</option>`
             )
             .join('')}
         </select>
