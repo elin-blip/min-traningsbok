@@ -1098,12 +1098,29 @@ main {
 .manual-add {
   display: block;
   width: 100%;
-  margin: 12px 0 8px;
-  padding: 12px 14px;
-  border: 2px solid var(--profile-soft);
-  border-radius: 999px;
-  background: var(--profile-control);
+  margin: 10px 0 0;
+  padding: 11px 14px;
+  border: 2px solid var(--profile-control);
+  border-radius: 14px;
+  background: #fff;
   color: #252525;
   font-size: 15px;
   font-weight: 600;
+}
+#app .install-banner {
+  gap: 10px;
+}
+#app .install-banner img {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#app .install-banner-add {
+  min-height: 0;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+#app .install-banner-close {
+  min-height: 0;
+  padding: 4px 6px;
 }

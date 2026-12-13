@@ -383,7 +383,6 @@ function weeklyWorkoutHistory() {
       <button id="stats-month" onclick="setStatsMode('month')" aria-pressed="${statsMode === 'month'}">Månad</button>
     </div>
     <div id="workout-stats">${workoutStatsBody()}</div>
-    <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </details>`;
 }
 

@@ -27,8 +27,8 @@ function installBanner() {
   return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
       <img src="icons/app-192.png" alt="" width="52" height="52">
       <div class="install-banner-text">
-        <strong>Ha Min Träningsbok som app</strong>
-        <small>Öppna den direkt från hemskärmen.</small>
+        <strong>Ha den som app</strong>
+        <small>Öppna Min Träningsbok direkt från hemskärmen.</small>
       </div>
       <button class="install-banner-add" onclick="installTrainingBook()">Lägg till</button>
       <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>
