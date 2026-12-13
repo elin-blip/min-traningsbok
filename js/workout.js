@@ -182,7 +182,7 @@ function plannedExposure(pass, version, exercise) {
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
-  app.innerHTML = `<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${passDuration(pass, active)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${session
+  app.innerHTML = `<button onclick="home()">← Passbank</button><h1>${esc(pass.name)}</h1><small class="version-meta">${pass.category ? esc(pass.category) + ' · ' : ''}${passDuration(pass, active)} · ${pass.place || 'Hemma / gym'}</small><p>${stars(active)}</p>${pass.plan ? `<p><small>${esc(pass.plan)}</small></p>` : ''}${pass.setup ? textDetail('Passupplägg', `<p><small>${esc(pass.setup)}</small></p>`, false, 'setup') : ''}${ending ? '' : passHowTo()}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = plannedDose(e, pass, active);
@@ -342,6 +342,15 @@ function pickExercise(i, add) {
       )
       .join('') || '<p>Alla övningar finns redan i passet.</p>'
   }</div>`;
+}
+// Short how-to above the exercises until the first pass has been registered.
+function passHowTo() {
+  const registered = Object.values(historyByProfile()).some(data =>
+    data.versions.some(version => version.logs.length)
+  );
+  return registered
+    ? ''
+    : `<p class="pass-howto">Bocka i rutan vid varje övning när du är klar. Tryck på <b>Avsluta passet</b> längst ner när du är färdig.</p>`;
 }
 function exerciseEquipment(exercise) {
   return exercise.equipment_required?.length ? exercise.equipment_required : ['Utan redskap'];

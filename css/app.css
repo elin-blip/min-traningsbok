@@ -1177,3 +1177,11 @@ html[data-profile='active-life'] .manual-add {
   display: block;
   margin: 4px 0 2px;
 }
+.pass-howto {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--profile-control);
+  font-size: 14px;
+  line-height: 1.4;
+}
