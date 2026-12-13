@@ -155,7 +155,8 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Fewer than three passes a week favours full-body passes; three or more favours split passes, taking turns between upper and lower body.
 - Build Up favours full-body passes. Balance takes turns between home and gym.
 - New users get a short, easy first pass.
-- Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8, as long as the average rating is 3 or more (or there are no ratings).
+- Nobody starts over when switching profile: frequency, recovery and "new user" are based on history from all profiles.
+- Active Life: someone who has registered at least one pass in another profile gets suggestions from all three levels straight away, with no level preferred. A person who only trains Active Life starts in Mjuk gympa, opens Aktiv hemmagympa after 3 registered passes and Stark hela livet after 8, as long as the average rating is 3 or more (or there are no ratings).
 
 **Exercise order in passes**
 

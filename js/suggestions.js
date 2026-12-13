@@ -138,8 +138,13 @@ function suggestedPasses() {
   const lastPass = latestPasses[0] && passes.find(pass => pass.id === latestPasses[0].pass);
   // Active Life: start in Mjuk gympa and open the next level after a few
   // registered passes that did not feel too hard (rating 3 or more, or none).
+  // Anyone who has registered a pass in another profile has already started:
+  // they get suggestions from all three levels straight away.
+  const startedElsewhere = Object.entries(historyByProfile()).some(
+    ([name, data]) => name !== profile && data.versions?.some(version => version.logs?.length)
+  );
   const activeLifeLevel = (() => {
-    if (!isActiveLife) return 0;
+    if (!isActiveLife || startedElsewhere) return null;
     const logs = db.versions.flatMap(version => version.logs);
     const rated = logs.map(log => log.rating).filter(Boolean);
     const happy = !rated.length || rated.reduce((a, b) => a + b, 0) / rated.length >= 3;
@@ -185,7 +190,13 @@ function suggestedPasses() {
     const firstPass = newUser ? Math.max(0, 20 - passMinutes(pass) / 2) : 0;
     const level = isActiveLife ? activeLifeCategories.indexOf(pass.category) : -1;
     const activeLifeFit =
-      level < 0 ? 0 : level === activeLifeLevel ? 15 : level < activeLifeLevel ? 4 : -20;
+      level < 0 || activeLifeLevel === null
+        ? 0
+        : level === activeLifeLevel
+          ? 15
+          : level < activeLifeLevel
+            ? 4
+            : -20;
     const startingPreference = restarting
       ? pass.id === 'P026'
         ? 38
