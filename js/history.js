@@ -28,7 +28,7 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','log',${version.id},${index}`,
           profile: trainingProfiles[name].name,
-          title: planChanges[version.pass]?.name || pass?.name || version.pass,
+          title: '(Pass) ' + (planChanges[version.pass]?.name || pass?.name || version.pass),
           date: log.date,
           rating: log.rating,
           note: log.note,
