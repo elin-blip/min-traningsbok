@@ -21,7 +21,7 @@ const showBuildNotice = true;
 function buildNotice() {
   if (!showBuildNotice) return '';
   return `<aside class="build-notice" id="build-notice">
-      <p><strong>Appen byggs fortfarande.</strong> Saknar du något, till exempel ett visst pass, eller har du idéer? <a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Tipsa gärna!</a></p>
+      <p><strong>Appen byggs fortfarande.</strong> Saknar du ett pass eller något annat? <a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Tipsa gärna!</a> /Elin</p>
     </aside>`;
 }
 function hasStandardPassExercises(pass, version) {
