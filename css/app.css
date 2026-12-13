@@ -1529,3 +1529,15 @@ html[data-profile='active-life'] .manual-add {
   margin-top: 10px;
   border-top: 1px solid #e6e6e6;
 }
+/* The warm-up box is lightly tinted so it is clearly separate from the pass. */
+#app .pass-warmup {
+  border-color: var(--profile-soft);
+  background: color-mix(in srgb, var(--profile-control) 35%, #fff);
+}
+#app .pass-warmup li {
+  border-top-color: color-mix(in srgb, var(--profile-soft) 60%, #fff);
+}
+#app .pass-warmup .exercise-visual {
+  border-radius: 10px;
+  overflow: hidden;
+}
