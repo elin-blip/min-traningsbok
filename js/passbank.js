@@ -4,10 +4,8 @@ function stars(v) {
 function storageInfo() {
   return `<details class="about-book storage-info">
     <summary>Så sparas din historik</summary>
-    <p>Allt du registrerar sparas bara på den här enheten, i den här webbläsaren. Historiken skickas inte någonstans och inget konto behövs.</p>
-    <p>Därför syns historiken inte på andra enheter eller i andra webbläsare. På iPhone har appen på hemskärmen dessutom en egen lagring, skild från Safari.</p>
-    <p>Historiken försvinner om du rensar webbläsarens data eller tar bort appen från hemskärmen. I Safari kan den också raderas om sidan inte har öppnats på ungefär en vecka. Appen på hemskärmen påverkas inte av det.</p>
-    <p><b>Spara en säkerhetskopia</b> då och då. Med den kan du flytta historiken till en annan enhet eller få tillbaka den om den försvinner.</p>
+    <p>Historiken sparas bara här, på den här enheten och i den här webbläsaren. Den syns inte på andra enheter, och på iPhone är appen på hemskärmen skild från Safari.</p>
+    <p>Rensar du webbläsardata eller tar bort appen försvinner historiken, så spara en säkerhetskopia då och då.</p>
   </details>`;
 }
 function aboutTrainingBook() {

@@ -799,6 +799,10 @@ button.passbank-tool-row {
 .week-days li {
   min-width: 0;
 }
+.week-days strong {
+  display: block;
+  min-height: 1.3em;
+}
 .week-day-bar {
   height: 64px;
   display: flex;
