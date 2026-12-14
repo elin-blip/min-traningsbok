@@ -2073,3 +2073,12 @@ html[data-profile='active-life'] .manual-add {
   color: #888;
   margin: -2px 0 6px;
 }
+/* The panels under the passbank (statistics, history, about, my data) all start
+   at the left edge and 8px under their heading. */
+#app details:is(.about-book, .settings-panel) > :not(summary),
+#app .shared-history > small {
+  padding-left: 0;
+}
+#app .shared-history > ul {
+  margin-top: 8px;
+}
