@@ -224,7 +224,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Performance should feel like free weights, compound lifts and explosive work (its target group). Machines that free weights can replace were swapped out: Chest Press, Hip Abduction, Leg Press and Assisted Pull-up no longer appear in Performance passes, and the most repeated exercises (single-arm row, dumbbell shoulder press, triceps pushdown) appear less often.
 - New exercises for Performance: E127 Box Jump, E128 Push Press, E129 Front Squat, E130 Dips, E131 Dumbbell Snatch (`newExercises` in `training-program.js`, with technical alternatives; E127, E128 and E131 are `power`). Where they are: Box Jump and Front Squat in Athletic Performance (P050), Push Press in Full Body Strength (P049) and Strength & Conditioning (P054), Dumbbell Snatch in P054, Dips in Push Strength (P044) and Upper Body Hypertrophy (P053). Kettlebell Swing opens Lower Body – Posterior Chain (P051).
 - Saved passes still in the previous default order are updated once by `applyPerformanceUpdate()` in `passes.js` (flag `db.performanceUpdate2026`); passes the user has rearranged are left alone.
-- E127–E131 have no illustrations yet. Elin is having Performance images made (`illustrationer/performance/E127.png` and so on, blue male figure).
+- E127–E131 have Performance illustrations (`illustrationer/performance/E127.png` and so on, blue male figure). Other profiles do not use these exercises.
 
 **Working with Elin**
 
