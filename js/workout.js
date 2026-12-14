@@ -217,7 +217,7 @@ function render() {
       const names = exerciseTitle(e);
       const technique = exerciseTechnique(e, isActiveLife, 'tech-' + e.id);
       const alternativeText = alternative
-        ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id)
+        ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, false, 'alt-' + e.id)
         : '';
       const doneButton = `<button type="button" class="done-button${s.done ? ' is-done' : ''}" aria-pressed="${s.done}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!s.done})"><span class="done-mark" aria-hidden="true">${s.done ? '✓' : ''}</span>Klar</button>`;
       return `<article><div class="exercise-controls">

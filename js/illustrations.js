@@ -140,6 +140,7 @@ const activeLifeNotes = new Map();
 // fold-out (Tänk på…, Redskap, Alternativ, Ange vikt) and keeps them open when the view is redrawn.
 let expandAll = false;
 function expandAllButton() {
+  if (isActiveLife) return ''; // Active Life: no "Fäll ut alla flikar" (Elin 2026-12-14)
   return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar'}</button>`;
 }
 function toggleExpandAll() {
