@@ -28,6 +28,9 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','log',${version.id},${index}`,
           profile: trainingProfiles[name].name,
+          pid: name,
+          // Passes in the chosen profile link to the version that was done.
+          open: name === profile ? version.id : null,
           kind: 'Pass',
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
@@ -44,6 +47,7 @@ function sharedHistory() {
         records.push({
           edit: `'${name}','exercise',${index},0`,
           profile: trainingProfiles[name].name,
+          pid: name,
           kind: 'Övning',
           title: exercise.name,
           date: activityDay(entry.at),
@@ -54,6 +58,7 @@ function sharedHistory() {
       records.push({
         manual: `'${name}',${index}`,
         profile: trainingProfiles[name].name,
+        pid: name,
         kind: 'Egen',
         title: entry.note || 'Egen träning',
         date: activityDay(entry.at),
@@ -68,8 +73,10 @@ function sharedHistory() {
       records.length
         ? `<ul>${shown
             .map(
-              item => `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}">${esc(item.kind)}</span><strong>${esc(item.title)}</strong>
-      <small>${esc(item.date)} · ${esc(item.profile)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
+              item => `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
+        item.open ? `<button class="record-title" onclick="openPass(${item.open})">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
+      }
+      <small>${esc(item.date)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
             )

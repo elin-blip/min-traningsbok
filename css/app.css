@@ -1962,3 +1962,41 @@ html[data-profile='active-life'] .manual-add {
 #app .record-kind.kind-exercise {
   background: color-mix(in srgb, var(--profile-control) 55%, #fff);
 }
+/* History tags take the colour of the profile the record belongs to. */
+.record-kind[data-p='female'] {
+  --profile-control: #f5dce3;
+  --profile-soft: #e8abbe;
+}
+.record-kind[data-p='male'] {
+  --profile-control: #91ddbb;
+  --profile-soft: #86d3b4;
+}
+.record-kind[data-p='sculpt'] {
+  --profile-control: #c9afe9;
+  --profile-soft: #b897de;
+}
+.record-kind[data-p='performance'] {
+  --profile-control: #9ec5ed;
+  --profile-soft: #8dbbe8;
+}
+.record-kind[data-p='active-life'] {
+  --profile-control: #f6dfb0;
+  --profile-soft: #d9a441;
+}
+/* A pass title in the history opens the version that was done. */
+#app .record-title {
+  display: inline;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #c8c8c8;
+  text-underline-offset: 3px;
+}
