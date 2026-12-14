@@ -2091,6 +2091,8 @@ html[data-profile='active-life'] .manual-add {
 #app .settings-panel .passbank-footer-actions button {
   width: 100%;
   margin: 0;
+  text-wrap: balance;
+  line-height: 1.25;
 }
 #app .clear-history {
   grid-column: 2;

@@ -810,29 +810,33 @@ async function importHistory(input) {
   }
 }
 
+// "Radera historik och återställ app": the app starts over as on a new phone –
+// history, weights, ticks and thumbs are removed, every pass gets the current
+// version and hidden exercises are shown again. The profile choice and settings
+// stay. A copy is kept first, so "Återställ från …" can undo it.
 function clearHistory() {
   if (
     !confirm(
-      'Radera träningshistorik, vikter och bockar för alla träningsprofiler i den här webbläsaren?'
+      'Radera all historik och återställ appen? Vikter, bockar och tummar raderas, alla pass får den senaste versionen och dolda övningar visas igen. Gäller alla träningsprofiler.'
     )
   )
     return;
   try {
-    const cleared = Object.fromEntries(
-      Object.entries(historyByProfile()).map(([name, saved]) => {
-        const versions = saved.versions.map(version => ({ ...version, logs: [] }));
-        const data = { ...saved, versions, historyRevision: (saved.historyRevision ?? 0) + 1 };
-        delete data.libraryTested;
-        delete data.exerciseActivity;
-        delete data.manualActivity;
-        return [name, data];
-      })
-    );
-    writeHistoryBundle(cleared);
-    storage = true;
-    home();
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const storageKey = localStorage.key(i);
+      if (/^min-traningsbok(-[a-z-]+)?-v1$/.test(storageKey))
+        data[storageKey] = localStorage.getItem(storageKey);
+    }
+    if (Object.keys(data).length) {
+      const list = JSON.parse(localStorage.getItem(snapshotsKey) || '[]');
+      list.unshift({ at: new Date().toISOString(), from: 'reset', data });
+      localStorage.setItem(snapshotsKey, JSON.stringify(list.slice(0, 3)));
+    }
+    for (const storageKey of Object.keys(data)) localStorage.removeItem(storageKey);
+    location.reload();
   } catch (e) {
-    alert('Träningshistoriken kunde inte raderas.');
+    alert('Appen kunde inte återställas.');
   }
 }
 

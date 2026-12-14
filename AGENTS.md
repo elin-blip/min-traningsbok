@@ -268,8 +268,10 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Check the browser console for errors.
 - Verify the pass list, opening a pass, checkboxes, rating, saving a pass, the library, backup and restore, in more than one training profile.
 - Verify that existing `localStorage` data is not removed or corrupted.
-- Min data shows only the latest automatic pre-update copy (three are kept in `min-traningsbok-snapshots`). It lives in the same storage as the history, so it only protects against a faulty app update, not against cleared data; the text says so. No personal name in the thumbs data-collection note.
+- Min data shows only the latest automatic pre-update copy (three are kept in `min-traningsbok-snapshots`). It lives in the same storage as the history, so it only protects against a faulty app update, not against cleared data; the text says so. The thumbs data-collection checkbox has no explanation text under it.
 - The open panels under the passbank (Träningshistorik, Om Min Träningsbok, Min data) (and Träningsstatistik) share the same layout: content starts at the left edge, 8px under the heading.
 - main.js calls `navigator.storage.persist()` on every launch so the browser is less likely to clear the history.
-- Min data buttons: a two-column grid, "Spara säkerhetskopia" | "Läs in säkerhetskopia" on the first row and "Radera historik" under "Läs in".
+- Min data buttons: a two-column grid, "Spara säkerhetskopia nu" | "Läs in säkerhetskopia" on the first row and "Radera historik och återställ app" under "Läs in".
 - Install banner ("Ha den som app"): closing it hides it only until the page is opened or reloaded again. It stays hidden for good only once the app has been opened from the home screen or installed (`min-traningsbok-installed` in localStorage).
+- "Radera historik och återställ app" (`clearHistory`) removes every profile's saved data (`min-traningsbok…-v1` keys) and reloads: history, weights, ticks, thumbs and hidden exercises are gone and every pass starts from the current default version. Profile choice, settings and the owner's shared archive stay. A pre-reset copy is put first in the snapshots so "Återställ från …" can undo it.
+- The reset button is always enabled (it also resets passes and hidden exercises, not only history).

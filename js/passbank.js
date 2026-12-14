@@ -506,15 +506,14 @@ function home(showSupportPasses = false) {
       <details class="settings-panel about-book"><summary onclick="typeof markOwnerDevice === 'function' && markOwnerDevice()">Min data</summary>
         ${storage ? storageText() : '<p>Lagring fungerar inte i den här webbläsaren, så historiken kan inte sparas.</p>'}
         <div class="passbank-footer-actions">
-        <button class="backup-button" onclick="backup()">Spara säkerhetskopia</button>
+        <button class="backup-button" onclick="backup()">Spara säkerhetskopia nu</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
-        <button class="clear-history" onclick="clearHistory()" ${Object.values(historyByProfile()).some(data => data.versions.some(v => v.logs.length) || (data.exerciseActivity || []).length || (data.manualActivity || []).length || Object.keys(data.libraryTested || {}).length) ? '' : 'disabled'}>Radera historik</button>
+        <button class="clear-history" onclick="clearHistory()">Radera historik och återställ app</button>
       </div>
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
-      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Anonym datainsamling av mina tummar</label>
-      <small class="share-thumbs-note">Bara övning, tumme, profil och pass skickas, inget om mig. Det hjälper till att göra passen bättre.</small>` : ''}
+      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Anonym datainsamling av mina tummar</label>` : ''}
       </details>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4M9 10H4v10h16V10h-5"/></svg>Dela appen med en vän</button>
