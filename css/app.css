@@ -2039,3 +2039,23 @@ html[data-profile='active-life'] .manual-add {
 #app .thumb.selected svg {
   fill: var(--profile-soft);
 }
+
+/* Smaller, softer thumbs and "?" (Elin 2026-12-14). */
+#app .thumbs {
+  gap: 0;
+  margin-right: -6px;
+}
+#app .thumb,
+#app .thumb.flag {
+  width: 30px;
+  height: 30px;
+  color: #a3a3a3;
+}
+#app .thumb svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+#app .thumb.selected {
+  color: #555;
+}
