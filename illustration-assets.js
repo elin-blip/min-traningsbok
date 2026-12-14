@@ -1,4 +1,5 @@
 const illustrationAssets = {
+  "illustrationer/E128.png": ["5d7d75ca336b4767870c.webp", 920, 544],
   "illustrationer/E135.png": ["cb9cd61081004ae391d1.webp", 920, 456],
   "illustrationer/E134.png": ["32dd958f99e2caed4b6a.webp", 920, 361],
   "illustrationer/E132.png": ["0a6bca9b95ff78cb7725.webp", 920, 233],
