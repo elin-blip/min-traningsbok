@@ -91,6 +91,8 @@ Use this when writing passes, texts and suggestions. Profile names stay gender a
 
 ### Målgrupper för Min Träningsbok
 
+Internal guidance only: never show these target-group texts in the app (Elin's decision 2026-12-14). The app shows only the short `guide` lines in the profile dropdown.
+
 Min Träningsbok har fem träningsprofiler. Åldrarna nedan är ungefärliga riktmärken som hjälper oss att förstå vem innehållet främst är tänkt för. Alla får välja och växla mellan profilerna utifrån sina mål, sin träningsvana och vad som passar i vardagen.
 
 **Balance · runt 40 år**
