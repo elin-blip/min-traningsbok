@@ -240,7 +240,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Sculpt trains 3–4 times a week with extra focus on glutes, legs, back and shoulders, so the two glute passes must not look alike. Glutes & Hamstrings (P032) and Glute Focus (P037) now share only the barbell hip thrust.
 - New exercises: E133 Cable Pull-through (P032, instead of Cable Kickback), E134 Back Extension and E135 Single-leg Romanian Deadlift (P037, instead of Leg Curl and Bulgarian Split Squat), E136 Reverse Dumbbell Fly (P041, instead of Face Pull). Kettlebell Swing opens Athletic Lower Body (P039, instead of Step-up), and Push-up replaces Chest Press in Back & Shoulders (P035).
 - Saved passes still in the previous default order are updated once by `applySculptUpdate()` in `passes.js` (flag `db.sculptUpdate2026`).
-- E133–E136 have no illustrations yet; Elin is having Sculpt images made.
+- E133–E136 have Sculpt illustrations (`illustrationer/sculpt/`), as do E106 and E132 for Sculpt (2026-12-14). Sculpt versions of the remaining shared gym images are being added in batches.
 
 **Working with Elin**
 
