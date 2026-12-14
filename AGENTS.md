@@ -166,7 +166,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Active Life**
 
-- Same text sizes as the other profiles, but no text smaller than 14 px.
+- Text is larger than in the other profiles: 16 px for nearly all text (chips, small labels 15 px, pass names 18 px), and the text under the pictures (dose, Alternativ, Redskap, Gjort idag/Testad tidigare) is dark, not grey (Elin 2026-12-14). One `!important` block at the end of app.css sets this.
 - It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement. They are offered inside Active Life passes.
 - No seated alternatives are shown. Elin found them too much text.
 

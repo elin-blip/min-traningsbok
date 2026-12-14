@@ -2660,3 +2660,25 @@ html[data-profile='active-life'] .exercise-visual img.illustration {
   max-height: 150px;
   object-position: center center;
 }
+/* Active Life: larger text everywhere and dark (not grey) text under the pictures (Elin 2026-12-14). */
+html[data-profile='active-life'] #app :is(small, p, label, summary, button, span, legend, a, li):not(.swap-chevron, .tool-count, .build-notice-close, .install-banner-close, .done-mark, .thumb, .thumb *, .week-day-label, .exercise-menu-label, .chip, .profile-dot, .profile-dots, .profile-dots *) {
+  font-size: 16px !important;
+}
+html[data-profile='active-life'] #app :is(.chip, .exercise-menu-label, legend) {
+  font-size: 15px !important;
+}
+html[data-profile='active-life'] #app h3 {
+  font-size: 18px;
+}
+html[data-profile='active-life'] #app :is(.exercise-dose, .exercise-sub, .exercise-foot summary, article > details > summary, .library-today, .library-tested, .library-entry summary, .archive-link) {
+  color: #2b2b2b !important;
+}
+html[data-profile='active-life'] #app .dose-row .thumb svg {
+  width: 19px;
+  height: 19px;
+  stroke: #3a3a3a;
+}
+html[data-profile='active-life'] #app .dose-row .exercise-dose {
+  line-height: 1.35;
+  padding: 5px 0;
+}
