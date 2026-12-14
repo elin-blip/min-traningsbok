@@ -1,9 +1,10 @@
-function openFeedback(exerciseId) {
-  const pass = passes.find(item => item.id === active?.pass);
+function openFeedback(exerciseId, where) {
+  const fromLibrary = where === 'library';
+  const pass = fromLibrary ? null : passes.find(item => item.id === active?.pass);
   const exercise = exerciseId ? get(exerciseId) : null;
   const context = [
     exercise ? 'Övning: ' + exercise.name + ' (' + exercise.id + ')' : '',
-    pass ? 'Pass: ' + pass.name + ' (' + pass.id + ')' : 'Allmänt önskemål'
+    pass ? 'Pass: ' + pass.name + ' (' + pass.id + ')' : fromLibrary ? 'Biblioteket' : 'Allmänt önskemål'
   ]
     .filter(Boolean)
     .join(' · ');
@@ -105,7 +106,7 @@ function exerciseThumbs(id, passId) {
           current === value
         }" aria-label="${label}" onclick="setThumb('${id}','${passId}','${value}')">${icon}</button>`
     )
-    .join('')}<button type="button" class="thumb flag" aria-label="Något konstigt med övningen?" onclick="openFeedback('${id}')">${flagIcon}</button></span>`;
+    .join('')}<button type="button" class="thumb flag" aria-label="Något konstigt med övningen?" onclick="openFeedback('${id}'${passId === 'library' ? ",'library'" : ''})">${flagIcon}</button></span>`;
 }
 function setThumb(id, passId, value) {
   const thumbs = { ...(db.exerciseThumbs || {}) };
@@ -170,7 +171,7 @@ function sendThumbs() {
     const ajax = action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
     if (!ajax.includes('/ajax/')) return;
     const line = item =>
-      `${get(item.id)?.name || item.id} (${passes.find(pass => pass.id === item.pass)?.name || item.pass})`;
+      `${get(item.id)?.name || item.id} (${item.pass === 'library' ? 'Biblioteket' : passes.find(pass => pass.id === item.pass)?.name || item.pass})`;
     const group = (value, title) => {
       const items = queue.filter(item => item.thumb === value);
       return items.length ? `${title} (${items.length}):\n${items.map(line).join('\n')}` : '';
@@ -203,7 +204,7 @@ function sendThumbs() {
   for (const item of queue) {
     const body = new URLSearchParams({
       [fields.profile]: trainingProfiles[profile]?.name || profile,
-      [fields.pass]: passes.find(pass => pass.id === item.pass)?.name || item.pass,
+      [fields.pass]: item.pass === 'library' ? 'Biblioteket' : passes.find(pass => pass.id === item.pass)?.name || item.pass,
       [fields.exercise]: get(item.id)?.name || item.id,
       [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
     });

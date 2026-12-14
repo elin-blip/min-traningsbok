@@ -214,6 +214,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Other**
 
+- The library shows the same thumbs and question mark as the passes, right under each picture (not for hidden exercises). Thumbs given there are queued with pass id `library` and shown as "Biblioteket"; the question mark opens feedback with the context "Biblioteket".
 - An exercise with no picture for the current profile, no shared picture and no Balance picture borrows another profile's picture (`exerciseIllustration()`), so the library never shows text only for exercises made for one profile (e.g. E127–E136). Only an exercise with no picture anywhere shows text only, without a muscle map.
 - The "Uppvärmning & nedvarvning" section was removed from the passbank because warm-up and cool-down are inside every pass (Elin's choice). `supportPassSection()` and `supportImageCrops` in `passbank.js` are kept unused in case it comes back.
 - The collapsible "Passupplägg" was removed from the pass view (too much text next to each exercise). Only sentences about rounds and superset pairs are shown, as one short line under "Övningar". Rounds are written short and plain: "3 varv av alla övningar i följd. Vila 45 sek mellan varven." The round count is then left out of each exercise's dose ("35 sek" instead of "3 varv · 35 sek"), display only (`doseWithoutRounds`); the stored doses are unchanged. The `setup` data is kept.

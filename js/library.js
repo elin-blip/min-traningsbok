@@ -154,7 +154,7 @@ function library(showArchived = false) {
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj för mig'}</button>
           </div>
-        </div>${exerciseVisual(e)}
+        </div>${exerciseVisual(e, '', showArchived || typeof exerciseThumbs !== 'function' ? '' : `<div class="dose-row"><span></span>${exerciseThumbs(e.id, 'library')}</div>`)}
         ${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}
         <label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></article>`;
       })
