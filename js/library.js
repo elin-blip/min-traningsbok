@@ -201,9 +201,8 @@ function library(showArchived = false) {
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
-        </div>${exerciseVisual(e, '', showArchived || typeof exerciseThumbs !== 'function' ? '' : `<div class="dose-row"><span></span>${exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
-        ${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}
-        <label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></article>`;
+        </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}<label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
+        </article>`;
       })
       .join('')}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived ? 'Visa bibliotek' : 'Borttagna övningar (' + (db.archived || []).length + ')'}</button>`;
