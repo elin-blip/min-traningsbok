@@ -288,3 +288,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - "Ange vikt": the weight field and "Bekräfta" sit on one row.
 - Date fields in the edit dialogs cannot be emptied: if the picker's reset clears one, the previous date (or today) is put back (listeners at the end of history.js). The share icon fills its 24 px box (padding 1px, tight viewBox).
 - Library: "Gjort idag" and "Testad tidigare" are two checkboxes side by side directly under the picture, on the thumbs row (`.library-checks`).
+- Active Life shows each exercise's technique advice as plain text (15 px, no indent) instead of a "Tänk på…" fold-out (`exerciseTechnique`, Elin 2026-12-14). "Fäll ut alla flikar" is hidden when a view has no fold-outs.

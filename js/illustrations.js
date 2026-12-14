@@ -130,7 +130,7 @@ function expandAllButton() {
 }
 function toggleExpandAll() {
   expandAll = !expandAll;
-  app.querySelectorAll('details.tech, details.weight-entry').forEach(details => {
+  app.querySelectorAll('details.tech:not(.muscles), details.weight-entry').forEach(details => {
     details.open = expandAll;
     const note = details.querySelector(':scope > summary')?.dataset.note;
     if (note) activeLifeNotes.set(note, expandAll);
@@ -152,6 +152,8 @@ function textDetail(label, body, expanded = false, note = '') {
 }
 
 function exerciseTechnique(exercise, expanded = false, note = '') {
+  // Active Life: the advice is shown as plain text, without a "Tänk på…" heading.
+  if (isActiveLife) return `<p class="technique-text">${esc(exercise.technique)}</p>`;
   return textDetail('Tänk på…', `<small>${esc(exercise.technique)}</small>`, expanded, note);
 }
 
@@ -191,3 +193,10 @@ function muscleMap(ids) {
   const picture = artworkMarkup(muscleMapAsset + '.png', '', muscleMapAsset + '-mask.png');
   return `<div class="muscle-map" role="img" aria-label="${esc(label)}" style="${style}">${picture}${highlights}</div>`;
 }
+
+// Hide "Fäll ut alla flikar" when the view has nothing to fold out (e.g. Active Life
+// passes without weights, where the advice is plain text).
+new MutationObserver(() => {
+  const empty = !app.querySelector('details.tech:not(.muscles), details.weight-entry');
+  app.querySelectorAll('.expand-all').forEach(button => (button.hidden = empty));
+}).observe(app, { childList: true });
