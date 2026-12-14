@@ -2082,3 +2082,7 @@ html[data-profile='active-life'] .manual-add {
 #app .shared-history > ul {
   margin-top: 8px;
 }
+/* Keep "Radera träningshistorik" clearly apart from the backup buttons. */
+#app .clear-history {
+  margin-top: 20px;
+}
