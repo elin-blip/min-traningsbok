@@ -368,7 +368,10 @@ function swapGroups(original, candidates) {
   return { same: same.map(item => item.e), other };
 }
 function swapChoice(e, i, add, hide) {
-  return `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2><small class="swap-meta">${esc(exerciseEquipment(e).join(' · '))} · ${esc((e.primary || []).join(', '))}</small>${exerciseIllustration(e)}<button onclick="chooseExercise(${i},${add},'${e.id}',${hide})">Välj</button></article>`;
+  return `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2><small class="swap-meta">${esc(exerciseEquipment(e).join(' · '))} · ${esc((e.primary || []).join(', '))}</small>${(() => {
+    const picture = exerciseIllustration(e);
+    return picture ? `<div class="exercise-visual">${picture}${muscleMap([e.id])}</div>` : '';
+  })()}<button onclick="chooseExercise(${i},${add},'${e.id}',${hide})">Välj</button></article>`;
 }
 function pickExercise(i, add, hide = false) {
   if (ending) return;

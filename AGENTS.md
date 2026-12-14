@@ -214,7 +214,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Other**
 
-- Swapping an exercise in a pass (`pickExercise`) assumes the equipment is missing: the list has a heading "Samma muskelgrupp" (shares a primary muscle; ranked: same exercise category (e.g. strength) first, then exercises not needing the original's equipment, then shared primary, then shared secondary) and "Övriga övningar" (alphabetical). Each choice shows equipment and primary muscles.
+- Swapping an exercise in a pass (`pickExercise`) assumes the equipment is missing: the list has a heading "Samma muskelgrupp" (shares a primary muscle; ranked: same exercise category (e.g. strength) first, then exercises not needing the original's equipment, then shared primary, then shared secondary) and "Övriga övningar" (alphabetical). Each choice shows equipment and primary muscles, and the picture with its muscle map on the right like in a pass.
 - "Dölj övning" in a pass opens the same list (`pickExercise(i,false,true)`): pick a replacement (`hideAndReplace` hides the old exercise in the profile and puts the new one in its place in this pass) or "Dölj utan att ersätta" (`removeEverywhere`).
 - In the library the equipment is not shown under the name; it is a fold-out "Redskap" under "Tänk på…", left out for exercises without equipment.
 - Exercises in the training history are links: `openLibraryFromHome(id)` opens the library with that exercise centred on the screen (or searches for it if it is not in the profile's library), and the floating "← Tillbaka" returns to the same place in the history.
