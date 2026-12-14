@@ -2655,3 +2655,8 @@ html #app details label.share-thumbs input {
   margin-top: 0;
   padding-top: 6px;
 }
+/* Active Life pictures are cropped to their content and shown larger (Elin 2026-12-14). */
+html[data-profile='active-life'] .exercise-visual img.illustration {
+  max-height: 150px;
+  object-position: center center;
+}

@@ -38,7 +38,8 @@ def main(keys):
         folder = parts[1] if len(parts) == 3 else 'balance'
         exercise = re.search(r'(E\d{3})', key).group(1)
         try:
-            im = N.normalize(FOLDER + entries[key], folder, exercise)
+            fn = N.normalize_compact if folder == 'active-life' else N.normalize
+            im = fn(FOLDER + entries[key], folder, exercise)
         except Exception as error:  # leave the picture as it is
             failed.append((key, str(error)))
             continue
