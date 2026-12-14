@@ -55,13 +55,13 @@ Read the whole file before you start.
    `"illustrationer/active-life/E113.png": ["<file>.webp", <width>, <height>],`
    - Active Life exercises use the folder `active-life/`.
    - Profile-specific art uses `sculpt/`, `performance/` or `strength-build/`.
-   - Shared art has no folder.
+   - Shared art can use the root illustration folder or `gemensamt/`.
 3. Optional: in `js/passbank.js`, add the image to `supportImageCrops` as `[left, right]` fractions of the width around the last (end position) figure. It was only used for the warm-up and cool-down cards, which are no longer shown on the passbank.
 4. Once an exercise has an illustration, its muscle map appears automatically next to it.
 
-Images corrected with Elin (2026-12-14): E098 Dumbbell Chest Fly (both arms out to the sides), E087 Cable Kickback (strap on the kicking leg in both positions), E058 Bröstryggsrotation AL (clear rotation), E080 Hip Thrust (shows the movement correctly but with a dumbbell over the hip, not a barbell), E108 Machine Shoulder Press (now holds the machine handles), E062 Gång på linje AL (heel-to-toe on a line).
+Images corrected with Elin (2026-12-14): E098 Dumbbell Chest Fly (both arms out to the sides), E087 Cable Kickback (strap on the kicking leg in both positions), E058 Bröstryggsrotation AL (clear rotation), E080 Barbell Hip Thrust (visible barbell shaft and plates across the hips), E108 Machine Shoulder Press (now holds the machine handles), E062 Gång på linje AL (heel-to-toe on a line).
 
-Exercises that still have no illustration: E112 Lugn andning, E113 Studsa och skaka loss, E114 Armsvingar upp och ner, E115 Korsade armsvingar, E116 Vridsvingar med lösa armar, E117 Rulla ner och upp (all Active Life). E118–E126 have shared images (pink Balance figure) but no profile variants for Build Up, Sculpt or Performance yet.
+The Active Life routines have their own illustrations for E112–E117. E118–E126 share the pink Balance figure across the four standard profiles. E012 shows the same fixed dumbbell positions across those profiles. E018 has a clearer Y, T and W in each of the four versions. E046 shows a grounded sidestep from the front, E089 shows the knees opening against the pads from the front, and E120 keeps the torso tall through the turn.
 
 ## Data
 
