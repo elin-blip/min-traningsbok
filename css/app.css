@@ -2082,7 +2082,16 @@ html[data-profile='active-life'] .manual-add {
 #app .shared-history > ul {
   margin-top: 8px;
 }
-/* Keep "Radera träningshistorik" clearly apart from the backup buttons. */
+/* Min data: Spara | Läs in on one row, Radera under Läs in. */
+#app .settings-panel .passbank-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#app .settings-panel .passbank-footer-actions button {
+  width: 100%;
+  margin: 0;
+}
 #app .clear-history {
-  margin-top: 10px;
+  grid-column: 2;
 }

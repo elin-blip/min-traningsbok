@@ -271,3 +271,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Min data shows only the latest automatic pre-update copy (three are kept in `min-traningsbok-snapshots`). It lives in the same storage as the history, so it only protects against a faulty app update, not against cleared data; the text says so. No personal name in the thumbs data-collection note.
 - The open panels under the passbank (Träningshistorik, Om Min Träningsbok, Min data) (and Träningsstatistik) share the same layout: content starts at the left edge, 8px under the heading.
 - main.js calls `navigator.storage.persist()` on every launch so the browser is less likely to clear the history.
+- Min data buttons: a two-column grid, "Spara säkerhetskopia" | "Läs in säkerhetskopia" on the first row and "Radera historik" under "Läs in".
