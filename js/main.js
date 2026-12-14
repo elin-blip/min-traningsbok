@@ -29,7 +29,11 @@ applyReorderedPrograms();
 if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
 // Thumbs waiting for the weekly e-mail go out when the app is opened, too.
 if (typeof sendThumbs === 'function') sendThumbs();
-loadSharedArchive();
+// A pass opened from the history in another profile, or the way back to it,
+// once the shared archive has redrawn the passbank.
+Promise.resolve(loadSharedArchive()).finally(() => {
+  if (typeof resumeNavigation === 'function') resumeNavigation();
+});
 showFeedbackReceipt();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener(

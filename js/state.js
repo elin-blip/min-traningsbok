@@ -836,7 +836,8 @@ async function loadSharedArchive() {
     } catch (e) {}
   }
   applySharedArchive();
-  home();
+  // Only redraw the passbank if it is still showing, so an open pass is not replaced.
+  if (!document.getElementById('app').firstElementChild || document.querySelector('.passbank-header')) home();
 }
 let placeFilter = 'Alla',
   timeFilter = '',

@@ -539,6 +539,7 @@ function updatePassbankShortcut() {
 function usePassbankShortcut() {
   const suggestion = app.querySelector('.passbank-header') && app.querySelector('.suggestion-featured');
   if (suggestion) suggestion.click();
+  else if (typeof historyReturn !== 'undefined' && historyReturn) return leavePass();
   else home();
   window.scrollTo(0, 0);
 }

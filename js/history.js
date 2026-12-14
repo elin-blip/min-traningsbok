@@ -29,8 +29,8 @@ function sharedHistory() {
           edit: `'${name}','log',${version.id},${index}`,
           profile: trainingProfiles[name].name,
           pid: name,
-          // Passes in the chosen profile link to the version that was done.
-          open: name === profile ? version.id : null,
+          // Every pass links to the version that was done (switching profile if needed).
+          open: version.id,
           kind: 'Pass',
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
@@ -74,7 +74,7 @@ function sharedHistory() {
         ? `<ul>${shown
             .map(
               item => `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
-        item.open ? `<button class="record-title" onclick="openPass(${item.open})">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
+        item.open ? `<button class="record-title" onclick="openHistoryPass('${item.pid}',${item.open})">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
       }
       <small>${esc(item.date)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
@@ -877,5 +877,59 @@ function restoreSnapshot(index) {
   } catch (e) {
     document.querySelector('.settings-panel').open = true;
     status().textContent = 'Kopian kunde inte läsas in.';
+  }
+}
+
+// Opening a pass from the history, also in another profile, and coming back
+// to the history afterwards. Across profiles the page reloads, so the next
+// step is kept in sessionStorage until main.js picks it up (resumeNavigation).
+let historyReturn = null;
+const navigationKey = 'min-traningsbok-nav';
+function openHistoryPass(name, versionId) {
+  if (name === profile) {
+    historyReturn = { profile };
+    openPass(versionId);
+    return;
+  }
+  try {
+    sessionStorage.setItem(navigationKey, JSON.stringify({ open: versionId, returnProfile: profile }));
+  } catch (e) {}
+  switchProfile(name);
+}
+function scrollToHistory() {
+  const history = document.querySelector('.shared-history');
+  if (!history) return;
+  history.open = true;
+  historyOpen = true;
+  history.scrollIntoView({ block: 'start' });
+}
+// "← Min passbank" in a pass: back to the history if the pass was opened there.
+function leavePass() {
+  const back = historyReturn;
+  historyReturn = null;
+  if (back && back.profile !== profile) {
+    try {
+      sessionStorage.setItem(navigationKey, JSON.stringify({ history: true }));
+    } catch (e) {}
+    switchProfile(back.profile);
+    return;
+  }
+  home();
+  if (back) scrollToHistory();
+}
+function resumeNavigation() {
+  let next = null;
+  try {
+    next = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
+    sessionStorage.removeItem(navigationKey);
+  } catch (e) {}
+  if (!next) return;
+  if (next.open && db.versions.some(version => version.id === next.open)) {
+    historyReturn = { profile: next.returnProfile };
+    openPass(next.open);
+  } else if (next.history) {
+    // After a reload the browser may restore the old scroll position; scroll a moment later.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    setTimeout(scrollToHistory, 60);
   }
 }
