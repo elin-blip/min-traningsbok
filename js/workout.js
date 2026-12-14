@@ -92,6 +92,7 @@ function toggleRound(round, count) {
   }
   saveRounds(next);
   render();
+  if (ticked.includes(round)) document.getElementById('pass-completion')?.focus();
 }
 function checkExercise(index, done) {
   const state = !ending && todayRounds(active.id);
@@ -312,6 +313,14 @@ function render() {
 }
 let historyEdit = null;
 function passCompletionMessage() {
+  const count = passRoundCount(passes.find(item => item.id === active.pass));
+  if (count) {
+    // Pass in rounds: praise only once a round is ticked (Elin 2026-12-14).
+    const ticked = todayRounds(active.id)?.ticked || [];
+    if (!ticked.length) return '';
+    const last = ticked.includes(count);
+    return `<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Varvets alla övningar är klara. ${last ? 'Dags att avsluta passet.' : 'Dags att avsluta passet eller tar du ett varv till?'}</p></div>`;
+  }
   return session.length && session.every(entry => entry.done && !entry.skip)
     ? '<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Alla övningar är klara. Dags att avsluta passet?</p></div>'
     : '';
