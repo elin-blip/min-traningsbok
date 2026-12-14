@@ -2,22 +2,30 @@ const standaloneDisplay = window.matchMedia('(display-mode: standalone)');
 let installPrompt = null;
 let installedThisVisit = false;
 
-const installBannerKey = 'min-traningsbok-install-dismissed';
+// Installed (opened from the home screen) is remembered on the device. Closing the
+// banner in the browser only hides it until the page is opened or reloaded again.
+const installedKey = 'min-traningsbok-installed';
+let installBannerClosed = false;
 
 function isTrainingBookInstalled() {
   return standaloneDisplay.matches || navigator.standalone === true || installedThisVisit;
 }
-// Opened from the home screen: remember it, so the banner also stays hidden
-// in the browser (where the browser shares storage with the app, e.g. Android).
-if (isTrainingBookInstalled()) {
+function rememberInstalled() {
   try {
-    localStorage.setItem(installBannerKey, '1');
+    localStorage.setItem(installedKey, '1');
   } catch (e) {}
 }
+// Opened from the home screen: remember it, so the banner also stays hidden
+// in the browser where it shares storage with the app (e.g. Android).
+if (isTrainingBookInstalled()) rememberInstalled();
+try {
+  localStorage.removeItem('min-traningsbok-install-dismissed');
+} catch (e) {}
 
 function installBannerDismissed() {
+  if (installBannerClosed) return true;
   try {
-    return localStorage.getItem(installBannerKey) === '1';
+    return localStorage.getItem(installedKey) === '1';
   } catch (e) {
     return false;
   }
@@ -35,9 +43,7 @@ function installBanner() {
     </aside>`;
 }
 function dismissInstallBanner() {
-  try {
-    localStorage.setItem(installBannerKey, '1');
-  } catch (e) {}
+  installBannerClosed = true;
   document.getElementById('install-banner')?.remove();
 }
 function updateInstallButton() {
@@ -53,6 +59,7 @@ window.addEventListener('beforeinstallprompt', event => {
 window.addEventListener('appinstalled', () => {
   installPrompt = null;
   installedThisVisit = true;
+  rememberInstalled();
   dismissInstallBanner();
   updateInstallButton();
 });

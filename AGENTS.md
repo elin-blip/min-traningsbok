@@ -272,3 +272,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The open panels under the passbank (Träningshistorik, Om Min Träningsbok, Min data) (and Träningsstatistik) share the same layout: content starts at the left edge, 8px under the heading.
 - main.js calls `navigator.storage.persist()` on every launch so the browser is less likely to clear the history.
 - Min data buttons: a two-column grid, "Spara säkerhetskopia" | "Läs in säkerhetskopia" on the first row and "Radera historik" under "Läs in".
+- Install banner ("Ha den som app"): closing it hides it only until the page is opened or reloaded again. It stays hidden for good only once the app has been opened from the home screen or installed (`min-traningsbok-installed` in localStorage).
