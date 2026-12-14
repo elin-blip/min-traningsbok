@@ -303,6 +303,24 @@ function applyBuildUpUpdate() {
   db.buildUpUpdate2026 = true;
   persist();
 }
+// 2026-12-14: Sculpt got less overlap between its glute passes and new exercises.
+const sculptUpdateOrders = {
+  P032: ["E080", "E082", "E081", "E040", "E087", "E105"],
+  P035: ["E095", "E092", "E035", "E033", "E037", "E039", "E034"],
+  P037: ["E080", "E088", "E081", "E087", "E089", "E040"],
+  P039: ["E036", "E081", "E088", "E101", "E032", "E029"],
+  P041: ["E092", "E109", "E099", "E038", "E030", "E100", "E033"]
+};
+function applySculptUpdate() {
+  if (db.sculptUpdate2026) return;
+  for (const version of db.versions) {
+    const earlier = sculptUpdateOrders[version.pass];
+    const pass = passes.find(item => item.id === version.pass);
+    if (pass && earlier && earlier.join() === (version.ids || []).join()) version.ids = [...pass.ids];
+  }
+  db.sculptUpdate2026 = true;
+  persist();
+}
 function applyReorderedPrograms() {
   if (db.reorderedPrograms2026b) return;
   for (const version of db.versions) {

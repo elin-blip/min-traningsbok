@@ -39,7 +39,11 @@ const newExercises=[
   ['E129','Front Squat','barbell',['Skivstång','Rack'],['Framsida lår','Säte'],['Bål','Övre rygg'],'Vila stången på framsidan av axlarna med armbågarna högt. Håll bröstet uppe och sänk rakt ner. Använd säkerhetsarmarna i racket.'],
   ['E130','Dips',null,['Dipsställning'],['Bröst','Armar'],['Axlar'],'Börja med raka armar. Sänk dig med lätt framåtlutning tills axlarna är strax under armbågarna. Pressa upp utan att svinga.'],
   ['E131','Dumbbell Snatch','dumbbell',['Hantlar'],['Säte','Baksida lår'],['Axlar','Rygg','Bål'],'Fäll i höften med hanteln mellan fötterna. Driv upp explosivt med benen och låt armen föra hanteln rakt över huvudet. Sänk med kontroll.'],
-  ['E132','Push-up',null,['Matta'],['Bröst','Armar'],['Axlar','Bål'],'Händerna strax utanför axlarna. Håll kroppen rak från huvud till häl och sänk bröstet mot golvet. Gör dem på knä eller mot en bänk tills hela går.']
+  ['E132','Push-up',null,['Matta'],['Bröst','Armar'],['Axlar','Bål'],'Händerna strax utanför axlarna. Håll kroppen rak från huvud till häl och sänk bröstet mot golvet. Gör dem på knä eller mot en bänk tills hela går.'],
+  ['E133','Cable Pull-through','machine',['Kabelmaskin','Rep'],['Säte','Baksida lår'],['Bål'],'Stå med ryggen mot kabeln och repet mellan benen. Fäll i höften med rak rygg och för höften framåt tills du står rak. Kläm ihop sätet i toppen.'],
+  ['E134','Back Extension',null,['Ryggresningsbänk'],['Säte','Baksida lår'],['Rygg'],'Lägg höften mot dynan. Fäll framåt med rak rygg och res dig tills kroppen är rak, inte längre.'],
+  ['E135','Single-leg Romanian Deadlift','dumbbell',['Hantlar'],['Baksida lår','Säte'],['Bål','Fotledsstabilisatorer'],'Stå på ett ben med lätt böjt knä. Fäll i höften och låt bakre benet följa med bakåt. Res dig med höften riktad mot golvet.'],
+  ['E136','Reverse Dumbbell Fly','dumbbell',['Hantlar'],['Axlar','Övre rygg'],[],'Fäll framåt med rak rygg. Lyft hantlarna ut åt sidorna med lätt böjda armbågar och för ihop skulderbladen. Sänk lugnt.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
 const techniqueUpdates={
@@ -173,7 +177,11 @@ const technicalAlternatives={
   E129:'Goblet Squat.',
   E130:'Dips med fötterna i golvet eller Triceps Pushdown.',
   E131:'Kettlebell Swing.',
-  E132:'Push-up på knä eller mot en bänk.'
+  E132:'Push-up på knä eller mot en bänk.',
+  E133:'Kettlebell Swing eller Barbell Hip Thrust.',
+  E134:'Höftlyft på golvet.',
+  E135:'Dumbbell Romanian Deadlift med båda benen.',
+  E136:'Face Pull.'
 };
 
 const additionalPasses=[
@@ -323,7 +331,7 @@ const revisedPrograms={
   P032:{focus:"lower",warmup:10,exercises:[
     ["E080",4,"6–8",150],["E082",3,"6–10",150],
     ["E081",2,"8–10 / ben",105],["E040",3,"10–15",75],
-    ["E087",2,"12–15 / ben",60],["E105",2,"25–40 s / sida",45]
+    ["E133",3,"12–15",75],["E105",2,"25–40 s / sida",45]
   ]},
   P033:{focus:"lower",warmup:8,exercises:[
     ["E084",3,"8–12",105],["E086",3,"8–10 / ben",90],
@@ -340,7 +348,7 @@ const revisedPrograms={
     ["E095",3,"6–10",150],["E092",3,"8–12",105],
     ["E035",3,"8–12",105],["E033",2,"12–16",60],
     ["E037",2,"12–18",60],["E039",2,"8–12 / sida",60],
-    ["E034",3,"8–12",105]
+    ["E132",3,"6–12",90]
   ]},
   P036:{focus:"full",warmup:10,exercises:[
     ["E083",3,"5–8",180],["E090",3,"6–10",150],
@@ -349,8 +357,8 @@ const revisedPrograms={
   ]},
   P037:{focus:"lower",warmup:8,exercises:[
     ["E080",3,"8–12",120],["E088",3,"8–10 / ben",90],
-    ["E081",3,"8–10 per ben",105],["E087",2,"12–15 / ben",60],
-    ["E089",2,"15–20",60],["E040",3,"10–15",90]
+    ["E135",3,"8–10 / ben",90],["E087",2,"12–15 / ben",60],
+    ["E089",2,"15–20",60],["E134",3,"10–15",75]
   ]},
   P038:{focus:"upper",warmup:8,exercises:[
     ["E092",2,"8–12",90],["E094",3,"8–12 per sida",105],
@@ -359,8 +367,8 @@ const revisedPrograms={
     ["E104",2,"6–12",60],["E022",2,"6–10 / sida",45]
   ]},
   P039:{focus:"lower",warmup:9,exercises:[
-    ["E036",3,"6–10",135],["E081",3,"8–10 / ben",105],
-    ["E088",2,"8–10 / ben",90],["E101",3,"25–40 m",75],
+    ["E106",3,"10–15",90],["E036",3,"6–10",135],
+    ["E081",3,"8–10 / ben",105],["E101",3,"25–40 m",75],
     ["E032",3,"8–12",120],["E029",2,"12–16 / ben",60]
   ]},
   P040:{focus:"full",warmup:6,exercises:[
@@ -371,7 +379,7 @@ const revisedPrograms={
     ["E092",3,"6–10",120],["E109",2,"8–12",105],
     ["E099",3,"10–15",75],["E038",3,"10–15",75],
     ["E030",3,"8–12",105],["E100",3,"12–18 / arm",60],
-    ["E033",2,"12–16",60]
+    ["E136",3,"12–15",60]
   ]},
   P042:{focus:"full",warmup:8,finisher:["E044",10,"Jämnt tempo där du kan prata"],exercises:[
     ["E036",3,"6–10",135],["E091",3,"8–12",105],

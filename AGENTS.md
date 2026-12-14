@@ -235,6 +235,13 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - New passes: P078 Full Body – Skivstång (back squat, bench press, barbell row, barbell RDL, farmer's carry, side plank) and P079 Full Body – Fria vikter (kettlebell swing, walking lunges, push-up, single-arm row, dumbbell shoulder press, suitcase carry), both in `additionalPasses` with `maleOnly`. P078 has `stepTwo: true`: `suggestedPasses()` holds it back (−30) while the person is restarting or has fewer than 4 logged passes.
 - Saved passes still in the previous default order are updated once by `applyBuildUpUpdate()` in `passes.js` (flag `db.buildUpUpdate2026`).
 
+**Sculpt exercise mix (Elin 2026-12-14)**
+
+- Sculpt trains 3–4 times a week with extra focus on glutes, legs, back and shoulders, so the two glute passes must not look alike. Glutes & Hamstrings (P032) and Glute Focus (P037) now share only the barbell hip thrust.
+- New exercises: E133 Cable Pull-through (P032, instead of Cable Kickback), E134 Back Extension and E135 Single-leg Romanian Deadlift (P037, instead of Leg Curl and Bulgarian Split Squat), E136 Reverse Dumbbell Fly (P041, instead of Face Pull). Kettlebell Swing opens Athletic Lower Body (P039, instead of Step-up), and Push-up replaces Chest Press in Back & Shoulders (P035).
+- Saved passes still in the previous default order are updated once by `applySculptUpdate()` in `passes.js` (flag `db.sculptUpdate2026`).
+- E133–E136 have no illustrations yet; Elin is having Sculpt images made.
+
 **Working with Elin**
 
 - She works from her phone and does not paste code. Changes go straight to `main` on GitHub.
