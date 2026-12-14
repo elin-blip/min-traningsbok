@@ -194,17 +194,18 @@ function render() {
       const alternative = pass.alternatives?.[e.id] ?? technicalAlternatives[e.id];
       return `<article><div class="exercise-controls">
   <label class="exercise-check"><input type="checkbox" ${s.done ? 'checked' : ''} ${s.skip || ending ? 'disabled' : ''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
+  ${ending ? '' : `<button type="button" class="swap-button" onclick="pickExercise(${i},false)" aria-label="Byt ut ${esc(e.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Byt</button>`}
   <details class="exercise-menu" name="exercise-actions">
-    <summary aria-label="Åtgärder för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
+    <summary aria-label="Fler val för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
     <div class="exercise-menu-actions">
-      <button onclick="pickExercise(${i},false)" aria-label="Byt ut övning">Byt</button>
-      <button onclick="pickExercise(${i},true)" aria-label="Lägg till övning efter denna">Lägg till</button>
-      <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
-      <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
-      <button onclick="change(${i},false)" aria-label="${s.skip ? 'Återställ' : 'Hoppa över idag'}">${s.skip ? 'Återställ' : 'Hoppa över'}</button>
-      <button onclick="change(${i},true)" aria-label="Ta bort från passet" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
-      <button onclick="pickExercise(${i},false,true)" aria-label="Dölj övning">Dölj övning</button>
-      <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
+      <button onclick="pickExercise(${i},true)">Lägg till en övning efter</button>
+      <div class="exercise-menu-move">
+        <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
+        <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
+      </div>
+      <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
+      <button onclick="change(${i},true)" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
+      <button onclick="pickExercise(${i},false,true)">Dölj övning</button>
     </div>
   </details>
 </div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, 'tech-' + e.id, `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(dose)}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`)}${exerciseWeightControl(e, s, i, weights)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
@@ -617,3 +618,10 @@ function passHowTo() {
 function exerciseEquipment(exercise) {
   return exercise.equipment_required?.length ? exercise.equipment_required : ['Utan redskap'];
 }
+
+// The "•••" pop-over closes when tapping anywhere outside it.
+document.addEventListener('click', event => {
+  document.querySelectorAll('details.exercise-menu[open]').forEach(menu => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});

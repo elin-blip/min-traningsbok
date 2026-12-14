@@ -2191,3 +2191,71 @@ html[data-profile='active-life'] .manual-add {
   line-height: 1.5;
   color: #3f3a30;
 }
+
+/* Exercise header in a pass: a visible "Byt" button (swapping is encouraged)
+   and a compact "•••" pop-over for the rest. */
+#app .exercise-check {
+  padding-right: 112px;
+}
+#app .swap-button {
+  position: absolute;
+  top: 3px;
+  right: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 11px 4px 9px;
+  border: 1.5px solid var(--profile-soft);
+  border-radius: 999px;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+}
+#app .swap-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#app .exercise-menu-actions {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 220px;
+  margin: 0;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+#app .exercise-menu-actions > button,
+#app .exercise-menu-move button {
+  width: 100%;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+}
+#app .exercise-menu-move {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#app .exercise-menu-actions button:disabled {
+  color: #bbb;
+}
