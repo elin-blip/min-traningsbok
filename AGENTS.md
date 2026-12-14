@@ -63,7 +63,7 @@ To find the current image for an exercise, look up its key in `illustration-asse
 
 Images corrected with Elin (2026-12-14): E098 Dumbbell Chest Fly (both arms out to the sides), E087 Cable Kickback (strap on the kicking leg in both positions), E058 Bröstryggsrotation AL (clear rotation), E080 Hip Thrust (barbell with plates over the hip), E108 Machine Shoulder Press (now holds the machine handles), E062 Gång på linje AL (heel-to-toe on a line), E018 YTW in all four profiles (thumbs up in Y). Sculpt E004 Psoas stretch (end position now shows the hip pushed forward).
 
-Active Life E112–E117 got illustrations on 2026-12-14, and Sculpt E012, Balance E012, E089 Hip Abduction and E046 Step jacks were replaced. E118–E126 have shared images (pink Balance figure) but no profile variants for Build Up, Sculpt or Performance yet.
+Active Life E112–E117 got illustrations on 2026-12-14, and Sculpt E012, Balance E012, E089 Hip Abduction and E046 Step jacks were replaced. E118–E126 use the pink Balance figure in every profile. That is fine for now (Elin 2026-12-14); profile variants can come later.
 
 ## Data
 
