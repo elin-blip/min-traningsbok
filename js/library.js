@@ -123,13 +123,24 @@ function markLibraryTested(id, checkbox) {
 // Remember where the passbank was scrolled (and which panels were open) so
 // "← Min passbank" returns to the same place.
 let libraryReturn = null;
-function openLibraryFromHome() {
+// With an exercise id (a link in the history) the library opens at that exercise.
+function openLibraryFromHome(focusId) {
   libraryReturn = {
     y: window.scrollY,
     open: [...app.querySelectorAll('details')].map(d => d.open)
   };
   library();
-  window.scrollTo(0, 0);
+  const entry = focusId && app.querySelector(`.library-entry[data-id="${focusId}"]`);
+  if (entry) entry.scrollIntoView({ block: 'start' });
+  else if (focusId) {
+    const search = document.getElementById('library-search');
+    const exercise = typeof get === 'function' ? get(focusId) : null;
+    if (search && exercise) {
+      search.value = exercise.name;
+      filterLibrary();
+    }
+    window.scrollTo(0, 0);
+  } else window.scrollTo(0, 0);
 }
 function leaveLibrary() {
   const back = libraryReturn;
@@ -169,7 +180,7 @@ function library(showArchived = false) {
       .map(e => {
         const equipment = exerciseEquipment(e);
         const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-        return `<article class="library-entry" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        return `<article class="library-entry" data-id="${e.id}" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(e.name)}</h2><small>${esc(equipment.join(' · '))}</small></div>
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj för mig'}</button>

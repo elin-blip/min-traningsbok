@@ -49,6 +49,7 @@ function sharedHistory() {
           profile: trainingProfiles[name].name,
           pid: name,
           kind: 'Övning',
+          exercise: entry.id,
           title: exercise.name,
           date: activityDay(entry.at),
           time: entry.at
@@ -74,7 +75,7 @@ function sharedHistory() {
         ? `<ul>${shown
             .map(
               item => `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
-        item.open ? `<button class="record-title" onclick="openHistoryPass('${item.pid}',${item.open})">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
+        item.open ? `<button class="record-title" onclick="openHistoryPass('${item.pid}',${item.open})">${esc(item.title)}</button>` : item.exercise ? `<button class="record-title" onclick="openLibraryFromHome('${item.exercise}')">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
       }
       <small>${esc(item.date)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
