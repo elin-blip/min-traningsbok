@@ -2144,3 +2144,8 @@ html[data-profile='active-life'] .manual-add {
 .week-day-bar span i[data-p='sculpt'] { background: #b897de; }
 .week-day-bar span i[data-p='performance'] { background: #8dbbe8; }
 .week-day-bar span i[data-p='active-life'] { background: #d9a441; }
+
+/* Library: muscle groups are chips inside Filter, so the filter row is one column. */
+#app .library-filters {
+  grid-template-columns: 1fr;
+}

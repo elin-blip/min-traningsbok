@@ -169,12 +169,12 @@ function library(showArchived = false) {
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
       <details class="library-filter-menu"><summary>Filter<span id="library-filter-count"></span></summary>
+        ${libraryChips('Muskelgrupp', 'muscles', [...new Set(exercises.flatMap(exerciseMuscles))])}
         ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
         ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
         ${libraryChips('Plats', 'outdoor', [['yes', 'Utomhus']])}
         ${libraryChips('Testat', 'tested', [['yes', 'Har testat'], ['no', 'Ej testat']])}
       </details>
-      <div><label for="library-muscle" class="visually-hidden">Muskelgrupp</label><select id="library-muscle" onchange="filterLibrary()"><option value="">Alla muskelgrupper</option>${libraryFilterOptions(exercises.flatMap(exerciseMuscles))}</select></div>
     </div>
     <div class="library-filter-summary">
       <small id="library-matches" role="status"></small>
@@ -200,7 +200,6 @@ function library(showArchived = false) {
 }
 function resetLibraryFilters() {
   document.getElementById('library-search').value = '';
-  document.getElementById('library-muscle').value = '';
   for (const box of document.querySelectorAll('.library-chips input')) box.checked = false;
   filterLibrary();
 }
@@ -214,8 +213,7 @@ function filterLibrary() {
     }))
     .filter(group => group.values.length);
   const count = chosen.reduce((sum, group) => sum + group.values.length, 0);
-  document.getElementById('library-filter-count').textContent = count ? ` · ${count} valda` : '';
-  const muscle = document.getElementById('library-muscle').value;
+  document.getElementById('library-filter-count').textContent = count ? ` · ${count} ${count === 1 ? 'vald' : 'valda'}` : '';
   const articles = document.querySelectorAll('.library-entry');
   let matches = 0;
   for (const entry of articles) {
@@ -227,8 +225,7 @@ function filterLibrary() {
           : filter === 'tested'
             ? values.includes(entry.querySelector('.library-tested input').checked ? 'yes' : 'no')
             : entry.dataset[filter].split('|').some(value => values.includes(value))
-      ) &&
-      (!muscle || entry.dataset.muscles.split('|').includes(muscle));
+      );
     entry.hidden = !show;
     if (show) matches++;
   }

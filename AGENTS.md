@@ -282,3 +282,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The library card's book icon is inline SVG in the profile's colours (bookmark `--profile-soft`, tick `--profile-accent`). The share icon is an arrow out of an open box with rounded bottom corners.
 - "Egen" titles in the history use the same font size as pass and exercise titles.
 - Opening a pass always lands at the top: `openPass` scrolls to the top again on the next frame and after 120 ms (iPhone momentum scrolling / reload restore), and main.js sets `history.scrollRestoration = 'manual'`.
+- Library filter: muscle groups are chips ("Muskelgrupp", first group) inside the Filter fold-out like Redskap, Typ, Plats and Testat; the separate muscle-group dropdown was removed.
