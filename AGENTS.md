@@ -271,13 +271,13 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Min data shows only the latest automatic pre-update copy (three are kept in `min-traningsbok-snapshots`). It lives in the same storage as the history, so it only protects against a faulty app update, not against cleared data; the text says so. The thumbs data-collection checkbox has no explanation text under it.
 - The open panels under the passbank (Träningshistorik, Om Min Träningsbok, Min data) (and Träningsstatistik) share the same layout: content starts at the left edge, 8px under the heading.
 - main.js calls `navigator.storage.persist()` on every launch so the browser is less likely to clear the history.
-- Min data buttons: a two-column grid, "Spara säkerhetskopia nu" | "Läs in säkerhetskopia" on the first row and "Radera historik och återställ app" under "Läs in".
+- Min data buttons are stacked, each on one line and only as wide as its text: "Spara säkerhetskopia nu", "Läs in säkerhetskopia", "Radera historik och återställ app".
 - Install banner ("Ha den som app"): closing it hides it only until the page is opened or reloaded again. It stays hidden for good only once the app has been opened from the home screen or installed (`min-traningsbok-installed` in localStorage).
 - "Radera historik och återställ app" (`clearHistory`) removes every profile's saved data (`min-traningsbok…-v1` keys) and reloads: history, weights, ticks, thumbs and hidden exercises are gone and every pass starts from the current default version. Profile choice, settings and the owner's shared archive stay. A pre-reset copy is put first in the snapshots so "Återställ från …" can undo it.
 - The reset button is always enabled (it also resets passes and hidden exercises, not only history).
 - The thumbs checkbox reads "Skicka mina tummar anonymt" (unchecked: thumbs are kept on the device but not sent). The link in Om Min Träningsbok reads "Kontakta mig" (it opens the feedback dialog, delivered by email via FormSubmit).
 - One "Fäll ut alla flikar" link under "Övningar" in a pass and above the list in the library opens every small fold-out (`details.tech`: Tänk på…, Redskap, Alternativ). State lives in `expandAll` (illustrations.js) so they stay open when the view is redrawn.
-- The latest pre-update copy is offered only as a quiet line in Min data: "Har något oväntat hänt med historiken? Klicka här".
+- The latest pre-update copy is offered only as a quiet line in Min data: "Har något oväntat hänt med historiken? Testa att klicka här" (only "klicka här" is the link).
 - Statistics bars are stacked by profile, each part in that profile's soft colour.
 - The library card's book icon is inline SVG in the profile's colours (bookmark `--profile-soft`, tick `--profile-accent`). The share icon is an arrow out of an open box with rounded bottom corners.
 - "Egen" titles in the history use the same font size as pass and exercise titles.

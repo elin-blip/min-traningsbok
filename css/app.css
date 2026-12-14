@@ -2082,20 +2082,21 @@ html[data-profile='active-life'] .manual-add {
 #app .shared-history > ul {
   margin-top: 8px;
 }
-/* Min data: Spara | Läs in on one row, Radera under Läs in. */
+/* Min data: Spara, Läs in and Radera stacked, each one line and only as wide as its text. */
 #app .settings-panel .passbank-footer-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 #app .settings-panel .passbank-footer-actions button {
-  width: 100%;
+  width: auto;
+  min-height: 0;
   margin: 0;
-  text-wrap: balance;
-  line-height: 1.25;
-}
-#app .clear-history {
-  grid-column: 2;
+  padding: 7px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 /* "Fäll ut alla" links at the top of a pass and the library. */
