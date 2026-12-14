@@ -13,7 +13,7 @@ function aboutTrainingBook() {
     <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
     <p>Träningsglädje framför prestation.</p>
-    <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Mejla mig</a></p>
+    <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Kontakta mig</a></p>
   </details>`;
 }
 // Temporary notice while the app is being built. Set to false to remove it.
