@@ -596,10 +596,8 @@ button.passbank-tool-row {
   margin: 8px 0;
 }
 
+/* Not sticky: the floating "← Min passbank" button at the bottom is enough. */
 .library-nav {
-  position: sticky;
-  top: 0;
-  z-index: 3;
   padding: 6px 0;
   background: #fff;
 }

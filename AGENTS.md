@@ -141,6 +141,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The count bubble on "Alternativa pass" sits on the right, just left of the chevron.
 - The rows under each exercise (sets, Tänk på, Ange vikt, Alternativ) share one size, colour and spacing.
 - Sets/reps are shown directly under the pictures.
+- The library's top "← Min passbank" button scrolls away with the page (not sticky); only the floating button follows.
 - A floating button appears when scrolling: "Gå till mitt nästa pass ›" on the passbank and "← Min passbank" elsewhere. It is centred, white with a coloured border, and hidden in the footer area.
 - Opening a pass or the library always starts at the top.
 
