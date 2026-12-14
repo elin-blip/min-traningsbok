@@ -139,6 +139,8 @@ function editHistoryRecord(profileName, kind, a, b) {
       .join('');
   }
   document.getElementById('record-editor').showModal();
+  // Do not open the date picker by itself: only when the date is tapped.
+  if (document.activeElement?.type === 'date') document.activeElement.blur();
 }
 
 // Move a timestamp to another day, keeping the time of day.
@@ -523,6 +525,8 @@ function editManualActivity(profileName, index) {
   document.getElementById('manual-note').value = entry?.note || '';
   document.getElementById('manual-delete').hidden = !entry;
   document.getElementById('manual-editor').showModal();
+  // Do not open the date picker by itself: only when the date is tapped.
+  if (document.activeElement?.type === 'date') document.activeElement.blur();
 }
 
 function writeManualActivity(change) {

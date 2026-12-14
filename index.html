@@ -3,7 +3,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=3">
-<link rel="stylesheet" href="css/app.css?v=20261214-66">
+<link rel="stylesheet" href="css/app.css?v=20261214-67">
 <main id="app"></main>
 <button id="passbank-shortcut" class="passbank-shortcut" onclick="usePassbankShortcut()" hidden>← Min passbank</button>
 <dialog id="history-editor" aria-labelledby="history-editor-title">
@@ -24,7 +24,7 @@
     </div>
   </form>
 </dialog>
-<dialog id="manual-editor" aria-labelledby="manual-editor-title">
+<dialog id="manual-editor" aria-labelledby="manual-editor-title" autofocus>
   <form method="dialog" onsubmit="saveManualActivity(event)">
     <h2 id="manual-editor-title">Egen träning</h2>
     <p>För träning utanför appen, t.ex. löpning ute, eller pass jag inte hann registrera.</p>
@@ -38,7 +38,7 @@
     <button type="button" id="manual-delete" class="record-delete" onclick="deleteManualActivity()">Ta bort</button>
   </form>
 </dialog>
-<dialog id="record-editor" aria-labelledby="record-editor-title">
+<dialog id="record-editor" aria-labelledby="record-editor-title" autofocus>
   <form method="dialog" onsubmit="saveHistoryRecord(event)">
     <h2 id="record-editor-title">Redigera registrering</h2>
     <p id="record-edit-context"></p>
@@ -102,21 +102,21 @@ window.addEventListener('error', function () {
   }, 0);
 });
 </script>
-<script src="training-program.js?v=20261214-66"></script>
-<script src="illustration-assets.js?v=20261214-66"></script>
-<script src="js/profiles-active-life.js?v=20261214-66"></script>
-<script src="js/profiles-standard.js?v=20261214-66"></script>
-<script src="js/state.js?v=20261214-66"></script>
-<script src="js/passes.js?v=20261214-66"></script>
-<script src="js/suggestions.js?v=20261214-66"></script>
-<script src="js/illustrations.js?v=20261214-66"></script>
-<script src="js/passbank.js?v=20261214-66"></script>
-<script src="js/workout.js?v=20261214-66"></script>
-<script src="js/library.js?v=20261214-66"></script>
-<script src="js/history.js?v=20261214-66"></script>
-<script src="js/feedback.js?v=20261214-66"></script>
-<script src="js/install.js?v=20261214-66"></script>
-<script src="js/main.js?v=20261214-66"></script>
+<script src="training-program.js?v=20261214-67"></script>
+<script src="illustration-assets.js?v=20261214-67"></script>
+<script src="js/profiles-active-life.js?v=20261214-67"></script>
+<script src="js/profiles-standard.js?v=20261214-67"></script>
+<script src="js/state.js?v=20261214-67"></script>
+<script src="js/passes.js?v=20261214-67"></script>
+<script src="js/suggestions.js?v=20261214-67"></script>
+<script src="js/illustrations.js?v=20261214-67"></script>
+<script src="js/passbank.js?v=20261214-67"></script>
+<script src="js/workout.js?v=20261214-67"></script>
+<script src="js/library.js?v=20261214-67"></script>
+<script src="js/history.js?v=20261214-67"></script>
+<script src="js/feedback.js?v=20261214-67"></script>
+<script src="js/install.js?v=20261214-67"></script>
+<script src="js/main.js?v=20261214-67"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3c1675022d094ce0bc2e1d723fb489e5"}'></script>
 <!-- End Cloudflare Web Analytics -->
