@@ -214,6 +214,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Other**
 
+- In the library the equipment is not shown under the name; it is a fold-out "Redskap" under "Tänk på…".
 - Exercises in the training history are links: `openLibraryFromHome(id)` opens the library at that exercise (or searches for it if it is not in the profile's library), and "← Min passbank" returns to the same place in the history.
 - Opening the library from the passbank remembers the scroll position and open panels (`openLibraryFromHome`); "← Min passbank" (`leaveLibrary`) returns to the same place.
 - The library shows the same thumbs and question mark as the passes, right under each picture (not for hidden exercises). Thumbs given there are queued with pass id `library` and shown as "Biblioteket"; the question mark opens feedback with the context "Biblioteket".

@@ -181,11 +181,11 @@ function library(showArchived = false) {
         const equipment = exerciseEquipment(e);
         const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
         return `<article class="library-entry" data-id="${e.id}" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
-        <div class="row"><div><h2>${esc(e.name)}</h2><small>${esc(equipment.join(' · '))}</small></div>
+        <div class="row"><div><h2>${esc(e.name)}</h2></div>
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj för mig'}</button>
           </div>
-        </div>${exerciseVisual(e, '', showArchived || typeof exerciseThumbs !== 'function' ? '' : `<div class="dose-row"><span></span>${exerciseThumbs(e.id, 'library')}</div>`)}
+        </div>${exerciseVisual(e, '', showArchived || typeof exerciseThumbs !== 'function' ? '' : `<div class="dose-row"><span></span>${exerciseThumbs(e.id, 'library')}</div>`)}${textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`)}
         ${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}
         <label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></article>`;
       })
