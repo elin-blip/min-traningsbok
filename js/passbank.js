@@ -200,7 +200,7 @@ const supportImageCrops = {
   '43b79dbd095761d9fe47.webp': [0.525, 0.818],
   '46355e2c1a4e51fc0fa8.webp': [0.647, 0.774],
   '47ec975e06abeeef05c6.webp': [0.582, 0.983],
-  '49007755abaa8bdbeb78.webp': [0.59, 0.903],
+  'ae03fba1d1e02853bb01.webp': [0.632, 0.992],
   '4b608a11f8fd9adb873a.webp': [0.584, 0.997],
   '4c33f24a665cf0bacb3b.webp': [0.608, 0.885],
   'a71fc342488974c102a0.webp': [0.632, 0.989],
