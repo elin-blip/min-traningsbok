@@ -847,14 +847,11 @@ function savedSnapshots() {
 function snapshotRestore() {
   const list = savedSnapshots();
   if (!list.length) return '';
-  return `<p class="snapshot-restore"><small>Före varje uppdatering sparas en kopia av historiken här i appen. Saknas något kan jag lägga tillbaka det, inget raderas.</small><br>${list
-    .map(
-      (item, index) =>
-        `<button onclick="restoreSnapshot(${index})">Återställ från ${esc(
-          new Date(item.at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })
-        )}</button>`
-    )
-    .join(' ')}</p>`;
+  // Only the latest copy is shown (up to three are kept). It guards against a faulty
+  // app update; it lives on this device, so it is not a backup.
+  return `<p class="snapshot-restore"><small>Före varje uppdatering av appen sparas en kopia av historiken på den här enheten. Blir något fel efter en uppdatering kan du lägga tillbaka den, inget raderas. Kopian försvinner om appens data raderas, så spara en säkerhetskopia ibland.</small><br><button onclick="restoreSnapshot(0)">Återställ från ${esc(
+    new Date(list[0].at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })
+  )}</button></p>`;
 }
 function restoreSnapshot(index) {
   const item = savedSnapshots()[index];

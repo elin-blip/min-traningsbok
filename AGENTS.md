@@ -268,3 +268,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Check the browser console for errors.
 - Verify the pass list, opening a pass, checkboxes, rating, saving a pass, the library, backup and restore, in more than one training profile.
 - Verify that existing `localStorage` data is not removed or corrupted.
+- Min data shows only the latest automatic pre-update copy (three are kept in `min-traningsbok-snapshots`). It lives in the same storage as the history, so it only protects against a faulty app update, not against cleared data; the text says so. No personal name in the thumbs data-collection note.
