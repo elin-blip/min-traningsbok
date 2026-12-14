@@ -160,7 +160,7 @@ function library(showArchived = false) {
     .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
   const completed = completedExerciseIds();
   const doneInPassToday = exercisesDoneInPassToday();
-  app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="leaveLibrary()">← Min passbank</button></nav>
+  app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
