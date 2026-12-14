@@ -25,6 +25,7 @@ markOutdoorPasses();
 initializeProgramUpdates();
 consolidateStoredPasses();
 applyReorderedPrograms();
+if (typeof applyPerformanceUpdate === 'function') applyPerformanceUpdate();
 // Guarded: a phone can briefly hold an older passes.js from its cache.
 if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
 // Thumbs waiting for the weekly e-mail go out when the app is opened, too.

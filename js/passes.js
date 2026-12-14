@@ -263,6 +263,28 @@ const previousDefaultOrders = {
   P073: [["E032", "E034", "E030", "E036", "E022"]],
   P076: [["E068", "E069", "E088", "E053", "E070"], ["E068", "E069", "E070", "E088", "E053"]]
 };
+// 2026-12-14: Performance got more free weights and explosive exercises.
+// Saved passes still in the previous default order get the new exercises.
+const performanceUpdateOrders = {
+  P044: ["E090", "E093", "E091", "E101", "E038", "E100", "E039"],
+  P046: ["E083", "E082", "E032", "E040", "E029", "E105"],
+  P047: ["E090", "E091", "E094", "E092", "E098", "E035", "E038"],
+  P049: ["E085", "E090", "E094", "E081", "E092", "E102", "E097"],
+  P050: ["E083", "E088", "E101", "E096", "E104", "E034", "E107"],
+  P051: ["E082", "E080", "E032", "E040", "E089", "E029", "E102"],
+  P053: ["E091", "E094", "E092", "E098", "E099", "E097", "E100", "E038"],
+  P054: ["E106", "E093", "E086", "E094", "E107", "E045"]
+};
+function applyPerformanceUpdate() {
+  if (db.performanceUpdate2026) return;
+  for (const version of db.versions) {
+    const earlier = performanceUpdateOrders[version.pass];
+    const pass = passes.find(item => item.id === version.pass);
+    if (pass && earlier && earlier.join() === (version.ids || []).join()) version.ids = [...pass.ids];
+  }
+  db.performanceUpdate2026 = true;
+  persist();
+}
 function applyReorderedPrograms() {
   if (db.reorderedPrograms2026b) return;
   for (const version of db.versions) {

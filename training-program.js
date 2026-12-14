@@ -33,7 +33,12 @@ const newExercises=[
   ['E108','Machine Shoulder Press','machine',['Gymmaskin'],['Axlar'],['Armar'],'Ställ handtagen i axelhöjd. Håll ryggen mot stödet. Sänk utan att lyfta axlarna.'],
   ['E109','Flat Dumbbell Press','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar','Armar'],'Håll fötterna stadigt. Sänk hantlarna till ett bekvämt djup. Pressa utan att slå ihop hantlarna.'],
   ['E110','Miniband Pull-Apart',null,['Miniband'],['Övre rygg','Axlar'],[],'Håll underarmarna ungefär parallellt. För händerna isär utan att lyfta axlarna. Släpp tillbaka långsamt.'],
-  ['E111','Stående rodd med hantlar','dumbbell',['Hantlar'],['Rygg'],['Bål','Armar'],'Fäll lätt i höften och håll ryggen stilla. Dra armbågarna längs sidorna. Sänk hantlarna lugnt.']
+  ['E111','Stående rodd med hantlar','dumbbell',['Hantlar'],['Rygg'],['Bål','Armar'],'Fäll lätt i höften och håll ryggen stilla. Dra armbågarna längs sidorna. Sänk hantlarna lugnt.'],
+  ['E127','Box Jump',null,['Plyolåda'],['Framsida lår','Säte'],['Vader','Bål'],'Stå en halv meter från lådan. Svinga armarna och hoppa upp med båda fötterna. Landa mjukt och kliv ner, hoppa inte ner.'],
+  ['E128','Push Press','barbell',['Skivstång','Rack'],['Axlar'],['Armar','Ben','Bål'],'Böj knäna lätt och driv snabbt upp med benen. Låt farten föra stången över huvudet och lås armarna. Sänk med kontroll till axlarna.'],
+  ['E129','Front Squat','barbell',['Skivstång','Rack'],['Framsida lår','Säte'],['Bål','Övre rygg'],'Vila stången på framsidan av axlarna med armbågarna högt. Håll bröstet uppe och sänk rakt ner. Använd säkerhetsarmarna i racket.'],
+  ['E130','Dips',null,['Dipsställning'],['Bröst','Armar'],['Axlar'],'Börja med raka armar. Sänk dig med lätt framåtlutning tills axlarna är strax under armbågarna. Pressa upp utan att svinga.'],
+  ['E131','Dumbbell Snatch','dumbbell',['Hantlar'],['Säte','Baksida lår'],['Axlar','Rygg','Bål'],'Fäll i höften med hanteln mellan fötterna. Driv upp explosivt med benen och låt armen föra hanteln rakt över huvudet. Sänk med kontroll.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
 const techniqueUpdates={
@@ -146,7 +151,8 @@ const exerciseCategories={
   E106:'power',E107:'conditioning',
   E112:'mobility',E113:'cardio',E114:'mobility',E115:'mobility',E116:'mobility',E117:'mobility',
   E118:'mobility',E119:'cardio',E120:'mobility',E121:'mobility',E122:'mobility',E123:'mobility',
-  E124:'mobility',E125:'mobility',E126:'mobility'
+  E124:'mobility',E125:'mobility',E126:'mobility',
+  E127:'power',E128:'power',E131:'power'
 };
 const technicalAlternatives={
   E080:'Höftlyft på golv eller Hip Thrust utan stång.',
@@ -160,7 +166,12 @@ const technicalAlternatives={
   E096:'Assisted Pull-up eller Lat Pulldown.',
   E104:'Dead Bug – Heel Tap.',
   E106:'Höftfällning med hantlar, med lugnt tempo.',
-  E107:'Motionscykel med liknande arbetstid och vila.'
+  E107:'Motionscykel med liknande arbetstid och vila.',
+  E127:'Squat Jumps eller uppsteg på pall.',
+  E128:'Barbell Overhead Press eller Dumbbell Shoulder Press.',
+  E129:'Goblet Squat.',
+  E130:'Dips med fötterna i golvet eller Triceps Pushdown.',
+  E131:'Kettlebell Swing.'
 };
 
 const additionalPasses=[
@@ -371,7 +382,7 @@ const revisedPrograms={
   P044:{focus:"upper",warmup:10,exercises:[
     ["E090",4,"4–6",180],["E093",3,"5–8",150],
     ["E091",2,"8–12",105],["E101",2,"25–35 m",90,45],
-    ["E038",3,"10–15",75],["E100",2,"12–18 / arm",60],
+    ["E130",3,"6–10",105],["E100",2,"12–18 / arm",60],
     ["E039",2,"8–10 per sida",60]
   ]},
   P045:{focus:"upper",warmup:9,exercises:[
@@ -382,12 +393,12 @@ const revisedPrograms={
   ]},
   P046:{focus:"lower",warmup:10,exercises:[
     ["E083",4,"4–6",180],["E082",3,"6–8",150],
-    ["E032",2,"10–12",120],["E040",2,"10–15",75],
+    ["E086",2,"8–10 / ben",105],["E040",2,"10–15",75],
     ["E029",3,"10–15 / ben",60],["E105",2,"25–40 s / sida",45]
   ]},
   P047:{focus:"upper",warmup:9,exercises:[
     ["E090",3,"5–8",150,null],["E091",3,"8–12",105,null],
-    ["E094",3,"8–12 per sida",105,null],["E092",3,"6–10",150],
+    ["E095",3,"6–8",150,null],["E092",3,"6–10",150],
     ["E098",2,"12–15",75,null],["E035",3,"8–12",105,null],
     ["E038",2,"10–15",75]
   ]},
@@ -400,19 +411,19 @@ const revisedPrograms={
   P049:{focus:"full",warmup:11,exercises:[
     ["E085",3,"3–5",180],["E090",3,"5–8",150],
     ["E094",3,"8–10 / sida",105],["E081",3,"8–10 / ben",105],
-    ["E092",2,"8–10",135],["E102",2,"20–30 m / sida",75],
-    ["E097",3,"6–10",150]
+    ["E128",2,"4–6",150],["E102",2,"20–30 m / sida",75],
+    ["E096",3,"5–8",150]
   ]},
   P050:{focus:"full",warmup:9,exercises:[
-    ["E083",3,"5–8",150],["E088",3,"6–10 / ben",105],
-    ["E101",2,"25–35 m",75],["E096",3,"5–8",105],
-    ["E104",2,"6–10",60],["E034",3,"8–12",105],
+    ["E127",3,"3–5",90],["E129",3,"4–6",180],
+    ["E088",3,"6–10 / ben",105],["E101",2,"25–35 m",75],
+    ["E096",3,"5–8",105],["E104",2,"6–10",60],
     ["E107",3,"15–25 m",90,45]
   ]},
   P051:{focus:"lower",warmup:9,exercises:[
-    ["E082",3,"6–8",150],["E080",3,"8–10",120],
-    ["E032",3,"8–10",150],["E040",3,"10–15",75],
-    ["E089",2,"12–18",60],["E029",2,"8–12 per ben",75],
+    ["E106",3,"8–10",90],["E082",3,"6–8",150],
+    ["E080",3,"8–10",120],["E081",2,"8–10 / ben",105],
+    ["E040",3,"10–15",75],["E029",2,"8–12 per ben",75],
     ["E102",2,"20–30 m / sida",75]
   ]},
   P052:{focus:"full",warmup:6,exercises:[
@@ -422,12 +433,12 @@ const revisedPrograms={
   P053:{focus:"upper",warmup:9,exercises:[
     ["E091",3,"8–12",120,null],["E094",3,"8–12 per sida",105,null],
     ["E092",3,"8–12",120],["E098",2,"12–15",75,null],
-    ["E099",2,"10–15",60,null],["E097",3,"8–12",105,null],
-    ["E100",2,"12–18 / arm",60,null],["E038",2,"10–15",75]
+    ["E099",2,"10–15",60,null],["E096",3,"6–10",105,null],
+    ["E100",2,"12–18 / arm",60,null],["E130",2,"8–12",90]
   ]},
   P054:{focus:"full",warmup:9,finisher:["E045",8,"Lugn rodd efter släddragen"],exercises:[
-    ["E106",3,"8–10",90],["E093",3,"6–8",150],
-    ["E086",3,"8–10 / ben",105],["E094",3,"8–12 / sida",90],
+    ["E106",3,"8–10",90],["E128",3,"5–6",150],
+    ["E086",3,"8–10 / ben",105],["E131",3,"5 / arm",90],
     ["E107",3,"15–25 m",90]
   ]},
   P055:{focus:"recovery",warmup:5,exercises:[
