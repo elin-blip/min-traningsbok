@@ -281,7 +281,7 @@ const supportImageCrops = {
   '9d5982568277b7598581.webp': [0.6, 0.884],
   '9e45ffd39a24bb446bf0.webp': [0.614, 0.766],
   '9e94065cdefcdb1cbb16.webp': [0.56, 0.995],
-  'a018f7f142ea7295a1d7.webp': [0.751, 0.955],
+  'efcb29f6e55e341d868c.webp': [0.774, 0.993],
   'a05eab10e8fda9f56ea7.webp': [0.524, 0.997],
   'a500d16046894724cab9.webp': [0.602, 0.834],
   'a60cbe21989ea33a4599.webp': [0.135, 0.861],
@@ -348,7 +348,7 @@ const supportImageCrops = {
   'ea3a47d2f18b77ccad73.webp': [0.62, 0.93],
   'eaa4724b9e41dcc05faa.webp': [0.584, 0.783],
   'eb44e17965586e44837b.webp': [0.675, 0.814],
-  'eccc31bb9fd15374f11e.webp': [0.757, 0.947],
+  '26b970a0d50c9bee7826.webp': [0.771, 0.993],
   'ed589cb615a97b03bf84.webp': [0.504, 0.995],
   'edaf84cdae2195fa8f32.webp': [0.584, 0.786],
   'edd0f2bc98fbf722ee6e.webp': [0.551, 0.995],
@@ -373,7 +373,7 @@ const supportImageCrops = {
   'feb4dde909a58a9cb6d8.jpg': [0.561, 0.997],
   'ff0bc3f43e76720e16e2.webp': [0.421, 0.616],
   'ffc6d92c68ceaf681b6c.webp': [0.607, 0.907],
-  'fff9949628fa0b5a19c3.webp': [0.755, 0.947]
+  '00fc2f9b1928216bb20d.webp': [0.775, 0.993]
 };
 const supportImagePreference = [
   'Psoas stretch',
