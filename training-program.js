@@ -38,7 +38,8 @@ const newExercises=[
   ['E128','Push Press','barbell',['Skivstång','Rack'],['Axlar'],['Armar','Ben','Bål'],'Böj knäna lätt och driv snabbt upp med benen. Låt farten föra stången över huvudet och lås armarna. Sänk med kontroll till axlarna.'],
   ['E129','Front Squat','barbell',['Skivstång','Rack'],['Framsida lår','Säte'],['Bål','Övre rygg'],'Vila stången på framsidan av axlarna med armbågarna högt. Håll bröstet uppe och sänk rakt ner. Använd säkerhetsarmarna i racket.'],
   ['E130','Dips',null,['Dipsställning'],['Bröst','Armar'],['Axlar'],'Börja med raka armar. Sänk dig med lätt framåtlutning tills axlarna är strax under armbågarna. Pressa upp utan att svinga.'],
-  ['E131','Dumbbell Snatch','dumbbell',['Hantlar'],['Säte','Baksida lår'],['Axlar','Rygg','Bål'],'Fäll i höften med hanteln mellan fötterna. Driv upp explosivt med benen och låt armen föra hanteln rakt över huvudet. Sänk med kontroll.']
+  ['E131','Dumbbell Snatch','dumbbell',['Hantlar'],['Säte','Baksida lår'],['Axlar','Rygg','Bål'],'Fäll i höften med hanteln mellan fötterna. Driv upp explosivt med benen och låt armen föra hanteln rakt över huvudet. Sänk med kontroll.'],
+  ['E132','Push-up',null,['Matta'],['Bröst','Armar'],['Axlar','Bål'],'Händerna strax utanför axlarna. Håll kroppen rak från huvud till häl och sänk bröstet mot golvet. Gör dem på knä eller mot en bänk tills hela går.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
 const techniqueUpdates={
@@ -171,12 +172,15 @@ const technicalAlternatives={
   E128:'Barbell Overhead Press eller Dumbbell Shoulder Press.',
   E129:'Goblet Squat.',
   E130:'Dips med fötterna i golvet eller Triceps Pushdown.',
-  E131:'Kettlebell Swing.'
+  E131:'Kettlebell Swing.',
+  E132:'Push-up på knä eller mot en bänk.'
 };
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},
   {id:'P073',name:'Styrka & kondition – cykel',maleOnly:true,place:'Gym'},
+  {id:'P078',name:'Full Body – Skivstång',maleOnly:true,place:'Gym',stepTwo:true},
+  {id:'P079',name:'Full Body – Fria vikter',maleOnly:true,place:'Gym'},
   {id:'P074',name:'Stark med hantlar',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
   {id:'P075',name:'Glad helkroppsgympa',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa'},
   {id:'P076',name:'Trappor och starka ben',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
@@ -290,19 +294,19 @@ const revisedPrograms={
     ["E022",2,"6–8 per sida",45]
   ]},
   P027:{focus:"full",warmup:8,exercises:[
-    ["E091",3,"8–12",120,null],["E032",3,"8–12",120,null],
+    ["E091",3,"8–12",120,null],["E088",3,"8–10 per ben",105,null],
     ["E030",3,"8–12",105,null],["E035",3,"8–12",105,null],
     ["E038",2,"10–15",75,null],["E105",2,"25 sek per sida",60,null]
   ]},
   P028:{focus:"full",warmup:8,exercises:[
     ["E036",3,"8–12",135],["E094",3,"8–12 per sida",90],
-    ["E099",2,"10–15",60],["E032",3,"8–12",120],
-    ["E108",3,"8–12",105],["E038",2,"10–15",60]
+    ["E099",2,"10–15",60],["E084",3,"8–12",120],
+    ["E092",3,"8–12",105],["E038",2,"10–15",60]
   ]},
   P029:{focus:"full",warmup:9,exercises:[
     ["E084",3,"8–12",120],["E036",3,"8–12",135],
     ["E035",3,"8–12",105],["E039",2,"8–12 per sida",60],
-    ["E034",3,"8–12",105],["E029",2,"10–15 per ben",60]
+    ["E132",3,"6–12",90],["E029",2,"10–15 per ben",60]
   ]},
   P030:{focus:"full",warmup:8,exercises:[
     ["E109",3,"8–12",120],["E037",2,"12–15",60],
@@ -311,8 +315,8 @@ const revisedPrograms={
     ["E023",2,"6–8 per sida",45]
   ]},
   P031:{focus:"full",warmup:6,exercises:[
-    ["E036",2,"8–12",90],["E032",2,"8–12",90],
-    ["E034",2,"8–12",90],["E035",2,"8–12",90],
+    ["E036",2,"8–12",90],["E084",2,"8–12",90],
+    ["E109",2,"8–12",90],["E035",2,"8–12",90],
     ["E023",2,"6–8 per sida",45]
   ]},
   // Sculpt
@@ -455,8 +459,18 @@ const revisedPrograms={
   ]},
   P073:{focus:"full",warmup:7,finisher:["E044",12,"3 min lugnt, sedan 3 varv med 2 min jämnt och 1 min lugnt"],exercises:[
     ["E036",2,"8–12",90,null],["E032",3,"8–12",105,null],
-    ["E034",3,"8–12",105,null],["E030",3,"8–12",105,null],
+    ["E132",3,"6–12",90,null],["E030",3,"8–12",105,null],
     ["E022",2,"8–10 per sida",45,null]
+  ]},
+  P078:{focus:"full",warmup:9,setup:"Steg 2 när maskinpassen känns trygga. Börja med lätt stång och öka när alla set går jämnt.",exercises:[
+    ["E083",3,"6–10",150],["E090",3,"6–10",150],
+    ["E095",3,"8–10",120],["E082",2,"8–10",120],
+    ["E101",2,"25–35 m",75,45],["E105",2,"20–30 sek per sida",45]
+  ]},
+  P079:{focus:"full",warmup:8,exercises:[
+    ["E106",3,"10–15",90],["E086",2,"8–10 / ben",105],
+    ["E132",3,"6–12",90],["E094",3,"8–12 per sida",90],
+    ["E092",2,"8–12",90],["E102",2,"20–30 m / sida",75]
   ]},
   // Active Life – nya pass
   P074:{focus:"full",warmup:6,setup:"Välj hantlar du kan kontrollera. Öka lite när övre delen av repetitionsintervallet går jämnt i alla set.",exercises:[

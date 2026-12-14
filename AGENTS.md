@@ -226,6 +226,14 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Saved passes still in the previous default order are updated once by `applyPerformanceUpdate()` in `passes.js` (flag `db.performanceUpdate2026`); passes the user has rearranged are left alone.
 - E127–E131 have Performance illustrations (`illustrationer/performance/E127.png` and so on, blue male figure). Other profiles do not use these exercises. Performance versions of the shared gym images are being added in batches (2026-12-14: E080–E086, E088, E106, E090–E096, E098, E109, E099–E105, E107, E045). Every exercise in Performance's own passes now has a Performance image; only the shared warm-up and cool-down exercises E118–E126 still show the pink figure there.
 
+**Build Up exercise mix (Elin 2026-12-14)**
+
+- Target group in practice: men who have not trained for a while and want to come back, often about 2 passes a week, so every pass is full body. Machines are fine for the first weeks (Full Body – Restart, P026), then the passes lean on free weights.
+- Changes: Leg Press was swapped for Dumbbell Step-up (P027) and Goblet Squat (P028, P031); Machine Shoulder Press for Dumbbell Shoulder Press (P028); Chest Press for Push-up (P029, P073) and Flat Dumbbell Press (P031). Leg Press stays in P026, P030 and P073, Chest Press only in P026.
+- New exercise E132 Push-up (`newExercises`, alternative: on the knees or against a bench).
+- New passes: P078 Full Body – Skivstång (back squat, bench press, barbell row, barbell RDL, farmer's carry, side plank) and P079 Full Body – Fria vikter (kettlebell swing, walking lunges, push-up, single-arm row, dumbbell shoulder press, suitcase carry), both in `additionalPasses` with `maleOnly`. P078 has `stepTwo: true`: `suggestedPasses()` holds it back (−30) while the person is restarting or has fewer than 4 logged passes.
+- Saved passes still in the previous default order are updated once by `applyBuildUpUpdate()` in `passes.js` (flag `db.buildUpUpdate2026`).
+
 **Working with Elin**
 
 - She works from her phone and does not paste code. Changes go straight to `main` on GitHub.

@@ -124,6 +124,8 @@ function suggestedPasses() {
       .map(entry => entry.time)
   );
   const restarting = now - lastStrength >= 21 * recommendationDay;
+  // "Step 2" passes (Build Up's barbell pass) wait until a few passes are done.
+  const loggedPasses = db.versions.reduce((sum, version) => sum + version.logs.length, 0);
 
   // How often this person trains: the target group's typical number of passes
   // a week at first, then more and more what they actually do (full weight
@@ -232,7 +234,8 @@ function suggestedPasses() {
       activeLifeFit +
       startingPreference +
       ratingBias -
-      recentPassPenalty
+      recentPassPenalty -
+      (pass.stepTwo && (restarting || loggedPasses < 4) ? 30 : 0)
     );
   }
 

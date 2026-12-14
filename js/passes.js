@@ -285,6 +285,24 @@ function applyPerformanceUpdate() {
   db.performanceUpdate2026 = true;
   persist();
 }
+// 2026-12-14: Build Up got more free weights (returning lifters, about 2 passes a week).
+const buildUpUpdateOrders = {
+  P027: ["E091", "E032", "E030", "E035", "E038", "E105"],
+  P028: ["E036", "E094", "E099", "E032", "E108", "E038"],
+  P029: ["E084", "E036", "E035", "E039", "E034", "E029"],
+  P031: ["E036", "E032", "E034", "E035", "E023"],
+  P073: ["E036", "E032", "E034", "E030", "E022", "E044"]
+};
+function applyBuildUpUpdate() {
+  if (db.buildUpUpdate2026) return;
+  for (const version of db.versions) {
+    const earlier = buildUpUpdateOrders[version.pass];
+    const pass = passes.find(item => item.id === version.pass);
+    if (pass && earlier && earlier.join() === (version.ids || []).join()) version.ids = [...pass.ids];
+  }
+  db.buildUpUpdate2026 = true;
+  persist();
+}
 function applyReorderedPrograms() {
   if (db.reorderedPrograms2026b) return;
   for (const version of db.versions) {
