@@ -327,3 +327,67 @@ if __name__ == '__main__':
             print('ok', out)
         except Exception as e:
             print('FAIL', p, e)
+
+
+def normalize_compact(path, folder, exercise='', inner=124, min_dist=30):
+    """Active Life layout (Elin 2026-12-14): figures packed so the free space at
+    arrow height is always `inner` px (arrow + equal margins), never closer than
+    `min_dist` px anywhere, the arrow exactly in the middle of that space, and the
+    picture cropped to its content (height BOX_H, width varies)."""
+    hard = exercise if folder not in ('balance', 'gemensamt') else ''
+    arr, boxes, arrows, parts, top, bottom = layout(path, hard)
+    h = bottom - top
+    pose = POSE.get(exercise, 1.0)
+    person = max(p.shape[1] for p in parts) / 0.95 if pose == 'L' else h / pose
+    s = min((BOX_H - 2 * PAD) / h, PERSON_H / person)
+    scaled = []
+    for p in parts:
+        im = Image.fromarray(p)
+        scaled.append(np.array(im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)))
+    ch = max(q.shape[0] for q in scaled)
+
+    def edges(q):
+        m = ink_mask(q)
+        left = np.full(ch, np.inf); right = np.full(ch, -np.inf)
+        for y in range(q.shape[0]):
+            xs = np.where(m[y])[0]
+            if len(xs):
+                left[y], right[y] = xs[0], xs[-1]
+        return left, right
+
+    def mass_y(q):
+        ys = np.where(ink_mask(q))[0]
+        return ys.mean() if len(ys) else q.shape[0] / 2
+
+    band = HEAD + 8
+    xs_off = [0]
+    arrows_at = []
+    for k in range(1, len(scaled)):
+        a, b = scaled[k - 1], scaled[k]
+        _, ar = edges(a); bl, _ = edges(b)
+        ar = ar + xs_off[-1]
+        cy = (mass_y(a) + mass_y(b)) / 2
+        y0, y1 = int(max(0, cy - band)), int(min(ch, cy + band + 1))
+        L = np.max(ar[y0:y1]) if np.isfinite(ar[y0:y1]).any() else xs_off[-1] + a.shape[1]
+        if not np.isfinite(L):
+            L = xs_off[-1] + a.shape[1]
+        R0 = np.min(bl[y0:y1]) if np.isfinite(bl[y0:y1]).any() else 0
+        if not np.isfinite(R0):
+            R0 = 0
+        off = L + inner - R0
+        both = np.isfinite(ar) & np.isfinite(bl)
+        if both.any():
+            off = max(off, np.max(ar[both] - bl[both]) + min_dist)
+        xs_off.append(int(round(off)))
+        arrows_at.append(((L + off + R0) / 2, cy))
+    left_ext = min(0, min(xs_off))
+    width = max(o + q.shape[1] for o, q in zip(xs_off, scaled)) - left_ext + 2 * PAD
+    canvas = np.full((BOX_H, int(width), 3), 255, np.uint8)
+    oy = (BOX_H - ch) // 2
+    for o, q in zip(xs_off, scaled):
+        x = o - left_ext + PAD
+        region = canvas[oy:oy + q.shape[0], x:x + q.shape[1]]
+        canvas[oy:oy + q.shape[0], x:x + q.shape[1]] = np.minimum(region, q)
+    for cx, cy in arrows_at:
+        canvas = draw_arrow(canvas, cx - left_ext + PAD, oy + cy, COLORS.get(folder, COLORS['balance']))
+    return Image.fromarray(canvas)

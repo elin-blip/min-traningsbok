@@ -226,7 +226,9 @@ function render() {
     <details class="exercise-menu" name="exercise-actions">
       <summary aria-label="Fler val för ${esc(names.title)}"><span aria-hidden="true">•••</span></summary>
       <div class="exercise-menu-actions">
-        <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
+        <span class="exercise-menu-label first">Gäller bara idag</span>
+        <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över'}</button>
+        <button onclick="pickExercise(${i},false)">Byt ut övning</button>
         <span class="exercise-menu-label">Ändrar passet även framöver</span>
         <button onclick="pickExercise(${i},true)">Lägg till en övning efter</button>
         <div class="exercise-menu-move">
