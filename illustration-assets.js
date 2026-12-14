@@ -139,6 +139,7 @@ const illustrationAssets = {
   "illustrationer/muskelkartor/strength-balance.png": ["9864281fdbeee15d9d53.webp", 318, 360],
   "illustrationer/muskelkartor/strength-build-mask.png": ["eb18b9a88ff305e43278.webp", 212, 3840],
   "illustrationer/muskelkartor/strength-build.png": ["433ba3ef2543126c84c7.webp", 318, 360],
+  "illustrationer/performance/E121.png": ["91f8f4758c004bdf0728.webp", 920, 355],
   "illustrationer/performance/E118.png": ["9ff20161dafc9dad0da5.webp", 920, 428],
   "illustrationer/performance/E119.png": ["95349fadfb847222d981.webp", 920, 566],
   "illustrationer/performance/E124.png": ["aa32b4bfc448f824e8ac.webp", 920, 196],
