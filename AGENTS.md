@@ -284,3 +284,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Opening a pass always lands at the top: `openPass` scrolls to the top again on the next frame and after 120 ms (iPhone momentum scrolling / reload restore), and main.js sets `history.scrollRestoration = 'manual'`.
 - Library filter: muscle groups are chips ("Muskelgrupp", first group) inside the Filter fold-out like Redskap, Typ, Plats and Testat; the separate muscle-group dropdown was removed.
 - The edit dialogs ("Redigera" in the history and own training) open without focusing the date field (`autofocus` on the dialog), so the calendar only opens when the date is tapped.
+- Library Plats filter: Hemma, Gym, Utomhus (`libraryPlaces`). Gym = needs gym equipment (`gymOnlyEquipment`: machines, cable, barbell, rack, bench, pull-up/dip stations, sled, box, rowing machine, bike); Hemma = the rest; Utomhus = `canDoOutdoors`.

@@ -56,6 +56,17 @@ function exerciseTypes(exercise) {
   );
 }
 // A group of tick-able filter chips; several can be chosen.
+// Where an exercise can be done, for the library's Plats filter. Gym = needs gym
+// equipment; Hemma = everything else; Utomhus as for passes (canDoOutdoors).
+const gymOnlyEquipment = [
+  'Kabelmaskin', 'Gymmaskin', 'Motionscykel', 'Roddmaskin', 'Skivstång', 'Rack', 'Fotledsrem',
+  'Chinsstång', 'Assisterad chinsmaskin', 'Släde', 'Plyolåda', 'Dipsställning', 'Rep',
+  'Ryggresningsbänk', 'Bänk'
+];
+function libraryPlaces(exercise) {
+  const gym = (exercise.equipment_required || []).some(item => gymOnlyEquipment.includes(item));
+  return [gym ? 'gym' : 'hemma', ...(canDoOutdoors(exercise) ? ['utomhus'] : [])];
+}
 function libraryChips(label, filter, values) {
   const items = values
     .map(value => (Array.isArray(value) ? value : [value, value]))
@@ -172,7 +183,7 @@ function library(showArchived = false) {
         ${libraryChips('Muskelgrupp', 'muscles', [...new Set(exercises.flatMap(exerciseMuscles))])}
         ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
         ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
-        ${libraryChips('Plats', 'outdoor', [['yes', 'Utomhus']])}
+        ${libraryChips('Plats', 'place', [['hemma', 'Hemma'], ['gym', 'Gym'], ['utomhus', 'Utomhus']])}
         ${libraryChips('Testat', 'tested', [['yes', 'Har testat'], ['no', 'Ej testat']])}
       </details>
     </div>
@@ -185,7 +196,7 @@ function library(showArchived = false) {
       .map(e => {
         const equipment = exerciseEquipment(e);
         const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-        return `<article class="library-entry" data-id="${e.id}" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(e.name)}</h2></div>
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
@@ -220,9 +231,7 @@ function filterLibrary() {
     const show =
       entry.dataset.name.includes(query) &&
       chosen.every(({ filter, values }) =>
-        filter === 'outdoor'
-          ? entry.dataset.outdoor === 'yes'
-          : filter === 'tested'
+        filter === 'tested'
             ? values.includes(entry.querySelector('.library-tested input').checked ? 'yes' : 'no')
             : entry.dataset[filter].split('|').some(value => values.includes(value))
       );
