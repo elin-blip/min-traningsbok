@@ -276,7 +276,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - "Radera historik och återställ app" (`clearHistory`) removes every profile's saved data (`min-traningsbok…-v1` keys) and reloads: history, weights, ticks, thumbs and hidden exercises are gone and every pass starts from the current default version. Profile choice, settings and the owner's shared archive stay. A pre-reset copy is put first in the snapshots so "Återställ från …" can undo it.
 - The reset button is always enabled (it also resets passes and hidden exercises, not only history).
 - The thumbs checkbox reads "Skicka mina tummar anonymt" (unchecked: thumbs are kept on the device but not sent). The link in Om Min Träningsbok reads "Kontakta mig" (it opens the feedback dialog, delivered by email via FormSubmit).
-- "Fäll ut alla Tänk på" sits under "Övningar" in a pass; the library has "Fäll ut alla Tänk på" and "Fäll ut alla redskap". State lives in `expandAll` (illustrations.js) so fold-outs stay open when the view is redrawn.
+- One "Fäll ut alla flikar" link under "Övningar" in a pass and above the list in the library opens every small fold-out (`details.tech`: Tänk på…, Redskap, Alternativ). State lives in `expandAll` (illustrations.js) so they stay open when the view is redrawn.
 - The latest pre-update copy is offered only as a quiet line in Min data: "Har något oväntat hänt med historiken? Klicka här".
 - Statistics bars are stacked by profile, each part in that profile's soft colour.
 - The library card's book icon is inline SVG in the profile's colours (bookmark `--profile-soft`, tick `--profile-accent`). The share icon is an arrow out of an open box with rounded bottom corners.

@@ -122,30 +122,27 @@ function exerciseVisual(exercise, note = '', underImage = '') {
 
 const activeLifeNotes = new Map();
 
-// "Fäll ut alla" at the top of a pass / the library opens every fold-out with
-// that label and keeps them open when the view is redrawn.
-const expandAll = {};
-function expandAllButton(label, text) {
-  return `<button type="button" class="library-link expand-all" data-label="${esc(label)}" data-text="${esc(text)}" onclick="toggleExpandAll(this)">${expandAll[label] ? 'Fäll ihop alla ' + esc(text) : 'Fäll ut alla ' + esc(text)}</button>`;
+// "Fäll ut alla flikar" at the top of a pass / the library opens every small
+// fold-out (Tänk på…, Redskap, Alternativ) and keeps them open when the view is redrawn.
+let expandAll = false;
+function expandAllButton() {
+  return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar'}</button>`;
 }
-function toggleExpandAll(button) {
-  const label = button.dataset.label;
-  const open = !expandAll[label];
-  expandAll[label] = open;
-  app.querySelectorAll('details').forEach(details => {
-    const summary = details.querySelector(':scope > summary');
-    if (summary?.textContent !== label) return;
-    details.open = open;
-    if (summary.dataset.note) activeLifeNotes.set(summary.dataset.note, open);
+function toggleExpandAll() {
+  expandAll = !expandAll;
+  app.querySelectorAll('details.tech').forEach(details => {
+    details.open = expandAll;
+    const note = details.querySelector(':scope > summary')?.dataset.note;
+    if (note) activeLifeNotes.set(note, expandAll);
   });
-  app.querySelectorAll(`.expand-all[data-label="${CSS.escape(label)}"]`).forEach(b => {
-    b.textContent = (open ? 'Fäll ihop alla ' : 'Fäll ut alla ') + b.dataset.text;
+  app.querySelectorAll('.expand-all').forEach(button => {
+    button.textContent = expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar';
   });
 }
 function textDetail(label, body, expanded = false, note = '') {
   const track = isActiveLife && note;
   const open =
-    expandAll[label] || (track ? (activeLifeNotes.get(note) ?? expanded) : expanded);
+    expandAll || (track ? (activeLifeNotes.get(note) ?? expanded) : expanded);
   const toggle = track
     ? `data-note="${esc(note)}" onclick="activeLifeNotes.set(this.dataset.note,!this.parentElement.open)"`
     : '';
