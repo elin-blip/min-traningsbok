@@ -52,3 +52,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 try {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 } catch (e) {}
+
+// The app decides scroll positions itself (top of a pass, back to the history);
+// the browser must not restore an old position after a reload.
+try {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+} catch (e) {}

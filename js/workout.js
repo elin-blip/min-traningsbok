@@ -87,8 +87,11 @@ function openPass(id) {
   ending = false;
   rating = 0;
   render();
-  // A newly opened pass always starts at the top.
+  // A newly opened pass always starts at the top. Repeated shortly after, since
+  // iPhone can keep scrolling from a flick or restore the old position after a reload.
   window.scrollTo(0, 0);
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+  setTimeout(() => window.scrollTo(0, 0), 120);
 }
 const weightUnits = {
   dumbbell: 'kg per hantel',
