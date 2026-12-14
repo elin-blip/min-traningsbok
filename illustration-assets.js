@@ -99,7 +99,7 @@ const illustrationAssets = {
   "illustrationer/gemensamt/E044.png": ["164a6b965dd7f0a80922.webp", 960, 320],
   "illustrationer/gemensamt/E045.png": ["ab35798fdcb14bd33cf8.webp", 960, 320],
   "illustrationer/gemensamt/E046.png": ["ef466a3e2cacedc57401.webp", 960, 335],
-  "illustrationer/gemensamt/E080.png": ["9dc72b04d12cc0690761.webp", 960, 226],
+  "illustrationer/gemensamt/E080.png": ["ded78ad73322c74138ad.webp", 960, 227],
   "illustrationer/gemensamt/E081.png": ["1b5165c37e79a933c025.webp", 960, 344],
   "illustrationer/gemensamt/E082.png": ["f800f4a59c402eccaca7.webp", 960, 318],
   "illustrationer/gemensamt/E083.png": ["b6da1247262775bad716.webp", 960, 305],
