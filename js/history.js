@@ -874,7 +874,7 @@ function snapshotRestore() {
   if (!list.length) return '';
   // Only the latest copy is used (up to three are kept). It guards against a faulty
   // app update or a reset; it lives on this device, so it is not a backup.
-  return `<p class="snapshot-restore"><small>Har något oväntat hänt med historiken? Testa att <button type="button" class="snapshot-link" onclick="restoreSnapshot(0)">klicka här</button></small></p>`;
+  return `<p class="snapshot-restore"><small>Saknas pass efter en uppdatering? <button type="button" class="snapshot-link" onclick="restoreSnapshot(0)">Hämta tillbaka historiken</button></small></p>`;
 }
 function restoreSnapshot(index) {
   const item = savedSnapshots()[index];

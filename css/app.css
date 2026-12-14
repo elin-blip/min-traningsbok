@@ -2600,3 +2600,53 @@ html:not([data-profile='active-life']) .exercise-foot-left {
   margin-top: -3px;
   color: #333;
 }
+/* Min data: checkbox and share/install icons on one left edge, texts lined up. */
+#app .share-thumbs {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+#app .share-thumbs input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+#app .snapshot-restore {
+  margin: 16px 0 0;
+}
+#app .snapshot-restore button {
+  margin: 0;
+}
+#app #share-app,
+#app #install-app {
+  gap: 12px;
+  padding-left: 0;
+  margin-left: 0;
+}
+#app #install-app {
+  margin-top: 30px;
+}
+#app #install-app[hidden] + #share-app {
+  margin-top: 30px;
+}
+#app #install-app img,
+#app #share-app .share-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0 -1px 0 -1px;
+}
+html #app details label.share-thumbs {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 12px;
+}
+html #app details label.share-thumbs input {
+  margin: 0 !important;
+  flex: none;
+}
