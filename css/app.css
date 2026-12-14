@@ -2084,5 +2084,5 @@ html[data-profile='active-life'] .manual-add {
 }
 /* Keep "Radera träningshistorik" clearly apart from the backup buttons. */
 #app .clear-history {
-  margin-top: 20px;
+  margin-top: 10px;
 }
