@@ -66,6 +66,8 @@ function checkLibraryActivity(id, checkbox) {
     db.libraryTested?.[id] ?? completedExerciseIds().has(id);
 }
 
+const swapIcon =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
 // Swaps made with "Byt ut övning" only count for today: { versionId: { date, swaps } }.
 function todaySwaps(versionId) {
   const entry = db.daySwaps?.[versionId];
@@ -235,9 +237,8 @@ function render() {
       </div>
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
-    ${ending ? '<span></span>' : `<button type="button" class="swap-link" onclick="pickExercise(${i},false)">⇄ Byt ut övning</button>`}
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${alternativeText}</div>${doneButton}</div>`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${alternativeText}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">${swapIcon}Byt ut övning</button>`}${doneButton}</div></div>`}</article>`;
     })
     .join(
       ''

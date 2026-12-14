@@ -2497,3 +2497,52 @@ html[data-profile='active-life'] #app .exercise-foot details > summary {
 .swap-heading + .swap-choice {
   border-top: 0 !important;
 }
+/* "Byt ut övning" sits next to Klar (Elin 2026-12-14, option F). */
+.exercise-head .exercise-sub {
+  grid-column: 1 / -1;
+}
+.exercise-foot-buttons {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+.exercise-foot-buttons .done-button {
+  margin-top: 0;
+}
+#app .swap-button-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 5px 13px 5px 11px;
+  border: 2px solid var(--profile-soft);
+  border-radius: 999px;
+  background: #fff;
+  font: 500 14px/20px inherit;
+  font-family: inherit;
+  color: #333;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.exercise-foot {
+  flex-wrap: wrap;
+}
+.exercise-foot-left {
+  min-width: 90px;
+}
+.exercise-foot-buttons {
+  margin-left: auto;
+}
+/* Active Life: the technique text gets the full width, the buttons go under it. */
+html[data-profile='active-life'] .exercise-foot-left {
+  flex-basis: 100%;
+}
+html[data-profile='active-life'] .exercise-foot-buttons {
+  margin-top: 4px;
+}
+.exercise-foot-left {
+  min-width: 78px;
+}
