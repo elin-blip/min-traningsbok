@@ -45,3 +45,10 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     { once: true }
   );
 }
+
+// Ask the browser to keep this app's storage (history) even when space runs low
+// or storage would otherwise be cleared. Harmless where unsupported; asked on every
+// launch since Safari may only grant it for the current session.
+try {
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+} catch (e) {}
