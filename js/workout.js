@@ -226,14 +226,14 @@ function render() {
     <details class="exercise-menu" name="exercise-actions">
       <summary aria-label="Fler val för ${esc(names.title)}"><span aria-hidden="true">•••</span></summary>
       <div class="exercise-menu-actions">
+        <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
+        <span class="exercise-menu-label">Ändrar passet även framöver</span>
         <button onclick="pickExercise(${i},true)">Lägg till en övning efter</button>
         <div class="exercise-menu-move">
           <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
           <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
         </div>
-        <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
         <button onclick="change(${i},true)" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
-        <button onclick="pickExercise(${i},false,true)">Dölj övning</button>
       </div>
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>

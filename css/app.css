@@ -2546,3 +2546,12 @@ html[data-profile='active-life'] .exercise-foot-buttons {
 .exercise-foot-left {
   min-width: 78px;
 }
+.exercise-menu-label {
+  display: block;
+  margin: 6px 0 0;
+  padding: 8px 12px 2px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+}
