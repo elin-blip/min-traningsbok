@@ -2000,3 +2000,42 @@ html[data-profile='active-life'] .manual-add {
   text-decoration-color: #c8c8c8;
   text-underline-offset: 3px;
 }
+/* Thumbs and "?" as thin grey line icons without frames (Elin's wish). */
+#app .thumbs {
+  gap: 2px;
+}
+#app .thumb,
+#app .thumb.flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #777;
+  filter: none;
+  opacity: 1;
+}
+#app .thumb svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#app .thumb-flip {
+  display: inline-flex;
+  transform: rotate(180deg);
+}
+#app .thumb.selected {
+  border: 0;
+  background: none;
+  color: #333;
+}
+#app .thumb.selected svg {
+  fill: var(--profile-soft);
+}

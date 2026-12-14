@@ -88,11 +88,16 @@ function setShareThumbs(on) {
     localStorage.setItem(shareThumbsKey, on ? 'on' : 'off');
   } catch (e) {}
 }
+// Thin line icons, like the ones in the Claude app.
+const thumbIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-7a2.2 2.2 0 0 1 2.9 2.6L13 10h5.6a2 2 0 0 1 2 2.4l-1.5 7A2 2 0 0 1 17.1 21H7"/></svg>';
+const flagIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.1"/></svg>';
 function exerciseThumbs(id, passId) {
   const current = db.exerciseThumbs?.[id]?.thumb;
   return `<span class="thumbs" data-id="${id}">${[
-    ['up', '👍', 'Bra övning'],
-    ['down', '👎', 'Inte min övning']
+    ['up', thumbIcon, 'Bra övning'],
+    ['down', `<span class="thumb-flip">${thumbIcon}</span>`, 'Inte min övning']
   ]
     .map(
       ([value, icon, label]) =>
@@ -100,7 +105,7 @@ function exerciseThumbs(id, passId) {
           current === value
         }" aria-label="${label}" onclick="setThumb('${id}','${passId}','${value}')">${icon}</button>`
     )
-    .join('')}<button type="button" class="thumb flag" aria-label="Något konstigt med övningen?" onclick="openFeedback('${id}')">?</button></span>`;
+    .join('')}<button type="button" class="thumb flag" aria-label="Något konstigt med övningen?" onclick="openFeedback('${id}')">${flagIcon}</button></span>`;
 }
 function setThumb(id, passId, value) {
   const thumbs = { ...(db.exerciseThumbs || {}) };
