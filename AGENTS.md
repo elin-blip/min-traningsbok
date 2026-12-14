@@ -63,7 +63,7 @@ To find the current image for an exercise, look up its key in `illustration-asse
 
 Images corrected with Elin (2026-12-14): E098 Dumbbell Chest Fly (both arms out to the sides), E087 Cable Kickback (strap on the kicking leg in both positions), E058 Bröstryggsrotation AL (clear rotation), E080 Hip Thrust (barbell with plates over the hip), E108 Machine Shoulder Press (now holds the machine handles), E062 Gång på linje AL (heel-to-toe on a line), E018 YTW in all four profiles (thumbs up in Y). Sculpt E004 Psoas stretch (end position now shows the hip pushed forward).
 
-Active Life E112–E117 got illustrations on 2026-12-14, and Sculpt E012, Balance E012, E089 Hip Abduction and E046 Step jacks were replaced. The shared images in `illustrationer/gemensamt/` (mainly the gym exercises E080–E111, plus E043–E046) and E118–E126 show the pink Balance figure in every profile. In the passes of Build Up none (apart from E118–E126), Sculpt about 25 and Performance none (apart from E118–E126) fall back to the pink figure; Active Life has its own images for everything. That is fine for now (Elin 2026-12-14); profile variants can come later.
+Active Life E112–E117 got illustrations on 2026-12-14, and Sculpt E012, Balance E012, E089 Hip Abduction and E046 Step jacks were replaced. The shared images in `illustrationer/gemensamt/` (mainly the gym exercises E080–E111, plus E043–E046) and E118–E126 show the pink Balance figure in every profile. In the passes of Build Up none (apart from E118–E126), Sculpt none and Performance none (apart from E118–E126) fall back to the pink figure; Active Life has its own images for everything. That is fine for now (Elin 2026-12-14); profile variants can come later.
 
 ## Data
 
@@ -241,7 +241,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Sculpt trains 3–4 times a week with extra focus on glutes, legs, back and shoulders, so the two glute passes must not look alike. Glutes & Hamstrings (P032) and Glute Focus (P037) now share only the barbell hip thrust.
 - New exercises: E133 Cable Pull-through (P032, instead of Cable Kickback), E134 Back Extension and E135 Single-leg Romanian Deadlift (P037, instead of Leg Curl and Bulgarian Split Squat), E136 Reverse Dumbbell Fly (P041, instead of Face Pull). Kettlebell Swing opens Athletic Lower Body (P039, instead of Step-up), and Push-up replaces Chest Press in Back & Shoulders (P035).
 - Saved passes still in the previous default order are updated once by `applySculptUpdate()` in `passes.js` (flag `db.sculptUpdate2026`).
-- E133–E136 have Sculpt illustrations (`illustrationer/sculpt/`), as do E106 and E132 for Sculpt (2026-12-14). Sculpt versions of the remaining shared gym images are being added in batches (2026-12-14: E090–E092, E094, E095, E097, E099, E109, then E044, E100–E105, E107; the leg and glute batch is still to come).
+- E133–E136 have Sculpt illustrations (`illustrationer/sculpt/`), as do E106 and E132 for Sculpt (2026-12-14). Sculpt versions of the remaining shared gym images are being added in batches (2026-12-14: E090–E092, E094, E095, E097, E099, E109, E044, E100–E105, E107, E080–E084, E086–E089). Every exercise in Sculpt's own passes now has a Sculpt image; only the shared warm-up and cool-down exercises E118–E126 still show the pink figure there.
 
 **Working with Elin**
 
