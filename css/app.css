@@ -2059,3 +2059,17 @@ html[data-profile='active-life'] .manual-add {
 #app .thumb.selected {
   color: #555;
 }
+
+/* Swap list: grouped by muscle group, equipment and muscles under the name. */
+#choices .swap-heading {
+  margin: 22px 0 6px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #777;
+}
+#choices .swap-meta {
+  display: block;
+  color: #888;
+  margin: -2px 0 6px;
+}

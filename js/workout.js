@@ -200,7 +200,7 @@ function render() {
       <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
       <button onclick="change(${i},false)" aria-label="${s.skip ? 'Återställ' : 'Hoppa över idag'}">${s.skip ? 'Återställ' : 'Hoppa över'}</button>
       <button onclick="change(${i},true)" aria-label="Ta bort från passet" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
-      <button onclick="removeEverywhere('${s.id}')" aria-label="Dölj i Min Träningsbok">Dölj för mig</button>
+      <button onclick="pickExercise(${i},false,true)" aria-label="Dölj i Min Träningsbok">Dölj för mig</button>
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
@@ -328,22 +328,79 @@ function moveExercise(index, direction) {
   menu.open = true;
   menu.querySelector('summary').focus({ preventScroll: true });
 }
-function pickExercise(i, add) {
+// Swap list: exercises that train the same muscles come first (under their own
+// heading), the rest below. A swap is usually because the equipment is missing,
+// so within the first group exercises that need the same equipment are put last.
+function swapGear(e) {
+  return (e.equipment_required || []).filter(g => g !== 'Matta');
+}
+function swapGroups(original, candidates) {
+  const overlap = (a, b) => (a || []).filter(m => (b || []).includes(m)).length;
+  const gear = swapGear(original);
+  const same = [];
+  const other = [];
+  for (const e of candidates) {
+    const primary = overlap(e.primary, original.primary);
+    if (!primary) {
+      other.push(e);
+      continue;
+    }
+    same.push({
+      e,
+      primary,
+      secondary: overlap([...(e.primary || []), ...(e.secondary || [])], original.secondary),
+      sameGear: swapGear(e).some(g => gear.includes(g)),
+      otherKind: e.category !== original.category
+    });
+  }
+  same.sort(
+    (a, b) =>
+      a.otherKind - b.otherKind ||
+      a.sameGear - b.sameGear ||
+      b.primary - a.primary ||
+      b.secondary - a.secondary ||
+      a.e.name.localeCompare(b.e.name, 'sv')
+  );
+  other.sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+  return { same: same.map(item => item.e), other };
+}
+function swapChoice(e, i, add, hide) {
+  return `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2><small class="swap-meta">${esc(exerciseEquipment(e).join(' · '))} · ${esc((e.primary || []).join(', '))}</small>${exerciseIllustration(e)}<button onclick="chooseExercise(${i},${add},'${e.id}',${hide})">Välj</button></article>`;
+}
+function pickExercise(i, add, hide = false) {
   if (ending) return;
-  app.innerHTML = `<button onclick="render()">← Tillbaka till passet</button><h1>${add ? 'Lägg till övning' : 'Byt ut övning'}</h1><input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
-    bank
-      .filter(
-        e =>
-          !active.ids.includes(e.id) &&
-          !(db.archived || []).includes(e.id) &&
-          !sharedArchived.includes(e.id)
-      )
-      .map(
-        e =>
-          `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2>${exerciseIllustration(e)}<button onclick="chooseExercise(${i},${add},'${e.id}')">Välj</button></article>`
-      )
-      .join('') || '<p>Alla övningar finns redan i passet.</p>'
+  const original = get(session[i]?.id);
+  const candidates = bank.filter(
+    e =>
+      !active.ids.includes(e.id) &&
+      !(db.archived || []).includes(e.id) &&
+      !sharedArchived.includes(e.id)
+  );
+  let list;
+  if (add || !original) {
+    list = candidates
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name, 'sv'))
+      .map(e => swapChoice(e, i, add, hide))
+      .join('');
+  } else {
+    const { same, other } = swapGroups(original, candidates);
+    list =
+      (same.length
+        ? `<h2 class="swap-heading">Samma muskelgrupp</h2>${same.map(e => swapChoice(e, i, add, hide)).join('')}`
+        : '') +
+      (other.length
+        ? `<h2 class="swap-heading">Övriga övningar</h2>${other.map(e => swapChoice(e, i, add, hide)).join('')}`
+        : '');
+  }
+  const title = add ? 'Lägg till övning' : hide ? 'Dölj ' + original.name : 'Byt ut ' + original.name;
+  const intro = hide
+    ? `<p class="muted">${esc(original.name)} döljs i biblioteket och tas bort ur profilens pass. Välj en övning att ersätta den med i det här passet, eller dölj den utan att ersätta.</p><button onclick="removeEverywhere('${original.id}')">Dölj utan att ersätta</button>`
+    : '';
+  app.innerHTML = `<button onclick="render()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
+    list || '<p>Alla övningar finns redan i passet.</p>'
   }</div>`;
+  window.scrollTo(0, 0);
 }
 // "Ca 60 min" -> "60 min (uppskattad tid)" in the pass header.
 function estimatedDuration(text) {

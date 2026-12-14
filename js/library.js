@@ -256,6 +256,16 @@ function removeEverywhere(id) {
     alert('Ändringen kunde inte sparas.');
     return;
   }
+  // From a pass: stay in the (now shorter) pass.
+  if (active && session.some(entry => entry.id === id)) {
+    if (active.ids.includes(id)) active.ids = active.ids.filter(exerciseId => exerciseId !== id);
+    session = session.filter(entry => entry.id !== id);
+    if (session.length) {
+      persist();
+      render();
+      return;
+    }
+  }
   home();
 }
 function archiveExercise(id, restore) {
@@ -279,12 +289,51 @@ function archiveExercise(id, restore) {
   persist();
   library(restore);
 }
+// "Dölj för mig" in a pass with a replacement: hide the old exercise everywhere
+// in this profile and put the new one in its place in this pass.
+function hideAndReplace(i, id) {
+  const oldId = session[i]?.id;
+  const old = get(oldId);
+  const next = get(id);
+  if (ending || !old || !next || active.ids.includes(id)) return;
+  if (!confirm('Dölj ' + old.name + ' och ersätt den med ' + next.name + ' i det här passet?')) return;
+  const affected = passes.map(latest).filter(version => version?.ids.includes(oldId));
+  const previousArchive = db.archived;
+  const previousIds = affected.map(version => version.ids);
+  const previousActive = active.ids;
+  db.archived = [...new Set([...(previousArchive || []), oldId])];
+  affected.forEach(version => {
+    if (version !== active) version.ids = version.ids.filter(exerciseId => exerciseId !== oldId);
+  });
+  active.ids = active.ids.map(exerciseId => (exerciseId === oldId ? id : exerciseId));
+  if (!persist()) {
+    db.archived = previousArchive;
+    affected.forEach((version, index) => {
+      version.ids = previousIds[index];
+    });
+    active.ids = previousActive;
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  session[i] = { id, done: false, skip: false };
+  render();
+}
 function filterExercises(q) {
   document
     .querySelectorAll('#choices article')
     .forEach(el => (el.hidden = !el.dataset.name.includes(q.toLowerCase())));
+  document.querySelectorAll('#choices .swap-heading').forEach(heading => {
+    let next = heading.nextElementSibling;
+    let visible = false;
+    while (next && next.tagName === 'ARTICLE') {
+      if (!next.hidden) visible = true;
+      next = next.nextElementSibling;
+    }
+    heading.hidden = !visible;
+  });
 }
-function chooseExercise(i, add, id) {
+function chooseExercise(i, add, id, hide = false) {
+  if (hide) return hideAndReplace(i, id);
   let ids = [...active.ids];
   if (
     ids.includes(id) ||
