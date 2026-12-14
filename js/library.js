@@ -196,8 +196,8 @@ function library(showArchived = false) {
       .map(e => {
         const equipment = exerciseEquipment(e);
         const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-        return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
-        <div class="row"><div><h2>${esc(e.name)}</h2></div>
+        return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
@@ -326,12 +326,14 @@ function hideAndReplace(i, id) {
     return;
   }
   session[i] = { id, done: false, skip: false };
-  render();
+  backToPass();
 }
 function filterExercises(q) {
   document
     .querySelectorAll('#choices article')
     .forEach(el => (el.hidden = !el.dataset.name.includes(q.toLowerCase())));
+  const others = document.querySelector('#choices .swap-others');
+  if (others && q.trim()) others.open = true;
   document.querySelectorAll('#choices .swap-heading').forEach(heading => {
     let next = heading.nextElementSibling;
     let visible = false;
@@ -344,6 +346,7 @@ function filterExercises(q) {
 }
 function chooseExercise(i, add, id, hide = false) {
   if (hide) return hideAndReplace(i, id);
+  if (!add) return swapForToday(i, id);
   let ids = [...active.ids];
   if (
     ids.includes(id) ||

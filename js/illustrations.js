@@ -112,9 +112,23 @@ function exerciseIllustration(exercise) {
 }
 
 // underImage: markup placed directly below the pictures (e.g. sets and reps).
-function exerciseVisual(exercise, note = '', underImage = '') {
+// Title in Swedish with the English name under it (when the exercise has an English name).
+function exerciseTitle(exercise) {
+  const sv = typeof swedishNames !== 'undefined' && swedishNames[exercise.id];
+  return sv ? { title: sv, sub: exercise.name } : { title: exercise.name, sub: '' };
+}
+// "vila 135 sek" -> "vila 2 min 15 sek" (display only; stored doses keep seconds).
+function friendlyRest(text) {
+  return String(text || '').replace(/vila (\d+) sek/g, (match, value) => {
+    const seconds = Number(value);
+    if (seconds < 60) return match;
+    const rest = seconds % 60;
+    return 'vila ' + Math.floor(seconds / 60) + ' min' + (rest ? ' ' + rest + ' sek' : '');
+  });
+}
+function exerciseVisual(exercise, note = '', underImage = '', withTechnique = true) {
   const illustration = exerciseIllustration(exercise);
-  const technique = exerciseTechnique(exercise, isActiveLife, note);
+  const technique = withTechnique ? exerciseTechnique(exercise, isActiveLife, note) : '';
   // Without an illustration the muscle map is left out too; the text takes its place.
   if (!illustration) return `${underImage}${technique}`;
   return `<div class="exercise-visual">${illustration}${muscleMap([exercise.id])}</div>${underImage}${technique}`;

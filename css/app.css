@@ -2259,3 +2259,241 @@ html[data-profile='active-life'] .manual-add {
 #app .exercise-menu-actions button:disabled {
   color: #bbb;
 }
+
+/* Exercise card (Elin 2026-12-14): Swedish title, English subtitle, Klar pill, even grey rows. */
+#app article {
+  padding-bottom: 14px;
+}
+#app .exercise-controls {
+  display: block;
+  margin-bottom: 10px;
+}
+.exercise-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+}
+.exercise-name {
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #252525;
+}
+.exercise-sub {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: #777;
+  font-weight: 400;
+}
+#app .exercise-head .exercise-menu {
+  justify-self: end;
+  position: relative;
+}
+#app .exercise-head .exercise-menu summary {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  line-height: 24px;
+  color: #777;
+  padding: 0 2px;
+  min-height: 0;
+  border: 0;
+  background: none;
+}
+#app .swap-link {
+  justify-self: end;
+  white-space: nowrap;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  width: auto;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  color: #777;
+  text-decoration: underline;
+  text-decoration-color: #ccc;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#app .dose-row {
+  min-height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#app .dose-row .exercise-dose,
+#app .exercise-foot summary,
+#app .exercise-foot .technique-text + *,
+#app .exercise-foot small {
+  font-size: 13px;
+  color: #777;
+}
+#app .dose-row .exercise-dose {
+  line-height: 32px;
+}
+#app .dose-row .thumbs {
+  display: flex;
+  align-items: center;
+}
+#app .dose-row .thumb {
+  height: 32px;
+  width: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+#app .dose-row .thumb svg {
+  width: 16px;
+  height: 16px;
+  stroke: #777;
+}
+.exercise-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exercise-foot-left {
+  flex: 1;
+  min-width: 0;
+}
+#app .exercise-foot details.tech,
+#app .exercise-foot details.weight-entry {
+  margin: 0;
+}
+#app .exercise-foot details > summary {
+  min-height: 32px;
+  line-height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+  color: #777;
+  font-size: 13px;
+}
+.done-button {
+  flex: none;
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px 5px 11px;
+  min-height: 0;
+  width: auto;
+  border: 2px solid var(--profile-soft);
+  border-radius: 999px;
+  background: #fff;
+  font: 600 14px/20px inherit;
+  font-family: inherit;
+  color: #333;
+  cursor: pointer;
+}
+.done-mark {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #9a9a9a;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+}
+.done-button.is-done {
+  background: var(--profile-control);
+}
+.done-button.is-done .done-mark {
+  border: 0;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+}
+.done-button:disabled {
+  opacity: 0.45;
+}
+html[data-profile='active-life'] .exercise-sub,
+html[data-profile='active-life'] #app .swap-link,
+html[data-profile='active-life'] #app .dose-row .exercise-dose,
+html[data-profile='active-life'] #app .exercise-foot details > summary {
+  font-size: 14px;
+}
+
+/* Swap view: same-muscle box, the rest folded below. */
+.swap-same {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 4px 14px 6px;
+  margin: 14px 0;
+  background: #fff;
+}
+.swap-heading {
+  font-size: 15px;
+  margin: 10px 0 2px;
+}
+.swap-others {
+  margin: 14px 0;
+}
+.swap-others > summary {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+#app .swap-choice {
+  padding: 12px 0 10px;
+  border-top: 1px solid #eee;
+}
+.swap-same .swap-choice:first-of-type {
+  border-top: 0;
+}
+.swap-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+#app .swap-pick {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--profile-soft);
+  background: #fff;
+  font-weight: 600;
+}
+.swap-gear {
+  display: block;
+  font-size: 13px;
+  color: #777;
+  margin-top: 4px;
+}
+.swap-note {
+  margin: 4px 0 10px;
+}
+.exercise-check .exercise-sub {
+  margin-top: 1px;
+}
+#app .exercise-head .exercise-menu {
+  align-self: center;
+  height: 24px;
+  margin: 0;
+}
+#app .exercise-head .exercise-menu summary {
+  display: flex;
+  align-items: center;
+  height: 24px;
+}
+.swap-heading + .swap-choice {
+  border-top: 0 !important;
+}

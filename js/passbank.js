@@ -534,16 +534,20 @@ function updatePassbankShortcut() {
   const inFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7;
   button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter));
   const inLibrary = Boolean(app.querySelector('.library-nav'));
+  const inSwap = Boolean(app.querySelector('.swap-view'));
   button.textContent = onPassbank
     ? 'Gå till mitt nästa pass ›'
     : inLibrary
       ? '← Tillbaka'
-      : '← Min passbank';
+      : inSwap
+        ? '← Tillbaka till passet'
+        : '← Min passbank';
 }
 function usePassbankShortcut() {
   const suggestion = app.querySelector('.passbank-header') && app.querySelector('.suggestion-featured');
   // In the library: back to exactly where the library was opened from.
   if (app.querySelector('.library-nav') && typeof leaveLibrary === 'function') return leaveLibrary();
+  if (app.querySelector('.swap-view') && typeof backToPass === 'function') return backToPass();
   if (suggestion) suggestion.click();
   else if (typeof historyReturn !== 'undefined' && historyReturn) return leavePass();
   else home();

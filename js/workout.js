@@ -66,11 +66,31 @@ function checkLibraryActivity(id, checkbox) {
     db.libraryTested?.[id] ?? completedExerciseIds().has(id);
 }
 
+// Swaps made with "Byt ut övning" only count for today: { versionId: { date, swaps } }.
+function todaySwaps(versionId) {
+  const entry = db.daySwaps?.[versionId];
+  return entry && entry.date === activityDay(new Date()) ? entry.swaps : {};
+}
+function swapForToday(i, id) {
+  const oldId = session[i]?.id;
+  if (!oldId || !get(id)) return;
+  const stored = active.ids.includes(oldId)
+    ? oldId
+    : Object.keys(todaySwaps(active.id)).find(key => todaySwaps(active.id)[key] === oldId) || oldId;
+  const swaps = { ...todaySwaps(active.id), [stored]: id };
+  if (swaps[stored] === stored) delete swaps[stored];
+  db.daySwaps = { ...(db.daySwaps || {}), [active.id]: { date: activityDay(new Date()), swaps } };
+  persist();
+  session[i] = { id, done: false, skip: false };
+  backToPass();
+}
 function openPass(id) {
   activeLifeNotes.clear();
   active = db.versions.find(version => version.id === id);
+  const swaps = todaySwaps(active.id);
   session = active.ids
     .filter(id => !sharedArchived.includes(id))
+    .map(id => swaps[id] || id)
     .map(id => {
       const checked = todayExerciseActivity(id, active.id);
       return checked
@@ -192,23 +212,32 @@ function render() {
       let e = get(s.id);
       const dose = doseWithoutRounds(plannedDose(e, pass, active));
       const alternative = pass.alternatives?.[e.id] ?? technicalAlternatives[e.id];
+      const names = exerciseTitle(e);
+      const technique = exerciseTechnique(e, isActiveLife, 'tech-' + e.id);
+      const alternativeText = alternative
+        ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id)
+        : '';
+      const doneButton = `<button type="button" class="done-button${s.done ? ' is-done' : ''}" aria-pressed="${s.done}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!s.done})"><span class="done-mark" aria-hidden="true">${s.done ? '✓' : ''}</span>Klar</button>`;
       return `<article><div class="exercise-controls">
-  <label class="exercise-check"><input type="checkbox" ${s.done ? 'checked' : ''} ${s.skip || ending ? 'disabled' : ''} onchange="checkExercise(${i},this.checked)"><span>${esc(e.name)}</span></label>
-  ${ending ? '' : `<button type="button" class="swap-button" onclick="pickExercise(${i},false)" aria-label="Byt ut ${esc(e.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Byt</button>`}
-  <details class="exercise-menu" name="exercise-actions">
-    <summary aria-label="Fler val för ${esc(e.name)}"><span aria-hidden="true">•••</span></summary>
-    <div class="exercise-menu-actions">
-      <button onclick="pickExercise(${i},true)">Lägg till en övning efter</button>
-      <div class="exercise-menu-move">
-        <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
-        <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
+  <div class="exercise-head">
+    <h3 class="exercise-name">${esc(names.title)}</h3>
+    <details class="exercise-menu" name="exercise-actions">
+      <summary aria-label="Fler val för ${esc(names.title)}"><span aria-hidden="true">•••</span></summary>
+      <div class="exercise-menu-actions">
+        <button onclick="pickExercise(${i},true)">Lägg till en övning efter</button>
+        <div class="exercise-menu-move">
+          <button onclick="moveExercise(${i},-1)" aria-label="Flytta upp" ${i === 0 ? 'disabled' : ''}>↑ Upp</button>
+          <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
+        </div>
+        <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
+        <button onclick="change(${i},true)" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
+        <button onclick="pickExercise(${i},false,true)">Dölj övning</button>
       </div>
-      <button onclick="change(${i},false)">${s.skip ? 'Återställ' : 'Hoppa över idag'}</button>
-      <button onclick="change(${i},true)" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
-      <button onclick="pickExercise(${i},false,true)">Dölj övning</button>
-    </div>
-  </details>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, 'tech-' + e.id, `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(dose)}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`)}${exerciseWeightControl(e, s, i, weights)}${alternative ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, isActiveLife && pass.alternativeLabel !== 'Sittande alternativ', 'alt-' + e.id) : ''}`}</article>`;
+    </details>
+    <span class="exercise-sub">${esc(names.sub)}</span>
+    ${ending ? '<span></span>' : `<button type="button" class="swap-link" onclick="pickExercise(${i},false)">⇄ Byt ut övning</button>`}
+  </div>
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${alternativeText}</div>${doneButton}</div>`}</article>`;
     })
     .join(
       ''
@@ -369,44 +398,55 @@ function swapGroups(original, candidates) {
   return { same: same.map(item => item.e), other };
 }
 function swapChoice(e, i, add, hide) {
-  return `<article data-name="${esc(e.name.toLowerCase())}"><h2>${esc(e.name)}</h2><small class="swap-meta">${esc(exerciseEquipment(e).join(' · '))} · ${esc((e.primary || []).join(', '))}</small>${(() => {
-    const picture = exerciseIllustration(e);
-    return picture ? `<div class="exercise-visual">${picture}${muscleMap([e.id])}</div>` : '';
-  })()}<button onclick="chooseExercise(${i},${add},'${e.id}',${hide})">Välj</button></article>`;
+  const names = exerciseTitle(e);
+  const picture = exerciseIllustration(e);
+  const gear = e.equipment_required?.length ? exerciseEquipment(e).join(' · ') : 'Utan redskap';
+  return `<article class="swap-choice" data-name="${esc((names.title + ' ' + names.sub).toLowerCase())}"><div class="swap-choice-head"><div><h3 class="exercise-name">${esc(names.title)}</h3>${names.sub ? `<span class="exercise-sub">${esc(names.sub)}</span>` : ''}</div><button type="button" class="swap-pick" onclick="chooseExercise(${i},${add},'${e.id}',${hide})">Välj</button></div>${picture ? `<div class="exercise-visual">${picture}${muscleMap([e.id])}</div>` : ''}<small class="swap-gear">${esc(gear)}</small></article>`;
+}
+// Where the pass was scrolled when the swap list opened, so "Tillbaka" and a
+// choice return to the same place.
+let passScrollY = 0;
+function backToPass() {
+  const y = passScrollY;
+  render();
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 function pickExercise(i, add, hide = false) {
   if (ending) return;
+  if (!app.querySelector('.swap-view')) passScrollY = window.scrollY;
   const original = get(session[i]?.id);
+  const taken = new Set([...active.ids, ...session.map(entry => entry.id)]);
   const candidates = bank.filter(
-    e =>
-      !active.ids.includes(e.id) &&
-      !(db.archived || []).includes(e.id) &&
-      !sharedArchived.includes(e.id)
+    e => !taken.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
   );
   let list;
   if (add || !original) {
     list = candidates
       .slice()
-      .sort((a, b) => a.name.localeCompare(b.name, 'sv'))
+      .sort((a, b) => exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'))
       .map(e => swapChoice(e, i, add, hide))
       .join('');
   } else {
     const { same, other } = swapGroups(original, candidates);
     list =
       (same.length
-        ? `<h2 class="swap-heading">Samma muskelgrupp</h2>${same.map(e => swapChoice(e, i, add, hide)).join('')}`
+        ? `<section class="swap-same"><h2 class="swap-heading">Tränar samma muskler</h2>${same.map(e => swapChoice(e, i, add, hide)).join('')}</section>`
         : '') +
       (other.length
-        ? `<h2 class="swap-heading">Övriga övningar</h2>${other.map(e => swapChoice(e, i, add, hide)).join('')}`
+        ? `<details class="swap-others"${same.length ? '' : ' open'}><summary>Fler övningar (${other.length})</summary>${other.map(e => swapChoice(e, i, add, hide)).join('')}</details>`
         : '');
   }
-  const title = add ? 'Lägg till övning' : hide ? 'Dölj ' + original.name : 'Byt ut ' + original.name;
+  const name = original ? exerciseTitle(original).title : '';
+  const title = add ? 'Lägg till övning' : hide ? 'Dölj ' + name : 'Byt ut ' + name;
   const intro = hide
-    ? `<p class="muted">${esc(original.name)} döljs i biblioteket och tas bort ur profilens pass. Välj en övning att ersätta den med i det här passet, eller dölj den utan att ersätta.</p><button onclick="removeEverywhere('${original.id}')">Dölj utan att ersätta</button>`
-    : '';
-  app.innerHTML = `<button onclick="render()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
+    ? `<p class="muted">${esc(name)} döljs i biblioteket och tas bort ur profilens pass. Välj en övning att ersätta den med i det här passet, eller dölj den utan att ersätta.</p><button onclick="removeEverywhere('${original.id}')">Dölj utan att ersätta</button>`
+    : add
+      ? ''
+      : '<p class="muted swap-note">Bytet gäller bara idag.</p>';
+  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
     list || '<p>Alla övningar finns redan i passet.</p>'
-  }</div>`;
+  }</div></div>`;
   window.scrollTo(0, 0);
 }
 // "Ca 60 min" -> "60 min (uppskattad tid)" in the pass header.
@@ -590,8 +630,8 @@ function routineSection(pass, kind) {
     .map(
       exercise => `<li><label class="exercise-check"><input type="checkbox" ${
         todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
-      } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exercise.name)}</span></label>
-        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<div class="dose-row"><small class="exercise-dose">${esc(routineDose(routine, exercise.id))}</small>${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(exercise.id, routine.id)}</div>`)}</li>`
+      } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exerciseTitle(exercise).title)}${exerciseTitle(exercise).sub ? `<small class="exercise-sub">${esc(exerciseTitle(exercise).sub)}</small>` : ''}</span></label>
+        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<div class="dose-row"><small class="exercise-dose">${esc(friendlyRest(routineDose(routine, exercise.id)))}</small>${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(exercise.id, routine.id)}</div>`)}</li>`
     )
     .join('');
 
