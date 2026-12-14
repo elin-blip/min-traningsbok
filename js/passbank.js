@@ -13,7 +13,7 @@ function aboutTrainingBook() {
     <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
     <p>Träningsglädje framför prestation.</p>
-    <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Skicka önskemål</a></p>
+    <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Mejla mig</a></p>
   </details>`;
 }
 // Temporary notice while the app is being built. Set to false to remove it.
@@ -513,7 +513,7 @@ function home(showSupportPasses = false) {
       </div>
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
-      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Anonym datainsamling av mina tummar</label>` : ''}
+      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Skicka mina tummar anonymt</label>` : ''}
       </details>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4M9 10H4v10h16V10h-5"/></svg>Dela appen med en vän</button>
