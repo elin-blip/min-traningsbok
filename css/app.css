@@ -979,7 +979,7 @@ main {
 #share-app .share-icon {
   width: 24px;
   height: 24px;
-  padding: 3px;
+  padding: 1px;
   box-sizing: border-box;
   border: 1px solid #ddd;
   border-radius: 6px;

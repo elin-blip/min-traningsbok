@@ -954,3 +954,18 @@ function resumeNavigation() {
     setTimeout(scrollToHistory, 60);
   }
 }
+
+// A date in the edit dialogs can never be left empty: if iPhone's "Nollställ"
+// clears it, the previous date (or today) comes back.
+document.addEventListener('focusin', event => {
+  if (event.target.matches?.('input[type="date"]')) event.target.dataset.lastDate = event.target.value;
+});
+document.addEventListener('input', event => {
+  const field = event.target;
+  if (!field.matches?.('input[type="date"]') || field.value) return;
+  field.value = field.dataset.lastDate || activityDay(new Date());
+});
+document.addEventListener('change', event => {
+  const field = event.target;
+  if (field.matches?.('input[type="date"]') && field.value) field.dataset.lastDate = field.value;
+});

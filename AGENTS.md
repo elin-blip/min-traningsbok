@@ -286,3 +286,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The edit dialogs ("Redigera" in the history and own training) open without focusing the date field (`autofocus` on the dialog), so the calendar only opens when the date is tapped.
 - Library Plats filter: Hemma, Gym, Utomhus (`libraryPlaces`). Gym = needs gym equipment (`gymOnlyEquipment`: machines, cable, barbell, rack, bench, pull-up/dip stations, sled, box, rowing machine, bike); Hemma = the rest; Utomhus = `canDoOutdoors`.
 - "Ange vikt": the weight field and "Bekräfta" sit on one row.
+- Date fields in the edit dialogs cannot be emptied: if the picker's reset clears one, the previous date (or today) is put back (listeners at the end of history.js). The share icon fills its 24 px box (padding 1px, tight viewBox).
