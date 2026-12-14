@@ -131,7 +131,11 @@ function openLibraryFromHome(focusId) {
   };
   library();
   const entry = focusId && app.querySelector(`.library-entry[data-id="${focusId}"]`);
-  if (entry) entry.scrollIntoView({ block: 'start' });
+  // Centred on the screen; again once the pictures above have loaded and moved it.
+  if (entry) {
+    entry.scrollIntoView({ block: 'center' });
+    setTimeout(() => entry.isConnected && entry.scrollIntoView({ block: 'center' }), 300);
+  }
   else if (focusId) {
     const search = document.getElementById('library-search');
     const exercise = typeof get === 'function' ? get(focusId) : null;
@@ -184,7 +188,7 @@ function library(showArchived = false) {
         return `<article class="library-entry" data-id="${e.id}" data-outdoor="${canDoOutdoors(e) ? 'yes' : 'no'}" data-name="${esc(e.name.toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(e.name)}</h2></div>
           <div class="library-row-actions">
-            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj för mig'}</button>
+            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
         </div>${exerciseVisual(e, '', showArchived || typeof exerciseThumbs !== 'function' ? '' : `<div class="dose-row"><span></span>${exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
         ${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}
@@ -290,7 +294,7 @@ function archiveExercise(id, restore) {
   persist();
   library(restore);
 }
-// "Dölj för mig" in a pass with a replacement: hide the old exercise everywhere
+// "Dölj övning" in a pass with a replacement: hide the old exercise everywhere
 // in this profile and put the new one in its place in this pass.
 function hideAndReplace(i, id) {
   const oldId = session[i]?.id;

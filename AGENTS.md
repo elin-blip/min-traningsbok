@@ -121,7 +121,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - The app is called **Min Träningsbok**, with a capital T.
 - All UI text is Swedish, short and friendly.
-- UI text is written in first person from the user's point of view: "Min passbank", "Mitt nästa pass", "Min data", "Dölj för mig". Instructions avoid "du" where possible (e.g. "Bocka i rutan … när den är klar"). Exceptions are Elin's own texts: the notice and Om Min Träningsbok are written by Elin to the reader.
+- UI text is written in first person from the user's point of view: "Min passbank", "Mitt nästa pass", "Min data". Hiding an exercise is "Dölj övning" (Elin 2026-12-14, was "Dölj för mig"). Instructions avoid "du" where possible (e.g. "Bocka i rutan … när den är klar"). Exceptions are Elin's own texts: the notice and Om Min Träningsbok are written by Elin to the reader.
 - Exercise and pass names can stay in English.
 - In overview lists, times are shown without "Ca", e.g. "50 min". Inside a pass the time line also shows just "60 min".
 - The button is "+ Lägg till egen träning". The field in its dialog is "Namn på passet".
@@ -215,9 +215,9 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Other**
 
 - Swapping an exercise in a pass (`pickExercise`) assumes the equipment is missing: the list has a heading "Samma muskelgrupp" (shares a primary muscle; ranked: same exercise category (e.g. strength) first, then exercises not needing the original's equipment, then shared primary, then shared secondary) and "Övriga övningar" (alphabetical). Each choice shows equipment and primary muscles.
-- "Dölj för mig" in a pass opens the same list (`pickExercise(i,false,true)`): pick a replacement (`hideAndReplace` hides the old exercise in the profile and puts the new one in its place in this pass) or "Dölj utan att ersätta" (`removeEverywhere`).
+- "Dölj övning" in a pass opens the same list (`pickExercise(i,false,true)`): pick a replacement (`hideAndReplace` hides the old exercise in the profile and puts the new one in its place in this pass) or "Dölj utan att ersätta" (`removeEverywhere`).
 - In the library the equipment is not shown under the name; it is a fold-out "Redskap" under "Tänk på…", left out for exercises without equipment.
-- Exercises in the training history are links: `openLibraryFromHome(id)` opens the library at that exercise (or searches for it if it is not in the profile's library), and the floating "← Tillbaka" returns to the same place in the history.
+- Exercises in the training history are links: `openLibraryFromHome(id)` opens the library with that exercise centred on the screen (or searches for it if it is not in the profile's library), and the floating "← Tillbaka" returns to the same place in the history.
 - Opening the library from the passbank remembers the scroll position and open panels (`openLibraryFromHome`); the floating "← Tillbaka" button at the bottom of the library (`leaveLibrary`) returns to exactly that place. "← Min passbank" at the top of the library goes to the top of the passbank.
 - The library shows the same thumbs and question mark as the passes, right under each picture (not for hidden exercises). Thumbs given there are queued with pass id `library` and shown as "Biblioteket"; the question mark opens feedback with the context "Biblioteket".
 - An exercise with no picture for the current profile, no shared picture and no Balance picture borrows another profile's picture (`exerciseIllustration()`), so the library never shows text only for exercises made for one profile (e.g. E127–E136). Only an exercise with no picture anywhere shows text only, without a muscle map.

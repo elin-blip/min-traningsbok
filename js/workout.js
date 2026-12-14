@@ -203,7 +203,7 @@ function render() {
       <button onclick="moveExercise(${i},1)" aria-label="Flytta ner" ${i === session.length - 1 ? 'disabled' : ''}>↓ Ner</button>
       <button onclick="change(${i},false)" aria-label="${s.skip ? 'Återställ' : 'Hoppa över idag'}">${s.skip ? 'Återställ' : 'Hoppa över'}</button>
       <button onclick="change(${i},true)" aria-label="Ta bort från passet" ${session.length === 1 ? 'disabled' : ''}>Ta bort ur passet</button>
-      <button onclick="pickExercise(${i},false,true)" aria-label="Dölj i Min Träningsbok">Dölj för mig</button>
+      <button onclick="pickExercise(${i},false,true)" aria-label="Dölj övning">Dölj övning</button>
       <button onclick="openFeedback('${e.id}')" aria-label="Skicka feedback">Feedback</button>
     </div>
   </details>
