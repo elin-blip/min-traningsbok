@@ -49,7 +49,61 @@ function updateSessionExercise(index, done) {
   return true;
 }
 
+// Rounds (Elin 2026-12-14): "Varv 1", "Varv 2" … under the exercises. Ticking a
+// round that is not the last clears the Klar marks for the next round (display
+// only: what was done stays saved). Kept for today in db.passRounds:
+// { versionId: { date, ticked: [round numbers], current: { exerciseId: true }, earlier: [ids] } }.
+function passRoundCount(pass) {
+  const match = (pass?.setup || '').match(/(\d+)(?:–(\d+))? varv/);
+  if (!match) return 0;
+  const count = Number(match[2] || match[1]);
+  return count >= 2 ? count : 0;
+}
+function todayRounds(versionId) {
+  const entry = db.passRounds?.[versionId];
+  return entry && entry.date === activityDay(new Date()) ? entry : null;
+}
+function shownDone(entry) {
+  const state = todayRounds(active.id);
+  return state && state.current ? Boolean(state.current[entry.id]) : entry.done;
+}
+function saveRounds(state) {
+  db.passRounds = { ...(db.passRounds || {}), [active.id]: state };
+  persist();
+}
+function roundButtons(pass) {
+  const count = passRoundCount(pass);
+  if (!count) return '';
+  const ticked = todayRounds(active.id)?.ticked || [];
+  return `<div class="round-row">${Array.from({ length: count }, (_, k) => {
+    const on = ticked.includes(k + 1);
+    return `<button type="button" class="done-button round-button${on ? ' is-done' : ''}" aria-pressed="${on}" onclick="toggleRound(${k + 1},${count})"><span class="done-mark" aria-hidden="true">${on ? '✓' : ''}</span>Varv ${k + 1}</button>`;
+  }).join('')}</div>`;
+}
+function toggleRound(round, count) {
+  const state = todayRounds(active.id) || { date: activityDay(new Date()), ticked: [] };
+  const ticked = state.ticked.includes(round)
+    ? state.ticked.filter(n => n !== round)
+    : [...state.ticked, round];
+  const next = { ...state, ticked };
+  if (!state.ticked.includes(round) && round < count) {
+    next.current = {};
+    next.earlier = [...new Set([...(state.earlier || []), ...session.filter(e => e.done).map(e => e.id)])];
+  }
+  saveRounds(next);
+  render();
+}
 function checkExercise(index, done) {
+  const state = !ending && todayRounds(active.id);
+  if (state && state.current) {
+    const entry = session[index];
+    // Only touch what is saved when this is the first time the exercise is done today.
+    if (done && !entry.done) updateSessionExercise(index, true);
+    if (!done && entry.done && !(state.earlier || []).includes(entry.id)) updateSessionExercise(index, false);
+    saveRounds({ ...state, current: { ...state.current, [entry.id]: done } });
+    render();
+    return;
+  }
   if (!ending) updateSessionExercise(index, done);
   render();
   if (done) document.getElementById('pass-completion')?.focus();
@@ -219,7 +273,8 @@ function render() {
       const alternativeText = alternative
         ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, false, 'alt-' + e.id)
         : '';
-      const doneButton = `<button type="button" class="done-button${s.done ? ' is-done' : ''}" aria-pressed="${s.done}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!s.done})"><span class="done-mark" aria-hidden="true">${s.done ? '✓' : ''}</span>Klar</button>`;
+      const shown = shownDone(s);
+      const doneButton = `<button type="button" class="done-button${shown ? ' is-done' : ''}" aria-pressed="${shown}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!shown})"><span class="done-mark" aria-hidden="true">${shown ? '✓' : ''}</span>Klar</button>`;
       return `<article><div class="exercise-controls">
   <div class="exercise-head">
     <h3 class="exercise-name">${esc(names.title)}</h3>
@@ -244,7 +299,7 @@ function render() {
     })
     .join(
       ''
-    )}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    )}${ending ? '' : roundButtons(pass)}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
     .slice()
     .reverse()
     .map(
