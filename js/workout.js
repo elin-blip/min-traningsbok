@@ -240,7 +240,7 @@ function render() {
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${isActiveLife ? technique : ''}${exerciseWeightControl(e, s, i, weights)}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : technique}${alternativeText}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${isActiveLife ? technique : ''}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : technique + alternativeText}`}</article>`;
     })
     .join(
       ''
