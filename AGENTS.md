@@ -50,6 +50,8 @@ Read the whole file before you start.
 
 ## Adding an exercise illustration
 
+To find the current image for an exercise, look up its key in `illustration-assets.js`. For example, `"illustrationer/sculpt/E004.png"` maps to a file in `illustrationer/bilder/`, served at `https://elin-blip.github.io/min-traningsbok/illustrationer/bilder/<file>`. The app tries the profile folder first (sculpt, performance, strength-build, active-life), then `gemensamt/`, then the plain `illustrationer/<id>.png` (Balance).
+
 1. Save the image as `.webp` in `illustrationer/bilder/` with a new unique file name. The layout is start position on the left, an arrow, and end position on the right, on a white background.
 2. In `illustration-assets.js`, add an entry with the image's width and height in pixels:
    `"illustrationer/active-life/E113.png": ["<file>.webp", <width>, <height>],`
