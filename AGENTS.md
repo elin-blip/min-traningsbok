@@ -214,6 +214,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 **Other**
 
+- Opening the library from the passbank remembers the scroll position and open panels (`openLibraryFromHome`); "← Min passbank" (`leaveLibrary`) returns to the same place.
 - The library shows the same thumbs and question mark as the passes, right under each picture (not for hidden exercises). Thumbs given there are queued with pass id `library` and shown as "Biblioteket"; the question mark opens feedback with the context "Biblioteket".
 - An exercise with no picture for the current profile, no shared picture and no Balance picture borrows another profile's picture (`exerciseIllustration()`), so the library never shows text only for exercises made for one profile (e.g. E127–E136). Only an exercise with no picture anywhere shows text only, without a muscle map.
 - The "Uppvärmning & nedvarvning" section was removed from the passbank because warm-up and cool-down are inside every pass (Elin's choice). `supportPassSection()` and `supportImageCrops` in `passbank.js` are kept unused in case it comes back.
