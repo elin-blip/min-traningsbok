@@ -123,14 +123,14 @@ function exerciseVisual(exercise, note = '', underImage = '') {
 const activeLifeNotes = new Map();
 
 // "Fäll ut alla flikar" at the top of a pass / the library opens every small
-// fold-out (Tänk på…, Redskap, Alternativ) and keeps them open when the view is redrawn.
+// fold-out (Tänk på…, Redskap, Alternativ, Ange vikt) and keeps them open when the view is redrawn.
 let expandAll = false;
 function expandAllButton() {
   return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar'}</button>`;
 }
 function toggleExpandAll() {
   expandAll = !expandAll;
-  app.querySelectorAll('details.tech').forEach(details => {
+  app.querySelectorAll('details.tech, details.weight-entry').forEach(details => {
     details.open = expandAll;
     const note = details.querySelector(':scope > summary')?.dataset.note;
     if (note) activeLifeNotes.set(note, expandAll);

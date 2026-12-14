@@ -2150,3 +2150,10 @@ html[data-profile='active-life'] .manual-add {
 #app .library-filters {
   grid-template-columns: 1fr;
 }
+/* "Ange vikt": the field and "Bekräfta" on one row to save height. */
+#app details.weight-entry > form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+}

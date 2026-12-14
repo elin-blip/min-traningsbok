@@ -165,7 +165,7 @@ function exerciseWeightControl(exercise, entry, index, last) {
         : exercise.weight === 'assistance'
           ? 'Ange assistans'
           : 'Ange vikt';
-  return `<details class="weight-entry"><summary>${esc(caption)}</summary>
+  return `<details class="weight-entry"${typeof expandAll !== 'undefined' && expandAll ? ' open' : ''}><summary>${esc(caption)}</summary>
     <form onsubmit="recordConfirmedWeight(${index},this,event)">
       <label>Vikt · ${esc(unit)}<input name="weight" type="text" inputmode="decimal" value="${shown}" oninput="this.setCustomValidity('')" required></label>
       <button>Bekräfta</button>

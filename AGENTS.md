@@ -276,7 +276,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - "Radera historik och återställ app" (`clearHistory`) removes every profile's saved data (`min-traningsbok…-v1` keys) and reloads: history, weights, ticks, thumbs and hidden exercises are gone and every pass starts from the current default version. Profile choice, settings and the owner's shared archive stay. A pre-reset copy is put first in the snapshots so "Återställ från …" can undo it.
 - The reset button is always enabled (it also resets passes and hidden exercises, not only history).
 - The thumbs checkbox reads "Skicka mina tummar anonymt" (unchecked: thumbs are kept on the device but not sent). The link in Om Min Träningsbok reads "Kontakta mig" (it opens the feedback dialog, delivered by email via FormSubmit).
-- One "Fäll ut alla flikar" link under "Övningar" in a pass and above the list in the library opens every small fold-out (`details.tech`: Tänk på…, Redskap, Alternativ). State lives in `expandAll` (illustrations.js) so they stay open when the view is redrawn.
+- One "Fäll ut alla flikar" link under "Övningar" in a pass and above the list in the library opens every small fold-out (`details.tech` and `details.weight-entry`: Tänk på…, Redskap, Alternativ, Ange vikt). State lives in `expandAll` (illustrations.js) so they stay open when the view is redrawn.
 - The latest pre-update copy is offered only as a quiet line in Min data: "Har något oväntat hänt med historiken? Testa att klicka här" (only "klicka här" is the link).
 - Statistics bars are stacked by profile, each part in that profile's soft colour.
 - The library card's book icon is inline SVG in the profile's colours (bookmark `--profile-soft`, tick `--profile-accent`). The share icon is an arrow out of an open box with rounded bottom corners.
@@ -285,3 +285,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Library filter: muscle groups are chips ("Muskelgrupp", first group) inside the Filter fold-out like Redskap, Typ, Plats and Testat; the separate muscle-group dropdown was removed.
 - The edit dialogs ("Redigera" in the history and own training) open without focusing the date field (`autofocus` on the dialog), so the calendar only opens when the date is tapped.
 - Library Plats filter: Hemma, Gym, Utomhus (`libraryPlaces`). Gym = needs gym equipment (`gymOnlyEquipment`: machines, cable, barbell, rack, bench, pull-up/dip stations, sled, box, rowing machine, bike); Hemma = the rest; Utomhus = `canDoOutdoors`.
+- "Ange vikt": the weight field and "Bekräfta" sit on one row.
