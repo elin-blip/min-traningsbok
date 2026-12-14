@@ -104,7 +104,10 @@ function exerciseIllustration(exercise) {
     exercise.illustration,
     'illustrationer/gemensamt/' + filename,
     'illustrationer/' + filename
-  ].find(path => illustrationAssets[path]);
+  ].find(path => illustrationAssets[path]) ||
+    // Last resort: another profile's picture (exercises added for one profile
+    // still show up in every profile's library).
+    Object.keys(illustrationAssets).find(path => path.endsWith('/' + filename));
   return source ? artworkMarkup(source, exercise.name) : '';
 }
 
