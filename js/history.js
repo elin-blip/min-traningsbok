@@ -311,13 +311,16 @@ function routineExtraText(log) {
 // Estimated minutes per day for all registrations, plus counts per day.
 function trainingByDay() {
   const days = new Map();
+  let owner = '';
   const add = (day, seconds, kind) => {
-    const item = days.get(day) || { seconds: 0, passes: 0, exercises: 0, manual: 0 };
+    const item = days.get(day) || { seconds: 0, passes: 0, exercises: 0, manual: 0, byProfile: {} };
     item.seconds += seconds;
+    item.byProfile[owner] = (item.byProfile[owner] || 0) + seconds;
     item[kind]++;
     days.set(day, item);
   };
-  for (const source of Object.values(historyByProfile())) {
+  for (const [name, source] of Object.entries(historyByProfile())) {
+    owner = name;
     for (const version of source.versions)
       for (const log of version.logs)
         add(
@@ -372,6 +375,17 @@ function barValue(minutes) {
   return statsMode === 'year' && minutes >= 60 ? Math.round(minutes / 60) + ' h' : minutes;
 }
 
+// Each bar is split by profile, in the profile's colour.
+function barSegments(bar) {
+  if (!bar.seconds) return '';
+  return Object.keys(trainingProfiles)
+    .filter(name => bar.byProfile[name])
+    .map(
+      name =>
+        `<i data-p="${name}" style="height:${((100 * bar.byProfile[name]) / bar.seconds).toFixed(1)}%"></i>`
+    )
+    .join('');
+}
 function workoutStats() {
   const byDay = trainingByDay();
   const { start, end, label } = statsPeriod();
@@ -393,7 +407,8 @@ function workoutStats() {
         seconds: 0,
         passes: 0,
         exercises: 0,
-        manual: 0
+        manual: 0,
+        byProfile: {}
       };
       bars.push(bar);
     }
@@ -402,6 +417,8 @@ function workoutStats() {
       bar.passes += item.passes;
       bar.exercises += item.exercises;
       bar.manual += item.manual;
+      for (const [name, seconds] of Object.entries(item.byProfile))
+        bar.byProfile[name] = (bar.byProfile[name] || 0) + seconds;
     }
   }
   const minutes = bars.map(bar => Math.round(bar.seconds / 60));
@@ -431,7 +448,7 @@ function workoutStats() {
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
     chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%"></span>${averageLine}</div>
+        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${averageLine}</div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
       .join('')}</ul><small class="week-total">${
@@ -851,11 +868,9 @@ function savedSnapshots() {
 function snapshotRestore() {
   const list = savedSnapshots();
   if (!list.length) return '';
-  // Only the latest copy is shown (up to three are kept). It guards against a faulty
-  // app update; it lives on this device, so it is not a backup.
-  return `<p class="snapshot-restore"><small>Före varje uppdatering av appen sparas en kopia av historiken på den här enheten. Blir något fel efter en uppdatering kan du lägga tillbaka den, inget raderas. Kopian försvinner om appens data raderas, så spara en säkerhetskopia ibland.</small><br><button onclick="restoreSnapshot(0)">Återställ från ${esc(
-    new Date(list[0].at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })
-  )}</button></p>`;
+  // Only the latest copy is used (up to three are kept). It guards against a faulty
+  // app update or a reset; it lives on this device, so it is not a backup.
+  return `<p class="snapshot-restore"><small>Har något oväntat hänt med historiken? <button type="button" class="snapshot-link" onclick="restoreSnapshot(0)">Klicka här</button></small></p>`;
 }
 function restoreSnapshot(index) {
   const item = savedSnapshots()[index];

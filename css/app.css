@@ -2097,3 +2097,50 @@ html[data-profile='active-life'] .manual-add {
 #app .clear-history {
   grid-column: 2;
 }
+
+/* "Fäll ut alla" links at the top of a pass and the library. */
+#app .expand-all-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 6px;
+}
+#app .expand-all {
+  font-size: 13px;
+  min-height: 0;
+  padding: 4px 0;
+}
+/* Own training ("Egen") has the same title size as passes and exercises. */
+#app .shared-history .record-text strong {
+  font-size: inherit;
+}
+/* "Har något oväntat hänt? Klicka här" – a quiet link, not a button. */
+#app .snapshot-link {
+  display: inline;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Statistics bars split by profile colour. */
+.week-day-bar span {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+}
+.week-day-bar span i {
+  display: block;
+  flex: none;
+  background: var(--profile-soft);
+}
+.week-day-bar span i[data-p='female'] { background: #e8abbe; }
+.week-day-bar span i[data-p='male'] { background: #86d3b4; }
+.week-day-bar span i[data-p='sculpt'] { background: #b897de; }
+.week-day-bar span i[data-p='performance'] { background: #8dbbe8; }
+.week-day-bar span i[data-p='active-life'] { background: #d9a441; }

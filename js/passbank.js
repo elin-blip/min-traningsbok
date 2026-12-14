@@ -495,7 +495,7 @@ function home(showSupportPasses = false) {
       <article>
         <button class="compact-pass library-card" onclick="openLibraryFromHome()">
           <div class="info"><h3>Övningsbibliotek</h3><p class="muted">Alla övningar</p></div>
-          <div class="pass-map"><img src="icons/book.svg" alt="" width="120" height="90"></div><span class="passbank-chevron" aria-hidden="true"></span>
+          <div class="pass-map"><svg class="library-book" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true"><g fill="none" stroke="#2f2f2f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"> <path d="M14 22 V76 Q36 70 58 80 Q82 70 104 76 V22" fill="#fff"/> <path d="M58 76 Q38 64 18 70 V14 Q40 8 58 22 Z" fill="#fff"/> <path d="M58 76 Q78 64 98 70 V14 Q76 8 58 22 Z" fill="#fff"/> <path d="M98 18 h6 v14 l-6 4" fill="var(--profile-soft)"/> <path d="M28 33 l7 7 l13 -15" stroke="var(--profile-accent)" stroke-width="5"/> <path d="M28 52 Q38 50 48 52 M28 60 Q38 58 48 60 M68 30 Q78 28 88 30 M68 40 Q78 38 88 40 M68 50 Q76 48 84 50"/> </g></svg></div><span class="passbank-chevron" aria-hidden="true"></span>
         </button>
       </article>
     </section>
@@ -516,7 +516,7 @@ function home(showSupportPasses = false) {
       ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"> Skicka mina tummar anonymt</label>` : ''}
       </details>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>
-      <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4M9 10H4v10h16V10h-5"/></svg>Dela appen med en vän</button>
+      <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M7.5 8 12 3.5 16.5 8M5 11.5v6A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></svg>Dela appen med en vän</button>
       <small id="share-status" role="status"></small>
     </footer>`;
 }

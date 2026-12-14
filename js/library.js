@@ -176,6 +176,7 @@ function library(showArchived = false) {
       <small id="library-matches" role="status"></small>
       <button type="button" class="library-link" onclick="resetLibraryFilters()">Rensa filter</button>
     </div>
+    <div class="expand-all-row">${expandAllButton('Tänk på…', 'Tänk på')}${expandAllButton('Redskap', 'redskap')}</div>
     <div id="choices">${exercises
       .map(e => {
         const equipment = exerciseEquipment(e);
