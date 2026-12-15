@@ -298,3 +298,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - In a pass done in rounds, "Starkt jobbat!" shows only after a round is ticked: "Varvets alla övningar är klara. Dags att avsluta passet eller tar du ett varv till?", and after the last round "… Dags att avsluta passet." (`passCompletionMessage`).
 - "Starkt jobbat!" sits in a box filled with `--profile-control`, the same colour as "Avsluta passet" (rounded, no side line).
 - Warm-up and cool-down exercises look like the pass exercises (Elin 2026-12-15): Swedish title with English subtitle, picture, dose with thumbs, "Tänk på…" on the left and a "Klar" pill on the right (`routineDoneButton`/`checkRoutineDone`; no "Byt ut övning" there). The old checkbox (`checkRoutineExercise`) is kept unused.
+- The Klar/Byt ut övning buttons sit 8 px above the "Ange vikt"/"Tänk på…" line (`top: -8px`), which balances better against the dose row (Elin 2026-12-15).

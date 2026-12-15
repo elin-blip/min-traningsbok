@@ -2730,3 +2730,7 @@ html:not([data-profile='active-life']) .routine-foot {
   line-height: 1.4;
   padding: 7px 0;
 }
+/* Klar sits a little higher on its row (Elin 2026-12-15). */
+html:not([data-profile='active-life']) .exercise-foot-buttons {
+  top: -8px;
+}
