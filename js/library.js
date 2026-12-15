@@ -295,8 +295,9 @@ function filterLibrary() {
     box.querySelector('.library-box-count').textContent = `(${shown})`;
     if (filtering && shown) box.open = true;
   }
+  // No total count (Elin 2026-12-15); only a message when nothing matches.
   document.getElementById('library-matches').textContent = matches
-    ? matches + (matches === 1 ? ' övning' : ' övningar')
+    ? ''
     : articles.length
       ? 'Inga övningar matchar filtren.'
       : 'Inga övningar.';
