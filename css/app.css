@@ -2885,3 +2885,9 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app details.pass-cooldown + * {
   margin-top: 0;
 }
+/* The last exercise before the cool-down (or the rounds row) has no bottom padding, so the
+   24 px above the cool-down box is measured from what is actually visible. */
+#app article:has(+ details.pass-cooldown),
+#app article:has(+ .round-row) {
+  padding-bottom: 0;
+}
