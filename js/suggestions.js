@@ -78,7 +78,10 @@ function suggestedPasses() {
         : exercise.category === 'cardio'
           ? 0.3
           : 0.1;
-    const load = effort * dose * recoveryFactor * Math.max(0, 1 - age / 2);
+    // Heavier strength work in Sculpt and Performance needs about three days
+    // to recover; everything else about two.
+    const recoveryDays = strength && ['sculpt', 'performance'].includes(profile) ? 3 : 2;
+    const load = effort * dose * recoveryFactor * Math.max(0, 1 - age / recoveryDays);
     const repeat = 18 * effort * Math.max(0, 1 - age / 3);
     exerciseRepeat.set(id, Math.max(exerciseRepeat.get(id) || 0, repeat));
     for (const type of exerciseTypes(exercise))
