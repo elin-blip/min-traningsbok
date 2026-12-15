@@ -98,8 +98,12 @@ new MutationObserver(records => {
 }).observe(app, { childList: true, subtree: true });
 
 function exerciseIllustration(exercise) {
+  const source = exerciseIllustrationPath(exercise);
+  return source ? artworkMarkup(source, exercise.name) : '';
+}
+function exerciseIllustrationPath(exercise) {
   const filename = exercise.id + '.png';
-  const source = [
+  return [
     profileArt.folder && 'illustrationer/' + profileArt.folder + '/' + filename,
     exercise.illustration,
     'illustrationer/gemensamt/' + filename,
@@ -108,7 +112,17 @@ function exerciseIllustration(exercise) {
     // Last resort: another profile's picture (exercises added for one profile
     // still show up in every profile's library).
     Object.keys(illustrationAssets).find(path => path.endsWith('/' + filename));
-  return source ? artworkMarkup(source, exercise.name) : '';
+}
+// Which profile a picture belongs to, as an index in the profile list (Balance,
+// Build Up, Sculpt, Performance, Active Life). Root and gemensamt are Balance's pink figure.
+const artProfileOrder = ['gemensamt', 'strength-build', 'sculpt', 'performance', 'active-life'];
+function artProfileRank(path) {
+  const folder = String(path || '').split('/').length === 3 ? path.split('/')[1] : 'gemensamt';
+  const rank = artProfileOrder.indexOf(folder);
+  return rank < 0 ? artProfileOrder.length : rank;
+}
+function ownArtRank() {
+  return artProfileRank(profileArt.folder ? 'illustrationer/' + profileArt.folder + '/x.png' : 'illustrationer/x.png');
 }
 
 // underImage: markup placed directly below the pictures (e.g. sets and reps).

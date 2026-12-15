@@ -2971,3 +2971,33 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   color: #777;
   font-size: 13px;
 }
+
+/* "Från andra profiler": folded, in the warm white box used for warm-ups (Elin 2026-12-15). */
+.library-others {
+  margin-top: 28px;
+  padding: 0 14px 8px;
+  background: #fdfaf3;
+  border: 1px solid #efe6d2;
+  border-radius: 12px;
+}
+.library-others > summary.library-section-heading {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 0;
+  cursor: pointer;
+}
+.library-others[open] > summary.library-section-heading {
+  padding-bottom: 6px;
+}
+.library-others-count {
+  font-weight: 400;
+  color: #777;
+  font-size: 16px;
+}
+.library-others .library-entry img {
+  mix-blend-mode: multiply;
+}
+
+.library-others + .library-link {
+  margin-top: 18px;
+}

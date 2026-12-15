@@ -144,6 +144,7 @@ function openLibraryFromHome(focusId) {
   const entry = focusId && app.querySelector(`.library-entry[data-id="${focusId}"]`);
   // Centred on the screen; again once the pictures above have loaded and moved it.
   if (entry) {
+    entry.closest('details.library-others')?.setAttribute('open', '');
     entry.scrollIntoView({ block: 'center' });
     setTimeout(() => entry.isConnected && entry.scrollIntoView({ block: 'center' }), 300);
   }
@@ -194,13 +195,25 @@ function library(showArchived = false) {
         </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) || todayExerciseActivity(e.id) ? 'checked' : ''} onchange="${doneInPassToday.has(e.id) ? 'uncheckPassActivity' : 'checkLibraryActivity'}('${e.id}',this)"> Gjort idag</label>`}<label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
         </article>`;
   };
-  const own = exercises.filter(e => ownIds.has(e.id));
-  const others = exercises.filter(e => !ownIds.has(e.id));
+  // Exercises still showing another profile's picture go last in each section,
+  // in the order of the profile list (Elin 2026-12-15).
+  const myArt = ownArtRank();
+  const artRank = e => {
+    const rank = artProfileRank(exerciseIllustrationPath(e));
+    return rank === myArt ? -1 : rank;
+  };
+  const byArt = list =>
+    list
+      .map((e, index) => ({ e, index, rank: artRank(e) }))
+      .sort((a, b) => a.rank - b.rank || a.index - b.index)
+      .map(item => item.e);
+  const own = byArt(exercises.filter(e => ownIds.has(e.id)));
+  const others = byArt(exercises.filter(e => !ownIds.has(e.id)));
   const sections = showArchived
     ? exercises.map(entry).join('')
     : `<section class="library-section"><h2 class="library-section-heading">I mina pass</h2>${own.map(entry).join('')}</section>` +
       (others.length
-        ? `<section class="library-section"><h2 class="library-section-heading">Från andra profiler</h2><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</section>`
+        ? `<details class="library-section library-others"><summary class="library-section-heading">Från andra profiler <span class="library-others-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
         : '');
   app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>
@@ -266,6 +279,13 @@ function filterLibrary() {
   }
   for (const section of document.querySelectorAll('.library-section'))
     section.hidden = !section.querySelector('.library-entry:not([hidden])');
+  // "Från andra profiler" is folded by default; a search or filter with hits there opens it.
+  const others = document.querySelector('.library-others');
+  if (others) {
+    const shown = others.querySelectorAll('.library-entry:not([hidden])').length;
+    others.querySelector('.library-others-count').textContent = `(${shown})`;
+    if ((query || count) && shown) others.open = true;
+  }
   document.getElementById('library-matches').textContent = matches
     ? matches + (matches === 1 ? ' övning' : ' övningar')
     : articles.length
