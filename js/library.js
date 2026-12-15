@@ -170,7 +170,10 @@ function library(showArchived = false) {
   active = null;
   const exercises = bank
     .filter(
-      e => !sharedArchived.includes(e.id) && showArchived === (db.archived || []).includes(e.id)
+      e =>
+        !sharedArchived.includes(e.id) &&
+        !exercisesAwaitingImages.has(e.id) &&
+        showArchived === (db.archived || []).includes(e.id)
     )
     .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
   const completed = completedExerciseIds();

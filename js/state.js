@@ -691,7 +691,7 @@ if (!isActiveLife) {
     ids: Object.keys(office.doses)
   });
 }
-passes.push(...additionalPasses.filter(profileCanUsePass));
+passes.push(...additionalPasses.filter(pass => profileCanUsePass(pass) && !pass.waitsForImages));
 const catalogById = new Map(bank.map(exercise => [exercise.id, exercise]));
 const sharedCatalogById = new Map(
   [...standardCatalog, ...activeCatalog].map(exercise => [exercise.id, exercise])

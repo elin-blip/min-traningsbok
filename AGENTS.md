@@ -173,6 +173,12 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - It has its own warm-up and cool-down passes (U006–U009), focused on circulation and gentle movement. They are offered inside Active Life passes.
 - No seated alternatives are shown. Elin found them too much text.
 
+**More full-body passes in Sculpt and Performance (Elin 2026-12-15)**
+
+- Low-frequency users get full-body passes, and Sculpt (3) and Performance (4) had too few, so suggestions looped. Four passes were added in `additionalPasses` / `revisedPrograms`: P080 Helkropp – säte & rygg and P081 Helkropp – kabel & maskin (`profileOnly: 'sculpt'`), P082 Helkropp – tunga lyft and P083 Helkropp – kraft & fart (`profileOnly: 'performance'`).
+- Eight new exercises in `newExercises`: E137 Sumoknäböj med kettlebell, E138 Bröststödd hantelrodd, E139 Arnoldpress (P080), E140 Magrulle, E141 Marklyft med trapbar (P082), E142 Landminepress, E143 Medicinbollsslam (power), E144 Inverterad rodd (P083).
+- New exercises wait for pictures: `exercisesAwaitingImages` hides them from the library, and passes with `waitsForImages: true` are left out of the passbank (state.js). P081 uses only existing exercises and is live. When a profile's images are approved and installed, remove the ids from the set and the flag from the pass. First round: the eight pictures for Sculpt (E137–E139) and Performance (E140–E144). Second round: the same exercises for the other standard profiles, since every standard profile has its own picture of every library exercise.
+
 **Next-pass suggestion (`suggestedPasses` in `suggestions.js`)**
 
 - It adapts as the person trains: muscle-group and training-form gaps for the profile, recovery, variety, thumbs, how often a pass has been done and restart after three weeks off.
