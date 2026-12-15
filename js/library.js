@@ -179,7 +179,7 @@ function library(showArchived = false) {
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
     <div class="library-filters">
-      <details class="library-filter-menu"><summary>Filter<span id="library-filter-count"></span></summary>
+      <details class="library-filter-menu"><summary><span id="library-filter-count">Filter</span><button type="button" class="filter-clear" id="library-filter-clear" aria-label="Rensa alla filter" onclick="clearLibraryFilters(event)" hidden>×</button></summary>
         ${libraryChips('Muskelgrupp', 'muscles', [...new Set(exercises.flatMap(exerciseMuscles))])}
         ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
         ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
@@ -213,6 +213,12 @@ function resetLibraryFilters() {
   for (const box of document.querySelectorAll('.library-chips input')) box.checked = false;
   filterLibrary();
 }
+function clearLibraryFilters(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  document.querySelectorAll('.library-chips input:checked').forEach(box => (box.checked = false));
+  filterLibrary();
+}
 function filterLibrary() {
   const query = document.getElementById('library-search').value.trim().toLocaleLowerCase('sv-SE');
   // Within a group any ticked choice matches; all groups with choices must match.
@@ -223,7 +229,13 @@ function filterLibrary() {
     }))
     .filter(group => group.values.length);
   const count = chosen.reduce((sum, group) => sum + group.values.length, 0);
-  document.getElementById('library-filter-count').textContent = count ? ` · ${count} ${count === 1 ? 'vald' : 'valda'}` : '';
+  // Same as the passbank: "2 filter valda", a blue frame and a blue × that clears them.
+  document.getElementById('library-filter-count').textContent = count
+    ? `${count} ${count === 1 ? 'filter valt' : 'filter valda'}`
+    : 'Filter';
+  document.querySelector('.library-filter-menu')?.classList.toggle('has-filters', count > 0);
+  const clear = document.getElementById('library-filter-clear');
+  if (clear) clear.hidden = !count;
   const articles = document.querySelectorAll('.library-entry');
   let matches = 0;
   for (const entry of articles) {

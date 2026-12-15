@@ -2938,3 +2938,20 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-weight: 700;
   color: #222;
 }
+#app .library-filter-menu > summary .filter-clear {
+  float: right;
+  margin-top: -1px;
+  transform: translate(0, -4px);
+}
+#app .library-filter-menu.has-filters > summary {
+  border: 3px solid #7cb9f8;
+  border-radius: 6px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+#app .library-filter-menu.has-filters[open] > summary {
+  margin-bottom: 8px;
+}
+#app .library-filter-menu .filter-clear[hidden] {
+  display: none;
+}

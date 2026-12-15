@@ -309,3 +309,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Ending a pass is one step (Elin 2026-12-15): under the exercises (and the cool-down) the question "Tränade du med en vän?" and the note are always shown, and one button "Avsluta och registrera passet" saves the pass (`save()`), so nobody thinks the pass is saved after the first tap. The note is kept in `noteDraft` while the pass redraws. The old two-step `ending` view is no longer reached.
 - Balance colours are a little stronger (Elin 2026-12-15): `--profile-control` #f2cdd9 (was #f5dce3), `--profile-soft` #e294ad (was #e8abbe), also for its dot and statistics bars.
 - No reminder on the passbank about passes that were started but not registered (Elin declined it 2026-12-15).
+- The library's Filter row works like the passbank's (Elin 2026-12-15): with choices ticked it reads "2 filter valda", gets the blue frame and a blue × (`clearLibraryFilters`) that clears all of them.
