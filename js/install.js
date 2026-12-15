@@ -30,15 +30,35 @@ function installBannerDismissed() {
     return false;
   }
 }
+// The banner explains the step directly, per device, with no button (Elin 2026-12-16).
+function installDevice() {
+  const agent = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    return 'apple';
+  if (/Android/i.test(agent)) return 'android';
+  return 'computer';
+}
 function installBanner() {
   if (isTrainingBookInstalled() || installBannerDismissed()) return '';
+  const device = installDevice();
+  const shareIcon =
+    '<svg class="share-icon" viewBox="0 0 24 24" aria-label="Dela"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2"/></svg>';
+  const text =
+    device === 'apple'
+      ? `Tryck på ${shareIcon} <b>Dela</b> och välj <b>Lägg till på hemskärmen</b>.`
+      : device === 'android'
+        ? 'Tryck på <b>⋮</b> och välj <b>Installera app</b> eller <b>Lägg till på startskärmen</b>.'
+        : 'Skanna koden med telefonen och lägg appen på hemskärmen.';
+  const picture =
+    device === 'computer'
+      ? '<img class="install-qr" src="bilder/qr-app.png?v=1" alt="QR-kod till Min Träningsbok" width="76" height="76">'
+      : '<img src="icons/app-192.png?v=3" alt="" width="52" height="52">';
   return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
-      <img src="icons/app-192.png?v=3" alt="" width="52" height="52">
+      ${picture}
       <div class="install-banner-text">
-        <strong>Ha den som app</strong>
-        <small>Öppna Min Träningsbok direkt från hemskärmen i din telefon.</small>
+        <strong>${device === 'computer' ? 'Bäst i mobilen' : 'Ha den som app'}</strong>
+        <small>${text}</small>
       </div>
-      <button class="install-banner-add" onclick="installTrainingBook()">Lägg till</button>
       <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>
     </aside>`;
 }

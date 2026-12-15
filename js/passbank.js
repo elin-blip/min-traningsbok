@@ -592,5 +592,5 @@ function welcomeBlock() {
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=1" alt="Fem glada personer i träningskläder i profilernas färger" width="1000" height="466"><p>Fem profiler, en träningsbok. Välj den som passar dig bäst.</p></section>`;
+  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=1" alt="Fem glada personer i träningskläder i profilernas färger" width="1000" height="466"><p>Fem profiler i en träningsbok.</p></section>`;
 }
