@@ -35,7 +35,8 @@ function sharedHistory() {
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
           rating: log.rating,
-          extra: [routineExtraText(log), log.withFriend ? 'med en vän' : ''].filter(Boolean).join(' · '),
+          extra: routineExtraText(log),
+          friend: log.withFriend === true,
           note: log.note,
           time: log.at || log.date
         });
@@ -95,7 +96,7 @@ function sharedHistory() {
             .map(
               item => item.group ? historyGroupRow(item) : `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
         item.open ? `<button class="record-title" onclick="openHistoryPass('${item.pid}',${item.open})">${esc(item.title)}</button>` : item.exercise ? `<button class="record-title" onclick="openLibraryFromHome('${item.exercise}')">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
-      }
+      }${item.friend ? friendIcon : ''}
       <small>${esc(item.date)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
       ${item.note ? `<small>${esc(item.note)}</small>` : ''}</div>
       <button class="library-link record-edit" onclick="${item.manual ? `editManualActivity(${item.manual})` : `editHistoryRecord(${item.edit})`}">Redigera</button></li>`
@@ -110,6 +111,9 @@ function sharedHistory() {
   </details>`;
 }
 
+// Two people: shown after the title of a pass trained with a friend.
+const friendIcon =
+  '<span class="friend-icon" title="Tränade med en vän" aria-label="med en vän"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.8 14.2c2.3-.3 4.2 1.2 4.7 4.3"/></svg></span>';
 // A ticked single exercise counts in the history only when it was done outside a pass
 // (versionId empty). Ticks in a pass are saved into the pass's log when it is ended.
 function isLibraryActivity(entry) {
@@ -160,6 +164,7 @@ function editHistoryRecord(profileName, kind, a, b) {
   if (isLog) {
     document.getElementById('record-rating').value = String(found.log.rating || 0);
     document.getElementById('record-note').value = found.log.note || '';
+    document.getElementById('record-friend').checked = found.log.withFriend === true;
     document.getElementById('record-exercises').innerHTML = (found.log.session || [])
       .map(
         entry =>
@@ -215,6 +220,7 @@ function saveHistoryRecord(event) {
       at: log.at ? moveToDay(log.at, day) : log.at,
       rating: Number(document.getElementById('record-rating').value),
       note: document.getElementById('record-note').value,
+      withFriend: document.getElementById('record-friend').checked || undefined,
       session: (log.session || []).map((entry, i) => {
         const next = { ...entry, at: shifted(entry.at), weightAt: shifted(entry.weightAt) };
         if (boxes[i]?.checked) return { ...next, done: true, skip: false };

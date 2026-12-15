@@ -2897,3 +2897,21 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-size: 15px;
   color: #777;
 }
+#app .friend-icon {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-left: 6px;
+  color: var(--profile-accent);
+}
+.record-friend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-size: 16px;
+}
+.record-friend input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
