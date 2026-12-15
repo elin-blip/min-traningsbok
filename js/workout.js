@@ -129,6 +129,44 @@ function checkLibraryActivity(id, checkbox) {
     db.libraryTested?.[id] ?? completedExerciseIds().has(id);
 }
 
+// "Gjort idag" in the library for an exercise ticked in a pass today: unticking
+// it removes today's pass ticks (Elin 2026-12-15). A pass already registered
+// today asks first, since its log changes.
+function uncheckPassActivity(id, checkbox) {
+  if (checkbox.checked) return checkLibraryActivity(id, checkbox);
+  const today = activityDay(Date.now());
+  const logged = db.versions.flatMap(version =>
+    version.logs.flatMap(log =>
+      (log.session || []).filter(
+        entry =>
+          entry.id === id &&
+          entry.done &&
+          !entry.skip &&
+          (entry.at ? activityDay(entry.at) : log.date) === today
+      )
+    )
+  );
+  if (logged.length && !confirm('Övningen finns i ett pass som är registrerat idag. Ta bort den ur passet?')) {
+    checkbox.checked = true;
+    return;
+  }
+  const previous = db.exerciseActivity;
+  db.exerciseActivity = (previous || []).filter(
+    item => !(item.id === id && item.versionId !== undefined && activityDay(item.at) === today)
+  );
+  logged.forEach(entry => (entry.done = false));
+  if (!persist()) {
+    db.exerciseActivity = previous;
+    logged.forEach(entry => (entry.done = true));
+    checkbox.checked = true;
+    alert('Ändringen kunde inte sparas.');
+    return;
+  }
+  checkbox.setAttribute('onchange', `checkLibraryActivity('${id}',this)`);
+  checkbox.closest('article').querySelector('.library-tested input').checked =
+    db.libraryTested?.[id] ?? completedExerciseIds().has(id);
+}
+
 const swapIcon =
   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
 // Swaps made with "Byt ut övning" only count for today: { versionId: { date, swaps } }.
