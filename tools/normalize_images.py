@@ -216,7 +216,9 @@ POSE = {
 }
 # Images with many frames get tighter gaps so the figures can be larger.
 TIGHT = {'E013', 'E018'}
-SIZE_BY_EXERCISE = {}  # extra per-exercise factor after the pose rule, if ever needed
+SIZE_BY_EXERCISE = {  # machine pictures: the machine is the tallest thing, so match head size by hand (Elin 2026-12-15)
+    'E030': 1.4, 'E032': 1.29, 'E034': 1.18, 'E035': 0.9, 'E040': 1.29, 'E033': 1.07, 'E097': 0.87,
+}
 
 
 def free_space(part, side, y0, y1):
@@ -266,13 +268,13 @@ def normalize(path, folder, exercise=''):
         for g, (l, r) in zip(gaps_src, lr):
             vis = min(vmax, max(vmin, (g + l + r) * s))
             gaps.append(max(MIN_OUTER if n == 1 else 0, vis - (l + r) * s, need + abs(r - l) * s / 2))
-        s_new = min((BOX_W - 2 * PAD - sum(gaps)) / widths, (BOX_H - 2 * PAD) / h)
+        fit = min((BOX_W - 2 * PAD - sum(gaps)) / widths, (BOX_H - 2 * PAD) / h)
         pose = POSE.get(exercise, 1.0)
         if pose == 'L':
             person = max(p.shape[1] for p in parts) / 0.95
         else:
             person = h / pose
-        s_new = min(s_new, PERSON_H / person) * SIZE_BY_EXERCISE.get(exercise, 1)
+        s_new = min(fit, PERSON_H / person * SIZE_BY_EXERCISE.get(exercise, 1))
         if abs(s_new - s) < 1e-4:
             break
         s = s_new
