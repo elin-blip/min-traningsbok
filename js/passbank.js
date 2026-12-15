@@ -465,7 +465,7 @@ function home(showSupportPasses = false) {
       ${passFiltersHtml}
     </nav>
     <section class="passbank-list" aria-labelledby="passbank-list-title">
-      <h2 class="passbank-list-heading" id="passbank-list-title">Träningspass</h2>
+      <h2 class="passbank-list-heading" id="passbank-list-title">Alla träningspass</h2>
       ${
         isActiveLife
           ? activeLifeCategories
