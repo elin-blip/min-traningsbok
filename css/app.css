@@ -3145,3 +3145,20 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-size: 15px;
   color: #333;
 }
+/* Övningsbibliotek card: column width again, a little lower, and the same air above
+   and below (Elin 2026-12-16). */
+#app .library-card {
+  margin: 0;
+  width: 100%;
+  padding: 6px 10px 6px 14px;
+}
+#app .library-card .pass-map {
+  height: 68px;
+}
+#app .library-card .library-book {
+  width: 96px;
+  height: 72px;
+}
+#app .passbank-list.library-section {
+  margin-top: -14px;
+}
