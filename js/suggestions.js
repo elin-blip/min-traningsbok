@@ -123,7 +123,7 @@ function suggestedPasses() {
     )
     .filter(log => Number.isFinite(log.time))
     .sort((a, b) => b.time - a.time)
-    .slice(0, 2);
+    .slice(0, 3);
   const strengthDays = new Set(
     recent
       .filter(
@@ -219,20 +219,27 @@ function suggestedPasses() {
           : level < activeLifeLevel
             ? 4
             : -20;
+    // The restart pass only while it is not among the last three passes;
+    // someone who trains every third week should not restart every time.
+    const restartDone = latestPasses.some(log => log.pass === 'P026');
     const startingPreference = restarting
-      ? pass.id === 'P026'
+      ? pass.id === 'P026' && !restartDone
         ? 38
         : pass.full
           ? Math.max(0, 25 - pass.minutes / 4)
           : 0
       : 0;
-    const recentPassPenalty = latestPasses.some(log => log.pass === pass.id) ? 25 : 0;
-    // A pass done many times is probably liked (up to +8); the penalty for the
-    // latest passes still keeps it from coming back too soon.
+    // Counted in passes, not days, so it works just as well for someone who
+    // trains every other week: −25 for the latest pass, −15 and −8 for the two before.
+    const recentIndex = latestPasses.findIndex(log => log.pass === pass.id);
+    const recentPassPenalty = recentIndex < 0 ? 0 : [25, 15, 8][recentIndex];
+    // A pass done many times is probably liked (+1 per time, up to +4, kept
+    // small so a few passes do not lock into a loop). Passes not tried yet get
+    // +6 so the whole passbank comes up over time.
     const timesDone = db.versions
       .filter(version => version.pass === pass.id)
       .reduce((sum, version) => sum + version.logs.length, 0);
-    const habitBias = Math.min(8, timesDone * 2);
+    const habitBias = timesDone ? Math.min(4, timesDone) : newUser ? 0 : 6;
     // Thumbs on the pass's exercises: liked exercises pull the pass up, disliked
     // ones push it down more (thumbs replaced the 1–5 pass rating).
     const ratingBias = habitBias + Math.max(

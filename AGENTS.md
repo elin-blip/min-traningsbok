@@ -188,7 +188,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Ratings**
 
 - The 1–5 star rating of passes was removed (Elin's choice): no stars in the pass, on pass cards, in the history or in the edit dialogs (the rating fields are hidden but keep old values). Thumbs up/down per exercise replace it. Old `rating` values stay in saved logs.
-- Suggestions use thumbs instead: each liked exercise in a pass adds 2, each disliked one subtracts 4 (capped between −15 and +10). A pass also gets +2 per time it has been done (max +8), since passes done often are probably liked; the penalty for the latest passes keeps it from repeating too soon.
+- Suggestions use thumbs instead: each liked exercise in a pass adds 2, each disliked one subtracts 4 (capped between −15 and +10). A pass also gets +1 per time it has been done (max +4), since passes done often are probably liked; passes not tried yet get +6. The latest three passes get −25, −15 and −8, counted in passes, not days, so someone who trains every other week does not loop through the same three or four passes (Elin 2026-12-15; before, only the last two passes were penalised and the habit bonus was +2 per time up to +8). The restart pass P026 is only preferred while it is not among the last three passes.
 
 **Exercise descriptions checked with Elin**
 
