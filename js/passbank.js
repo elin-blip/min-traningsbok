@@ -490,8 +490,7 @@ function home(showSupportPasses = false) {
     </section>`
         : ''
     }
-    <section class="passbank-list library-section" aria-labelledby="library-section-title">
-      <h2 id="library-section-title">Enskilda övningar</h2>
+    <section class="passbank-list library-section" aria-label="Övningsbibliotek">
       <article>
         <button class="compact-pass library-card" onclick="openLibraryFromHome()">
           <div class="info"><h3>Övningsbibliotek</h3><p class="muted">Alla övningar</p></div>

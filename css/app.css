@@ -3105,3 +3105,11 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app section.passbank-list.folded {
   padding-bottom: 32px;
 }
+
+/* No "Enskilda övningar" heading: the card speaks for itself (Elin 2026-12-15). */
+#app .passbank-list.library-section {
+  padding-top: 0;
+}
+#app .passbank-list.library-section > article {
+  border-top: 0;
+}
