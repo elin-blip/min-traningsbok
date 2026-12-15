@@ -3121,3 +3121,11 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   padding-left: 14px;
   padding-right: 10px;
 }
+/* "Ha den som app" banner in Build Up's green, in every profile (Elin 2026-12-15). */
+#app .install-banner {
+  background: #91ddbb;
+}
+#app .install-banner-text small,
+#app .install-banner-close {
+  color: #1f3b31;
+}

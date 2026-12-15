@@ -162,7 +162,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Use the light profile tones (`--profile-control`, `--profile-soft`) for fills, bars, borders and stars.
 - Text stays dark for contrast.
 - Active Life uses a stronger gold (`#6b4a0e` / `#b07a1c` / `#f6dfb0` / `#d9a441`).
-- The logo is warm gold: a white book and darker gold check, tab and dumbbell on `#f8e7c4`. The same colour is used as `background_color` and for the banner.
+- The logo is warm gold: a white book and darker gold check, tab and dumbbell on `#f8e7c4`. The same colour is used as `background_color`. The "Ha den som app" banner is Build Up's green (`#91ddbb`, its `--profile-control`) in every profile since Elin 2026-12-15 (it was the logo's gold).
 - Decided 2026-12-15: the current logo stays. New icon proposals (gold book plus dumbbell, dumbbell with check, simplified beige) were declined.
 
 **Warm-ups and cool-downs (standard profiles)**
