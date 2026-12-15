@@ -3129,3 +3129,19 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .install-banner-close {
   color: #1f3b31;
 }
+
+/* Welcome picture for new users (Elin 2026-12-15). */
+#app .welcome-block {
+  margin: 4px 0 18px;
+}
+#app .welcome-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+#app .welcome-block p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: #333;
+}

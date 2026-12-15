@@ -457,6 +457,7 @@ function home(showSupportPasses = false) {
         <ul id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden><li class="profile-menu-caption" aria-hidden="true">Passens kravnivå</li>${profileMenu()}</ul>
       </div>
     </header>
+    ${welcomeBlock()}
     ${buildNotice()}
     ${installBanner()}
     ${passSuggestions(suggestion)}
@@ -582,4 +583,14 @@ function toggleFoldedSection(key, button) {
   button.closest('section').classList.toggle('folded', folded);
   button.setAttribute('aria-expanded', String(!folded));
   button.querySelector('.fold-mark').textContent = folded ? '▶' : '▼';
+}
+
+// New users (no registered pass in any profile) see the group picture with a
+// short line under it; it goes away after the first pass (Elin 2026-12-15).
+function welcomeBlock() {
+  const started = Object.values(historyByProfile()).some(data =>
+    data.versions?.some(version => version.logs?.length)
+  );
+  if (started) return '';
+  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=1" alt="Fem glada personer i träningskläder i profilernas färger" width="1000" height="466"><p>Fem profiler, en träningsbok. Välj den som passar dig bäst.</p></section>`;
 }

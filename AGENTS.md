@@ -37,6 +37,7 @@ Read the whole file before you start.
   12. `install.js`: add to home screen
   13. `main.js`: startup. Runs last.
 - `illustration-cache.js`: service worker that caches illustrations.
+- `bilder/`: other pictures, e.g. `valkommen.webp` (the group picture of five people in the profile colours, made by Elin with ChatGPT).
 
 ## Rules for the JS files
 
@@ -135,6 +136,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 **Passbank (start page), top to bottom**
 
 1. Header with the profile selector. It is the app's own dropdown (not a native `<select>`) so each profile can show five dots in its own colour, right-aligned, with a short guidance line under the name (`guide` in `trainingProfiles`). The dots show **Passens kravnivå** (`level`, 0–5 in half steps; part-filled dots for halves), a shared measure of what a typical main pass in the profile demands: 40 % strength load (weight, sets, reps), 30 % tempo and conditioning, 30 % technique and control. 0 vila, 1 mycket lätt, 2 lugnt, 3 måttligt, 4 krävande, 5 mycket krävande. Values: Active Life 2 (range about 1–3.5 across its passes), Balance 2.5, Build Up 2.5, Sculpt 3.5, Performance 4.5. Age is not weighted. Suggested by ChatGPT and approved by Elin; earlier attempts (an average of content categories, and "intensitet") were rejected.
+1b. Welcome block for new users (no registered pass in any profile): the group picture `bilder/valkommen.webp` with the line "Fem profiler, en träningsbok. Välj den som passar dig bäst." under it (`welcomeBlock` in passbank.js; Elin 2026-12-15). It disappears after the first registered pass.
 2. Temporary notice "Appen byggs fortfarande. Saknar du ett pass eller något annat? Tipsa gärna! /Elin". It can be dismissed with ×. To remove it for everyone, set `showBuildNotice = false` in `js/passbank.js`.
 3. Home-screen banner. It is hidden once the app is installed or dismissed.
 4. "Mitt nästa pass" (the suggested pass).
