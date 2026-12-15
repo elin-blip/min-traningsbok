@@ -80,9 +80,27 @@ const thumbsForm = {
     profile: 'entry.940253172',
     pass: 'entry.1502763502',
     exercise: 'entry.1660541070',
-    thumb: 'entry.1197103599'
+    thumb: 'entry.1197103599',
+    device: 'entry.1534598655'
   }
 };
+// Anonymous random code per device, so the sheet can tell devices apart (numbered there
+// by first appearance). Elin's own device sends "Elin" instead.
+const deviceKey = 'min-traningsbok-device';
+function deviceCode() {
+  if (isOwnerDevice()) return 'Elin';
+  try {
+    let code = localStorage.getItem(deviceKey);
+    if (!code) {
+      const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      code = Array.from({ length: 6 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+      localStorage.setItem(deviceKey, code);
+    }
+    return code;
+  } catch (e) {
+    return 'okänd';
+  }
+}
 const shareThumbsKey = 'min-traningsbok-share-thumbs';
 function shareThumbs() {
   try {
@@ -210,7 +228,8 @@ function sendThumbs() {
   const { fields } = thumbsForm;
   for (const item of queue) {
     const body = new URLSearchParams({
-      [fields.profile]: (trainingProfiles[profile]?.name || profile) + (isOwnerDevice() ? ' (Elin)' : ''),
+      [fields.profile]: trainingProfiles[profile]?.name || profile,
+      [fields.device]: deviceCode(),
       [fields.pass]: item.pass === 'library' ? 'Biblioteket' : passes.find(pass => pass.id === item.pass)?.name || item.pass,
       [fields.exercise]: get(item.id)?.name || item.id,
       [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
