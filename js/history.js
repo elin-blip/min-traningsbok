@@ -419,6 +419,26 @@ function barSegments(bar) {
     )
     .join('');
 }
+// Text under the chart (Elin 2026-12-15): average minutes per day and the number of days
+// with training in the period. The average counts the days that have passed, from the
+// first registration on.
+function statsSummary(byDay, start, end, first) {
+  const today = activityDay(Date.now());
+  let days = 0;
+  let trained = 0;
+  let seconds = 0;
+  for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+    const day = activityDay(date);
+    const item = byDay.get(day);
+    if (day >= first && day <= today) days++;
+    if (item?.seconds) {
+      trained++;
+      seconds += item.seconds;
+    }
+  }
+  const average = days ? Math.round(seconds / 60 / days) : 0;
+  return `Snitt ${average} min per dag · ${trained} ${trained === 1 ? 'dag' : 'dagar'} med träning`;
+}
 function workoutStats() {
   const byDay = trainingByDay();
   const { start, end, label } = statsPeriod();
@@ -484,18 +504,7 @@ function workoutStats() {
         (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${averageLine}</div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
-      .join('')}</ul><small class="week-total">${
-      [
-        passCount && `${passCount} pass`,
-        manualCount && `${manualCount} ${manualCount === 1 ? 'egen träning' : 'egna träningar'}`
-      ]
-        .filter(Boolean)
-        .join(' & ') || '0 pass'
-    } · ${statsMode === 'year' && total >= 120 ? Math.round(total / 60) + ' timmar' : total + ' min'} registrerad träning ${
-      statsMode === 'year'
-        ? 'under ' + label
-        : `den${statsOffset === 0 ? ' här' : ''} ${statsMode === 'week' ? 'veckan' : 'månaden'}`
-    } (uppskattad tid)${average ? ` · snitt ${average} min per ${unit}` : ''}</small>`
+      .join('')}</ul><small class="week-total">${statsSummary(byDay, start, end, first)}</small>`
   };
 }
 
