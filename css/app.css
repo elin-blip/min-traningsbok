@@ -3069,3 +3069,39 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .library-section + footer {
   border-top: 0;
 }
+
+/* Foldable pass headings on the passbank (Elin 2026-12-15). */
+#app .fold-toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+#app .fold-mark {
+  font-size: 12px;
+  line-height: 1;
+}
+#app section.folded > :not(h2) {
+  display: none;
+}
+/* "Övningar från mina pass": no box, only a foldable heading with a line (Elin 2026-12-15). */
+#app .library-own {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+#app .library-own > summary.library-section-heading {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0 6px;
+}
+#app section.folded > h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+}
+#app section.passbank-list.folded {
+  padding-bottom: 32px;
+}

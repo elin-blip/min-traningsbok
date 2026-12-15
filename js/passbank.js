@@ -464,8 +464,8 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
-    <section class="passbank-list" aria-labelledby="passbank-list-title">
-      <h2 class="passbank-list-heading" id="passbank-list-title">Alla träningspass</h2>
+    <section class="passbank-list${foldedSection('all') ? ' folded' : ''}" aria-labelledby="passbank-list-title">
+      <h2 class="passbank-list-heading fold-heading" id="passbank-list-title">${foldButton('all', 'Alla träningspass')}</h2>
       ${
         isActiveLife
           ? activeLifeCategories
@@ -484,8 +484,8 @@ function home(showSupportPasses = false) {
     </section>
     ${
       office.length
-        ? `<section class="passbank-list office-resets" aria-labelledby="office-resets-title">
-      <h2 id="office-resets-title">Kontorspaus</h2>
+        ? `<section class="passbank-list office-resets${foldedSection('office') ? ' folded' : ''}" aria-labelledby="office-resets-title">
+      <h2 class="fold-heading" id="office-resets-title">${foldButton('office', 'Kontorspaus')}</h2>
       ${office.map(pass => passbankCard(pass)).join('')}
     </section>`
         : ''
@@ -555,3 +555,32 @@ function usePassbankShortcut() {
 }
 window.addEventListener('scroll', updatePassbankShortcut, { passive: true });
 new MutationObserver(updatePassbankShortcut).observe(app, { childList: true });
+
+// Pass headings on the passbank fold in and out like the library's sections
+// (open by default, Elin 2026-12-15). Remembered on the device.
+const foldedSectionsKey = 'min-traningsbok-folded-sections';
+function foldedSections() {
+  try {
+    return JSON.parse(localStorage.getItem(foldedSectionsKey) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+function foldedSection(key) {
+  return foldedSections().includes(key);
+}
+function foldButton(key, label) {
+  const folded = foldedSection(key);
+  return `<button type="button" class="fold-toggle" aria-expanded="${!folded}" onclick="toggleFoldedSection('${key}', this)"><span class="fold-mark" aria-hidden="true">${folded ? '▶' : '▼'}</span>${label}</button>`;
+}
+function toggleFoldedSection(key, button) {
+  const list = foldedSections();
+  const folded = !list.includes(key);
+  const next = folded ? [...list, key] : list.filter(item => item !== key);
+  try {
+    localStorage.setItem(foldedSectionsKey, JSON.stringify(next));
+  } catch (e) {}
+  button.closest('section').classList.toggle('folded', folded);
+  button.setAttribute('aria-expanded', String(!folded));
+  button.querySelector('.fold-mark').textContent = folded ? '▶' : '▼';
+}
