@@ -3065,3 +3065,7 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .library-filter-summary {
   justify-content: space-between;
 }
+/* No line under the baby-blue Övningsbibliotek card (Elin 2026-12-15). */
+#app .library-section + footer {
+  border-top: 0;
+}
