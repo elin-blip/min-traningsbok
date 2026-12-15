@@ -3053,3 +3053,11 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-size: 10px;
   line-height: 1;
 }
+/* No white around the pictures and buttons in the warm white box (Elin 2026-12-15). */
+#app .library-others .exercise-visual,
+#app .library-others .archive-link {
+  background: transparent;
+}
+#app .library-others .library-entry img {
+  mix-blend-mode: multiply;
+}
