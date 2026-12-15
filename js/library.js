@@ -167,8 +167,10 @@ function leaveLibrary() {
   if (panels.length === back.open.length) panels.forEach((d, i) => (d.open = back.open[i]));
   requestAnimationFrame(() => window.scrollTo(0, back.y));
 }
+let libraryBoxState = null;
 function library(showArchived = false) {
   active = null;
+  libraryBoxState = null;
   const exercises = bank
     .filter(
       e =>
@@ -280,11 +282,19 @@ function filterLibrary() {
   for (const section of document.querySelectorAll('.library-section'))
     section.hidden = !section.querySelector('.library-entry:not([hidden])');
   // Both boxes fold; "Från andra profiler" is closed by default. A search or
-  // filter with hits in a box opens it.
-  for (const box of document.querySelectorAll('.library-box')) {
+  // filter with hits in a box opens it; clearing the search and filters puts
+  // the boxes back as they were before (Elin 2026-12-15).
+  const boxes = [...document.querySelectorAll('.library-box')];
+  const filtering = Boolean(query || count);
+  if (filtering && !libraryBoxState) libraryBoxState = boxes.map(box => box.open);
+  if (!filtering && libraryBoxState) {
+    boxes.forEach((box, index) => (box.open = libraryBoxState[index]));
+    libraryBoxState = null;
+  }
+  for (const box of boxes) {
     const shown = box.querySelectorAll('.library-entry:not([hidden])').length;
     box.querySelector('.library-box-count').textContent = `(${shown})`;
-    if ((query || count) && shown) box.open = true;
+    if (filtering && shown) box.open = true;
   }
   document.getElementById('library-matches').textContent = matches
     ? matches + (matches === 1 ? ' övning' : ' övningar')
