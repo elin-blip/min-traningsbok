@@ -2734,3 +2734,30 @@ html:not([data-profile='active-life']) .routine-foot {
 html:not([data-profile='active-life']) .exercise-foot-buttons {
   top: -8px;
 }
+/* Thumbs and Klar share one vertical axis with the muscle map (the map is the right 28 % of
+   the picture row, so its centre is 14 % from the right edge). Elin 2026-12-15. */
+#app {
+  --klar-w: 84px;
+}
+html[data-profile='active-life'] #app {
+  --klar-w: 96px;
+}
+#app .dose-row > .thumbs,
+#app .dose-row > :last-child:not(.exercise-dose):not(.library-checks) {
+  flex: none;
+  width: 28%;
+  min-width: 90px;
+  justify-content: center;
+}
+#app .exercise-foot-buttons .done-button {
+  width: var(--klar-w);
+  justify-content: center;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+html:not([data-profile='active-life']) .exercise-foot-buttons {
+  right: calc(14% - var(--klar-w) / 2);
+}
+html[data-profile='active-life'] .exercise-foot-buttons {
+  margin-right: calc(14% - var(--klar-w) / 2);
+}

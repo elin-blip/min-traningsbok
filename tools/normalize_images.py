@@ -64,7 +64,7 @@ def split(arr):
     comps = [(i, *stats[i][:4], stats[i][4]) for i in range(1, n) if stats[i][4] > 20]
     arrows = []
     for i, x, y, w, h, area in comps:
-        if not (W * 0.025 < w < W * 0.2 and h < H * 0.3 and w > h * 1.3):
+        if not (W * 0.025 < w < W * 0.2 and h < H * 0.3 and w > h * 1.2):
             continue
         sat = arr[labels == i]
         chroma = (sat.max(axis=1).astype(int) - sat.min(axis=1)).mean()
