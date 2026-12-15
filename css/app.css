@@ -3115,9 +3115,9 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 }
 /* A little wider than the text column (Elin 2026-12-15). */
 #app .library-card {
-  margin-left: -8px;
-  margin-right: -8px;
-  width: calc(100% + 16px);
-  padding-left: 22px;
-  padding-right: 18px;
+  margin-left: -5px;
+  margin-right: -5px;
+  width: calc(100% + 10px);
+  padding-left: 14px;
+  padding-right: 10px;
 }
