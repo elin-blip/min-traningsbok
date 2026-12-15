@@ -35,7 +35,7 @@ function sharedHistory() {
           title: planChanges[version.pass]?.name || pass?.name || version.pass,
           date: log.date,
           rating: log.rating,
-          extra: routineExtraText(log),
+          extra: [routineExtraText(log), log.withFriend ? 'med en vän' : ''].filter(Boolean).join(' · '),
           note: log.note,
           time: log.at || log.date
         });
@@ -654,6 +654,7 @@ function cleanBackupLog(log) {
     at: typeof log.at === 'string' && Number.isFinite(Date.parse(log.at)) ? log.at : undefined,
     rating,
     note: typeof log.note === 'string' ? log.note : '',
+    ...(log.withFriend === true ? { withFriend: true } : {}),
     session: (Array.isArray(log.session) ? log.session : []).map(cleanBackupEntry).filter(Boolean),
     ...(Array.isArray(log.extras) && log.extras.length
       ? {

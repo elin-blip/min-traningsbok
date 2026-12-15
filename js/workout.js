@@ -53,6 +53,14 @@ function updateSessionExercise(index, done) {
 // round that is not the last clears the Klar marks for the next round (display
 // only: what was done stays saved). Kept for today in db.passRounds:
 // { versionId: { date, ticked: [round numbers], current: { exerciseId: true }, earlier: [ids] } }.
+// "Tränade du med en vän?" when a pass is ended (Elin 2026-12-15). Saved as
+// log.withFriend = true and shown as "med en vän" in the history.
+let trainedWithFriend = null;
+function friendQuestion() {
+  const chip = (value, text) =>
+    `<button type="button" class="friend-chip${trainedWithFriend === value ? ' is-on' : ''}" aria-pressed="${trainedWithFriend === value}" onclick="trainedWithFriend=${value};render()">${text}</button>`;
+  return `<div class="friend-question"><span>Tränade du med en vän?</span><div class="chips">${chip(true, 'Ja')}${chip(false, 'Nej')}</div></div>`;
+}
 function passRoundCount(pass) {
   const match = (pass?.setup || '').match(/(\d+)(?:–(\d+))? varv/);
   if (!match) return 0;
@@ -162,6 +170,7 @@ function openPass(id) {
         : { id, done: false, skip: false };
     });
   ending = false;
+  trainedWithFriend = null;
   rating = 0;
   render();
   // A newly opened pass always starts at the top. Repeated shortly after, since
@@ -300,7 +309,7 @@ function render() {
     })
     .join(
       ''
-    )}${ending ? '' : roundButtons(pass)}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2><textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    )}${ending ? '' : roundButtons(pass)}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2>${friendQuestion()}<textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
     .slice()
     .reverse()
     .map(

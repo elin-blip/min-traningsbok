@@ -390,6 +390,7 @@ function save() {
     at,
     rating,
     note: document.getElementById('note').value,
+    ...(trainedWithFriend === true ? { withFriend: true } : {}),
     session: session.map(entry => {
       if (entry.done && !entry.skip)
         return { ...entry, plannedSets: plannedExposure(pass, active, get(entry.id)) };

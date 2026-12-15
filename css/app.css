@@ -2837,3 +2837,38 @@ html:not([data-profile='active-life']) .exercise-foot {
 html:not([data-profile='active-life']) .exercise-foot-buttons {
   top: -3px;
 }
+.friend-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 6px 0 14px;
+  font-size: 16px;
+}
+.friend-question .chips {
+  display: flex;
+  gap: 8px;
+}
+.friend-question .chip {
+  width: auto;
+  min-width: 64px;
+  margin: 0;
+}
+#app .friend-chip {
+  width: auto;
+  min-width: 64px;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 16px;
+  border: 2px solid var(--profile-soft);
+  border-radius: 999px;
+  background: #fff;
+  font: 500 15px/20px inherit;
+  font-family: inherit;
+  color: #333;
+}
+#app .friend-chip.is-on {
+  background: var(--profile-control);
+  font-weight: 600;
+}
