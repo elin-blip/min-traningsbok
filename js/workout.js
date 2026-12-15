@@ -59,7 +59,7 @@ let trainedWithFriend = null;
 function friendQuestion() {
   const chip = (value, text) =>
     `<button type="button" class="friend-chip${trainedWithFriend === value ? ' is-on' : ''}" aria-pressed="${trainedWithFriend === value}" onclick="trainedWithFriend=${value};render()">${text}</button>`;
-  return `<div class="friend-question"><span>Tränade du med en vän?</span><div class="chips">${chip(true, 'Ja')}${chip(false, 'Nej')}</div></div>`;
+  return `<div class="friend-question"><span>Tränade du med en vän?${typeof friendIcon === 'string' ? friendIcon : ''}</span><div class="chips">${chip(true, 'Ja')}${chip(false, 'Nej')}</div></div>`;
 }
 function passRoundCount(pass) {
   const match = (pass?.setup || '').match(/(\d+)(?:–(\d+))? varv/);

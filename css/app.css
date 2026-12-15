@@ -2915,3 +2915,10 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   height: 20px;
   margin: 0;
 }
+.record-friend .friend-icon,
+.friend-question .friend-icon {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-left: 6px;
+  color: var(--profile-accent);
+}

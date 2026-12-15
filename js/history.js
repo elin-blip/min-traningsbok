@@ -165,6 +165,8 @@ function editHistoryRecord(profileName, kind, a, b) {
     document.getElementById('record-rating').value = String(found.log.rating || 0);
     document.getElementById('record-note').value = found.log.note || '';
     document.getElementById('record-friend').checked = found.log.withFriend === true;
+    const friendLabel = document.querySelector('.record-friend');
+    if (friendLabel && !friendLabel.querySelector('.friend-icon')) friendLabel.insertAdjacentHTML('beforeend', friendIcon);
     document.getElementById('record-exercises').innerHTML = (found.log.session || [])
       .map(
         entry =>
