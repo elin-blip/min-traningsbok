@@ -666,6 +666,18 @@ const standardPasses = [
   }
 ];
 const passes = isActiveLife ? [...activeLifePasses] : standardPasses;
+// Pass names in Swedish everywhere; the English original stays as englishName.
+for (const pass of [
+  ...passes,
+  ...(typeof additionalPasses !== 'undefined' ? additionalPasses : []),
+  ...Object.values(typeof officeResets !== 'undefined' ? officeResets : {})
+]) {
+  const swedish = pass && swedishPassNames[pass.id];
+  if (swedish && pass.name !== swedish) {
+    pass.englishName = pass.englishName || pass.name;
+    pass.name = swedish;
+  }
+}
 if (isActiveLife) passes.push(...supportPasses.filter(pass => pass.profiles?.includes(profile)));
 if (!isActiveLife) {
   passes.push(...supportPasses.filter(pass => !pass.profiles || pass.profiles.includes(profile)));

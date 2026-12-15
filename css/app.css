@@ -2891,3 +2891,9 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app article:has(+ .round-row) {
   padding-bottom: 0;
 }
+#app .pass-english {
+  display: block;
+  margin: -6px 0 8px;
+  font-size: 15px;
+  color: #777;
+}

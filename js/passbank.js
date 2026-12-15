@@ -424,7 +424,7 @@ function passbankCard(pass, image) {
     <button class="compact-pass" onclick="openPass(${version.id})">
       <div class="info"><${heading}>${esc(pass.name)}</${heading}>${rating}
         <p class="muted">${esc(listDuration(passDuration(pass, version)))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
-        ${completions ? `<p class="muted">${completions} ${completions === 1 ? 'genomförande' : 'genomföranden'}${history}</p>` : ''}
+        ${completions ? `<p class="muted">${completions} ${completions === 1 ? 'gång' : 'gånger'}${history}</p>` : ''}
       </div>
       ${image === '' ? '' : `<div class="pass-map">${image || muscleMap(version.ids)}</div>`}<span class="passbank-chevron" aria-hidden="true"></span>
     </button>

@@ -115,7 +115,9 @@ function exerciseIllustration(exercise) {
 // Title in Swedish with the English name under it (when the exercise has an English name).
 function exerciseTitle(exercise) {
   const sv = typeof swedishNames !== 'undefined' && swedishNames[exercise.id];
-  return sv ? { title: sv, sub: exercise.name } : { title: exercise.name, sub: '' };
+  if (sv) return { title: sv, sub: exercise.name };
+  const en = typeof englishNames !== 'undefined' && englishNames[exercise.id];
+  return { title: exercise.name, sub: en || '' };
 }
 // "vila 135 sek" -> "vila 2 min 15 sek" (display only; stored doses keep seconds).
 function friendlyRest(text) {

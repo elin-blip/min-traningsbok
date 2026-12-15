@@ -124,7 +124,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The app is called **Min Träningsbok**, with a capital T.
 - All UI text is Swedish, short and friendly.
 - UI text is written in first person from the user's point of view: "Min passbank", "Mitt nästa pass", "Min data". Hiding an exercise is "Dölj övning" (Elin 2026-12-14, was "Dölj för mig"). Instructions avoid "du" where possible (e.g. "Bocka i rutan … när den är klar"). Exceptions are Elin's own texts: the notice and Om Min Träningsbok are written by Elin to the reader.
-- Exercise and pass names can stay in English.
+- Pass names are Swedish everywhere (`swedishPassNames` in training-program.js, applied in state.js; the English original is kept as `englishName` and shown small and grey under the heading in the pass view). Exercises show the Swedish name as title and the English name as subtitle: `swedishNames` for English-named exercises, `englishNames` for exercises named in Swedish (Elin 2026-12-15).
 - In overview lists, times are shown without "Ca", e.g. "50 min". Inside a pass the time line also shows just "60 min".
 - The button is "+ Lägg till egen träning". The field in its dialog is "Namn på passet".
 - The footer section with backup buttons is called "Min data". The start page heading is "Min passbank".
@@ -304,3 +304,4 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - History and statistics show only single exercises ticked outside a pass (library ticks, `versionId` empty; `isLibraryActivity` in history.js). Exercises ticked in a pass, warm-up or cool-down that has not been ended are kept (so the pass remembers them today) but not shown; ending the pass moves them into its log as before. Several library exercises on one day are one history row ("3 övningar") that expands to list them, each with its own link and "Redigera" (`historyGroupRow`). The "Övning" tag is white with a thin grey border, since single exercises are not tied to a profile's pass (Elin 2026-12-15).
 - Ending a pass asks "Tränade du med en vän?" with Ja/Nej chips above the note (`friendQuestion`, optional, Elin 2026-12-15).
 - The warm-up box has the same air above and below it (about 23 px to the description text and to "Övningar"), and so does the cool-down box (24 px to the last exercise or round row and to "Starkt jobbat!"/"Avsluta passet"), Elin 2026-12-15.
+- Pass cards say "3 gånger · Senast …" (was "genomföranden", Elin 2026-12-15).
