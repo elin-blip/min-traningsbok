@@ -36,7 +36,7 @@ function installBanner() {
       <img src="icons/app-192.png?v=3" alt="" width="52" height="52">
       <div class="install-banner-text">
         <strong>Ha den som app</strong>
-        <small>Öppna Min Träningsbok direkt från hemskärmen.</small>
+        <small>Öppna Min Träningsbok direkt från hemskärmen i din telefon.</small>
       </div>
       <button class="install-banner-add" onclick="installTrainingBook()">Lägg till</button>
       <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>
