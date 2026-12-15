@@ -88,7 +88,7 @@ function sharedHistory() {
   }
   records.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
   const shown = records.slice(0, historyShown);
-  return `<details class="shared-history"${historyOpen ? ' open' : ''} ontoggle="historyOpen=this.open"><summary>Träningshistorik${records.length ? ' (' + records.length + ')' : ''}</summary>
+  return `<details class="shared-history"${historyOpen ? ' open' : ''} ontoggle="historyOpen=this.open"><summary>Träningshistorik</summary>
     ${
       records.length
         ? `<ul>${shown
