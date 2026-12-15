@@ -2706,11 +2706,11 @@ html[data-profile='active-life'] #app :is(.version-meta, .pass-plan, .pass-essen
   border-radius: 12px;
   padding: 12px 16px;
 }
-/* Warm-up and cool-down boxes: warm white in every profile (Elin 2026-12-15, "nyans 2").
+/* Warm-up and cool-down boxes: warm white in every profile (Elin 2026-12-15, "nyans 1").
    Pictures blend in (multiply) so their white background disappears. */
 #app details.pass-warmup {
-  background: #fcf7ec;
-  border-color: #ebdfc5;
+  background: #fdfaf3;
+  border-color: #efe6d2;
 }
 #app details.pass-warmup img {
   mix-blend-mode: multiply;
