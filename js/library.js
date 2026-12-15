@@ -215,7 +215,7 @@ function library(showArchived = false) {
     ? exercises.map(entry).join('')
     : `<details class="library-section library-box library-own" open><summary class="library-section-heading">Övningar från mina pass <span class="library-box-count">(${own.length})</span></summary>${own.map(entry).join('')}</details>` +
       (others.length
-        ? `<details class="library-section library-box library-others"><summary class="library-section-heading">Från andra profiler <span class="library-box-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
+        ? `<details class="library-section library-box library-others"><summary class="library-section-heading">Övningar från andra träningsprofiler <span class="library-box-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
         : '');
   app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>

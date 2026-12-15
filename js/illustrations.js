@@ -159,10 +159,10 @@ function expandAllButton() {
   if (isActiveLife) return ''; // Active Life: no "Fäll ut alla flikar" (Elin 2026-12-14)
   return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAllLabel()}</button>`;
 }
-// Double chevron: down when the fold-outs are closed, up when open (Elin 2026-12-15).
+// Same black triangle as other things that open in place: right when closed, down
+// when open (Elin 2026-12-15; a double chevron was tried and declined).
 function expandAllLabel() {
-  const path = expandAll ? 'M6 13l6-6 6 6M6 19l6-6 6 6' : 'M6 5l6 6 6-6M6 11l6 6 6-6';
-  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>${expandAll ? 'Fäll in alla flikar' : 'Fäll ut alla flikar'}`;
+  return `<span class="expand-all-mark" aria-hidden="true">${expandAll ? '▼' : '▶'}</span>${expandAll ? 'Fäll in alla flikar' : 'Fäll ut alla flikar'}`;
 }
 function toggleExpandAll() {
   expandAll = !expandAll;
