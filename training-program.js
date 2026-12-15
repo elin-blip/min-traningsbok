@@ -208,6 +208,8 @@ const additionalPasses=[
   {id:'P073',name:'Styrka & kondition – cykel',maleOnly:true,place:'Gym'},
   {id:'P078',name:'Full Body – Skivstång',maleOnly:true,place:'Gym',stepTwo:true},
   {id:'P079',name:'Full Body – Fria vikter',maleOnly:true,place:'Gym'},
+  {id:'P084',name:'Mobility & Core',maleOnly:true,place:'Hemma',plan:'Lugnt pass för stela höfter, bröstrygg och axlar, med bålstabilitet.'},
+  {id:'P085',name:'Full Body – Home with Miniband',maleOnly:true,place:'Hemma',plan:'Helkropp hemma med kroppsvikt och ett miniband.'},
   {id:'P080',name:'Full Body – Glutes & Back',profileOnly:'sculpt',place:'Gym',plan:'Helkropp med extra fokus på säte, rygg och axlar.'},
   {id:'P081',name:'Full Body – Cables & Machines',profileOnly:'sculpt',place:'Gym',plan:'Helkropp i kabel och maskiner, lätt att ställa in och variera.'},
   {id:'P082',name:'Full Body – Heavy Lifts',profileOnly:'performance',place:'Gym',plan:'Tunga baslyft för hela kroppen med lång vila.'},
@@ -504,6 +506,20 @@ const revisedPrograms={
     ["E132",3,"6–12",90],["E094",3,"8–12 per sida",90],
     ["E092",2,"8–12",90],["E102",2,"20–30 m / sida",75]
   ]},
+  // Build Up – rörlighet och hemmapass (2026-12-15)
+  P084:{focus:"recovery",warmup:0,exercises:[
+    ["E122",2,"8 lugna repetitioner",15],["E120",2,"5 per sida",15],
+    ["E023",2,"8 per sida",20],["E022",2,"8 per sida",20],
+    ["E105",2,"20–30 sek per sida",20],
+    ["E004",1,"30 sek per sida",0],["E017",1,"30 sek",0,30],
+    ["E124",1,"45 sek per sida",0]
+  ]},
+  P085:{focus:"full",warmup:3,exercises:[
+    ["E020",3,"8–10 per ben",60],["E132",3,"6–12",60],
+    ["E025",2,"12–15",45],["E110",2,"12–15",45],
+    ["E024",2,"10 steg åt varje håll",30,40],["E026",2,"10",30],
+    ["E105",2,"20–30 sek per sida",30]
+  ]},
   // Sculpt och Performance – fler helkroppspass (2026-12-15)
   P080:{focus:"full",warmup:8,exercises:[
     ["E080",4,"8–12",120],["E138",3,"10–12",90],
@@ -640,4 +656,4 @@ const swedishNames = {"E001": "Utfallshopp", "E002": "Korsutfall", "E003": "Enbe
 const englishNames = {"E043": "Walking or Marching", "E044": "Stationary Bike", "E045": "Rowing Machine", "E047": "Squat", "E048": "Wall Push-up", "E049": "Glute Bridge", "E050": "Side Lunge", "E051": "Diagonal Knee Raise", "E052": "Side Step with Arm Raise", "E053": "Calf Raise", "E054": "Band Row", "E055": "Heel-Toe Rocks", "E056": "Shoulder Rolls", "E057": "Chest Opener", "E058": "Thoracic Rotation", "E059": "Side Bend with Reach", "E060": "Lateral Weight Shift", "E061": "Side Step with Arm Reach", "E062": "Heel-to-Toe Walk", "E063": "Standing Leg Extension", "E064": "Hip Opener", "E065": "Hip Hinge", "E066": "Heel Tap with Arm Swing", "E067": "Skater Step (no jump)", "E068": "Step-up", "E069": "Reverse Lunge", "E070": "Single-leg Stand with Toe Reach", "E071": "Band Squat", "E072": "Backpack Squat", "E073": "Band External Rotation", "E074": "Band Pallof Press", "E075": "Single-leg Hip Hinge", "E076": "Single-leg Calf Raise", "E077": "Band Hip Hinge", "E078": "Suitcase Carry", "E079": "Countertop Push-up", "E112": "Calm Breathing", "E113": "Bounce and Shake Out", "E114": "Arm Swings Up and Down", "E115": "Cross-body Arm Swings", "E116": "Loose-arm Twists", "E117": "Roll Down and Up", "E118": "Arm Circles", "E119": "Marching Knee Raises", "E120": "Lunge with Rotation", "E121": "Hip Circles", "E122": "Cat-Cow", "E123": "Child's Pose", "E124": "Lying Glute Stretch", "E125": "Standing Hamstring Stretch", "E126": "Standing Quad Stretch"};
 // Swedish pass names (Elin 2026-12-15). Applied in state.js; the English name is kept as
 // englishName and shown under the heading in the pass view.
-const swedishPassNames = {"P008": "Hållning & säte", "P009": "Styrka & form", "P010": "Helkroppsstyrka på gym", "P011": "Styrka för löpning & skidor", "P012": "Bål & överkropp", "P013": "Helkropp express", "P014": "Helkroppsstyrka", "P015": "Pilatesinspirerat", "P016": "Styrka & balans", "P017": "Helkroppsflöde", "P018": "Hemmastyrka express", "P019": "Lugnt & kontrollerat", "P020": "Säte & bål", "P021": "Hållning & axlar", "P022": "Balans för löpning & skidor", "P023": "Bål & kontroll", "P024": "Rörlighet & återhämtning", "P025": "Kontorspaus", "P026": "Helkropp – omstart", "P027": "Bröst & rygg", "P028": "Axlar & armar", "P029": "Skidstyrka", "P030": "Helkropp – styrka", "P031": "Helkropp – express", "P032": "Säte & baksida lår", "P033": "Ben & säte", "P034": "Formande överkropp", "P035": "Rygg & axlar", "P036": "Helkroppsstyrka", "P037": "Sätesfokus", "P038": "Bål & överkropp", "P039": "Atletiska ben", "P040": "Helkropp express", "P041": "Armar & axlar", "P042": "Styrka & kondition", "P043": "Rörlighet & bål", "P044": "Pressstyrka", "P045": "Dragstyrka", "P046": "Benstyrka", "P047": "Bröst & rygg", "P048": "Axlar & armar", "P049": "Helkroppsstyrka", "P050": "Atletisk prestation", "P051": "Baksida kropp", "P052": "Helkropp express", "P053": "Muskelbygge överkropp", "P054": "Styrka & kondition", "P055": "Rörlighet & bål", "P068": "Kontorspaus – höfter & ben", "P069": "Kontorspaus", "P070": "Kontorspaus", "P071": "Kontorspaus", "P072": "Helkropp – hantlar", "P078": "Helkropp – skivstång", "P079": "Helkropp – fria vikter", "P080": "Helkropp – säte & rygg", "P081": "Helkropp – kabel & maskin", "P082": "Helkropp – tunga lyft", "P083": "Helkropp – kraft & fart"};
+const swedishPassNames = {"P008": "Hållning & säte", "P009": "Styrka & form", "P010": "Helkroppsstyrka på gym", "P011": "Styrka för löpning & skidor", "P012": "Bål & överkropp", "P013": "Helkropp express", "P014": "Helkroppsstyrka", "P015": "Pilatesinspirerat", "P016": "Styrka & balans", "P017": "Helkroppsflöde", "P018": "Hemmastyrka express", "P019": "Lugnt & kontrollerat", "P020": "Säte & bål", "P021": "Hållning & axlar", "P022": "Balans för löpning & skidor", "P023": "Bål & kontroll", "P024": "Rörlighet & återhämtning", "P025": "Kontorspaus", "P026": "Helkropp – omstart", "P027": "Bröst & rygg", "P028": "Axlar & armar", "P029": "Skidstyrka", "P030": "Helkropp – styrka", "P031": "Helkropp – express", "P032": "Säte & baksida lår", "P033": "Ben & säte", "P034": "Formande överkropp", "P035": "Rygg & axlar", "P036": "Helkroppsstyrka", "P037": "Sätesfokus", "P038": "Bål & överkropp", "P039": "Atletiska ben", "P040": "Helkropp express", "P041": "Armar & axlar", "P042": "Styrka & kondition", "P043": "Rörlighet & bål", "P044": "Pressstyrka", "P045": "Dragstyrka", "P046": "Benstyrka", "P047": "Bröst & rygg", "P048": "Axlar & armar", "P049": "Helkroppsstyrka", "P050": "Atletisk prestation", "P051": "Baksida kropp", "P052": "Helkropp express", "P053": "Muskelbygge överkropp", "P054": "Styrka & kondition", "P055": "Rörlighet & bål", "P068": "Kontorspaus – höfter & ben", "P069": "Kontorspaus", "P070": "Kontorspaus", "P071": "Kontorspaus", "P072": "Helkropp – hantlar", "P078": "Helkropp – skivstång", "P079": "Helkropp – fria vikter", "P080": "Helkropp – säte & rygg", "P081": "Helkropp – kabel & maskin", "P082": "Helkropp – tunga lyft", "P083": "Helkropp – kraft & fart", "P084": "Rörlighet & bål", "P085": "Helkropp hemma – miniband"};
