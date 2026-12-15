@@ -177,6 +177,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - It adapts as the person trains: muscle-group and training-form gaps for the profile, recovery, variety, thumbs, how often a pass has been done and restart after three weeks off.
 - Training frequency starts from the target group's typical passes a week (`weeklyPasses` in `trainingProfiles`: Build Up 1.5, Balance 2.5, Active Life 2.5, Sculpt 3.5, Performance 3.5) and shifts to the person's actual frequency over their first three weeks of history. Nobody is asked how often they train.
+- No major muscle group is forgotten (ACSM 2026: every major group at least twice a week; Elin 2026-12-15): a group with weight 10+ in the profile that has not had a strength exercise (pass or library, warm-ups excluded) for 5+ days gives each exercise that trains it a bonus: 0 at 5 days, 6 at 7 days, rising to 12 at 14 days or more (`neglectBonus`). Not used before the person has any history.
 - Fewer than three passes a week favours full-body passes; three or more favours split passes, taking turns between upper and lower body.
 - Build Up favours full-body passes. Balance takes turns between home and gym.
 - New users get a short, easy first pass.

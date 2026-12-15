@@ -93,6 +93,24 @@ function suggestedPasses() {
     }
   }
 
+  // ACSM: train every major muscle group at least twice a week. A major group
+  // (weight 10+ in the profile) not trained for 5+ days pulls passes that
+  // train it up: 0 points at 5 days, 6 at 7 days, 12 at 14 days or more.
+  const lastTrained = {};
+  for (const { id, time, effort } of recent) {
+    const exercise = recommendationBank.get(id);
+    if (effort !== 1 || !['strength', 'power'].includes(exercise.category)) continue;
+    for (const group of normalize(exercise.primary))
+      lastTrained[group] = Math.max(lastTrained[group] || 0, time);
+  }
+  const neglectBonus = group => {
+    if (!recent.length || (target[group] || 0) < 10) return 0;
+    const days = lastTrained[group] ? (now - lastTrained[group]) / recommendationDay : 28;
+    if (days < 5) return 0;
+    if (days < 7) return 3 * (days - 5);
+    return Math.min(12, 6 + (6 * (days - 7)) / 7);
+  };
+
   const latestPasses = db.versions
     .filter(version => !warmupIds.has(version.pass))
     .flatMap(version =>
@@ -167,7 +185,7 @@ function suggestedPasses() {
             0,
             (target[group] || 0) - (total ? (100 * (muscleVolume[group] || 0)) / total : 0)
           );
-          return points + deficit - 8 * Math.min(muscleLoad[group] || 0, 1.5);
+          return points + deficit + neglectBonus(group) - 8 * Math.min(muscleLoad[group] || 0, 1.5);
         }, 0);
         const variety = exerciseTypes(exercise).reduce(
           (points, type) => points + (practiceGoals[type] || 0) / (1 + (practiceVolume[type] || 0)),
