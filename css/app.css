@@ -2818,3 +2818,22 @@ html[data-profile='active-life'] .exercise-foot-buttons {
 #app .dose-row > .thumbs {
   margin-right: 0;
 }
+/* Tighter fold-out rows (Ange vikt, Tänk på…, Alternativ) and more air above the Klar row
+   (Elin 2026-12-15). */
+html:not([data-profile='active-life']) .exercise-foot {
+  margin-top: 14px;
+  min-height: 28px;
+}
+#app .exercise-foot details > summary,
+#app article > details.tech > summary,
+#app .pass-warmup li > details.tech > summary {
+  min-height: 28px;
+  line-height: 28px;
+}
+#app article > details.tech,
+#app .exercise-foot details.weight-entry {
+  margin: 0;
+}
+html:not([data-profile='active-life']) .exercise-foot-buttons {
+  top: -3px;
+}
