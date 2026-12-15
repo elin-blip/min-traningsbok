@@ -72,9 +72,16 @@ window.addEventListener('pageshow', event => {
 // feedback), or to a Google Form if one is filled in below (the URL ends in
 // /formResponse and each field is its "entry.123…" name). Sharing is on by
 // default and can be turned off in Min data.
+// Elin's Google Form "Min Träningsbok tummar" (2026-12-15); each thumb becomes a row in
+// the linked Google Sheet.
 const thumbsForm = {
-  url: '',
-  fields: { profile: '', pass: '', exercise: '', thumb: '' }
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSfEQs95jQjeJEO-OVdjffa2nj82LESLh7qlbJldrvECRus55Q/formResponse',
+  fields: {
+    profile: 'entry.940253172',
+    pass: 'entry.1502763502',
+    exercise: 'entry.1660541070',
+    thumb: 'entry.1197103599'
+  }
 };
 const shareThumbsKey = 'min-traningsbok-share-thumbs';
 function shareThumbs() {
@@ -203,7 +210,7 @@ function sendThumbs() {
   const { fields } = thumbsForm;
   for (const item of queue) {
     const body = new URLSearchParams({
-      [fields.profile]: trainingProfiles[profile]?.name || profile,
+      [fields.profile]: (trainingProfiles[profile]?.name || profile) + (isOwnerDevice() ? ' (Elin)' : ''),
       [fields.pass]: item.pass === 'library' ? 'Biblioteket' : passes.find(pass => pass.id === item.pass)?.name || item.pass,
       [fields.exercise]: get(item.id)?.name || item.id,
       [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
