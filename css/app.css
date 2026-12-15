@@ -3113,3 +3113,11 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .passbank-list.library-section > article {
   border-top: 0;
 }
+/* A little wider than the text column (Elin 2026-12-15). */
+#app .library-card {
+  margin-left: -8px;
+  margin-right: -8px;
+  width: calc(100% + 16px);
+  padding-left: 22px;
+  padding-right: 18px;
+}
