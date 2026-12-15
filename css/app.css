@@ -3034,3 +3034,17 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .expand-all-row {
   justify-content: flex-end;
 }
+/* Library box headings use the same type as the other headings (19 px, weight 550). */
+#app .library-box > summary.library-section-heading {
+  font-size: 19px;
+  font-weight: 550;
+}
+#app .library-box-count {
+  font-size: 15px;
+  font-weight: 400;
+}
+/* Övningsbibliotek card on the passbank: baby blue (Elin 2026-12-15). */
+#app .library-card {
+  background: #e8f3fd;
+  border-color: #c7e0f6;
+}
