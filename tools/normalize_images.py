@@ -216,8 +216,8 @@ POSE = {
     'E049': 'L',
 }
 # Images with many frames get tighter gaps so the figures can be larger.
-TIGHT = {'E013', 'E018', 'E094'}
-SIZE_BY_EXERCISE = {  # machine pictures: the machine is the tallest thing, so match head size by hand (Elin 2026-12-15)
+TIGHT = {'E013', 'E018', 'E094', 'E023'}
+SIZE_BY_EXERCISE = {'E023': 1.35,   # machine pictures: the machine is the tallest thing, so match head size by hand (Elin 2026-12-15)
     'E030': 1.4, 'E032': 1.29, 'E034': 1.18, 'E035': 0.9, 'E040': 1.29, 'E033': 1.07, 'E097': 0.87, 'E094': 1.25,
 }
 

@@ -157,7 +157,12 @@ const activeLifeNotes = new Map();
 let expandAll = false;
 function expandAllButton() {
   if (isActiveLife) return ''; // Active Life: no "Fäll ut alla flikar" (Elin 2026-12-14)
-  return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar'}</button>`;
+  return `<button type="button" class="library-link expand-all" onclick="toggleExpandAll()">${expandAllLabel()}</button>`;
+}
+// Double chevron: down when the fold-outs are closed, up when open (Elin 2026-12-15).
+function expandAllLabel() {
+  const path = expandAll ? 'M6 13l6-6 6 6M6 19l6-6 6 6' : 'M6 5l6 6 6-6M6 11l6 6 6-6';
+  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>${expandAll ? 'Fäll in alla flikar' : 'Fäll ut alla flikar'}`;
 }
 function toggleExpandAll() {
   expandAll = !expandAll;
@@ -167,7 +172,7 @@ function toggleExpandAll() {
     if (note) activeLifeNotes.set(note, expandAll);
   });
   app.querySelectorAll('.expand-all').forEach(button => {
-    button.textContent = expandAll ? 'Fäll ihop alla flikar' : 'Fäll ut alla flikar';
+    button.innerHTML = expandAllLabel();
   });
 }
 function textDetail(label, body, expanded = false, note = '') {

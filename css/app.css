@@ -3030,3 +3030,15 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #choices + .library-link {
   margin-top: 18px;
 }
+
+/* "Fäll ut alla flikar": a quiet link with a double chevron, right-aligned (Elin 2026-12-15).
+   In the library it sits on the count row (where "Rensa filter" was; the blue × clears filters). */
+#app .expand-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #555;
+}
+#app .expand-all-row {
+  justify-content: flex-end;
+}

@@ -231,9 +231,8 @@ function library(showArchived = false) {
     </div>
     <div class="library-filter-summary">
       <small id="library-matches" role="status"></small>
-      <button type="button" class="library-link" onclick="resetLibraryFilters()">Rensa filter</button>
+      ${expandAllButton()}
     </div>
-    <div class="expand-all-row">${expandAllButton()}</div>
     <div id="choices">${sections}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived ? 'Visa bibliotek' : 'Borttagna övningar (' + (db.archived || []).length + ')'}</button>`;
   filterLibrary();
