@@ -2814,3 +2814,7 @@ html[data-profile='active-life'] .exercise-foot-buttons {
   padding: 0;
   min-height: 0;
 }
+/* Thumbs centred on the muscle map: no negative margin (Elin 2026-12-15). */
+#app .dose-row > .thumbs {
+  margin-right: 0;
+}
