@@ -2718,3 +2718,15 @@ html[data-profile='active-life'] #app :is(.version-meta, .pass-plan, .pass-essen
 #app details.pass-warmup .exercise-visual {
   background: transparent;
 }
+/* Warm-up/cool-down exercises: same card as pass exercises. */
+.pass-warmup li .routine-head {
+  margin: 4px 0 6px;
+}
+html:not([data-profile='active-life']) .routine-foot {
+  min-height: 34px;
+}
+/* Dose text that wraps keeps normal line spacing; the row is still at least 32 px. */
+#app .dose-row .exercise-dose {
+  line-height: 1.4;
+  padding: 7px 0;
+}

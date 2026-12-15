@@ -695,10 +695,13 @@ function routineSection(pass, kind) {
     .map(get)
     .filter(Boolean)
     .map(
-      exercise => `<li><label class="exercise-check"><input type="checkbox" ${
-        todayExerciseActivity(exercise.id, version.id) ? 'checked' : ''
-      } onchange="checkRoutineExercise('${exercise.id}',${version.id},this)"><span>${esc(exerciseTitle(exercise).title)}${exerciseTitle(exercise).sub ? `<small class="exercise-sub">${esc(exerciseTitle(exercise).sub)}</small>` : ''}</span></label>
-        ${exerciseVisual(exercise, kind + '-' + exercise.id, `<div class="dose-row"><small class="exercise-dose">${esc(friendlyRest(routineDose(routine, exercise.id)))}</small>${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(exercise.id, routine.id)}</div>`)}</li>`
+      exercise => {
+        const names = exerciseTitle(exercise);
+        const done = Boolean(todayExerciseActivity(exercise.id, version.id));
+        const dose = `<div class="dose-row"><small class="exercise-dose">${esc(friendlyRest(routineDose(routine, exercise.id)))}</small>${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(exercise.id, routine.id)}</div>`;
+        return `<li><div class="exercise-head routine-head"><h3 class="exercise-name">${esc(names.title)}</h3><span></span>${names.sub ? `<span class="exercise-sub">${esc(names.sub)}</span>` : ''}</div>
+        ${exerciseVisual(exercise, '', dose, false)}<div class="exercise-foot routine-foot"><div class="exercise-foot-left">${exerciseTechnique(exercise, isActiveLife, kind + '-' + exercise.id)}</div><div class="exercise-foot-buttons">${routineDoneButton(exercise.id, version.id, done)}</div></div></li>`;
+      }
     )
     .join('');
 
@@ -707,6 +710,16 @@ function routineSection(pass, kind) {
     ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routineLabel(routine))}</p>`}
     <ul>${rows}</ul>
   </details>`;
+}
+function routineDoneButton(id, versionId, done) {
+  return `<button type="button" class="done-button${done ? ' is-done' : ''}" aria-pressed="${done}" onclick="checkRoutineDone(this,'${id}',${versionId},${!done})"><span class="done-mark" aria-hidden="true">${done ? '✓' : ''}</span>Klar</button>`;
+}
+// Klar on a warm-up/cool-down exercise: saved as a single exercise, button redrawn in place.
+function checkRoutineDone(button, id, versionId, done) {
+  const previous = todayExerciseActivity(id, versionId);
+  const at = recordExerciseActivity(id, done, versionId, previous?.at);
+  const saved = at === undefined ? Boolean(previous) : done;
+  button.outerHTML = routineDoneButton(id, versionId, saved);
 }
 function checkRoutineExercise(id, versionId, checkbox) {
   const previous = todayExerciseActivity(id, versionId);
