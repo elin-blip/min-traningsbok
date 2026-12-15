@@ -2872,3 +2872,8 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   background: var(--profile-control);
   font-weight: 600;
 }
+/* Warm-up box centred between the pass description and "Övningar" (Elin 2026-12-15). */
+#app details.pass-warmup:not(.pass-cooldown) {
+  margin-top: 22px;
+  margin-bottom: 22px;
+}
