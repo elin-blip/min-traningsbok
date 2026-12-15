@@ -246,8 +246,8 @@ img[data-artwork],
 html {
   --profile-accent: #a55373;
   --profile-muscle: #bd788e;
-  --profile-control: #f5dce3;
-  --profile-soft: #e8abbe;
+  --profile-control: #f2cdd9;
+  --profile-soft: #e294ad;
 }
 html[data-profile='male'] {
   --profile-accent: #347d66;
@@ -1774,7 +1774,7 @@ html[data-profile='active-life'] .manual-add {
   margin-left: auto;
 }
 .profile-option {
-  --dot: #e8abbe;
+  --dot: #e294ad;
 }
 .profile-option[data-p='male'] {
   --dot: #86d3b4;
@@ -1964,8 +1964,8 @@ html[data-profile='active-life'] .manual-add {
 }
 /* History tags take the colour of the profile the record belongs to. */
 .record-kind[data-p='female'] {
-  --profile-control: #f5dce3;
-  --profile-soft: #e8abbe;
+  --profile-control: #f2cdd9;
+  --profile-soft: #e294ad;
 }
 .record-kind[data-p='male'] {
   --profile-control: #91ddbb;
@@ -2140,7 +2140,7 @@ html[data-profile='active-life'] .manual-add {
   flex: none;
   background: var(--profile-soft);
 }
-.week-day-bar span i[data-p='female'] { background: #e8abbe; }
+.week-day-bar span i[data-p='female'] { background: #e294ad; }
 .week-day-bar span i[data-p='male'] { background: #86d3b4; }
 .week-day-bar span i[data-p='sculpt'] { background: #b897de; }
 .week-day-bar span i[data-p='performance'] { background: #8dbbe8; }
