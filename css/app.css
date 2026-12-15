@@ -2922,3 +2922,10 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   margin-left: 6px;
   color: var(--profile-accent);
 }
+.finish-box {
+  margin: 18px 0 12px;
+}
+.finish-box textarea {
+  width: 100%;
+  margin: 0;
+}

@@ -56,6 +56,7 @@ function updateSessionExercise(index, done) {
 // "Tränade du med en vän?" when a pass is ended (Elin 2026-12-15). Saved as
 // log.withFriend = true and shown as "med en vän" in the history.
 let trainedWithFriend = null;
+let noteDraft = '';
 function friendQuestion() {
   const chip = (value, text) =>
     `<button type="button" class="friend-chip${trainedWithFriend === value ? ' is-on' : ''}" aria-pressed="${trainedWithFriend === value}" onclick="trainedWithFriend=${value};render()">${text}</button>`;
@@ -171,6 +172,7 @@ function openPass(id) {
     });
   ending = false;
   trainedWithFriend = null;
+  noteDraft = '';
   rating = 0;
   render();
   // A newly opened pass always starts at the top. Repeated shortly after, since
@@ -309,7 +311,7 @@ function render() {
     })
     .join(
       ''
-    )}${ending ? '' : roundButtons(pass)}${ending ? '' : routineSection(pass, 'cooldown')}${ending ? `<h2>Avsluta passet</h2>${friendQuestion()}<textarea id="note" placeholder="Anteckning (frivilligt)"></textarea><button class="primary" onclick="save()">Registrera pass</button><button onclick="ending=false;render()">Fortsätt träna</button>` : `${passCompletionMessage()}<button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="ending=true;render()">Avsluta passet</button>`}<details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
+    )}${ending ? '' : roundButtons(pass)}${ending ? '' : routineSection(pass, 'cooldown')}${passCompletionMessage()}<div class="finish-box">${friendQuestion()}<textarea id="note" rows="2" placeholder="Anteckning (frivilligt)" oninput="noteDraft=this.value">${esc(noteDraft)}</textarea></div><button class="primary" ${session.some(s => s.done && !s.skip) ? '' : 'disabled'} onclick="save()">Avsluta och registrera passet</button><details class="tech muscles" open><summary>Muskelgrupper</summary><small><b>Primära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).primary))].join(', ')}<br><b>Sekundära:</b> ${[...new Set(session.filter(s => !s.skip).flatMap(s => get(s.id).secondary))].filter(n => !session.filter(s => !s.skip).some(s => get(s.id).primary.includes(n))).join(', ')}</small></details><details class="pass-history"><summary>Historik (${active.logs.length})</summary>${active.logs
     .slice()
     .reverse()
     .map(
