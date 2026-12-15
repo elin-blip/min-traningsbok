@@ -2803,3 +2803,14 @@ html[data-profile='active-life'] .exercise-foot-buttons {
 #app .record-group ul li .record-title {
   font-size: 16px;
 }
+/* Grouped exercise row: same height as the other history rows when closed. */
+#app .record-group > details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#app .record-group > details > summary {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
