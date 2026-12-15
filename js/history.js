@@ -41,19 +41,38 @@ function sharedHistory() {
         });
       }
     }
+    // Single exercises: only those ticked outside a pass (the library). Ticks inside a
+    // pass that has not been ended are not shown (Elin 2026-12-15). Several on one day
+    // are grouped under one row that can be expanded.
+    const byDay = new Map();
     for (const [index, entry] of (source.exerciseActivity || []).entries()) {
       const exercise = recommendationBank.get(entry.id);
-      if (exercise)
-        records.push({
-          edit: `'${name}','exercise',${index},0`,
-          profile: trainingProfiles[name].name,
-          pid: name,
-          kind: 'Övning',
-          exercise: entry.id,
-          title: exercise.name,
-          date: activityDay(entry.at),
-          time: entry.at
-        });
+      if (!exercise || !isLibraryActivity(entry)) continue;
+      const day = activityDay(entry.at);
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push({
+        edit: `'${name}','exercise',${index},0`,
+        exercise: entry.id,
+        title: exerciseTitle(exercise).title,
+        time: entry.at
+      });
+    }
+    for (const [day, items] of byDay) {
+      items.sort((a, b) => Date.parse(a.time) - Date.parse(b.time));
+      const last = items[items.length - 1];
+      records.push(
+        items.length === 1
+          ? { ...items[0], profile: trainingProfiles[name].name, pid: name, kind: 'Övning', date: day }
+          : {
+              group: items,
+              profile: trainingProfiles[name].name,
+              pid: name,
+              kind: 'Övning',
+              title: items.length + ' övningar',
+              date: day,
+              time: last.time
+            }
+      );
     }
     for (const [index, entry] of (source.manualActivity || []).entries())
       records.push({
@@ -74,7 +93,7 @@ function sharedHistory() {
       records.length
         ? `<ul>${shown
             .map(
-              item => `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
+              item => item.group ? historyGroupRow(item) : `<li><div class="record-text"><span class="record-kind kind-${item.kind === 'Pass' ? 'pass' : item.kind === 'Egen' ? 'own' : 'exercise'}" data-p="${item.pid}" title="${esc(item.profile)}"><span class="visually-hidden">${esc(item.profile)}: </span>${esc(item.kind)}</span>${
         item.open ? `<button class="record-title" onclick="openHistoryPass('${item.pid}',${item.open})">${esc(item.title)}</button>` : item.exercise ? `<button class="record-title" onclick="openLibraryFromHome('${item.exercise}')">${esc(item.title)}</button>` : `<strong>${esc(item.title)}</strong>`
       }
       <small>${esc(item.date)}${item.minutes ? ' · ' + esc(item.minutes) + ' min' : ''}${item.extra ? ' · ' + esc(item.extra) : ''}</small>
@@ -91,6 +110,18 @@ function sharedHistory() {
   </details>`;
 }
 
+// A ticked single exercise counts in the history only when it was done outside a pass
+// (versionId empty). Ticks in a pass are saved into the pass's log when it is ended.
+function isLibraryActivity(entry) {
+  return entry.versionId === undefined || entry.versionId === null;
+}
+function historyGroupRow(item) {
+  return `<li class="record-group"><details><summary class="record-text"><span class="record-kind kind-exercise" data-p="${item.pid}" title="${esc(item.profile)}">Övning</span><strong class="record-title">${esc(item.title)}</strong><small>${esc(item.date)}</small></summary><ul>${item.group
+    .map(
+      entry => `<li><button class="record-title" onclick="openLibraryFromHome('${entry.exercise}')">${esc(entry.title)}</button><button class="library-link record-edit" onclick="editHistoryRecord(${entry.edit})">Redigera</button></li>`
+    )
+    .join('')}</ul></details></li>`;
+}
 let historyShown = 5;
 let historyOpen = true;
 let recordEdit = null;
@@ -332,7 +363,7 @@ function trainingByDay() {
           'passes'
         );
     for (const entry of source.exerciseActivity || [])
-      if (recommendationBank.has(entry.id))
+      if (recommendationBank.has(entry.id) && isLibraryActivity(entry))
         add(activityDay(entry.at), estimatedExerciseSeconds(entry, source.versions), 'exercises');
     for (const entry of source.manualActivity || [])
       add(activityDay(entry.at), entry.minutes * 60, 'manual');
