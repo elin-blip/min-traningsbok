@@ -3016,14 +3016,6 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   padding-right: 10px;
   margin-top: 10px;
 }
-
-/* Section headings get two thin lines, like "I mina pass" in the library (Elin 2026-12-15):
-   one under the heading and the list's own top line 6 px below it. */
-#app .passbank-list > h2:not(#suggestions-title) {
-  padding-bottom: 6px;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 6px;
-}
 .library-section.library-box:first-child > summary.library-section-heading {
   margin-top: 0;
 }
