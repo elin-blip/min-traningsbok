@@ -211,7 +211,7 @@ function library(showArchived = false) {
   const others = byArt(exercises.filter(e => !ownIds.has(e.id)));
   const sections = showArchived
     ? exercises.map(entry).join('')
-    : `<section class="library-section"><h2 class="library-section-heading">I mina pass</h2>${own.map(entry).join('')}</section>` +
+    : `<section class="library-section"><h2 class="library-section-heading">Övningar från mina pass</h2>${own.map(entry).join('')}</section>` +
       (others.length
         ? `<details class="library-section library-others"><summary class="library-section-heading">Från andra profiler <span class="library-others-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
         : '');
