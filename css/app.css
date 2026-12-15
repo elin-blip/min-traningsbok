@@ -2699,3 +2699,10 @@ html[data-profile='active-life'] #app .dose-row .exercise-dose {
 html[data-profile='active-life'] #app :is(.version-meta, .pass-plan, .pass-essentials, .passbank-header small, #profile-label, header small, header span) {
   color: #2b2b2b !important;
 }
+/* "Starkt jobbat!" on the same colour as "Avsluta passet" (Elin 2026-12-15). */
+#app .pass-completion {
+  background: var(--profile-control);
+  border-left: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
