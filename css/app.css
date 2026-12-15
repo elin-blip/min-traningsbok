@@ -2955,3 +2955,19 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 #app .library-filter-menu .filter-clear[hidden] {
   display: none;
 }
+
+/* Library: own exercises first, then the rest of the shared bank (Elin 2026-12-15). */
+.library-section-heading {
+  margin: 28px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+  font-size: 20px;
+}
+.library-section:first-child .library-section-heading {
+  margin-top: 12px;
+}
+.library-section-note {
+  margin: 0 0 4px;
+  color: #777;
+  font-size: 13px;
+}

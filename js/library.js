@@ -175,9 +175,33 @@ function library(showArchived = false) {
         !exercisesAwaitingImages.has(e.id) &&
         showArchived === (db.archived || []).includes(e.id)
     )
-    .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+    .sort((a, b) => exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'));
   const completed = completedExerciseIds();
   const doneInPassToday = exercisesDoneInPassToday();
+  // The profile's own exercises first, then the rest of the shared bank under
+  // its own heading (Elin 2026-12-15).
+  const ownIds = new Set(
+    passes.flatMap(pass => [...(pass.ids || []), ...(latest(pass)?.ids || [])])
+  );
+  const entry = e => {
+    const equipment = exerciseEquipment(e);
+    const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
+    return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
+        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
+          <div class="library-row-actions">
+            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
+          </div>
+        </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}<label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
+        </article>`;
+  };
+  const own = exercises.filter(e => ownIds.has(e.id));
+  const others = exercises.filter(e => !ownIds.has(e.id));
+  const sections = showArchived
+    ? exercises.map(entry).join('')
+    : `<section class="library-section"><h2 class="library-section-heading">I mina pass</h2>${own.map(entry).join('')}</section>` +
+      (others.length
+        ? `<section class="library-section"><h2 class="library-section-heading">Från andra profiler</h2><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</section>`
+        : '');
   app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
@@ -195,19 +219,7 @@ function library(showArchived = false) {
       <button type="button" class="library-link" onclick="resetLibraryFilters()">Rensa filter</button>
     </div>
     <div class="expand-all-row">${expandAllButton()}</div>
-    <div id="choices">${exercises
-      .map(e => {
-        const equipment = exerciseEquipment(e);
-        const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-        return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
-        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
-          <div class="library-row-actions">
-            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
-          </div>
-        </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) ? 'checked disabled' : todayExerciseActivity(e.id) ? 'checked' : ''} onchange="checkLibraryActivity('${e.id}',this)"> Gjort idag${doneInPassToday.has(e.id) ? ' via pass' : ''}</label>`}<label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
-        </article>`;
-      })
-      .join('')}</div>
+    <div id="choices">${sections}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived ? 'Visa bibliotek' : 'Borttagna övningar (' + (db.archived || []).length + ')'}</button>`;
   filterLibrary();
 }
@@ -252,6 +264,8 @@ function filterLibrary() {
     entry.hidden = !show;
     if (show) matches++;
   }
+  for (const section of document.querySelectorAll('.library-section'))
+    section.hidden = !section.querySelector('.library-entry:not([hidden])');
   document.getElementById('library-matches').textContent = matches
     ? matches + (matches === 1 ? ' övning' : ' övningar')
     : articles.length
