@@ -144,7 +144,7 @@ function openLibraryFromHome(focusId) {
   const entry = focusId && app.querySelector(`.library-entry[data-id="${focusId}"]`);
   // Centred on the screen; again once the pictures above have loaded and moved it.
   if (entry) {
-    entry.closest('details.library-others')?.setAttribute('open', '');
+    entry.closest('details.library-box')?.setAttribute('open', '');
     entry.scrollIntoView({ block: 'center' });
     setTimeout(() => entry.isConnected && entry.scrollIntoView({ block: 'center' }), 300);
   }
@@ -211,9 +211,9 @@ function library(showArchived = false) {
   const others = byArt(exercises.filter(e => !ownIds.has(e.id)));
   const sections = showArchived
     ? exercises.map(entry).join('')
-    : `<section class="library-section"><h2 class="library-section-heading">Övningar från mina pass</h2>${own.map(entry).join('')}</section>` +
+    : `<details class="library-section library-box library-own" open><summary class="library-section-heading">Övningar från mina pass <span class="library-box-count">(${own.length})</span></summary>${own.map(entry).join('')}</details>` +
       (others.length
-        ? `<details class="library-section library-others"><summary class="library-section-heading">Från andra profiler <span class="library-others-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
+        ? `<details class="library-section library-box library-others"><summary class="library-section-heading">Från andra profiler <span class="library-box-count">(${others.length})</span></summary><p class="library-section-note">Övningar som inte ingår i mina pass. De flesta finns i andra profilers pass.</p>${others.map(entry).join('')}</details>`
         : '');
   app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>
@@ -279,12 +279,12 @@ function filterLibrary() {
   }
   for (const section of document.querySelectorAll('.library-section'))
     section.hidden = !section.querySelector('.library-entry:not([hidden])');
-  // "Från andra profiler" is folded by default; a search or filter with hits there opens it.
-  const others = document.querySelector('.library-others');
-  if (others) {
-    const shown = others.querySelectorAll('.library-entry:not([hidden])').length;
-    others.querySelector('.library-others-count').textContent = `(${shown})`;
-    if ((query || count) && shown) others.open = true;
+  // Both boxes fold; "Från andra profiler" is closed by default. A search or
+  // filter with hits in a box opens it.
+  for (const box of document.querySelectorAll('.library-box')) {
+    const shown = box.querySelectorAll('.library-entry:not([hidden])').length;
+    box.querySelector('.library-box-count').textContent = `(${shown})`;
+    if ((query || count) && shown) box.open = true;
   }
   document.getElementById('library-matches').textContent = matches
     ? matches + (matches === 1 ? ' övning' : ' övningar')

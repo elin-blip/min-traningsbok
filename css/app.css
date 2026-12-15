@@ -2973,23 +2973,28 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 }
 
 /* "Från andra profiler": folded, in the warm white box used for warm-ups (Elin 2026-12-15). */
-.library-others {
+.library-box {
   margin-top: 28px;
   padding: 0 14px 8px;
   background: #fdfaf3;
   border: 1px solid #efe6d2;
   border-radius: 12px;
 }
-.library-others > summary.library-section-heading {
+.library-own {
+  margin-top: 12px;
+  background: #fff;
+  border-color: #e3e3e3;
+}
+.library-box > summary.library-section-heading {
   margin: 0;
   padding: 14px 0;
   border-bottom: 0;
   cursor: pointer;
 }
-.library-others[open] > summary.library-section-heading {
+.library-box[open] > summary.library-section-heading {
   padding-bottom: 6px;
 }
-.library-others-count {
+.library-box-count {
   font-weight: 400;
   color: #777;
   font-size: 16px;
@@ -2998,7 +3003,7 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   mix-blend-mode: multiply;
 }
 
-.library-others + .library-link {
+.library-box + .library-link {
   margin-top: 18px;
 }
 
@@ -3018,4 +3023,10 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   padding-bottom: 6px;
   border-bottom: 1px solid #ddd;
   margin-bottom: 6px;
+}
+.library-section.library-box:first-child > summary.library-section-heading {
+  margin-top: 0;
+}
+#choices + .library-link {
+  margin-top: 18px;
 }
