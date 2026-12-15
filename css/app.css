@@ -3001,3 +3001,21 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
 .library-others + .library-link {
   margin-top: 18px;
 }
+
+/* Övningsbibliotek card in the warm white of the warm-up box (Elin 2026-12-15). */
+#app .library-card {
+  background: #fdfaf3;
+  border: 1px solid #efe6d2;
+  border-radius: 12px;
+  padding-left: 14px;
+  padding-right: 10px;
+  margin-top: 10px;
+}
+
+/* Section headings get two thin lines, like "I mina pass" in the library (Elin 2026-12-15):
+   one under the heading and the list's own top line 6 px below it. */
+#app .passbank-list > h2:not(#suggestions-title) {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 6px;
+}

@@ -84,7 +84,7 @@ function libraryFilterOptions(values) {
     .map(value => '<option>' + esc(value) + '</option>')
     .join('');
 }
-// "Testad tidigare": done on an earlier day. Today's ticks show as "Gjort idag".
+// "Gjort tidigare": done on an earlier day. Today's ticks show as "Gjort idag".
 function completedExerciseIds() {
   const today = activityDay(Date.now());
   const before = (at, fallback) => (at ? activityDay(at) : fallback) < today;
@@ -192,7 +192,7 @@ function library(showArchived = false) {
           <div class="library-row-actions">
             <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
-        </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) || todayExerciseActivity(e.id) ? 'checked' : ''} onchange="${doneInPassToday.has(e.id) ? 'uncheckPassActivity' : 'checkLibraryActivity'}('${e.id}',this)"> Gjort idag</label>`}<label class="library-tested"><input type="checkbox" aria-label="Testad tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Testad tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
+        </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) || todayExerciseActivity(e.id) ? 'checked' : ''} onchange="${doneInPassToday.has(e.id) ? 'uncheckPassActivity' : 'checkLibraryActivity'}('${e.id}',this)"> Gjort idag</label>`}<label class="library-tested"><input type="checkbox" aria-label="Gjort tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Gjort tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
         </article>`;
   };
   // Exercises still showing another profile's picture go last in each section,
@@ -224,7 +224,7 @@ function library(showArchived = false) {
         ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
         ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
         ${libraryChips('Plats', 'place', [['hemma', 'Hemma'], ['gym', 'Gym'], ['utomhus', 'Utomhus']])}
-        ${libraryChips('Testat', 'tested', [['yes', 'Har testat'], ['no', 'Ej testat']])}
+        ${libraryChips('Gjort', 'tested', [['yes', 'Har gjort'], ['no', 'Ej gjort']])}
       </details>
     </div>
     <div class="library-filter-summary">
