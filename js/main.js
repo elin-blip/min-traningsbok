@@ -58,3 +58,43 @@ try {
 try {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 } catch (e) {}
+
+// New app version: when the app comes back to the screen it checks index.html
+// for a newer ?v= and reloads, but only on the passbank, never in a pass
+// (Elin 2026-12-15). A home-screen app otherwise keeps the old version until
+// it is closed. The new URL carries the version so the browser cache is skipped.
+const runningVersion = (document.querySelector('script[src*="?v="]')?.src.match(/[?&]v=([^&]+)/) ||
+  [])[1];
+let waitingVersion = null;
+function showingPassbank() {
+  return Boolean(document.getElementById('suggestions-title')) && !document.querySelector('dialog[open]');
+}
+function applyWaitingVersion() {
+  if (!waitingVersion || !showingPassbank()) return;
+  try {
+    if (sessionStorage.getItem('min-traningsbok-reloaded-for') === waitingVersion) return;
+    sessionStorage.setItem('min-traningsbok-reloaded-for', waitingVersion);
+  } catch (e) {}
+  location.replace(location.pathname + '?u=' + encodeURIComponent(waitingVersion));
+}
+async function checkForNewVersion() {
+  if (!runningVersion || document.visibilityState !== 'visible') return;
+  try {
+    const response = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
+    const latest = ((await response.text()).match(/\?v=([0-9A-Za-z._-]+)/) || [])[1];
+    if (latest && latest !== runningVersion) {
+      waitingVersion = latest;
+      applyWaitingVersion();
+    }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', checkForNewVersion);
+// Leaving a pass for the passbank picks up a version found while training.
+if (typeof home === 'function') {
+  const showHome = home;
+  home = function (...args) {
+    const result = showHome.apply(this, args);
+    setTimeout(applyWaitingVersion, 0);
+    return result;
+  };
+}

@@ -2836,7 +2836,7 @@ html:not([data-profile='active-life']) .exercise-foot {
   margin: 0;
 }
 html:not([data-profile='active-life']) .exercise-foot-buttons {
-  top: -3px;
+  top: -7px;
 }
 .friend-question {
   display: flex;
