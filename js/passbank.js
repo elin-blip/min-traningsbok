@@ -13,13 +13,14 @@ function aboutTrainingBook() {
     <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Kontakta mig</a></p>
-    <figure class="about-group-photo">
-      <img src="bilder/om-gruppfoto.webp" width="840" height="840" loading="lazy"
-        alt="Fem personer tillsammans i träningskläder i profilernas färger">
-      <figcaption>
-        Träningsglädje framför prestation.<br>
-        Min Träningsbok har fem profiler.
-      </figcaption>
+    <figure class="about-photos">
+      <div class="about-photos-row">
+        <img class="about-portrait" src="bilder/om-elin.webp" width="480" height="640"
+          loading="lazy" alt="Elin i träningskläder">
+        <img src="bilder/om-gruppfoto.webp" width="840" height="840" loading="lazy"
+          alt="Fem personer tillsammans i träningskläder i profilernas färger">
+      </div>
+      <figcaption>Träningsglädje framför prestation. Min Träningsbok har fem profiler.</figcaption>
     </figure>
   </details>`;
 }

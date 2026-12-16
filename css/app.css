@@ -1831,17 +1831,27 @@ html[data-profile='active-life'] .manual-add {
   width: 100%;
   height: auto;
 }
-.about-group-photo {
-  width: min(224px, calc(100% - 16px));
+.about-photos {
+  width: min(292px, calc(100% - 16px));
   margin: 16px 0 17px 16px;
 }
-.about-group-photo img {
+.about-photos-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.about-photos-row img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
 }
-.about-group-photo figcaption {
+.about-photos-row .about-portrait {
+  object-position: center 12%;
+}
+.about-photos figcaption {
   margin-top: 7px;
   color: #555;
   font-size: 13px;
