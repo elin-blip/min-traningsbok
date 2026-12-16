@@ -155,7 +155,16 @@ function setThumb(id, passId, value) {
     button.classList.toggle('selected', Boolean(next) && on);
     button.setAttribute('aria-pressed', String(Boolean(next) && on));
   });
+  // Send to the sheet a few seconds after the last tap (Elin 2026-12-16: rows
+  // used to wait until the app was opened again or a pass was registered).
+  clearTimeout(thumbsSendTimer);
+  if (thumbsForm.url) thumbsSendTimer = setTimeout(sendThumbs, 4000);
 }
+let thumbsSendTimer = null;
+// Leaving the app sends what is still waiting.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && thumbsForm.url) sendThumbs();
+});
 // Thumbs are collected on the device and sent at most once a week, as one
 // e-mail through the same FormSubmit address as the feedback. Elin's own
 // device is marked (five quick taps on "Min data", see markOwnerDevice) so her
@@ -234,7 +243,7 @@ function sendThumbs() {
       [fields.exercise]: get(item.id)?.name || item.id,
       [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
     });
-    fetch(thumbsForm.url, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    fetch(thumbsForm.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
   }
   db.thumbsQueue = [];
   persist();
