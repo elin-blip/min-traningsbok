@@ -17,8 +17,8 @@ function aboutTrainingBook() {
       <img src="bilder/om-gruppfoto.webp" width="840" height="840" loading="lazy"
         alt="Fem personer tillsammans i träningskläder i profilernas färger">
       <figcaption>
-        Min Träningsbok har fem profiler.<br>
-        Träningsglädje framför prestation.
+        Träningsglädje framför prestation.<br>
+        Min Träningsbok har fem profiler.
       </figcaption>
     </figure>
   </details>`;
