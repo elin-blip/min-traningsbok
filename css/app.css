@@ -1738,15 +1738,19 @@ html[data-profile='active-life'] .manual-add {
   z-index: 20;
   min-width: 230px;
   margin: 6px 0 0;
-  padding: 6px;
-  list-style: none;
-  border: 1px solid #e3e3e3;
+  padding: 0;
+  overflow: hidden;
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
 }
 .profile-menu[hidden] {
   display: none;
+}
+.profile-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 #app .profile-option {
   display: flex;
@@ -1816,6 +1820,33 @@ html[data-profile='active-life'] .manual-add {
   color: #666;
   font-size: 12px;
   text-align: right;
+}
+.profile-menu-text {
+  padding: 6px 6px 0;
+  border: 1px solid #efe6d2;
+  border-radius: 12px 12px 0 0;
+}
+.profile-menu-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about-group-photo {
+  width: min(224px, calc(100% - 16px));
+  margin: 16px 0 17px 16px;
+}
+.about-group-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.about-group-photo figcaption {
+  margin-top: 7px;
+  color: #555;
+  font-size: 13px;
+  text-align: center;
+  font-style: italic;
 }
 /* Warm-up and cool-down boxes: white with a thin border, no tint. */
 #app .pass-warmup {
@@ -3144,6 +3175,7 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   margin: 10px 0 0;
   font-size: 15px;
   color: #333;
+  text-align: center;
 }
 /* Övningsbibliotek card: column width again, a little lower, and the same air above
    and below (Elin 2026-12-16). */
@@ -3163,9 +3195,6 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   margin-top: -14px;
 }
 
-#app .welcome-block p {
-  text-align: center;
-}
 #app .install-banner .share-icon {
   display: inline-block;
   width: 16px;

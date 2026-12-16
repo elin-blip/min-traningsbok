@@ -12,8 +12,15 @@ function aboutTrainingBook() {
     <p>Appen är framtagen med hjälp av AI och utvecklas löpande. Fel kan förekomma, så anpassa gärna träningen efter dina egna förutsättningar.</p>
     <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
     <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
-    <p>Träningsglädje framför prestation.</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Kontakta mig</a></p>
+    <figure class="about-group-photo">
+      <img src="bilder/om-gruppfoto.webp" width="840" height="840" loading="lazy"
+        alt="Fem personer tillsammans i träningskläder i profilernas färger">
+      <figcaption>
+        Min Träningsbok har fem profiler.<br>
+        Träningsglädje framför prestation.
+      </figcaption>
+    </figure>
   </details>`;
 }
 // Temporary notice while the app is being built. Set to false to remove it.
@@ -97,14 +104,15 @@ function profileMenu() {
 function toggleProfileMenu(event) {
   event?.stopPropagation();
   const menu = document.getElementById('profile-menu');
-  const open = menu.hidden;
-  menu.hidden = !open;
-  document.getElementById('profile').setAttribute('aria-expanded', open);
-  if (open) {
-    document.addEventListener('click', closeProfileMenu, { once: true });
-    document.addEventListener('keydown', profileMenuKey);
-    menu.querySelector('[aria-selected="true"]')?.focus();
+  if (!menu.hidden) {
+    closeProfileMenu();
+    return;
   }
+  menu.hidden = false;
+  document.getElementById('profile').setAttribute('aria-expanded', 'true');
+  document.addEventListener('click', closeProfileMenu, { once: true });
+  document.addEventListener('keydown', profileMenuKey);
+  menu.querySelector('[aria-selected="true"]')?.focus();
 }
 function profileMenuKey(event) {
   if (event.key === 'Escape') {
@@ -116,8 +124,10 @@ function closeProfileMenu() {
   const menu = document.getElementById('profile-menu');
   if (menu) menu.hidden = true;
   document.getElementById('profile')?.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('click', closeProfileMenu);
   document.removeEventListener('keydown', profileMenuKey);
 }
+
 function passbankDisclosure(label, className, items, expanded = false) {
   return items.length
     ? `<details class="${className}" ${expanded ? 'open' : ''}>
@@ -453,8 +463,15 @@ function home(showSupportPasses = false) {
       <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
       <div class="profile-select">
         <span id="profile-label">Träningsprofil</span>
-        <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
-        <ul id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden><li class="profile-menu-caption" aria-hidden="true">Passens kravnivå</li>${profileMenu()}</ul>
+        <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="profile-options" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
+        <div id="profile-menu" class="profile-menu" hidden>
+          <div class="profile-menu-text">
+            <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
+            <ul id="profile-options" role="listbox" aria-labelledby="profile-label">${profileMenu()}</ul>
+          </div>
+          <img class="profile-menu-photo" src="bilder/valkommen.webp?v=2" width="1280" height="596"
+            loading="lazy" alt="Fem glada personer i träningskläder i profilernas färger">
+        </div>
       </div>
     </header>
     ${welcomeBlock()}
@@ -592,5 +609,5 @@ function welcomeBlock() {
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=1" alt="Fem glada personer i träningskläder i profilernas färger" width="1000" height="466"><p>Fem profiler i en träningsbok.</p></section>`;
+  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=2" alt="Fem glada personer i träningskläder i profilernas färger" width="1280" height="596"><p>Fem profiler i en träningsbok.</p></section>`;
 }
