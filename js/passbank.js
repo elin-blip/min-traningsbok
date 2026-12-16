@@ -91,7 +91,11 @@ function profileDots(item) {
 }
 function profileMenu() {
   return Object.entries(trainingProfiles)
-    .sort(([, a], [, b]) => profileAverage(a) - profileAverage(b))
+    .sort(
+      ([idA, a], [idB, b]) =>
+        Number(idA === activeLifeProfile) - Number(idB === activeLifeProfile) ||
+        profileAverage(a) - profileAverage(b)
+    )
     .map(
       ([id, item]) => `<li><button type="button" role="option" class="profile-option" data-p="${id}" aria-selected="${
         id === profile
