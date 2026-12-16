@@ -37,7 +37,7 @@ Read the whole file before you start.
   12. `install.js`: add to home screen
   13. `main.js`: startup. Runs last.
 - `illustration-cache.js`: service worker that caches illustrations.
-- `bilder/`: other pictures, e.g. `valkommen.webp` (the group picture of five people in the profile colours, made by Elin with ChatGPT).
+- `bilder/`: other pictures, e.g. `valkommen.webp` (the group picture of five people in the profile colours, made by Elin with ChatGPT). Link previews use the 1200 × 630 book logo in `bilder/delningsbild.png`, declared in the Open Graph tags in `index.html`.
 
 ## Rules for the JS files
 
