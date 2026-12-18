@@ -419,7 +419,7 @@ const standardBank = [
     name: 'Thoracic Foam Roller Extension',
     primary: ['Bröstrygg (rörlighet)'],
     secondary: [],
-    technique: 'Stöd huvudet och sträck försiktigt över rullen.',
+    technique: 'Lyft rumpan och rulla långsamt mellan skulderbladen och nedre revbenen. Sätt sedan ner rumpan och böj mjukt bakåt över rullen med händerna bakom huvudet. Håll revbenen nere så att det är bröstryggen som böjer.',
     dose: '',
     illustration: 'illustrationer/E042.png',
     equipment_required: ['Foam roller']

@@ -96,7 +96,7 @@ const techniqueUpdates={
   E039:'Stå stadigt med sidan mot fästet. Pressa fram utan att vrida bröstkorgen. Andas lugnt när armarna är sträckta.',
   E040:'Ställ dynan så att knät linjerar med maskinens axel. Håll bäckenet mot stödet. Sänk vikten långsamt.',
   E041:'Håll överarmarna nära sidorna. Böj i armbågen utan att svanka. Sänk hanteln med kontroll.',
-  E042:'Rulla långsamt fram och tillbaka längs bröstryggen några gånger. Stanna mitt på och gör mjuka böjar bakåt med händerna bakom huvudet. Undvik extra svank.',
+  E042:'Lyft rumpan och rulla långsamt mellan skulderbladen och nedre revbenen. Sätt sedan ner rumpan och böj mjukt bakåt över rullen med händerna bakom huvudet. Håll revbenen nere så att det är bröstryggen som böjer.',
   E043:'Landa mjukt och håll blicken framåt. Låt armarna pendla. Öka takten gradvis.',
   E044:'Ställ sadeln så att knät är lätt böjt längst ned. Trampa jämnt genom hela varvet. Öka motståndet gradvis.',
   E045:'Tryck först ifrån med benen. Dra handtaget mot de nedre revbenen. För fram händerna innan knäna böjs.',
