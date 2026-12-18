@@ -391,7 +391,7 @@ const supportImageCrops = {
   '00fc2f9b1928216bb20d.webp': [0.775, 0.993]
 };
 const supportImagePreference = [
-  'Psoas stretch',
+  'Half-kneeling Hip Flexor Stretch',
   'Hip opener',
   'Sidoböj med armsträckning',
   'Sidosteg med armlyft',

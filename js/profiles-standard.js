@@ -34,13 +34,13 @@ const standardBank = [
   },
   {
     id: 'E004',
-    name: 'Psoas stretch – rear foot elevated',
-    technique: 'Tippa bäckenet lätt bakåt och för höften framåt utan att svanka.',
+    name: 'Half-kneeling Hip Flexor Stretch',
+    technique: 'Ställ dig på ena knät med andra foten fram. Spänn sätet, tippa bäckenet lätt bakåt och för höften framåt tills det sträcker i höftens framsida. Svanka inte.',
     primary: ['Höftböjare (stretch)'],
     secondary: ['Framsida lår', 'Bål'],
     dose: '3 × 10',
     illustration: 'illustrationer/E004.png',
-    equipment_required: ['Vägg']
+    equipment_required: []
   },
   {
     id: 'E005',
