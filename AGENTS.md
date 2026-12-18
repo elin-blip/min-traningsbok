@@ -277,6 +277,13 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Updates reach phones by themselves (Elin 2026-12-15): when the app comes back to the screen, `checkForNewVersion` in main.js fetches index.html (no cache) and compares its `?v=` with the running one; a newer version reloads the app, but only on the passbank (never in a pass or with a dialog open; leaving a pass picks it up). The reload goes to `?u=<version>` so the browser cache is skipped, and sessionStorage `min-traningsbok-reloaded-for` stops loops.
 - GitHub Pages deploys can take several minutes, and a new push cancels the deploy still running. Do not push many small commits in a row; group changes, and check that the last deploy finished before telling Elin something is live.
 
+## Ideas to explore later (Elin 2026-12-18, not decided)
+
+- The app's origin (Elin's question to ChatGPT, a Friday in December 2026): "Jag vill kunna skissa ner olika övningar från gymmet men det är så svårt. Bla dess: split jumps, curtsy squats, single leg reach." Many people feel the same. Keep this in mind: the app helps people remember and understand exercises.
+- Users can set up 1–2 passes of their own (and perhaps note their own exercises from the gym, in line with the origin above).
+- A more zoomed-in, photo-like picture of the profile's avatar training, shown in the overview where a pass is chosen, preferably alternating.
+- An overview of which muscles were trained lately, like a heat map on the muscle figure: either the effect fading day by day after training, or the opposite, a need that grows with time. Choose what is most educational. Goal: users understand what the training gives and what the body needs.
+
 ## Changes
 
 - Keep changes responsive and usable at mobile and desktop widths.
