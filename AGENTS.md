@@ -277,6 +277,19 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - Updates reach phones by themselves (Elin 2026-12-15): when the app comes back to the screen, `checkForNewVersion` in main.js fetches index.html (no cache) and compares its `?v=` with the running one; a newer version reloads the app, but only on the passbank (never in a pass or with a dialog open; leaving a pass picks it up). The reload goes to `?u=<version>` so the browser cache is skipped, and sessionStorage `min-traningsbok-reloaded-for` stops loops.
 - GitHub Pages deploys can take several minutes, and a new push cancels the deploy still running. Do not push many small commits in a row; group changes, and check that the last deploy finished before telling Elin something is live.
 
+## Roadmap agreed with Elin (2026-12-18)
+
+Goal: users should see the app's qualities at first glance (it felt flat; the smart parts are hidden). In this order, each step sketched and approved by Elin before it is built:
+
+1. "Mitt nästa pass" as the page's hero: big card, photo-like picture of the profile's figure, name, time, a clear start button, and one line on why it is suggested (from `suggestedPasses` scoring, e.g. "Du har inte tränat ben på 6 dagar").
+2. Choosing a profile with pictures: five cards with each profile's figure, short name and one line; also the first step for new users.
+3. Reward after a pass: summary with the coloured muscle map ("Idag tränade du …"), minutes and passes this week.
+4. Calmer first screen: one thing at a time (build notice, install banner and welcome compete).
+5. More depth in the design: soft shadows, small exercise pictures on pass cards, more profile colour at the top.
+6. Muscle heat map over recent weeks (see ideas below).
+7. Progression tips at main exercises.
+8. Own passes (1–2) and own exercises from the gym.
+
 ## Ideas to explore later (Elin 2026-12-18, not decided)
 
 - The app's origin (Elin's question to ChatGPT, a Friday in December 2026): "Jag vill kunna skissa ner olika övningar från gymmet men det är så svårt. Bla dess: split jumps, curtsy squats, single leg reach." Many people feel the same. Keep this in mind: the app helps people remember and understand exercises.
