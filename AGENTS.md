@@ -282,6 +282,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 - The app's origin (Elin's question to ChatGPT, a Friday in December 2026): "Jag vill kunna skissa ner olika övningar från gymmet men det är så svårt. Bla dess: split jumps, curtsy squats, single leg reach." Many people feel the same. Keep this in mind: the app helps people remember and understand exercises.
 - Users can set up 1–2 passes of their own (and perhaps note their own exercises from the gym, in line with the origin above).
 - A more zoomed-in, photo-like picture of the profile's avatar training, shown in the overview where a pass is chosen, preferably alternating.
+- A short progression tip at each pass's main exercise, e.g. "När du klarar 12 kontrollerade repetitioner med kraft kvar, prova nästa viktsteg." Let a few main exercises recur in a pass so progress can be felt (from a ChatGPT review Elin shared 2026-12-18; most of its other points were already done).
 - An overview of which muscles were trained lately, like a heat map on the muscle figure: either the effect fading day by day after training, or the opposite, a need that grows with time. Choose what is most educational. Goal: users understand what the training gives and what the body needs.
 
 ## Changes
