@@ -207,7 +207,7 @@ Follow these unless Elin asks for something else. Update this list when a decisi
 
 - Prone Y–T–W Raise (E018): one round is 1 Y, 1 T and 1 W; dose "2 set × 5 varv · vila 60 sek" (no parenthesis; the "Tänk på" text says what a round is). No progression is shown in the app (Elin's choice). Hold 1–2 sek per lift. Main muscles: upper back and rear shoulders; secondary: back extensors. `movementSeconds` counts about 15 s per round for a dose that is just "N varv". Technique texts for E018 and E046 are kept short (Elin's wish).
 - E042 Bröstrygg på foamroller (was "Bröstryggssträck på foamroller", Elin 2026-12-15): rolling slowly along the upper back a few times, then gentle back bends over the roller with the hands behind the head. The pictures show the bend.
-- E007 Höftöppnare (Elin 2026-12-18): seated, one leg in front and one behind, both knees bent; bring the back leg forward to the middle (both knees up), then let both knees fall to the other side so the legs switch. The old text (lifting the foot just above the floor) did not match the picture.
+- E007 Höftöppnare (Elin 2026-12-18): seated, one leg in front and one behind, both knees bent; bring the back leg forward into a cross-legged position (skräddarställning), then move the other leg back so the legs have switched. The old text (lifting the foot just above the floor) did not match the picture.
 - Step jacks (E046): side steps with arm raise, no jumping; dose in warm-ups "2 set × 30–45 sek · vila 20–30 sek". Main muscles: glutes (side), inner thigh, shoulders; secondary: front thigh, calves, core, upper back.
 
 **Exercise order in passes**

@@ -65,7 +65,7 @@ const standardBank = [
   {
     id: 'E007',
     name: 'Hip opener',
-    technique: 'Sitt med ena benet framför och det andra bakom dig, båda knäna böjda. För bakre benet fram till mitten så att båda knäna pekar uppåt. Fäll sedan båda knäna åt andra hållet, så att benen byter plats.',
+    technique: 'Sitt med ena benet framför och det andra bakom dig, båda knäna böjda. För bakre benet fram till skräddarställning. För sedan andra benet bakåt, så att benen har bytt plats.',
     primary: ['Höftrotatorer'],
     secondary: ['Bål', 'Höftböjare'],
     dose: '',

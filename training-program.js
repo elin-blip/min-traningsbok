@@ -61,7 +61,7 @@ const techniqueUpdates={
   E004:'Tippa bäckenet lätt bakåt. För höften fram till mjuk sträckning. Håll ländryggen neutral.',
   E005:'Tryck arbetsfoten mot väggen. Lyft bäckenet utan att vrida det. Sänk med kontroll.',
   E006:'Böj höft och knän före hoppet. Landa tyst och mjukt. Pausa mellan hoppen om landningen blir ostadig.',
-  E007:'Sitt med ena benet framför och det andra bakom dig, båda knäna böjda. För bakre benet fram till mitten så att båda knäna pekar uppåt. Fäll sedan båda knäna åt andra hållet, så att benen byter plats.',
+  E007:'Sitt med ena benet framför och det andra bakom dig, båda knäna böjda. För bakre benet fram till skräddarställning. För sedan andra benet bakåt, så att benen har bytt plats.',
   E008:'Håll vikten på stödbenets hela fot. Nudda lätt åt sidan. Låt stödknät följa tårna.',
   E009:'Håll bäckenet horisontellt. Räck så långt du kan utan att vrida stödknät. Återgå långsamt.',
   E010:'Håll ländryggen stabil när benen sträcks. Bromsa rullens rörelse. Gör kortare rörelse om bäckenet tippar.',
