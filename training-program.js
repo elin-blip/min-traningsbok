@@ -143,7 +143,7 @@ const loadUpdates={
   E072:'load',E078:'load'
 };
 const exerciseUpdates={
-  E004:{equipment_required:['Vägg']},
+  E004:{equipment_required:[]},
   E014:{equipment_required:['Hantlar','Matta']},E015:{equipment_required:['Hantlar','Matta']},
   E018:{equipment_required:['Matta']},E022:{equipment_required:['Matta']},E023:{equipment_required:['Matta']},
   E025:{equipment_required:['Miniband','Matta']},
