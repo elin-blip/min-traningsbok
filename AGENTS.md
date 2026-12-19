@@ -413,3 +413,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Build Up (strength-build) fick nya E004, E022 och E033 (Elin godkände). Sculpt och Performance väntar.
 - 2026-12-20: Balance E148 Good morning med stav installerad (andra försöket; i första låg staven framför halsen).
 - Ny regel (Elin 2026-12-20, "du behöver väl inte fråga det"): bilder som Elin själv skickat och som är rätt vid kontrollen läggs ut direkt efter normalisering, utan godkännandefråga. Visa resultatet i efterhand. Fråga bara när något är fel eller tveksamt.
+- 2026-12-20: Performance fick nya E004, E022 och E033 (repdraget lutar tydligt bakåt). Sculpt väntar.
