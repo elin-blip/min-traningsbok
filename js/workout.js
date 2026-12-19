@@ -794,30 +794,17 @@ document.addEventListener('click', event => {
   });
 });
 
-// Summary after a registered pass (roadmap step 3, Elin 2026-12-19): the day's
-// muscle map (this pass plus everything else done today: other passes and
-// single exercises from the library), minutes today, and passes and minutes
-// this week. No "next pass" line: the suggestion can change when more is done
-// later the same day, and the hero on the passbank always shows the current one.
-function todayExerciseIds() {
-  const today = activityDay(Date.now());
-  const ids = [];
-  for (const source of Object.values(historyByProfile())) {
-    for (const version of source.versions || []) {
-      for (const log of version.logs || []) {
-        if ((log.date || activityDay(log.at)) !== today) continue;
-        for (const entry of log.session || []) if (entry.done && !entry.skip) ids.push(entry.id);
-        for (const extra of log.extras || []) ids.push(extra.id);
-      }
-    }
-    for (const entry of source.exerciseActivity || [])
-      if (isLibraryActivity(entry) && activityDay(entry.at) === today) ids.push(entry.id);
-  }
-  return [...new Set(ids)].filter(id => get(id));
-}
+// Summary after a registered pass (roadmap step 3, Elin 2026-12-19): the muscle
+// map of this pass only (its done main exercises; Elin 2026-12-19), minutes
+// today, and passes and minutes this week. No "next pass" line: the suggestion
+// can change when more is done later the same day, and the hero on the passbank
+// always shows the current one.
 function showPassSummary(pass) {
+  const log = active?.logs?.[active.logs.length - 1];
+  const ids = [
+    ...new Set((log?.session || []).filter(entry => entry.done && !entry.skip).map(entry => entry.id))
+  ].filter(id => get(id));
   active = null;
-  const ids = todayExerciseIds();
   const exercises = ids.map(get);
   const primary = [...new Set(exercises.flatMap(exercise => exercise.primary))];
   const secondary = [...new Set(exercises.flatMap(exercise => exercise.secondary))]
@@ -847,7 +834,7 @@ function showPassSummary(pass) {
     </div>
     ${
       primary.length
-        ? `<h2>Det här fick jobba idag</h2><p class="pass-summary-chips">${primary
+        ? `<h2>Det här fick jobba i passet</h2><p class="pass-summary-chips">${primary
             .map(name => `<span>${esc(name)}</span>`)
             .join('')}${secondary.map(name => `<span class="secondary">${esc(name)}</span>`).join('')}</p>`
         : ''
