@@ -430,6 +430,33 @@ function supportPassImage(pass, used) {
     `<img style="width:${(100 / share).toFixed(2)}%;margin-left:${((-100 * left) / share).toFixed(2)}%" `
   )}</div>`;
 }
+// Favourite passes (Elin 2026-12-19): a star on every pass card and in the pass
+// view moves the pass to "Mina favoriter" high up on the passbank. Stored per
+// profile in db.favoritePasses (pass ids, in the order they were starred).
+function favoritePasses() {
+  return Array.isArray(db.favoritePasses) ? db.favoritePasses : [];
+}
+function isFavoritePass(id) {
+  return favoritePasses().includes(id);
+}
+function favoriteStar(pass, extraClass = '') {
+  const on = isFavoritePass(pass.id);
+  return `<button type="button" class="fav-star${extraClass}" aria-pressed="${on}" aria-label="${on ? 'Ta bort från favoriter' : 'Lägg till i favoriter'}: ${esc(pass.name)}" onclick="toggleFavoritePass('${pass.id}', event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>`;
+}
+function toggleFavoritePass(id, event) {
+  event?.stopPropagation();
+  const list = favoritePasses();
+  db.favoritePasses = list.includes(id) ? list.filter(item => item !== id) : [...list, id];
+  persist();
+  if (active) {
+    render();
+    return;
+  }
+  const y = window.scrollY;
+  home();
+  window.scrollTo(0, y);
+}
+
 function passbankCard(pass, image) {
   const version = latest(pass);
   const completions = db.versions
@@ -439,7 +466,8 @@ function passbankCard(pass, image) {
   const heading = pass.category ? 'h4' : 'h3';
   const history = version.logs.length ? ` · Senast ${esc(version.logs.at(-1).date)}` : '';
 
-  return `<article>
+  return `<article class="pass-card-wrap">
+    ${favoriteStar(pass)}
     <button class="compact-pass" onclick="openPass(${version.id})">
       <div class="info"><${heading}>${esc(pass.name)}</${heading}>${rating}
         <p class="muted">${esc(listDuration(passDuration(pass, version)))} · ${esc(pass.place || 'Hemma / gym')}${pass.equipment ? ' · ' + esc(pass.equipment) : ''}</p>
@@ -455,7 +483,7 @@ function home(showSupportPasses = false) {
   const [suggestion, ...alternatives] = suggestedPasses();
   const eligible = matching();
   const workouts = eligible
-    .filter(pass => !pass.office && !pass.own)
+    .filter(pass => !pass.office && !pass.own && !isFavoritePass(pass.id))
     .map(pass => ({
       pass,
       // Most done first, then the longest.
@@ -466,7 +494,10 @@ function home(showSupportPasses = false) {
     }))
     .sort((a, b) => b.done - a.done || b.minutes - a.minutes)
     .map(item => item.pass);
-  const office = eligible.filter(pass => pass.office);
+  const office = eligible.filter(pass => pass.office && !isFavoritePass(pass.id));
+  const favorites = favoritePasses()
+    .map(id => eligible.find(pass => pass.id === id))
+    .filter(Boolean);
   app.innerHTML = `
     <header class="passbank-header">
       <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
@@ -486,6 +517,14 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
+    ${
+      favorites.length
+        ? `<section class="passbank-list favorite-passes${foldedSection('fav') ? ' folded' : ''}" aria-labelledby="favorite-passes-title">
+      <h2 class="passbank-list-heading fold-heading" id="favorite-passes-title">${foldButton('fav', 'Mina favoriter')}</h2>
+      ${favorites.map(pass => passbankCard(pass)).join('')}
+    </section>`
+        : ''
+    }
     ${typeof ownPassSection === 'function' ? ownPassSection() : ''}
     <section class="passbank-list${foldedSection('all') ? ' folded' : ''}" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading fold-heading" id="passbank-list-title">${foldButton('all', 'Alla träningspass')}</h2>

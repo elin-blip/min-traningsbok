@@ -1017,6 +1017,13 @@ function mergeBackupProfile(current, incoming) {
       ...(own.updated ? { updated: String(own.updated) } : {})
     });
   }
+  // Favourite passes: union, keeping the current order first.
+  if (Array.isArray(incoming.favoritePasses)) {
+    const ids = incoming.favoritePasses.filter(
+      id => typeof id === 'string' && /^(?:[PU]\d{3}|O[0-9a-z]{4,14})$/.test(id)
+    );
+    if (ids.length) next.favoritePasses = [...new Set([...(next.favoritePasses || []), ...ids])];
+  }
   // Thumbs: keep the newest opinion per exercise.
   for (const [id, value] of Object.entries(incoming.exerciseThumbs || {})) {
     if (

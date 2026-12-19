@@ -4026,3 +4026,43 @@ html[data-profile='active-life'] #app .profile-avatar {
   color: #888;
   font-size: 13px;
 }
+
+/* Favourite passes (Elin 2026-12-19). */
+#app .pass-card-wrap {
+  position: relative;
+}
+#app .fav-star {
+  position: absolute;
+  top: 2px;
+  right: -6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#app .fav-star svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #999;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+#app .fav-star[aria-pressed='true'] svg {
+  fill: var(--profile-soft);
+  stroke: var(--profile-accent);
+}
+#app .fav-star-pass {
+  position: static;
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  margin-left: 4px;
+}

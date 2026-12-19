@@ -41,7 +41,7 @@ function ownPassSection() {
   const own = ownPassesShown();
   const cards = own
     .map(item => passes.find(pass => pass.id === item.id))
-    .filter(Boolean)
+    .filter(pass => pass && !isFavoritePass(pass.id))
     .map(pass => passbankCard(pass))
     .join('');
   const add =
