@@ -267,10 +267,76 @@ function suggestedPasses() {
     );
   }
 
+  // One short line on why the top pass is suggested, shown in the hero card
+  // (roadmap step 1, Elin 2026-12-19). Taken from the same signals as rank().
+  function reason(pass) {
+    const minutes = passMinutes(pass);
+    if (newUser) return isActiveLife ? 'Ett lugnt pass att börja med.' : `Ett kort pass att börja med, ${minutes} min.`;
+    const lastAny = Math.max(0, ...recent.filter(entry => entry.effort === 1).map(entry => entry.time));
+    if (now - lastAny >= 21 * recommendationDay && (pass.id === 'P026' || pass.full))
+      return 'Det var ett tag sedan. Ett helkroppspass att komma igång med.';
+    const resting = [
+      ...new Set(latest(pass).ids.flatMap(id => normalize(get(id)?.primary || [])))
+    ]
+      .filter(group => neglectBonus(group) > 0)
+      .map(group => ({
+        group,
+        days: lastTrained[group] ? (now - lastTrained[group]) / recommendationDay : 28
+      }))
+      .sort((a, b) => b.days - a.days || (target[b.group] || 0) - (target[a.group] || 0))
+      .slice(0, 2);
+    if (resting.length) {
+      const days = Math.floor(Math.min(...resting.map(item => item.days)));
+      const never = resting.every(item => !lastTrained[item.group]);
+      const names = resting.map(item => groupNames[item.group] || item.group.toLowerCase());
+      const label = names.join(' och ');
+      return (
+        label.charAt(0).toUpperCase() +
+        label.slice(1) +
+        (never || days >= 21 ? ' har inte tränats på länge.' : ` har vilat i ${days} dagar.`)
+      );
+    }
+    if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
+      return pass.focus === 'lower'
+        ? 'Förra passet var för överkroppen, nu är det benens tur.'
+        : 'Förra passet var för benen, nu är det överkroppens tur.';
+    const placeWord = { Gym: 'på gym', Hemma: 'hemma' };
+    if (profile === 'female' && placeWord[lastPass?.place] && placeWord[pass.place] && pass.place !== lastPass.place)
+      return `Omväxling: förra passet var ${placeWord[lastPass.place]}, det här är ${placeWord[pass.place]}.`;
+    const liked = latest(pass).ids.filter(id => db.exerciseThumbs?.[id]?.thumb === 'up').length;
+    if (liked >= 2) return `Med ${liked} övningar jag har gett tumme upp.`;
+    const timesDone = db.versions
+      .filter(version => version.pass === pass.id)
+      .reduce((sum, version) => sum + version.logs.length, 0);
+    if (!timesDone) return 'Ett pass jag inte har provat än.';
+    if (pass.full && weeklyPasses < 3) return 'Helkropp passar när jag tränar 1–2 gånger i veckan.';
+    return 'Tränar det som har fått minst fokus på sistone.';
+  }
+
   const eligible = matching();
   const workouts = eligible.filter(pass => !pass.office);
-  return (workouts.length ? workouts : eligible).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
+  const sorted = (workouts.length ? workouts : eligible).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
+  try {
+    nextPassReason = sorted[0] ? reason(sorted[0]) : '';
+  } catch (e) {
+    nextPassReason = '';
+  }
+  return sorted;
 }
+let nextPassReason = '';
+// Muscle groups as they read in a sentence ("Sätet har vilat i 6 dagar.").
+const groupNames = {
+  Rygg: 'ryggen',
+  Säte: 'sätet',
+  Bål: 'bålen',
+  Axlar: 'axlarna',
+  'Framsida lår': 'lårens framsida',
+  'Baksida lår': 'lårens baksida',
+  Vader: 'vaderna',
+  Armar: 'armarna',
+  Bröst: 'bröstet',
+  Ben: 'benen'
+};
 
 // A warm-up or cool-down for a pass: one for the same place, preferring the
 // profile's own over the shared one. Falls back to any of that kind.
@@ -310,6 +376,28 @@ function suggestionButton(pass, featured = false) {
     <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</small></span>
     ${featured ? '<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>' : '<span class="passbank-chevron" aria-hidden="true"></span>'}
   </button>`;
+}
+
+// "Mitt nästa pass" as the page's hero (roadmap step 1, Elin 2026-12-19): the
+// profile's photo, the pass name and time, one line on why, and a start button.
+// The photos in bilder/profil-<profile>.webp are cut from the group picture
+// until Elin's own photo-like pictures per profile are ready.
+const heroPhotoVersion = 1;
+function nextPassHero(pass) {
+  const version = latest(pass);
+  const why = nextPassReason
+    ? `<p class="next-hero-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>${esc(nextPassReason)}</span></p>`
+    : '';
+  return `<article class="next-hero">
+    <img class="next-hero-photo" src="bilder/profil-${profile}.webp?v=${heroPhotoVersion}" alt="" aria-hidden="true">
+    <div class="next-hero-text">
+      <h2 id="suggestions-title" class="next-hero-label">Mitt nästa pass</h2>
+      <h3 class="next-hero-name">${esc(pass.name)}</h3>
+      <p class="next-hero-meta">${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</p>
+      ${why}
+      <button class="next-hero-start suggestion-featured" data-name="${esc(pass.name)}" onclick="openPass(${version.id})">Starta passet <span aria-hidden="true">›</span></button>
+    </div>
+  </article>`;
 }
 
 // The × next to the filter summary resets every filter without opening the box.
@@ -380,9 +468,9 @@ function passSuggestions(first) {
       </div>
     </details>
 `;
-  return `<section class="pass-suggestions" aria-labelledby="suggestions-title">
-    <h2 id="suggestions-title">Mitt nästa pass</h2>
-    ${first ? suggestionButton(first, true) : '<p class="muted">Inga pass matchar mina filter.</p>'}
+  return `<section class="pass-suggestions${first ? ' has-hero' : ''}" aria-labelledby="suggestions-title">
+    ${first ? '' : '<h2 id="suggestions-title">Mitt nästa pass</h2>'}
+    ${first ? nextPassHero(first) : '<p class="muted">Inga pass matchar mina filter.</p>'}
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }

@@ -90,20 +90,26 @@ function profileDots(item) {
     })
     .join('')}</span>`;
 }
+// Profiles as picture cards (roadmap step 2, Elin 2026-12-19): photo, name,
+// demand dots and the short guide line, in the profile's own colours. Used in
+// the profile menu and, for new users, under the welcome picture.
+function profileOrder() {
+  return Object.entries(trainingProfiles).sort(
+    ([idA, a], [idB, b]) =>
+      Number(idA === activeLifeProfile) - Number(idB === activeLifeProfile) ||
+      profileAverage(a) - profileAverage(b)
+  );
+}
+function profileCard([id, item], inMenu) {
+  return `<li><button type="button" ${inMenu ? 'role="option"' : ''} class="profile-option profile-card" data-p="${id}" aria-selected="${
+    id === profile
+  }" onclick="${inMenu ? 'closeProfileMenu();' : ''}switchProfile('${id}')"><span class="profile-card-photo" style="background-image:url('bilder/profil-${id}.webp?v=${heroPhotoVersion}')" aria-hidden="true"></span><span class="profile-card-text"><span class="profile-card-top"><span class="profile-option-name">${esc(item.name)}</span>${profileDots(item)}</span>${
+    item.guide ? `<small class="profile-guide">${esc(item.guide)}</small>` : ''
+  }</span></button></li>`;
+}
 function profileMenu() {
-  return Object.entries(trainingProfiles)
-    .sort(
-      ([idA, a], [idB, b]) =>
-        Number(idA === activeLifeProfile) - Number(idB === activeLifeProfile) ||
-        profileAverage(a) - profileAverage(b)
-    )
-    .map(
-      ([id, item]) => `<li><button type="button" role="option" class="profile-option" data-p="${id}" aria-selected="${
-        id === profile
-      }" onclick="closeProfileMenu();switchProfile('${id}')"><span class="profile-option-name">${esc(item.name)}</span>${profileDots(item)}${
-        item.guide ? `<small class="profile-guide">${esc(item.guide)}</small>` : ''
-      }</button></li>`
-    )
+  return profileOrder()
+    .map(entry => profileCard(entry, true))
     .join('');
 }
 function toggleProfileMenu(event) {
@@ -470,12 +476,8 @@ function home(showSupportPasses = false) {
         <span id="profile-label">Träningsprofil</span>
         <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="profile-options" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
         <div id="profile-menu" class="profile-menu" hidden>
-          <div class="profile-menu-text">
-            <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
-            <ul id="profile-options" role="listbox" aria-labelledby="profile-label">${profileMenu()}</ul>
-          </div>
-          <img class="profile-menu-photo" src="bilder/valkommen.webp?v=2" width="1280" height="596"
-            loading="lazy" alt="Fem glada personer i träningskläder i profilernas färger">
+          <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
+          <ul id="profile-options" class="profile-cards" role="listbox" aria-labelledby="profile-label">${profileMenu()}</ul>
         </div>
       </div>
     </header>
@@ -550,11 +552,15 @@ function updatePassbankShortcut() {
   if (!button) return;
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
   const suggestion = app.querySelector('.suggestion-featured');
-  const name = suggestion?.querySelector('span')?.firstChild?.textContent.trim();
+  const name =
+    suggestion?.dataset.name || suggestion?.querySelector('span')?.firstChild?.textContent.trim();
   // Hidden down among the history and statistics, where it would cover text.
   const footer = onPassbank && app.querySelector('footer');
   const inFooter = footer && footer.getBoundingClientRect().top < window.innerHeight * 0.7;
-  button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter));
+  // Not while the hero card itself is on screen.
+  const heroRect = onPassbank && suggestion?.closest('.next-hero')?.getBoundingClientRect();
+  const heroVisible = heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+  button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter || heroVisible));
   const inLibrary = Boolean(app.querySelector('.library-nav'));
   const inSwap = Boolean(app.querySelector('.swap-view'));
   button.textContent = onPassbank
@@ -614,5 +620,7 @@ function welcomeBlock() {
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=2" alt="Fem glada personer i träningskläder i profilernas färger" width="1280" height="596"><p>Fem profiler i en träningsbok.</p></section>`;
+  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=2" alt="Fem glada personer i träningskläder i profilernas färger" width="1280" height="596"><p>Fem profiler i en träningsbok.</p><ul class="profile-cards welcome-profiles" aria-label="Välj träningsprofil">${profileOrder()
+    .map(entry => profileCard(entry, false))
+    .join('')}</ul></section>`;
 }
