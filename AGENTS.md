@@ -392,3 +392,6 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Historiken (och redigera-dialogerna, dölj/ta bort-frågorna) visar svenska övningsnamn via exerciseTitle (historyExerciseName i history.js).
 - Alla textfält har 16 px text (css/app.css sist) så att iPhone inte zoomar in vid inmatning, t.ex. vikt. Sänk inte under 16 px.
 - Text i Mina pass (Elin 19/12): "Upp till fem pass med egna övningar eller val från biblioteket."
+
+## 2026-12-19 Kortare vila i Balance, Build Up och Sculpt
+- revisedPrograms: övningar med 8+ repetitioner som inte är stora basövningar fick vila 90 sek (8–9 rep) eller 75 sek (10+ rep) i stället för 105–120 sek. Stora basövningar (E032, E036, E080–E086, E088, E090, E093, E095, E129, E141, E146, E153) har högst 120 sek vid 8+ rep. Tunga set (5–8 eller 6–10 rep) behåller 120–180 sek. 29 rader ändrade. Performance och Active Life orörda. Passens minuter räknas om automatiskt.
