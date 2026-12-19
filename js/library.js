@@ -61,7 +61,7 @@ function exerciseTypes(exercise) {
 const gymOnlyEquipment = [
   'Kabelmaskin', 'Gymmaskin', 'Motionscykel', 'Roddmaskin', 'Skivstång', 'Rack', 'Fotledsrem',
   'Chinsstång', 'Assisterad chinsmaskin', 'Släde', 'Plyolåda', 'Dipsställning', 'Rep',
-  'Ryggresningsbänk', 'Bänk'
+  'Ryggresningsbänk', 'Bänk', 'Trapbar'
 ];
 function libraryPlaces(exercise) {
   const gym = (exercise.equipment_required || []).some(item => gymOnlyEquipment.includes(item));

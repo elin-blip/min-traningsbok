@@ -9,6 +9,7 @@ const ownPassPlaces = ['Gym', 'Hemma', 'Utomhus'];
 let ownDraft = null;
 let ownPickerQuery = '';
 let ownPickerMuscle = '';
+let ownPickerEquipment = '';
 
 function ownPassesShown() {
   return (db.ownPasses || []).filter(own => !own.deleted);
@@ -125,6 +126,7 @@ function closeOwnPassEditor() {
 function openOwnPicker() {
   ownPickerQuery = '';
   ownPickerMuscle = '';
+  ownPickerEquipment = '';
   renderOwnPicker();
   window.scrollTo(0, 0);
 }
@@ -162,21 +164,32 @@ function ownThumb(exercise) {
 function renderOwnPicker() {
   const all = ownPickerExercises();
   const muscles = [...new Set(all.flatMap(exerciseMuscles))].sort((a, b) => a.localeCompare(b, 'sv'));
+  const equipment = [...new Set(all.filter(item => !item.own).flatMap(exerciseEquipment))].sort(
+    (a, b) => Number(b === 'Utan redskap') - Number(a === 'Utan redskap') || a.localeCompare(b, 'sv')
+  );
   app.innerHTML = `<section class="own-picker">
     <button onclick="renderOwnPassEditor();window.scrollTo(0,0)">← Tillbaka till passet (${ownDraft.ids.length})</button>
     <h1>Lägg till övningar</h1>
     <p class="muted own-place-note">Övningar som passar ${ownDraft.place === 'Gym' ? 'på gym' : ownDraft.place === 'Hemma' ? 'hemma' : 'utomhus'}.</p>
     <input id="own-search" type="search" placeholder="Sök övning" value="${esc(ownPickerQuery)}" oninput="ownPickerQuery=this.value;filterOwnPicker()">
+    <span class="own-label">Muskelgrupp</span>
     <div class="own-chips own-muscles" role="group" aria-label="Muskelgrupp">${muscles
       .map(
         muscle =>
           `<button type="button" aria-pressed="${ownPickerMuscle === muscle}" onclick="ownPickerMuscle=ownPickerMuscle==='${muscle}'?'':'${muscle}';renderOwnPicker()">${esc(muscle)}</button>`
       )
       .join('')}</div>
+    <span class="own-label">Redskap</span>
+    <div class="own-chips own-equipment" role="group" aria-label="Redskap">${equipment
+      .map(
+        item =>
+          `<button type="button" aria-pressed="${ownPickerEquipment === item}" onclick="ownPickerEquipment=ownPickerEquipment==='${item}'?'':'${item}';renderOwnPicker()">${esc(item)}</button>`
+      )
+      .join('')}</div>
     <ul class="own-exercises own-picker-list">${all
       .map(exercise => {
         const added = ownDraft.ids.includes(exercise.id);
-        return `<li class="own-exercise" data-name="${esc((exercise.name + ' ' + exerciseTitle(exercise).title).toLocaleLowerCase('sv-SE'))}" data-muscles="${esc(exerciseMuscles(exercise).join('|'))}">
+        return `<li class="own-exercise" data-name="${esc((exercise.name + ' ' + exerciseTitle(exercise).title).toLocaleLowerCase('sv-SE'))}" data-muscles="${esc(exerciseMuscles(exercise).join('|'))}" data-equipment="${esc(exercise.own ? '' : exerciseEquipment(exercise).join('|'))}">
           <span class="own-exercise-picture">${ownThumb(exercise)}</span>
           <span class="own-exercise-name">${esc(exerciseTitle(exercise).title)}<small>${esc(exerciseMuscles(exercise).join(', '))}</small></span>
           <button type="button" class="own-pick${added ? ' added' : ''}" aria-pressed="${added}" onclick="toggleOwnExercise('${exercise.id}',this)">${added ? '✓ Tillagd' : 'Lägg till'}</button>
@@ -191,7 +204,8 @@ function filterOwnPicker() {
   for (const row of app.querySelectorAll('.own-picker-list .own-exercise')) {
     const hit =
       (!query || row.dataset.name.includes(query)) &&
-      (!ownPickerMuscle || row.dataset.muscles.split('|').includes(ownPickerMuscle));
+      (!ownPickerMuscle || row.dataset.muscles.split('|').includes(ownPickerMuscle)) &&
+      (!ownPickerEquipment || row.dataset.equipment.split('|').includes(ownPickerEquipment));
     row.hidden = !hit;
   }
 }

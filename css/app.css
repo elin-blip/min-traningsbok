@@ -3983,3 +3983,9 @@ html[data-profile='active-life'] #app .profile-avatar {
   margin: 0;
   font-size: 13px;
 }
+#app .own-picker .own-label {
+  margin: 10px 0 6px;
+}
+#app .own-picker .own-chips {
+  margin-bottom: 4px;
+}
