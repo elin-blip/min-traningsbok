@@ -399,3 +399,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 
 ## 2026-12-19 Andningstips
 - `breathingTip(exercise)` i illustrations.js: en rad under Tänk på-texten, ljusblå (`.breath-tip`, #3d8fc9). Typ: bärgång, statiska håll (E012, E016, E105, E147), vridning/antirotation (E039, E074, E145), rörlighet, balans, kondition, explosivt, skivstång/trapbar (andas in och spänn före repetitionen), annars styrka "Andas ut i den tunga delen av rörelsen, in på vägen tillbaka." Active Life: "Andas ut när du tar i, in när du släpper." Ingen rad om tekniktexten redan nämner andning.
+- Tänk på-texten har 16 px luft under knapparna Byt ut/Klar när den är utfälld (Elin 19/12).
