@@ -415,3 +415,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Ny regel (Elin 2026-12-20, "du behöver väl inte fråga det"): bilder som Elin själv skickat och som är rätt vid kontrollen läggs ut direkt efter normalisering, utan godkännandefråga. Visa resultatet i efterhand. Fråga bara när något är fel eller tveksamt.
 - 2026-12-20: Performance fick nya E004, E022 och E033 (repdraget lutar tydligt bakåt). Sculpt väntar.
 - "Fäll ut alla flikar" står ovanför uppvärmningen, inte under rubriken Övningar (Elin 2026-12-20).
+- 2026-12-20: E147 (bollen vid ländryggen) och E155 (rotation i sidled) behålls som de är, trots att Elins gymfoton visade bollen bakom övre ryggen respektive ett lyft över huvudet. Skäl: ländryggsvarianten är standard och stöttar svanken, och uppvärmningen U012 har redan två armlyft över huvudet (E151, E156).
