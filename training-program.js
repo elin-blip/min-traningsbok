@@ -2,7 +2,7 @@
 
 const programRevision='2026-strength';
 const newExercises=[
-  ['E080','Barbell Hip Thrust','barbell',['Skivstång','Bänk'],['Säte'],['Baksida lår','Bål'],'Placera bänkkanten under skulderbladen. Håll revbenen över bäckenet. Stanna när höften är rak.'],
+  ['E080','Barbell Hip Thrust','barbell',['Skivstång','Bänk'],['Säte'],['Baksida lår','Bål'],'Placera bänkkanten under skulderbladen. Spänn magen så att ryggen inte svankar. Stanna när höften är rak.'],
   ['E081','Dumbbell Bulgarian Split Squat','dumbbell',['Hantlar','Bänk'],['Framsida lår','Säte'],['Insida lår','Bål'],'Håll hela framfoten i golvet. Låt knät följa tårna. Använd en lägre bänk om balansen begränsar djupet.'],
   ['E082','Barbell Romanian Deadlift','barbell',['Skivstång'],['Baksida lår','Säte'],['Rygg','Bål'],'Håll stången nära benen. Behåll lite böj i knäna. Fäll från höften och vänd med neutral rygg.'],
   ['E083','Barbell Back Squat','barbell',['Skivstång','Rack'],['Framsida lår','Säte'],['Insida lår','Bål'],'Spänn bålen före sänkningen. Håll hela foten i golvet. Använd säkerhetsarmarna i racket.'],
@@ -14,7 +14,7 @@ const newExercises=[
   ['E089','Hip Abduction – Machine','machine',['Gymmaskin'],['Höftstabilisatorer','Säte'],[],'Ställ in dynorna och sitt stadigt. Håll bäckenet stilla. Bromsa när knäna går ihop.'],
   ['E090','Barbell Bench Press','barbell',['Skivstång','Bänk','Rack'],['Bröst'],['Armar','Axlar'],'Håll fötter och övre rygg i stöd. Sänk stången med kontroll. Använd säkerhetsarmar eller en passare vid tunga set.'],
   ['E091','Incline Dumbbell Press','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar','Armar'],'Använd en lätt bänklutning. Håll underarmarna nära lodräta i botten. Bromsa hantlarna på vägen ned.'],
-  ['E092','Dumbbell Shoulder Press','dumbbell',['Hantlar'],['Axlar'],['Armar','Bål'],'Håll revbenen över bäckenet. Låt armbågarna peka lätt framåt. Sänk hantlarna lugnt till axelhöjd.'],
+  ['E092','Dumbbell Shoulder Press','dumbbell',['Hantlar'],['Axlar'],['Armar','Bål'],'Spänn magen och svanka inte. Låt armbågarna peka lätt framåt. Sänk hantlarna lugnt till axelhöjd.'],
   ['E093','Barbell Overhead Press','barbell',['Skivstång','Rack'],['Axlar'],['Armar','Bål'],'Stå med jämn vikt på fötterna. Pressa stången nära ansiktet. Undvik att luta dig bakåt.'],
   ['E094','Single-arm Dumbbell Row','dumbbell',['Hantlar','Bänk'],['Rygg'],['Armar','Bål'],'Stöd ena handen på bänken. Dra armbågen mot höften. Håll överkroppen stilla på vägen ned.'],
   ['E095','Barbell Row','barbell',['Skivstång'],['Rygg'],['Armar','Baksida lår','Bål'],'Fäll i höften och håll överkroppens vinkel. Dra stången mot nedre revbenen. Sänk utan att rycka.'],
@@ -23,9 +23,9 @@ const newExercises=[
   ['E098','Dumbbell Chest Fly','dumbbell',['Hantlar','Bänk'],['Bröst'],['Axlar'],'Håll armbågarna lätt böjda. Stanna vid ett bekvämt djup. Håll samma armbågsvinkel när armarna möts.'],
   ['E099','Hammer Curl','dumbbell',['Hantlar'],['Armar'],[],'Håll handflatorna mot varandra. Låt överarmarna stanna nära bålen. Sänk utan att gunga.'],
   ['E100','Cable Lateral Raise','machine',['Kabelmaskin'],['Axlar'],[],'Håll armbågen mjuk. Lyft till ungefär axelhöjd utan att dra upp axeln. Bromsa på vägen ned.'],
-  ['E101','Farmer’s Carry','dumbbell',['Hantlar'],['Bål','Armar'],['Övre rygg'],'Håll lika tunga hantlar. Gå med lugna steg och bröstkorgen över bäckenet. Sätt ned vikterna med kontroll.'],
+  ['E101','Farmer’s Carry','dumbbell',['Hantlar'],['Bål','Armar'],['Övre rygg'],'Håll lika tunga hantlar. Gå med lugna steg och rak rygg. Sätt ned vikterna med kontroll.'],
   ['E102','Suitcase Carry','dumbbell',['Hantlar'],['Bål'],['Armar','Övre rygg'],'Håll hanteln längs ena sidan. Gå upprätt utan att luta dig. Byt hand och gå lika långt.'],
-  ['E103','Cable Crunch','machine',['Kabelmaskin'],['Bål'],[],'Håll repet nära huvudet. För revbenen mot bäckenet. Håll höfterna stilla i återgången.'],
+  ['E103','Cable Crunch','machine',['Kabelmaskin'],['Bål'],[],'Håll repet nära huvudet. Spänn magen så att du inte svankar. Håll höfterna stilla i återgången.'],
   ['E104','Hanging Knee Raise',null,['Chinsstång'],['Bål'],['Höftböjare','Armar'],'Börja från ett stilla häng. Rulla bäckenet lätt uppåt med knälyftet. Sänk utan att gunga.'],
   ['E105','Side Plank',null,[],['Bål'],['Axlar','Höftstabilisatorer'],'Placera armbågen under axeln. Håll höften och bröstkorgen i linje. Andas lugnt hela tiden.'],
   ['E106','Kettlebell Swing','kettlebell',['Kettlebell'],['Säte','Baksida lår'],['Bål'],'Driv vikten framåt med höften. Låt armarna följa med utan att lyfta aktivt. Fånga vikten i en ny höftfällning.'],
@@ -64,7 +64,7 @@ const newExercises=[
   ['E153','Suspended Split Squat',null,['TRX'],['Framsida lår','Säte'],['Bål','Baksida lår'],'Lägg bakre foten i TRX-slyngan och stå på främre benet. Sänk dig rakt ner med händerna på höften tills främre låret är nästan vågrätt. Tryck upp genom främre hälen.'],
   ['E154','Stick Forward Fold',null,['Stav'],['Baksida lår'],['Rygg'],'Håll staven med båda händerna framför låren. Rulla långsamt ner med lätt böjda knän och låt staven glida mot fötterna. Rulla upp kota för kota.'],
   ['E155','Standing Ball Rotation',null,['Pilatesboll'],['Bål'],['Axlar','Bröstrygg (rörlighet)'],'Stå stadigt och håll en pilatesboll framför dig med raka armar. Vrid överkroppen lugnt åt ena sidan och sedan åt andra. Höften står stilla.'],
-  ['E156','Overhead Arm Stretch',null,[],['Axlar'],['Armar'],'Lyft armarna över huvudet och fatta tag om armbågarna eller händerna. Sträck dig lugnt uppåt med revbenen nere. Andas och håll en stund.']
+  ['E156','Overhead Arm Stretch',null,[],['Axlar'],['Armar'],'Lyft armarna över huvudet och fatta tag om armbågarna eller händerna. Sträck dig lugnt uppåt utan att svanka. Andas och håll en stund.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
 const techniqueUpdates={
@@ -93,14 +93,14 @@ const techniqueUpdates={
   E023:'Håll höfterna parallella med golvet. Sträck arm och ben långt utan att svanka. Pausa innan du byter sida.',
   E024:'Behåll ett lätt tryck utåt mot bandet. Ta korta jämna steg. Låt överkroppen stanna på samma höjd.',
   E025:'Håll knäna lätt utåt mot bandet. Pressa ner fötterna och lyft höften. Sänk utan att knäna faller in.',
-  E026:'Håll revbenen nere. Pressa lätt ut mot bandet när armarna går upp. Stanna innan du börjar svanka.',
+  E026:'Spänn magen. Pressa lätt ut mot bandet när armarna går upp. Stanna innan du börjar svanka.',
   E027:'Håll kroppen i en rak linje mot väggen. För armbågarna snett bakåt. Bromsa på vägen in.',
   E028:'Stå stadigt framför stolen. Sätt dig mjukt utan att falla ned. Res dig med hela foten i golvet.',
   E029:'Stöd handen lätt mot väggen. Lyft hälen utan att fotleden faller åt sidan. Sänk långsamt.',
   E030:'Sitt upprätt med axlarna mjuka. Dra armbågarna mot revbenen. Låt kabeln gå tillbaka utan att runda ryggen.',
   E031:'Placera övre ryggen stadigt mot bänken. Pressa genom fötterna. Stanna när höften är rak.',
   E032:'Ställ fötterna så att knäna följer tårna. Sänk till det djup där bäckenet ligger kvar mot ryggstödet. Pressa utan att låsa knäna hårt.',
-  E033:'Dra repet mot ansiktet med mjuka axlar. Håll revbenen över bäckenet. Släpp tillbaka långsamt.',
+  E033:'Luta dig lätt bakåt och dra repet mot pannan med armbågarna högt tills händerna är vid öronen. Håll kroppen still och svanka inte. Släpp tillbaka långsamt.',
   E034:'Håll skulderbladen stabila. Andas ut när du pressar. Bromsa på vägen tillbaka.',
   E035:'Håll bröstkorgen stilla. Dra armbågarna nedåt och håll stången framför dig. Släpp upp kontrollerat.',
   E036:'Håll hantlarna nära benen. Behåll lätt böjda knän. Fäll från höften med neutral rygg.',
@@ -109,7 +109,7 @@ const techniqueUpdates={
   E039:'Stå stadigt med sidan mot fästet. Pressa fram utan att vrida bröstkorgen. Andas lugnt när armarna är sträckta.',
   E040:'Ställ dynan så att knät linjerar med maskinens axel. Håll bäckenet mot stödet. Sänk vikten långsamt.',
   E041:'Håll överarmarna nära sidorna. Böj i armbågen utan att svanka. Sänk hanteln med kontroll.',
-  E042:'Lyft rumpan och rulla långsamt mellan skulderbladen och nedre revbenen. Sätt sedan ner rumpan och böj mjukt bakåt över rullen med händerna bakom huvudet. Håll revbenen nere så att det är bröstryggen som böjer.',
+  E042:'Lyft rumpan och rulla långsamt mellan skulderbladen och nedre revbenen. Sätt sedan ner rumpan och böj mjukt bakåt över rullen med händerna bakom huvudet. Spänn magen så att det är övre delen av ryggen som böjer.',
   E043:'Landa mjukt och håll blicken framåt. Låt armarna pendla. Öka takten gradvis.',
   E044:'Ställ sadeln så att knät är lätt böjt längst ned. Trampa jämnt genom hela varvet. Öka motståndet gradvis.',
   E045:'Tryck först ifrån med benen. Dra handtaget mot de nedre revbenen. För fram händerna innan knäna böjs.',
@@ -124,7 +124,7 @@ const techniqueUpdates={
   E054:'Kontrollera att bandet sitter säkert. Dra armbågarna längs sidorna. Släpp fram händerna kontrollerat.',
   E055:'Håll balansen över båda fötterna. Växla lugnt mellan tå- och hällyft. Ta lätt väggstöd vid behov.',
   E056:'Rulla axlarna i mjuka cirklar. Låt armarna hänga. Håll nacken avslappnad.',
-  E057:'Öppna armarna till lätt sträckning över bröstet. Låt revbenen stanna över bäckenet. Andas lugnt.',
+  E057:'Öppna armarna till lätt sträckning över bröstet. Spänn magen lätt och svanka inte. Andas lugnt.',
   E058:'Vrid från bröstkorgen. Håll bäckenet riktat framåt. Stanna vid ett bekvämt rörelseomfång.',
   E059:'Stå med jämn vikt på fötterna. Böj åt sidan utan att vrida bröstkorgen. Återgå kontrollerat.',
   E060:'Håll båda fötterna i golvet. Flytta kroppen lugnt över ena benet. Låt knät följa tårna.',
@@ -145,7 +145,7 @@ const techniqueUpdates={
   E075:'Tryck ner stödbenets hela fot. Håll bäckenet riktat mot golvet. Låt andra benet gå bakåt när höften fälls.',
   E076:'Tryck jämnt genom tåbasen. Håll fotleden stadig. Sänk hälen långsamt.',
   E077:'Stå mitt på bandet. Fäll från höften med lätt böjda knän. Res upp utan att rycka i bandet.',
-  E078:'Håll bröstkorgen över bäckenet. Gå med jämna steg utan att luta åt sidan. Byt hand efter lika lång sträcka.',
+  E078:'Stå rak och spänn magen. Gå med jämna steg utan att luta åt sidan. Byt hand efter lika lång sträcka.',
   E079:'Kontrollera att bänken är stadig. Håll kroppen rak. För armbågarna snett bakåt och bromsa på vägen ned.'
 };
 
