@@ -99,7 +99,6 @@ function renderOwnPassEditor() {
       <button type="button" class="own-add-exercise" onclick="openOwnPicker()">+ Från biblioteket</button>
       <button type="button" class="own-add-exercise" onclick="openOwnExerciseForm()">+ Egen övning</button>
     </div>
-    <p class="muted own-hint">Övningar från biblioteket får samma upplägg (set, repetitioner och vila) som i de andra passen. En egen övning är till för övningar från gymmet som inte finns i appen.</p>
     <button class="primary own-save" onclick="saveOwnPass()">Spara passet</button>
     ${ownDraft.id ? '<button class="own-delete" onclick="deleteOwnPass()">Ta bort passet</button>' : ''}
   </section>`;
