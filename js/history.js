@@ -585,7 +585,7 @@ function muscleNeedMap(nextPass) {
   // The target group's passes a week, which sets how fast the colours turn (Elin 2026-12-19).
   const perWeek = trainingProfiles[profile].weeklyPasses || 2;
   const goal = Number.isInteger(perWeek) ? String(perWeek) : `${Math.floor(perWeek)}–${Math.ceil(perWeek)}`;
-  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan.`;
+  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler i störst behov av träning.`;
   let next = '';
   if (nextPass) {
     // The pass's own focus: the muscle groups most of its exercises train
@@ -636,7 +636,6 @@ function muscleNeedMap(nextPass) {
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
-    <p class="need-sub">Grönt har minst behov av träning och rött störst.</p>
     <p class="need-focus">${esc(focusLine)}</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt har minst behov av träning, rött störst" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
     <div class="need-legend" aria-hidden="true"><span>Minst behov</span><i></i><span>Störst behov</span></div>
