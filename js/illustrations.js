@@ -127,11 +127,18 @@ function ownArtRank() {
 
 // underImage: markup placed directly below the pictures (e.g. sets and reps).
 // Title in Swedish with the English name under it (when the exercise has an English name).
+// Stretch and mobility exercises say so after the English name:
+// "Chest Opener · Rörlighet" (Elin 2026-12-19).
 function exerciseTitle(exercise) {
+  const mobility =
+    typeof exerciseTypes === 'function'
+      ? exerciseTypes(exercise).includes('Rörlighet & stretch')
+      : exercise.category === 'mobility';
+  const tag = text => (mobility ? (text ? text + ' · Rörlighet' : 'Rörlighet') : text);
   const sv = typeof swedishNames !== 'undefined' && swedishNames[exercise.id];
-  if (sv) return { title: sv, sub: exercise.name };
+  if (sv) return { title: sv, sub: tag(exercise.name) };
   const en = typeof englishNames !== 'undefined' && englishNames[exercise.id];
-  return { title: exercise.name, sub: en || '' };
+  return { title: exercise.name, sub: tag(en || '') };
 }
 // "vila 135 sek" -> "vila 2 min 15 sek" (display only; stored doses keep seconds).
 function friendlyRest(text) {
