@@ -419,3 +419,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: E155 Rotation med pilatesboll borttagen ur U012 (dubblade E149 bålrotation med stav). U012 nu 7 övningar, ca 8 min. E155 finns kvar i biblioteket.
 - 2026-12-20: Active Life-bilder för E157–E162 installerade (active-life/, normalize_compact). E161 tekniktext ändrad till fäst band i ansiktshöjd, som bilden visar.
 - 2026-12-20 Active Life punkt 4 (mindre upprepning): P056 Knäböj → E159 Resa sig från stol; P060 Diagonala knälyft → E157 Skuggboxning; P061 Sidosteg med armsträckning → E158 Bollkast mot vägg; P063 Sidosteg med armlyft → E119 Knälyft i marsch och Diagonala knälyft → E161 Ansiktsdrag med gummiband; P075 Diagonala knälyft → E157. Diagonala knälyft finns nu i 1 pass (var 5), sidosteg med armlyft i 4.
+- 2026-12-20: Sculpt fick nya E004, E022 och E033. Alla fyra standardprofiler har nu rätt bilder för dessa.
