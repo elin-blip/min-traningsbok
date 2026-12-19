@@ -3358,7 +3358,7 @@ html[data-profile='active-life'] #app .next-hero-label {
 }
 #app .profile-card-photo {
   flex: 0 0 72px;
-  background-position: center top;
+  background-position: center 20%;
   background-size: cover;
 }
 #app .profile-card-text {
@@ -3561,7 +3561,7 @@ html[data-profile='active-life'] #app .pass-summary-stats small {
   height: 58px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background-position: center 6%;
+  background-position: center 15%;
   background-size: cover;
   box-shadow: 0 0 0 2px var(--dot);
 }

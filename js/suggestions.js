@@ -391,7 +391,7 @@ function suggestionButton(pass, featured = false) {
 // The photos in bilder/hero-<profile>.webp are cut from the first group picture
 // (valkommen.webp); the profile picker uses bilder/profil-<profile>.webp from the
 // second group picture (Elin 2026-12-19).
-const heroPhotoVersion = 2;
+const heroPhotoVersion = 3;
 function nextPassHero(pass) {
   const version = latest(pass);
   const why = nextPassReason
