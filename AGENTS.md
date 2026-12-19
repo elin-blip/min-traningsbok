@@ -287,7 +287,7 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 2. (Built 2026-12-19, see Passbank 1b, 1c.) Choosing a profile with pictures: five cards with each profile's figure, short name and one line; also the first step for new users.
 3. (Built 2026-12-19, see "Summary after a pass" under Other.) Reward after a pass: summary with the coloured muscle map ("Idag tränade du …"), minutes and passes this week.
 4. (Built 2026-12-19, see Passbank 1c, 2, 3.) Calmer first screen: one thing at a time (build notice, install banner and welcome compete).
-5. More depth in the design: soft shadows, small exercise pictures on pass cards, more profile colour at the top.
+5. (Declined by Elin 2026-12-19 after a sketch of a profile-colour band behind the header, white pass cards with soft shadows on a warm-white page, and small exercise pictures on the pass cards; keep the current flat passbank.) More depth in the design: soft shadows, small exercise pictures on pass cards, more profile colour at the top.
 6. Muscle heat map over recent weeks (see ideas below).
 7. Progression tips at main exercises.
 8. Own passes (1–2) and own exercises from the gym.
