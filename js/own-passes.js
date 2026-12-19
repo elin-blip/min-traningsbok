@@ -49,7 +49,7 @@ function ownPassSection() {
   return `<section class="passbank-list own-passes${foldedSection('own') ? ' folded' : ''}" aria-labelledby="own-passes-title">
       <h2 class="passbank-list-heading fold-heading" id="own-passes-title">${foldButton('own', 'Mina egna pass')}</h2>
       ${cards}${add}
-      ${own.length ? '' : '<p class="muted own-pass-note">Upp till två egna pass med övningar från biblioteket. De följer med i förslagen och i Mina muskler.</p>'}
+      ${own.length ? '' : '<p class="muted own-pass-note">Upp till två egna pass, med övningar från biblioteket eller egna övningar från gymmet. Egna pass kan föreslås som Mitt nästa pass och räknas med i Mina muskler.</p>'}
     </section>`;
 }
 
