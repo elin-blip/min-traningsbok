@@ -553,59 +553,20 @@ function muscleNeedMap(nextPass) {
   const groupName = label => (label === 'Övre rygg' ? 'Rygg' : label.replace(/ \(.*\)$/, ''));
   const weights = trainingProfiles[profile].weights;
   const heaviest = Math.max(...Object.values(weights));
-  // How worked each region and group still is: every exercise in the last
-  // fadeDays days adds effort × √sets (primary 1, secondary 0.4), fading linearly over
-  // fadeDays. Fully worked (3 or more, about three strength exercises of three
-  // sets) is deep green; a light or old load only
-  // lowers the need a little (yellow-green to orange) (Elin 2026-12-19).
-  // The load fades over ten days, at the pace of the profile's target group:
-  // (1 − days / 10) ^ passes a week (Balance and Build Up 1.5: a third is left
-  // after five days; Sculpt and Performance 3.5: a tenth). So the map turns
-  // orange about when the target group trains again, and the scale can still
-  // read "0 dagar … 10+ dagar" (Elin 2026-12-19).
-  const fadeDays = 10;
-  const fadePower = Math.min(4, Math.max(1, trainingProfiles[profile].weeklyPasses || 2));
-  const workRegion = {};
-  const workGroup = {};
-  for (const { id, time, effort, sets } of recommendationActivity(now, true)) {
-    const exercise = get(id);
-    const fade = Math.max(0, 1 - (now - time) / day / fadeDays) ** fadePower;
-    if (!exercise || fade <= 0) continue;
-    // Only real muscle work counts fully: mobility, stretching and balance barely
-    // tire a muscle (same factors as the recovery in suggestions.js), so a
-    // mobility pass does not make the map green (Elin 2026-12-19).
-    const kind =
-      exercise.category === 'strength' || exercise.category === 'power'
-        ? 1
-        : exercise.category === 'conditioning'
-          ? 0.55
-          : exercise.category === 'cardio'
-            ? 0.3
-            : 0.1;
-    const load = effort * Math.sqrt(sets) * fade * kind;
-    for (const [region, groups] of Object.entries(muscleRegions)) {
-      const share = exercise.primary.some(label => groups.includes(label))
-        ? 1
-        : exercise.secondary.some(label => groups.includes(label))
-          ? 0.4
-          : 0;
-      if (share) workRegion[region] = (workRegion[region] || 0) + load * share;
-    }
-    const primary = exercise.primary.map(groupName);
-    for (const group of new Set([...primary, ...exercise.secondary.map(groupName)]))
-      workGroup[group] = (workGroup[group] || 0) + load * (primary.includes(group) ? 1 : 0.4);
-  }
-  // Weight 1 reaches full red; the rest of the profile's groups at least orange
-  // (0.5 + 0.5 × weight), so a long break shows mostly orange (Elin 2026-12-19).
-  const need = (work, weight) => (1 - Math.min(1, (work || 0) / 3)) * (0.5 + 0.5 * weight);
+  // Colour = muscleNeeds() in suggestions.js, the same number the next-pass
+  // suggestion uses: how far behind the target group's goal over four weeks,
+  // lowered by how much the muscle was just worked (Elin 2026-12-19).
+  const { need: groupNeed } = muscleNeeds(now);
   const regions = Object.entries(muscleRegions);
   const highlights = regions
     .map(([region, groups], index) => {
       const weight = Math.max(0, ...groups.map(label => weights[groupName(label)] || 0)) / heaviest;
       if (weight < 0.3) return '';
+      const values = groups.map(groupName).filter(group => group in groupNeed).map(group => groupNeed[group]);
+      if (!values.length) return '';
       const row = (index / (regions.length - 1)) * 100;
       return `<span class="muscle-region need" style="--mask-row:${row}%;background:${needColour(
-        need(workRegion[region], weight)
+        Math.max(...values)
       )}"></span>`;
     })
     .join('');
@@ -669,10 +630,10 @@ function muscleNeedMap(nextPass) {
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
-    <p class="need-sub">Musklerna behöver både träning och vila. Rött visar vilka som är mest redo för träning.</p>
+    <p class="need-sub">Rött ligger mest efter målet och är redo att tränas. Grönt har nyss tränats.</p>
     <p class="need-focus">${esc(focusLine)}</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyligen tränat, rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i></i><span>${Math.round(fadeDays)}+ dagar</span></div>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt har nyss tränats, rött ligger mest efter målet" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Nyss tränad</span><i></i><span>Ligger efter</span></div>
     ${next}
   </details>`;
 }

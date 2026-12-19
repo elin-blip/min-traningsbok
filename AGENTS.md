@@ -381,3 +381,10 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Ny why-rad: "<Grupp> är mest redo för träning." när passets styrkeövningar tränar en grupp med behov ≥ 0,6 (efter "har inte styrketränats på N dagar").
 - Beräkningen finns dubbelt (history.js muscleNeedMap och suggestions.js). Ändras den ena måste den andra ändras också.
 - Justering samma kväll (Elin fick Hemmastyrka express, mest ben, trots röd rygg): mapFit räknar nu gröna grupper negativt (vikt × (0,6 − arbete/3)), skala 60. Helkroppsbonusen (22 vid <3 pass/vecka) krymper med kartans ojämnhet: 22 × (1 − 0,75 × skillnaden i vila mellan huvudgrupperna, vikt ≥ halva största). Jämn karta ger helkropp, ojämn karta ger ett fokuserat pass för det röda. Simulering i Balance efter benpass på gym: Hållning & axlar, "Ryggen är mest redo för träning."
+
+## 2026-12-19 Kartan och förslaget = samma siffra (ersätter mapFit-texten ovan)
+- Ny `muscleNeeds(now)` i suggestions.js: need[grupp] = vila × (0,35 + 0,65 × efter) × (0,2 + 0,8 × vikt/största vikt).
+  - efter = hur långt gruppens andel av styrkevolymen senaste 4 veckorna (halveras på 10 dagar) ligger under profilens målandel (0 i mål, 1 inget gjort).
+  - vila = 1 − min(1, arbete/3), arbete bleknar över 10 dagar med potens = målgruppens pass/vecka (som förut). En lätt övning sänker lite, 2–3 ordentliga övningar ger grönt.
+- Kartan i Mina muskler färgas med need (regionens högsta grupp). Skala "Nyss tränad … Ligger efter". Text: "Rött ligger mest efter målet och är redo att tränas. Grönt har nyss tränats." Elin vill fila på texten.
+- rank(): balance-termens gamla underskott och återhämtningsstraff är borttagna (ligger i need). mapFit = 80 × snitt över passets övningar av (need − 0,35) för styrkeövningarnas primära grupper. Helkroppsbonus 22 × (1 − min(1, 1,2 × ojämnhet)). Why-rad "<Grupp> är mest redo för träning." vid need ≥ 0,55.

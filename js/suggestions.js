@@ -48,6 +48,64 @@ function recommendationActivity(now, registeredOnly = false) {
   return [...distinct.values()];
 }
 
+// What each muscle group needs now, 0 (just worked) to 1 (furthest behind).
+// Used both by the map in Mina muskler and by the next-pass suggestion, so
+// they always agree (Elin 2026-12-19: "kartan ska visa det passen styrs av").
+// Two parts:
+// - behind: how far the group's share of the last four weeks' strength work is
+//   below the profile's target share (0 on target, 1 nothing done);
+// - rest: how rested it is: work fades over ten days at the target group's
+//   pace; about three solid exercises leave it fully worked. A light exercise
+//   only lowers the need a little.
+// need = rest × (0.35 + 0.65 × behind) × (0.2 + 0.8 × importance), where
+// importance is the group's weight relative to the profile's heaviest.
+function muscleNeeds(now = Date.now()) {
+  const target = trainingProfiles[profile].weights;
+  const normalize = labels => [
+    ...new Set(
+      labels.flatMap(label => {
+        if (label === 'Ben') return ['Framsida lår', 'Baksida lår', 'Vader'];
+        if (label === 'Övre rygg') return ['Rygg'];
+        return [label.replace(/ \(.*\)$/, '')];
+      })
+    )
+  ];
+  const fadePower = Math.min(4, Math.max(1, trainingProfiles[profile].weeklyPasses || 2));
+  const volume = {};
+  const work = {};
+  let total = 0;
+  const activity = recommendationActivity(now, true);
+  for (const { id, time, effort, sets } of activity) {
+    const exercise = recommendationBank.get(id) || get(id);
+    if (!exercise) continue;
+    const days = (now - time) / recommendationDay;
+    const strength = ['strength', 'power'].includes(exercise.category);
+    const kind = strength ? 1 : exercise.category === 'conditioning' ? 0.55 : exercise.category === 'cardio' ? 0.3 : 0.1;
+    const primary = normalize(exercise.primary);
+    const counted = primary.filter(group => group in target);
+    if (strength && counted.length) {
+      const amount = (effort * Math.sqrt(sets) * 0.5 ** (days / 10)) / counted.length;
+      for (const group of counted) volume[group] = (volume[group] || 0) + amount;
+      total += amount * counted.length;
+    }
+    const fade = Math.max(0, 1 - days / 10) ** fadePower;
+    if (fade <= 0) continue;
+    for (const group of new Set([...primary, ...normalize(exercise.secondary)]))
+      work[group] = (work[group] || 0) + effort * Math.sqrt(sets) * fade * kind * (primary.includes(group) ? 1 : 0.4);
+  }
+  const weightSum = Object.values(target).reduce((sum, value) => sum + value, 0);
+  const heaviest = Math.max(...Object.values(target));
+  const need = {};
+  for (const group of Object.keys(target)) {
+    const goal = target[group] / weightSum;
+    const share = total ? (volume[group] || 0) / total : 0;
+    const behind = Math.max(0, Math.min(1, (goal - share) / goal));
+    const rest = 1 - Math.min(1, (work[group] || 0) / 3);
+    need[group] = rest * (0.35 + 0.65 * behind) * (0.2 + 0.8 * (target[group] / heaviest));
+  }
+  return { need, started: activity.length > 0, normalize };
+}
+
 function suggestedPasses() {
   const { weights: target, practice: practiceGoals } = trainingProfiles[profile];
   const normalize = labels => [
@@ -121,43 +179,18 @@ function suggestedPasses() {
     return Math.min(12, 6 + (6 * (days - 7)) / 7);
   };
 
-  // The same "need" as the map in Mina muskler (history.js muscleNeedMap):
-  // work fades over ten days at the target group's pace, and 3 or more is fully
-  // worked. A pass that trains the profile's important groups that are red on
-  // the map is pulled up, so the suggestion matches the map (Elin 2026-12-19:
-  // a red back should not get a pilates pass).
-  const needFadePower = Math.min(4, Math.max(1, trainingProfiles[profile].weeklyPasses || 2));
-  const mapWork = {};
-  for (const { id, time, effort, sets } of recent) {
-    const exercise = recommendationBank.get(id);
-    const fade = Math.max(0, 1 - (now - time) / recommendationDay / 10) ** needFadePower;
-    if (fade <= 0) continue;
-    const kind = ['strength', 'power'].includes(exercise.category)
-      ? 1
-      : exercise.category === 'conditioning'
-        ? 0.55
-        : exercise.category === 'cardio'
-          ? 0.3
-          : 0.1;
-    const primary = normalize(exercise.primary);
-    for (const group of new Set([...primary, ...normalize(exercise.secondary)]))
-      mapWork[group] =
-        (mapWork[group] || 0) + effort * Math.sqrt(sets) * fade * kind * (primary.includes(group) ? 1 : 0.4);
-  }
+  // The same need as the map in Mina muskler (muscleNeeds above).
+  const { need: groupNeed } = muscleNeeds(now);
+  const mapNeed = group => groupNeed[group] || 0;
+  // Above 0.35 counts for the pass, below against it (just trained or on target).
+  const mapValue = group => (group in groupNeed ? groupNeed[group] - 0.35 : 0);
+  // How uneven the map is among the profile's main groups: an uneven map
+  // shrinks the full-body bonus so a focused pass for the red part can win.
   const heaviestTarget = Math.max(...Object.values(target));
-  const mapNeed = group => (1 - Math.min(1, (mapWork[group] || 0) / 3)) * ((target[group] || 0) / heaviestTarget);
-  // How uneven the map is among the profile's main groups (weight half of the
-  // heaviest or more): 0 when they are equally rested, 1 when one is red and
-  // another just trained. An uneven map shrinks the full-body bonus, so a
-  // focused pass for the red part can win (Elin 2026-12-19).
-  const mainRest = Object.keys(target)
+  const mainNeed = Object.keys(target)
     .filter(group => target[group] >= heaviestTarget / 2)
-    .map(group => 1 - Math.min(1, (mapWork[group] || 0) / 3));
-  const mapUneven = recent.length && mainRest.length ? Math.max(...mainRest) - Math.min(...mainRest) : 0;
-  // Positive for red groups, negative for green ones (just trained), so a pass
-  // that mostly repeats what was just trained loses points (Elin 2026-12-19).
-  const mapValue = group =>
-    ((target[group] || 0) / heaviestTarget) * (0.6 - Math.min(1, (mapWork[group] || 0) / 3));
+    .map(mapNeed);
+  const mapUneven = recent.length && mainNeed.length ? Math.max(...mainNeed) - Math.min(...mainNeed) : 0;
 
   const latestPasses = db.versions
     .filter(version => !warmupIds.has(version.pass))
@@ -229,11 +262,7 @@ function suggestedPasses() {
         const exercise = get(id);
         const groups = normalize(exercise.primary);
         const benefit = groups.reduce((points, group) => {
-          const deficit = Math.max(
-            0,
-            (target[group] || 0) - (total ? (100 * (muscleVolume[group] || 0)) / total : 0)
-          );
-          return points + deficit + neglectBonus(group) - 8 * Math.min(muscleLoad[group] || 0, 1.5);
+          return points + neglectBonus(group);
         }, 0);
         const variety = exerciseTypes(exercise).reduce(
           (points, type) => points + (practiceGoals[type] || 0) / (1 + (practiceVolume[type] || 0)),
@@ -246,7 +275,7 @@ function suggestedPasses() {
     // so a pass of mostly mobility gets little; green groups count against. About −25 to +30 points.
     const mapFit =
       recent.length
-        ? (60 *
+        ? (80 *
             ids.reduce((sum, id) => {
               const exercise = get(id);
               if (!exercise || !['strength', 'power'].includes(exercise.category)) return sum;
@@ -258,7 +287,7 @@ function suggestedPasses() {
     // Fewer than three passes a week: full body. Three or more: split passes,
     // taking turns between upper and lower body.
     const often = Math.max(weeklyPasses, strengthDays) >= 3;
-    const fullBody = pass.full ? (often ? 5 : 22 * (1 - 0.75 * mapUneven)) : 0;
+    const fullBody = pass.full ? (often ? 5 : 22 * (1 - Math.min(1, 1.2 * mapUneven))) : 0;
     const split = ['upper', 'lower'].includes(pass.focus) && often
       ? 10 + (lastPass?.focus && lastPass.focus !== pass.focus ? 12 : 0)
       : 0;
@@ -368,7 +397,7 @@ function suggestedPasses() {
           .flatMap(id => normalize(get(id).primary))
       )
     ]
-      .filter(group => mapNeed(group) >= 0.6)
+      .filter(group => mapNeed(group) >= 0.55)
       .sort((a, b) => mapNeed(b) - mapNeed(a))
       .slice(0, 2)
       .map(group => groupNames[group] || group.toLowerCase());
