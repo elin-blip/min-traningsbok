@@ -556,15 +556,18 @@ function muscleNeedMap(nextPass) {
   // fadeDays. Fully worked (3 or more, about three strength exercises of three
   // sets) is deep green; a light or old load only
   // lowers the need a little (yellow-green to orange) (Elin 2026-12-19).
-  // The load fades over ten days, fast at first ((1 − days / 10)²: a quarter is
-  // left after five days), so someone training twice a week sees orange before
-  // the next pass, and the scale can still read "0 dagar … 10+ dagar" (Elin 2026-12-19).
+  // The load fades over ten days, at the pace of the profile's target group:
+  // (1 − days / 10) ^ passes a week (Balance and Build Up 1.5: a third is left
+  // after five days; Sculpt and Performance 3.5: a tenth). So the map turns
+  // orange about when the target group trains again, and the scale can still
+  // read "0 dagar … 10+ dagar" (Elin 2026-12-19).
   const fadeDays = 10;
+  const fadePower = Math.min(4, Math.max(1, trainingProfiles[profile].weeklyPasses || 2));
   const workRegion = {};
   const workGroup = {};
   for (const { id, time, effort, sets } of recommendationActivity(now, true)) {
     const exercise = get(id);
-    const fade = Math.max(0, 1 - (now - time) / day / fadeDays) ** 2;
+    const fade = Math.max(0, 1 - (now - time) / day / fadeDays) ** fadePower;
     if (!exercise || fade <= 0) continue;
     // Only real muscle work counts fully: mobility, stretching and balance barely
     // tire a muscle (same factors as the recovery in suggestions.js), so a
