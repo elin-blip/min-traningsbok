@@ -4093,3 +4093,10 @@ html[data-profile='active-life'] #app .profile-avatar {
   font-size: 13.5px;
   color: #666;
 }
+
+/* Breathing tip under Tänk på, light blue (Elin 2026-12-19). */
+#app .breath-tip {
+  display: block;
+  margin-top: 6px;
+  color: #3d8fc9 !important;
+}

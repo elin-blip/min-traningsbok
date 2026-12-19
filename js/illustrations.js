@@ -196,11 +196,48 @@ function textDetail(label, body, expanded = false, note = '') {
   return `<details class="${style}" ${open ? 'open' : ''}><summary ${toggle}>${esc(label)}</summary>${body}</details>`;
 }
 
+// A breathing tip under the advice, by kind of exercise, in light blue
+// (Elin 2026-12-19). Exercises whose advice already covers breathing get none.
+const breathHolds = new Set(['E012', 'E016', 'E105', 'E147']);
+const breathCarries = new Set(['E078', 'E101', 'E102']);
+const breathTwists = new Set(['E039', 'E074', 'E145']);
+function breathingTip(exercise) {
+  if (/andas|andning|andan/i.test(exercise.technique || '')) return '';
+  const equipment = exercise.equipment_required || [];
+  if (breathCarries.has(exercise.id)) return 'Andas lugnt och jämnt medan du går, med magen lätt spänd.';
+  if (breathHolds.has(exercise.id)) return 'Andas lugnt hela tiden och håll inte andan.';
+  if (breathTwists.has(exercise.id)) return 'Andas ut när du vrider eller trycker ut, in på vägen tillbaka.';
+  switch (exercise.category) {
+    case 'mobility':
+      return 'Andas lugnt och låt rörelsen bli lite större på utandningen.';
+    case 'balance':
+      return 'Andas lugnt och jämnt, då är det lättare att stå stadigt.';
+    case 'cardio':
+    case 'conditioning':
+      return 'Andas i jämn takt genom hela rörelsen.';
+    case 'power':
+      return 'Andas ut kraftigt i den snabba delen.';
+  }
+  if (equipment.some(item => ['Skivstång', 'Trapbar'].includes(item)))
+    return 'Andas in och spänn magen före varje repetition, andas ut när du är förbi det tyngsta.';
+  if (isActiveLife) return 'Andas ut när du tar i, in när du släpper.';
+  return 'Andas ut i den tunga delen av rörelsen, in på vägen tillbaka.';
+}
+
 function exerciseTechnique(exercise, expanded = false, note = '') {
   if (!exercise.technique) return '';
+  const breath = breathingTip(exercise);
   // Active Life: the advice is shown as plain text, without a "Tänk på…" heading.
-  if (isActiveLife) return `<p class="technique-text">${esc(exercise.technique)}</p>`;
-  return textDetail('Tänk på…', `<small>${esc(exercise.technique)}</small>`, expanded, note);
+  if (isActiveLife)
+    return `<p class="technique-text">${esc(exercise.technique)}</p>${
+      breath ? `<p class="technique-text breath-tip">${esc(breath)}</p>` : ''
+    }`;
+  return textDetail(
+    'Tänk på…',
+    `<small>${esc(exercise.technique)}</small>${breath ? `<small class="breath-tip">${esc(breath)}</small>` : ''}`,
+    expanded,
+    note
+  );
 }
 
 function muscleMap(ids) {
