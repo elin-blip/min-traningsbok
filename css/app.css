@@ -4071,3 +4071,9 @@ html[data-profile='active-life'] #app .profile-avatar {
   color: #444;
   font-size: 13.5px;
 }
+
+/* iPhone zooms in on fields with text under 16 px and stays zoomed.
+   16 px on every text field stops the zoom (Elin 2026-12-19). */
+:is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select) {
+  font-size: 16px !important;
+}

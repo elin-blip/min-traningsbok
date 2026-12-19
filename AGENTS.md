@@ -390,3 +390,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - rank(): balance-termens gamla underskott och återhämtningsstraff är borttagna (ligger i need). mapFit = 80 × snitt över passets övningar av (need − 0,35) för styrkeövningarnas primära grupper. Helkroppsbonus 22 × (1 − min(1, 1,2 × ojämnhet)). Why-rad "<Grupp> är mest redo för träning." vid need ≥ 0,55.
 - Texter (Elin 19/12): "Rött har störst behov av träning och grönt minst.", skala "Minst behov … Störst behov", why-rad "<Grupp> har störst behov av träning." (Grönt kan betyda nyss tränat, i mål eller lågt mål.)
 - Historiken (och redigera-dialogerna, dölj/ta bort-frågorna) visar svenska övningsnamn via exerciseTitle (historyExerciseName i history.js).
+- Alla textfält har 16 px text (css/app.css sist) så att iPhone inte zoomar in vid inmatning, t.ex. vikt. Sänk inte under 16 px.
