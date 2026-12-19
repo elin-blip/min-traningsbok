@@ -391,3 +391,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Texter (Elin 19/12): "Grönt har minst behov av träning och rött störst." Fokusrad: "Fokus för <profilnamn>: ryggen, sätet och bålen. Utgår från 1–2 pass i veckan.", skala "Minst behov … Störst behov", why-rad "<Grupp> har störst behov av träning." (Grönt kan betyda nyss tränat, i mål eller lågt mål.)
 - Historiken (och redigera-dialogerna, dölj/ta bort-frågorna) visar svenska övningsnamn via exerciseTitle (historyExerciseName i history.js).
 - Alla textfält har 16 px text (css/app.css sist) så att iPhone inte zoomar in vid inmatning, t.ex. vikt. Sänk inte under 16 px.
+- Text i Mina pass (Elin 19/12): "Upp till fem pass med egna övningar eller val från biblioteket."
