@@ -547,16 +547,20 @@ function muscleNeedMap(nextPass) {
   const groupName = label => (label === 'Övre rygg' ? 'Rygg' : label.replace(/ \(.*\)$/, ''));
   const weights = trainingProfiles[profile].weights;
   const heaviest = Math.max(...Object.values(weights));
-  // How worked each region and group still is: every exercise in the last ten
-  // days adds effort × √sets (primary 1, secondary 0.4), fading linearly over
-  // ten days. Fully worked (3 or more, about three strength exercises of three
+  // How worked each region and group still is: every exercise in the last
+  // fadeDays days adds effort × √sets (primary 1, secondary 0.4), fading linearly over
+  // fadeDays. Fully worked (3 or more, about three strength exercises of three
   // sets) is deep green; a light or old load only
   // lowers the need a little (yellow-green to orange) (Elin 2026-12-19).
+  // A muscle is ready again after about one training interval for the profile's
+  // target group: 10.5 / passes a week, between 4 and 7 days (2 a week: about
+  // 5 days), so someone training once or twice a week sees orange soon enough.
+  const fadeDays = Math.min(7, Math.max(4, 10.5 / (trainingProfiles[profile].weeklyPasses || 2.5)));
   const workRegion = {};
   const workGroup = {};
   for (const { id, time, effort, sets } of recommendationActivity(now)) {
     const exercise = get(id);
-    const fade = 1 - (now - time) / day / 10;
+    const fade = 1 - (now - time) / day / fadeDays;
     if (!exercise || fade <= 0) continue;
     // Only real muscle work counts fully: mobility, stretching and balance barely
     // tire a muscle (same factors as the recovery in suggestions.js), so a
@@ -621,7 +625,7 @@ function muscleNeedMap(nextPass) {
   return `<details class="need-panel" open><summary>Mina muskler</summary>
     <p class="need-sub">Musklerna behöver både träning och vila. Rött visar vilka som är mest redo för träning.</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyligen tränat, rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i></i><span>10+ dagar</span></div><p class="need-legend-label">${esc(focusLine)}</p>
+    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i></i><span>${Math.round(fadeDays)}+ dagar</span></div><p class="need-legend-label">${esc(focusLine)}</p>
     ${next}
   </details>`;
 }

@@ -752,7 +752,7 @@ const officeResets = {
 const trainingProfiles = {
   female: {
     level: 2.5,
-    weeklyPasses: 2.5,
+    weeklyPasses: 2,
     guide: 'Varierad träning för styrka, rörlighet och kroppskontroll, hemma och på gym.',
     name: 'Balance',
     weights: {
@@ -770,7 +770,7 @@ const trainingProfiles = {
   },
   male: {
     level: 2.5,
-    weeklyPasses: 1.5,
+    weeklyPasses: 2,
     guide: 'Helkroppsstyrka med tydliga steg för att börja eller komma tillbaka.',
     name: 'Build Up',
     weights: {
