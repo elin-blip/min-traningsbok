@@ -549,7 +549,8 @@ function muscleNeedMap(nextPass) {
   const heaviest = Math.max(...Object.values(weights));
   // How worked each region and group still is: every exercise in the last ten
   // days adds effort × √sets (primary 1, secondary 0.4), fading linearly over
-  // ten days. Fully worked (2 or more) is deep green; a light or old load only
+  // ten days. Fully worked (3 or more, about three strength exercises of three
+  // sets) is deep green; a light or old load only
   // lowers the need a little (yellow-green to orange) (Elin 2026-12-19).
   const workRegion = {};
   const workGroup = {};
@@ -557,7 +558,18 @@ function muscleNeedMap(nextPass) {
     const exercise = get(id);
     const fade = 1 - (now - time) / day / 10;
     if (!exercise || fade <= 0) continue;
-    const load = effort * Math.sqrt(sets) * fade;
+    // Only real muscle work counts fully: mobility, stretching and balance barely
+    // tire a muscle (same factors as the recovery in suggestions.js), so a
+    // mobility pass does not make the map green (Elin 2026-12-19).
+    const kind =
+      exercise.category === 'strength' || exercise.category === 'power'
+        ? 1
+        : exercise.category === 'conditioning'
+          ? 0.55
+          : exercise.category === 'cardio'
+            ? 0.3
+            : 0.1;
+    const load = effort * Math.sqrt(sets) * fade * kind;
     for (const [region, groups] of Object.entries(muscleRegions)) {
       const share = exercise.primary.some(label => groups.includes(label))
         ? 1
@@ -572,7 +584,7 @@ function muscleNeedMap(nextPass) {
   }
   // Weight 1 reaches full red; the rest of the profile's groups at least orange
   // (0.5 + 0.5 × weight), so a long break shows mostly orange (Elin 2026-12-19).
-  const need = (work, weight) => (1 - Math.min(1, (work || 0) / 2)) * (0.5 + 0.5 * weight);
+  const need = (work, weight) => (1 - Math.min(1, (work || 0) / 3)) * (0.5 + 0.5 * weight);
   const regions = Object.entries(muscleRegions);
   const highlights = regions
     .map(([region, groups], index) => {
