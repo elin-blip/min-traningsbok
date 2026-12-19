@@ -618,7 +618,7 @@ function muscleNeedMap(nextPass) {
   // The target group's passes a week, which sets how fast the colours turn (Elin 2026-12-19).
   const perWeek = trainingProfiles[profile].weeklyPasses || 2;
   const goal = Number.isInteger(perWeek) ? String(perWeek) : `${Math.floor(perWeek)}–${Math.ceil(perWeek)}`;
-  const focusLine = `Fokus: ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan.`;
+  const focusLine = `Fokuset ligger på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan.`;
   let next = '';
   if (nextPass) {
     // The pass's own focus: the muscle groups most of its exercises train

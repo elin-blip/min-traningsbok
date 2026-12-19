@@ -4066,3 +4066,8 @@ html[data-profile='active-life'] #app .profile-avatar {
   vertical-align: middle;
   margin-left: 4px;
 }
+#app .need-focus {
+  margin: 6px 0 4px;
+  color: #444;
+  font-size: 13.5px;
+}
