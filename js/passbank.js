@@ -559,10 +559,18 @@ function updatePassbankShortcut() {
   // Not while the hero card itself is on screen.
   const heroRect = onPassbank && suggestion?.closest('.next-hero')?.getBoundingClientRect();
   const heroVisible = heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight;
-  button.hidden = window.scrollY < 300 || (onPassbank && (!name || inFooter || heroVisible));
+  // Own passes (step 8): back to the pass being edited from the exercise list
+  // and the own-exercise form; no button in the editor itself (it has Spara).
+  const inOwnPicker = Boolean(app.querySelector('.own-picker'));
+  const inOwnForm = Boolean(app.querySelector('.own-exercise-form'));
+  const inOwnEditor = !inOwnForm && Boolean(app.querySelector('.own-editor'));
+  button.hidden =
+    window.scrollY < 300 || inOwnEditor || (onPassbank && (!name || inFooter || heroVisible));
   const inLibrary = Boolean(app.querySelector('.library-nav'));
   const inSwap = Boolean(app.querySelector('.swap-view'));
-  button.textContent = onPassbank
+  button.textContent = inOwnPicker || inOwnForm
+    ? '← Tillbaka till passet'
+    : onPassbank
     ? 'Gå till mitt nästa pass ›'
     : inLibrary
       ? '← Tillbaka'
@@ -575,6 +583,12 @@ function usePassbankShortcut() {
   // In the library: back to exactly where the library was opened from.
   if (app.querySelector('.library-nav') && typeof leaveLibrary === 'function') return leaveLibrary();
   if (app.querySelector('.swap-view') && typeof backToPass === 'function') return backToPass();
+  if (app.querySelector('.own-exercise-form')) return closeOwnExerciseForm();
+  if (app.querySelector('.own-picker')) {
+    renderOwnPassEditor();
+    window.scrollTo(0, 0);
+    return;
+  }
   if (suggestion) suggestion.click();
   else if (typeof historyReturn !== 'undefined' && historyReturn) return leavePass();
   else home();
