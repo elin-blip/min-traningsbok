@@ -636,10 +636,10 @@ function muscleNeedMap(nextPass) {
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
-    <p class="need-sub">Rött har störst behov av träning. Grönt har nyss tränats.</p>
+    <p class="need-sub">Rött har störst behov av träning och grönt minst.</p>
     <p class="need-focus">${esc(focusLine)}</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt har nyss tränats, rött har störst behov av träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>Nyss tränad</span><i></i><span>Störst behov</span></div>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt har minst behov av träning, rött störst" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Minst behov</span><i></i><span>Störst behov</span></div>
     ${next}
   </details>`;
 }

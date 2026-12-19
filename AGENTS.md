@@ -388,5 +388,5 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
   - vila = 1 − min(1, arbete/3), arbete bleknar över 10 dagar med potens = målgruppens pass/vecka (som förut). En lätt övning sänker lite, 2–3 ordentliga övningar ger grönt.
 - Kartan i Mina muskler färgas med need (regionens högsta grupp). Skala "Nyss tränad … Ligger efter". Text: "Rött ligger mest efter målet och är redo att tränas. Grönt har nyss tränats." Elin vill fila på texten.
 - rank(): balance-termens gamla underskott och återhämtningsstraff är borttagna (ligger i need). mapFit = 80 × snitt över passets övningar av (need − 0,35) för styrkeövningarnas primära grupper. Helkroppsbonus 22 × (1 − min(1, 1,2 × ojämnhet)). Why-rad "<Grupp> är mest redo för träning." vid need ≥ 0,55.
-- Texter (Elin 19/12): "Rött har störst behov av träning. Grönt har nyss tränats.", skala "Nyss tränad … Störst behov", why-rad "<Grupp> har störst behov av träning."
+- Texter (Elin 19/12): "Rött har störst behov av träning och grönt minst.", skala "Minst behov … Störst behov", why-rad "<Grupp> har störst behov av träning." (Grönt kan betyda nyss tränat, i mål eller lågt mål.)
 - Historiken (och redigera-dialogerna, dölj/ta bort-frågorna) visar svenska övningsnamn via exerciseTitle (historyExerciseName i history.js).
