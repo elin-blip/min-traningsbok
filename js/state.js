@@ -25,6 +25,7 @@ const snapshotsKey = 'min-traningsbok-snapshots';
   } catch (e) {}
 })();
 function profileCanUsePass(pass) {
+  if (pass.own) return true;
   if (profile === 'female') return !pass.maleOnly && !pass.profileOnly;
   if (profile === 'male') return Boolean(pass.maleOnly);
   return pass.profileOnly === profile;
@@ -692,6 +693,23 @@ if (!isActiveLife) {
   });
 }
 passes.push(...additionalPasses.filter(pass => profileCanUsePass(pass) && !pass.waitsForImages));
+// Own passes (roadmap step 8, own-passes.js): db.ownPasses as pass objects. A
+// deleted own pass that has been done stays (hidden) so its history still opens.
+function ownPassObject(own) {
+  return {
+    id: own.id,
+    name: own.name,
+    place: own.place || 'Gym',
+    ids: [...(own.ids || [])],
+    own: true,
+    hidden: Boolean(own.deleted),
+    minutes: own.minutes || 30,
+    duration: 'Ca ' + (own.minutes || 30) + ' min'
+  };
+}
+for (const own of Array.isArray(db.ownPasses) ? db.ownPasses : []) {
+  if (own?.id && Array.isArray(own.ids)) passes.push(ownPassObject(own));
+}
 const catalogById = new Map(bank.map(exercise => [exercise.id, exercise]));
 const sharedCatalogById = new Map(
   [...standardCatalog, ...activeCatalog].map(exercise => [exercise.id, exercise])

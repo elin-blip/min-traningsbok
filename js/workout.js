@@ -355,7 +355,7 @@ function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
   const tipIndexes = ending || pass.routine ? new Set() : progressionIndexes(pass);
-  app.innerHTML = `<button onclick="leavePass()">← Min passbank</button><h1>${esc(pass.name)}</h1>${pass.englishName ? `<small class="pass-english">${esc(pass.englishName)}</small>` : ''}<small class="version-meta">${passMetaLine(pass)}</small>${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : `<div class="expand-all-row">${expandAllButton()}</div>`}${ending ? '' : passEssentials(pass)}${session
+  app.innerHTML = `<button onclick="leavePass()">← Min passbank</button><h1>${esc(pass.name)}</h1>${pass.englishName ? `<small class="pass-english">${esc(pass.englishName)}</small>` : ''}<small class="version-meta">${passMetaLine(pass)}</small>${pass.own && !pass.hidden && !ending ? `<button class="library-link own-edit-link" onclick="openOwnPassEditor('${pass.id}')">Ändra passet</button>` : ''}${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : `<div class="expand-all-row">${expandAllButton()}</div>`}${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
       const dose = doseWithoutRounds(plannedDose(e, pass, active));
@@ -480,6 +480,15 @@ function savePassExercises(ids) {
     active.ids = before;
     alert('Ändringen kunde inte sparas.');
     return;
+  }
+  // Own passes keep their definition in step with the version (time, card).
+  const own = (db.ownPasses || []).find(item => item.id === active.pass);
+  if (own && typeof ownPassMinutes === 'function') {
+    own.ids = [...ids];
+    own.minutes = ownPassMinutes(ids);
+    persist();
+    const pass = passes.find(item => item.id === own.id);
+    if (pass) Object.assign(pass, ownPassObject(own));
   }
   const byId = new Map(session.map(entry => [entry.id, entry]));
   session = ids

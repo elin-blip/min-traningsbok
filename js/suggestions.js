@@ -436,7 +436,10 @@ let passFiltersHtml = '';
 function passSuggestions(first) {
   // Offer the places this profile actually has passes for.
   const profilePasses = passes.filter(
-    pass => pass.id >= 'P008' && profileCanUsePass(pass) && latest(pass)?.ids.length
+    pass =>
+      (pass.own ? !pass.hidden : pass.id >= 'P008') &&
+      profileCanUsePass(pass) &&
+      latest(pass)?.ids.length
   );
   const places = [
     'Alla',

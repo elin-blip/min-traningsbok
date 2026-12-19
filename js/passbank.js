@@ -455,7 +455,7 @@ function home(showSupportPasses = false) {
   const [suggestion, ...alternatives] = suggestedPasses();
   const eligible = matching();
   const workouts = eligible
-    .filter(pass => !pass.office)
+    .filter(pass => !pass.office && !pass.own)
     .map(pass => ({
       pass,
       // Most done first, then the longest.
@@ -486,6 +486,7 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
+    ${typeof ownPassSection === 'function' ? ownPassSection() : ''}
     <section class="passbank-list${foldedSection('all') ? ' folded' : ''}" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading fold-heading" id="passbank-list-title">${foldButton('all', 'Alla träningspass')}</h2>
       ${

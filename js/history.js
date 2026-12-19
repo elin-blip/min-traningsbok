@@ -32,7 +32,11 @@ function sharedHistory() {
           // Every pass links to the version that was done (switching profile if needed).
           open: version.id,
           kind: 'Pass',
-          title: planChanges[version.pass]?.name || pass?.name || version.pass,
+          title:
+            planChanges[version.pass]?.name ||
+            pass?.name ||
+            (source.ownPasses || []).find(own => own.id === version.pass)?.name ||
+            version.pass,
           date: log.date,
           rating: log.rating,
           extra: routineExtraText(log),
@@ -268,7 +272,7 @@ function passTimeModel(passId) {
     ...supportPasses,
     ...activeLifePasses,
     ...Object.values(officeResets)
-  ].find(pass => pass.id === passId);
+  ].find(pass => pass.id === passId) || (typeof findOwnPass === 'function' ? findOwnPass(passId) : null);
   const program = revisedPrograms[passId];
   let model = null;
   if (definition && program) {
@@ -839,7 +843,7 @@ function mergeBackupProfile(current, incoming) {
     )
       continue;
     const pass = old.pass || 'P001';
-    if (typeof pass !== 'string' || !/^[PU]\d{3}$/.test(pass)) continue;
+    if (typeof pass !== 'string' || !/^(?:[PU]\d{3}|O[0-9a-z]{4,14})$/.test(pass)) continue;
     importVersions.push({
       id: old.id,
       pass,
@@ -923,6 +927,25 @@ function mergeBackupProfile(current, incoming) {
     ) {
       (next.libraryTested ??= {})[id] = value;
     }
+  }
+  // Own passes (step 8): add the ones not already here, by id.
+  for (const own of Array.isArray(incoming.ownPasses) ? incoming.ownPasses : []) {
+    if (
+      !own ||
+      typeof own.id !== 'string' ||
+      !/^O[0-9a-z]{4,14}$/.test(own.id) ||
+      (next.ownPasses || []).some(item => item.id === own.id)
+    )
+      continue;
+    (next.ownPasses ??= []).push({
+      id: own.id,
+      name: String(own.name || 'Eget pass').slice(0, 40),
+      place: ['Gym', 'Hemma', 'Utomhus'].includes(own.place) ? own.place : 'Gym',
+      ids: (Array.isArray(own.ids) ? own.ids : []).filter(id => recommendationBank.has(id)),
+      minutes: Math.min(240, Math.max(5, Math.round(Number(own.minutes) || 30))),
+      ...(own.deleted ? { deleted: true } : {}),
+      ...(own.created ? { created: String(own.created) } : {})
+    });
   }
   // Thumbs: keep the newest opinion per exercise.
   for (const [id, value] of Object.entries(incoming.exerciseThumbs || {})) {

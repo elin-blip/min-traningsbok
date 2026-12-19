@@ -182,7 +182,7 @@ function matching() {
   return passes.filter(
     p =>
       !p.routine &&
-      p.id >= 'P008' &&
+      (p.own ? !p.hidden : p.id >= 'P008') &&
       profileCanUsePass(p) &&
       latest(p)?.ids.length &&
       (placeFilter === 'Alla' || (p.place || 'Hemma / Gym').includes(placeFilter)) &&
