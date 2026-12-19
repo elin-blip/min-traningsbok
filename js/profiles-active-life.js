@@ -50,7 +50,7 @@ const activeLifeExercises = [
     equipment_required: ['Gummiband'],
     types: ['Styrka'],
     technique:
-      'Håll bandet med raka armar framför dig i axelhöjd. Dra händerna mot ansiktet med armbågarna högt tills händerna är vid öronen. Släpp tillbaka långsamt.'
+      'Fäst bandet i ansiktshöjd runt något stadigt, till exempel ett räcke. Håll ändarna med raka armar och dra händerna mot ansiktet med armbågarna högt tills händerna är vid öronen. Släpp tillbaka långsamt.'
   },
   {
     id: 'E162',

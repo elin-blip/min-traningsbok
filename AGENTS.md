@@ -417,3 +417,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - "Fäll ut alla flikar" står ovanför uppvärmningen, inte under rubriken Övningar (Elin 2026-12-20).
 - 2026-12-20: E147 (bollen vid ländryggen) och E155 (rotation i sidled) behålls som de är, trots att Elins gymfoton visade bollen bakom övre ryggen respektive ett lyft över huvudet. Skäl: ländryggsvarianten är standard och stöttar svanken, och uppvärmningen U012 har redan två armlyft över huvudet (E151, E156).
 - 2026-12-20: E155 Rotation med pilatesboll borttagen ur U012 (dubblade E149 bålrotation med stav). U012 nu 7 övningar, ca 8 min. E155 finns kvar i biblioteket.
+- 2026-12-20: Active Life-bilder för E157–E162 installerade (active-life/, normalize_compact). E161 tekniktext ändrad till fäst band i ansiktshöjd, som bilden visar.
