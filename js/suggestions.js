@@ -403,7 +403,7 @@ function suggestedPasses() {
       .map(group => groupNames[group] || group.toLowerCase());
     if (ready.length) {
       const label = ready.join(' och ');
-      return label.charAt(0).toUpperCase() + label.slice(1) + ' är mest redo för träning.';
+      return label.charAt(0).toUpperCase() + label.slice(1) + ' har störst behov av träning.';
     }
     if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
       return pass.focus === 'lower'
