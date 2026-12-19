@@ -388,8 +388,9 @@ function suggestionButton(pass, featured = false) {
 
 // "Mitt nästa pass" as the page's hero (roadmap step 1, Elin 2026-12-19): the
 // profile's photo, the pass name and time, one line on why, and a start button.
-// The photos in bilder/profil-<profile>.webp are cut from the group picture
-// until Elin's own photo-like pictures per profile are ready.
+// The photos in bilder/hero-<profile>.webp are cut from the first group picture
+// (valkommen.webp); the profile picker uses bilder/profil-<profile>.webp from the
+// second group picture (Elin 2026-12-19).
 const heroPhotoVersion = 2;
 function nextPassHero(pass) {
   const version = latest(pass);
@@ -397,7 +398,7 @@ function nextPassHero(pass) {
     ? `<p class="next-hero-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>${esc(nextPassReason)}</span></p>`
     : '';
   return `<article class="next-hero">
-    <img class="next-hero-photo" src="bilder/profil-${profile}.webp?v=${heroPhotoVersion}" alt="" aria-hidden="true">
+    <img class="next-hero-photo" src="bilder/hero-${profile}.webp?v=1" alt="" aria-hidden="true">
     <div class="next-hero-text">
       <h2 id="suggestions-title" class="next-hero-label">Mitt nästa pass</h2>
       <h3 class="next-hero-name">${esc(pass.name)}</h3>
