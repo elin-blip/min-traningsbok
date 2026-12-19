@@ -375,3 +375,8 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Tänk på ska själv beskriva rörelsens riktning, inte bara rubriken. Omskrivna 19/12: E001, E002, E008, E020, E022, E024, E037, E050, E051, E081, E086, E100, E105.
 - Bildkorrigeringar att påminna Elin om: E033 Repdrag mot ansiktet (alla profiler) ska luta lätt bakåt, repet mot pannan, armbågar högt. E022 Dead bug med hälnudd (alla profiler) är fel: knät ska stanna i rät vinkel och hälen nudda golvet nära rumpan, inte ett nästan rakt ben; Balance-bilden byter dessutom kläder på det sänkta benet (leggings mot shorts).
 - E026 heter Vägglidning med band (två g).
+
+## 2026-12-19 Förslaget följer muskelkartan
+- suggestions.js rank() har ny term `mapFit` (upp till ~45 p): samma behov som kartan i Mina muskler (arbete bleknar över 10 dagar i takt med målgruppens pass/vecka, 3 = fullt tränad) × gruppens vikt i profilen, per styrkeövning i passet, snitt över passets övningar. Ett pass som tränar det som är rött lyfts; mjuka pass (pilates) får lite. Skäl: Elin fick Pilatesinspirerat trots röd rygg.
+- Ny why-rad: "<Grupp> är mest redo för träning." när passets styrkeövningar tränar en grupp med behov ≥ 0,6 (efter "har inte styrketränats på N dagar").
+- Beräkningen finns dubbelt (history.js muscleNeedMap och suggestions.js). Ändras den ena måste den andra ändras också.

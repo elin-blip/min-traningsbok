@@ -121,6 +121,32 @@ function suggestedPasses() {
     return Math.min(12, 6 + (6 * (days - 7)) / 7);
   };
 
+  // The same "need" as the map in Mina muskler (history.js muscleNeedMap):
+  // work fades over ten days at the target group's pace, and 3 or more is fully
+  // worked. A pass that trains the profile's important groups that are red on
+  // the map is pulled up, so the suggestion matches the map (Elin 2026-12-19:
+  // a red back should not get a pilates pass).
+  const needFadePower = Math.min(4, Math.max(1, trainingProfiles[profile].weeklyPasses || 2));
+  const mapWork = {};
+  for (const { id, time, effort, sets } of recent) {
+    const exercise = recommendationBank.get(id);
+    const fade = Math.max(0, 1 - (now - time) / recommendationDay / 10) ** needFadePower;
+    if (fade <= 0) continue;
+    const kind = ['strength', 'power'].includes(exercise.category)
+      ? 1
+      : exercise.category === 'conditioning'
+        ? 0.55
+        : exercise.category === 'cardio'
+          ? 0.3
+          : 0.1;
+    const primary = normalize(exercise.primary);
+    for (const group of new Set([...primary, ...normalize(exercise.secondary)]))
+      mapWork[group] =
+        (mapWork[group] || 0) + effort * Math.sqrt(sets) * fade * kind * (primary.includes(group) ? 1 : 0.4);
+  }
+  const heaviestTarget = Math.max(...Object.values(target));
+  const mapNeed = group => (1 - Math.min(1, (mapWork[group] || 0) / 3)) * ((target[group] || 0) / heaviestTarget);
+
   const latestPasses = db.versions
     .filter(version => !warmupIds.has(version.pass))
     .flatMap(version =>
@@ -203,6 +229,20 @@ function suggestedPasses() {
         );
         return sum + benefit + variety - (exerciseRepeat.get(id) || 0);
       }, 0) / ids.length;
+    // How much of the pass trains what the map shows as red: per strength
+    // exercise, the need of its primary groups; averaged over the whole pass,
+    // so a pass of mostly mobility gets little. Up to about 45 points.
+    const mapFit =
+      recent.length
+        ? (45 *
+            ids.reduce((sum, id) => {
+              const exercise = get(id);
+              if (!exercise || !['strength', 'power'].includes(exercise.category)) return sum;
+              const groups = normalize(exercise.primary).filter(group => group in target);
+              return groups.length ? sum + groups.reduce((s, g) => s + mapNeed(g), 0) / groups.length : sum;
+            }, 0)) /
+          ids.length
+        : 0;
     // Fewer than three passes a week: full body. Three or more: split passes,
     // taking turns between upper and lower body.
     const often = Math.max(weeklyPasses, strengthDays) >= 3;
@@ -261,6 +301,7 @@ function suggestedPasses() {
     );
     return (
       balance +
+      mapFit +
       fullBody +
       split +
       buildUp +
@@ -306,6 +347,22 @@ function suggestedPasses() {
           ? ' har inte styrketränats på länge.'
           : ` har inte styrketränats på ${days} dagar.`)
       );
+    }
+    // The red groups on the map that the pass trains (Elin 2026-12-19).
+    const ready = [
+      ...new Set(
+        latest(pass).ids
+          .filter(id => ['strength', 'power'].includes(get(id)?.category))
+          .flatMap(id => normalize(get(id).primary))
+      )
+    ]
+      .filter(group => mapNeed(group) >= 0.6)
+      .sort((a, b) => mapNeed(b) - mapNeed(a))
+      .slice(0, 2)
+      .map(group => groupNames[group] || group.toLowerCase());
+    if (ready.length) {
+      const label = ready.join(' och ');
+      return label.charAt(0).toUpperCase() + label.slice(1) + ' är mest redo för träning.';
     }
     if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
       return pass.focus === 'lower'
