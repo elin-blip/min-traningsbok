@@ -560,7 +560,10 @@ function muscleNeedMap(nextPass) {
       lastGroup[group] = Math.max(lastGroup[group] || 0, time);
     }
   }
-  const need = (time, weight) => Math.min(1, (time ? (now - time) / day : 14) / 10) * weight;
+  // Weight 1 reaches full red; the rest of the profile's groups at least orange
+  // (0.5 + 0.5 × weight), so a long break shows mostly orange (Elin 2026-12-19).
+  const need = (time, weight) =>
+    Math.min(1, (time ? (now - time) / day : 14) / 10) * (0.5 + 0.5 * weight);
   const regions = Object.entries(muscleRegions);
   const highlights = regions
     .map(([region, groups], index) => {
