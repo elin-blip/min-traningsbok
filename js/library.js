@@ -479,5 +479,5 @@ function save() {
     return;
   }
   if (typeof sendThumbs === 'function') sendThumbs();
-  home(pass.place === 'Gym' && !pass.routine);
+  showPassSummary(pass);
 }

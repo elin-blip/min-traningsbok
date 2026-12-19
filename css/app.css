@@ -3402,3 +3402,114 @@ html[data-profile='active-life'] #app .next-hero-label {
 #app .welcome-profiles {
   margin-top: 14px;
 }
+
+/* Roadmap step 3 (Elin 2026-12-19): summary after a registered pass. */
+#app .pass-summary {
+  padding: 8px 0 30px;
+}
+#app .pass-summary-top {
+  padding: 22px 18px 18px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--profile-control) 40%, #fff), var(--profile-control));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--profile-accent) 18%, transparent);
+  text-align: center;
+}
+#app .pass-summary-check {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--profile-accent);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+}
+#app .pass-summary h1 {
+  margin: 0;
+  font-size: 28px;
+}
+#app .pass-summary-top p {
+  margin: 6px 0 0;
+  color: #4a4245;
+  font-size: 15px;
+}
+#app .pass-summary-map {
+  width: 230px;
+  margin: 14px auto 0;
+}
+#app .pass-summary-map .muscle-map {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+#app .pass-summary h2 {
+  margin: 20px 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+  text-align: center;
+}
+#app .pass-summary h2::after {
+  display: none;
+}
+#app .pass-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+#app .pass-summary-chips span {
+  padding: 5px 11px;
+  border: 1px solid var(--profile-control);
+  border-radius: 999px;
+  background: var(--profile-control);
+  font-size: 14px;
+}
+#app .pass-summary-chips span.secondary {
+  background: #fff;
+}
+#app .pass-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px 0 0;
+}
+#app .pass-summary-stats div {
+  padding: 10px 6px;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+  text-align: center;
+}
+#app .pass-summary-stats b {
+  display: block;
+  color: var(--profile-accent);
+  font-size: 24px;
+}
+#app .pass-summary-stats small {
+  color: #555;
+  font-size: 12.5px;
+}
+#app .pass-summary-home {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--profile-accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+html[data-profile='active-life'] #app .pass-summary-chips span,
+html[data-profile='active-life'] #app .pass-summary-top p {
+  font-size: 16px;
+}
+html[data-profile='active-life'] #app .pass-summary-stats small {
+  font-size: 15px;
+}

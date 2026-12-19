@@ -793,3 +793,71 @@ document.addEventListener('click', event => {
     if (!menu.contains(event.target)) menu.open = false;
   });
 });
+
+// Summary after a registered pass (roadmap step 3, Elin 2026-12-19): the day's
+// muscle map (this pass plus everything else done today: other passes and
+// single exercises from the library), minutes today, and passes and minutes
+// this week. No "next pass" line: the suggestion can change when more is done
+// later the same day, and the hero on the passbank always shows the current one.
+function todayExerciseIds() {
+  const today = activityDay(Date.now());
+  const ids = [];
+  for (const source of Object.values(historyByProfile())) {
+    for (const version of source.versions || []) {
+      for (const log of version.logs || []) {
+        if ((log.date || activityDay(log.at)) !== today) continue;
+        for (const entry of log.session || []) if (entry.done && !entry.skip) ids.push(entry.id);
+        for (const extra of log.extras || []) ids.push(extra.id);
+      }
+    }
+    for (const entry of source.exerciseActivity || [])
+      if (isLibraryActivity(entry) && activityDay(entry.at) === today) ids.push(entry.id);
+  }
+  return [...new Set(ids)].filter(id => get(id));
+}
+function showPassSummary(pass) {
+  active = null;
+  const ids = todayExerciseIds();
+  const exercises = ids.map(get);
+  const primary = [...new Set(exercises.flatMap(exercise => exercise.primary))];
+  const secondary = [...new Set(exercises.flatMap(exercise => exercise.secondary))]
+    .filter(name => !primary.includes(name))
+    .slice(0, 4);
+  const byDay = trainingByDay();
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  let weekSeconds = 0;
+  let weekPasses = 0;
+  for (let date = new Date(monday); date <= today; date.setDate(date.getDate() + 1)) {
+    const item = byDay.get(activityDay(date));
+    if (!item) continue;
+    weekSeconds += item.seconds;
+    weekPasses += item.passes;
+  }
+  const todayMinutes = Math.round((byDay.get(activityDay(today))?.seconds || 0) / 60);
+  const weekMinutes = Math.round(weekSeconds / 60);
+  app.innerHTML = `<section class="pass-summary" aria-labelledby="pass-summary-title">
+    <div class="pass-summary-top">
+      <div class="pass-summary-check" aria-hidden="true">✓</div>
+      <h1 id="pass-summary-title">Starkt jobbat!</h1>
+      <p>${esc(pass.name)} är registrerat.</p>
+      ${ids.length ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
+    </div>
+    ${
+      primary.length
+        ? `<h2>Det här fick jobba idag</h2><p class="pass-summary-chips">${primary
+            .map(name => `<span>${esc(name)}</span>`)
+            .join('')}${secondary.map(name => `<span class="secondary">${esc(name)}</span>`).join('')}</p>`
+        : ''
+    }
+    <div class="pass-summary-stats">
+      <div><b>${todayMinutes}</b><small>min idag</small></div>
+      <div><b>${weekPasses}</b><small>pass denna vecka</small></div>
+      <div><b>${weekMinutes}</b><small>min denna vecka</small></div>
+    </div>
+    <button class="pass-summary-home" onclick="home();window.scrollTo(0,0)">Till min passbank</button>
+  </section>`;
+  window.scrollTo(0, 0);
+}

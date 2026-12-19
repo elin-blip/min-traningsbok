@@ -108,7 +108,11 @@ function suggestedPasses() {
   }
   const neglectBonus = group => {
     if (!recent.length || (target[group] || 0) < 10) return 0;
-    const days = lastTrained[group] ? (now - lastTrained[group]) / recommendationDay : 28;
+    // Never trained in the window: count from the first activity, so someone
+    // who started this week is not told a group has been forgotten.
+    const days = lastTrained[group]
+      ? (now - lastTrained[group]) / recommendationDay
+      : Math.min(28, (now - Math.min(...recent.map(entry => entry.time))) / recommendationDay);
     if (days < 5) return 0;
     if (days < 7) return 3 * (days - 5);
     return Math.min(12, 6 + (6 * (days - 7)) / 7);
@@ -281,7 +285,9 @@ function suggestedPasses() {
       .filter(group => neglectBonus(group) > 0)
       .map(group => ({
         group,
-        days: lastTrained[group] ? (now - lastTrained[group]) / recommendationDay : 28
+        days: lastTrained[group]
+          ? (now - lastTrained[group]) / recommendationDay
+          : Math.min(28, (now - firstActivity) / recommendationDay)
       }))
       .sort((a, b) => b.days - a.days || (target[b.group] || 0) - (target[a.group] || 0))
       .slice(0, 2);
@@ -293,7 +299,9 @@ function suggestedPasses() {
       return (
         label.charAt(0).toUpperCase() +
         label.slice(1) +
-        (never || days >= 21 ? ' har inte tränats på länge.' : ` har vilat i ${days} dagar.`)
+        (never || days >= 21
+          ? ' har inte styrketränats på länge.'
+          : ` har inte styrketränats på ${days} dagar.`)
       );
     }
     if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
