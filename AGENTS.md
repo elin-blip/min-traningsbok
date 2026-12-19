@@ -374,3 +374,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Viktfältet testat 19/12: fungerar (Ange vikt → Bekräfta). Visas bara för övningar med redskap/vikt, inte kroppsviktsövningar.
 - Tänk på ska själv beskriva rörelsens riktning, inte bara rubriken. Omskrivna 19/12: E001, E002, E008, E020, E022, E024, E037, E050, E051, E081, E086, E100, E105.
 - Bildkorrigeringar att påminna Elin om: E033 Repdrag mot ansiktet (alla profiler) ska luta lätt bakåt, repet mot pannan, armbågar högt. E022 Dead bug med hälnudd (alla profiler) är fel: knät ska stanna i rät vinkel och hälen nudda golvet nära rumpan, inte ett nästan rakt ben; Balance-bilden byter dessutom kläder på det sänkta benet (leggings mot shorts).
+- E026 heter Vägglidning med band (två g).
