@@ -626,7 +626,7 @@ function muscleNeedMap(nextPass) {
       .slice(0, 2)
       .map(item => groupNames[item.group] || item.group.toLowerCase());
     next = `<p class="need-next">Rekommenderat nästa pass: <button class="library-link" onclick="openPass(${latest(nextPass).id})">${esc(nextPass.name)}</button>${
-      trains.length ? `, tränar ${esc(trains.join(' och '))}` : ''
+      trains.length ? `, fokuserar på ${esc(trains.join(' och '))}` : ''
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
