@@ -3979,3 +3979,7 @@ html[data-profile='active-life'] #app .profile-avatar {
   height: 120px;
   font-size: 13px;
 }
+#app .own-place-note {
+  margin: 0;
+  font-size: 13px;
+}

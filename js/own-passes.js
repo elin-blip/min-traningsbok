@@ -128,13 +128,22 @@ function openOwnPicker() {
   renderOwnPicker();
   window.scrollTo(0, 0);
 }
+// Only exercises that work at the pass's place (Elin 2026-12-19): Hemma leaves
+// out exercises that need gym equipment, Utomhus keeps those that work outdoors,
+// Gym keeps everything. Own exercises are always shown.
+function ownPlaceFits(exercise) {
+  if (exercise.own || !ownDraft || ownDraft.place === 'Gym') return true;
+  if (ownDraft.place === 'Utomhus') return canDoOutdoors(exercise);
+  return libraryPlaces(exercise).includes('hemma');
+}
 function ownPickerExercises() {
   return bank
     .filter(
       exercise =>
         !sharedArchived.includes(exercise.id) &&
         !exercisesAwaitingImages.has(exercise.id) &&
-        !(db.archived || []).includes(exercise.id)
+        !(db.archived || []).includes(exercise.id) &&
+        ownPlaceFits(exercise)
     )
     .sort(
       (a, b) =>
@@ -156,6 +165,7 @@ function renderOwnPicker() {
   app.innerHTML = `<section class="own-picker">
     <button onclick="renderOwnPassEditor();window.scrollTo(0,0)">← Tillbaka till passet (${ownDraft.ids.length})</button>
     <h1>Lägg till övningar</h1>
+    <p class="muted own-place-note">Övningar som passar ${ownDraft.place === 'Gym' ? 'på gym' : ownDraft.place === 'Hemma' ? 'hemma' : 'utomhus'}.</p>
     <input id="own-search" type="search" placeholder="Sök övning" value="${esc(ownPickerQuery)}" oninput="ownPickerQuery=this.value;filterOwnPicker()">
     <div class="own-chips own-muscles" role="group" aria-label="Muskelgrupp">${muscles
       .map(
