@@ -616,17 +616,51 @@ function muscleNeedMap(nextPass) {
   const focusLine = `Fokus i ${trainingProfiles[profile].name}: ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)} blir röda först.`;
   let next = '';
   if (nextPass) {
-    const trains = [
-      ...new Set(latest(nextPass).ids.flatMap(id => (get(id)?.primary || []).map(groupName)))
-    ]
-      .filter(group => (weights[group] || 0) >= 10)
-      .map(group => ({ group, value: need(workGroup[group], weights[group] / heaviest) }))
-      .filter(item => item.value >= 0.5)
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 2)
-      .map(item => groupNames[item.group] || item.group.toLowerCase());
+    // The pass's own focus: the muscle groups most of its exercises train
+    // (primary 1, secondary 0.3, weighted by sets), up to three (Elin 2026-12-19).
+    const score = {};
+    for (const id of latest(nextPass).ids) {
+      const exercise = get(id);
+      if (!exercise || exercise.category === 'mobility') continue;
+      const sets = Math.sqrt(plannedExposure(nextPass, latest(nextPass), exercise) || 1);
+      const primary = [...new Set(exercise.primary.map(groupName))];
+      for (const group of primary) score[group] = (score[group] || 0) + sets;
+      for (const group of new Set(exercise.secondary.map(groupName)))
+        if (!primary.includes(group)) score[group] = (score[group] || 0) + 0.3 * sets;
+    }
+    const ranked = Object.entries(score)
+      .filter(([group]) => groupNames[group])
+      .sort((a, b) => b[1] - a[1]);
+    const top = ranked[0]?.[1] || 0;
+    const list = items =>
+      items.length > 1 ? items.slice(0, -1).join(', ') + ' och ' + items.at(-1) : items[0] || '';
+    // Full body: both upper-body and lower-body groups among the main ones.
+    const upper = ['Rygg', 'Bröst', 'Axlar', 'Armar'];
+    const lower = ['Säte', 'Framsida lår', 'Baksida lår', 'Ben', 'Vader'];
+    const main = ranked.filter(([, value]) => value >= 1);
+    const fullBody =
+      main.some(([group]) => upper.includes(group)) &&
+      main.some(([group]) => lower.includes(group)) &&
+      main.length >= 4;
+    let trains = [];
+    if (fullBody) {
+      const lead = ranked.filter(([, value]) => value >= top * 0.75).slice(0, 2);
+      const rest = ranked[lead.length]?.[1] || 0;
+      trains = [
+        'hela kroppen' +
+          (lead.length <= 2 && top >= 1.4 * rest
+            ? ', mest ' + list(lead.map(([group]) => groupNames[group]))
+            : '')
+      ];
+    } else {
+      const parts = ranked
+        .filter(([, value]) => value >= top * 0.6)
+        .slice(0, 3)
+        .map(([group]) => groupNames[group]);
+      if (parts.length) trains = [list(parts)];
+    }
     next = `<p class="need-next">Rekommenderat nästa pass: <button class="library-link" onclick="openPass(${latest(nextPass).id})">${esc(nextPass.name)}</button>${
-      trains.length ? `, fokuserar på ${esc(trains.join(' och '))}` : ''
+      trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
