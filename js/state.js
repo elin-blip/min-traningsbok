@@ -681,7 +681,11 @@ for (const pass of [
 }
 if (isActiveLife) passes.push(...supportPasses.filter(pass => pass.profiles?.includes(profile)));
 if (!isActiveLife) {
-  passes.push(...supportPasses.filter(pass => !pass.profiles || pass.profiles.includes(profile)));
+  passes.push(
+    ...supportPasses.filter(
+      pass => (!pass.profiles || pass.profiles.includes(profile)) && !pass.waitsForImages
+    )
+  );
   const office = officeResets[profile];
   passes.push({
     ...office,

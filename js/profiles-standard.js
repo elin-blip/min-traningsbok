@@ -608,6 +608,24 @@ const supportPasses = [
     }
   },
   {
+    // Elin's stick warm-up from her gym photos (2026-12-19), first used by P086.
+    id: 'U012',
+    name: 'Rörlighet med stav',
+    routine: 'warmup',
+    profiles: ['sculpt'],
+    place: 'Gym',
+    duration: 'Ca 6 min',
+    waitsForImages: true,
+    plan: 'Rörlighet med stav för axlar, bröstrygg, sidor och baksida lår inför styrkepasset.',
+    doses: {
+      E151: '8 lugna repetitioner',
+      E149: '6 per sida',
+      E150: '6 per sida',
+      E148: '8 lugna repetitioner',
+      E152: '5 per sida'
+    }
+  },
+  {
     id: 'U010',
     name: 'Rörlighet & aktivering',
     routine: 'warmup',

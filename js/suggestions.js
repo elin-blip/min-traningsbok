@@ -353,6 +353,9 @@ const groupNames = {
 // profile's own over the shared one. Falls back to any of that kind.
 function recommendedRoutine(pass, kind = 'warmup') {
   if (!pass) return null;
+  // A pass can name its own warm-up (P086 uses U012, Elin 2026-12-19).
+  const own = kind === 'warmup' && pass.warmupRoutine && passes.find(item => item.id === pass.warmupRoutine);
+  if (own && latest(own)?.ids.length) return own;
   const place = (pass.place || '').includes('Gym') ? 'Gym' : 'Hemma';
   const all = passes.filter(item => item.routine === kind && latest(item)?.ids.length);
   const same = all.filter(item => (item.place || 'Hemma / Gym').includes(place));

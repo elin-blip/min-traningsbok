@@ -51,7 +51,17 @@ const newExercises=[
   ['E141','Trap Bar Deadlift','barbell',['Trapbar'],['Säte','Framsida lår'],['Baksida lår','Rygg','Bål'],'Stå mitt i stången och greppa handtagen. Spänn bålen och tryck golvet ifrån dig tills du står rak. Sänk med kontroll och rak rygg.'],
   ['E142','Landmine Press','barbell',['Skivstång','Landmine'],['Axlar'],['Bröst','Armar','Bål'],'Stå i lätt utfallsställning och håll stångänden vid axeln. Pressa snett uppåt och framåt tills armen är rak. Sänk lugnt utan att vrida bålen.'],
   ['E143','Medicine Ball Slam',null,['Medicinboll'],['Bål','Axlar'],['Säte','Rygg'],'Lyft bollen över huvudet och sträck på kroppen. Kasta den kraftfullt i golvet framför fötterna. Böj knäna och plocka upp den med rak rygg.'],
-  ['E144','Inverted Row',null,['Skivstång','Rack'],['Rygg'],['Armar','Bål'],'Häng under en stång i racket med rak kropp. Dra bröstet mot stången och för ihop skulderbladen. Sänk lugnt. Böj knäna för att göra den lättare.']
+  ['E144','Inverted Row',null,['Skivstång','Rack'],['Rygg'],['Armar','Bål'],'Häng under en stång i racket med rak kropp. Dra bröstet mot stången och för ihop skulderbladen. Sänk lugnt. Böj knäna för att göra den lättare.'],
+  // Sculpt pass P086 from Elin's own gym photos (2026-12-19)
+  ['E145','Kettlebell Russian Twist','kettlebell',['Kettlebell','Matta'],['Bål'],['Axlar'],'Sitt med böjda knän och luta dig lätt bakåt med rak rygg. Håll kettlebellen framför bröstet och vrid överkroppen från sida till sida. Följ vikten med blicken.'],
+  ['E146','Plate Good Morning','load',['Viktskiva'],['Baksida lår','Säte'],['Rygg','Bål'],'Håll viktskivan mot övre ryggen. Böj knäna lätt och fäll framåt i höften med rak rygg tills det sträcker i baksida lår. Res dig genom att föra höften framåt.'],
+  ['E147','Wall Sit with Stability Ball',null,['Pilatesboll','Vägg'],['Framsida lår'],['Säte','Bål'],'Ha bollen mellan ryggen och väggen. Gå ner tills knäna är ungefär i 90 grader, rakt över fötterna. Håll positionen med jämn andning.'],
+  ['E148','Stick Good Morning',null,['Stav'],['Baksida lår'],['Rygg'],'Håll staven över axlarna. Fäll framåt i höften med rak rygg och lätt böjda knän tills det sträcker i baksida lår. Res dig lugnt.'],
+  ['E149','Standing Stick Rotation',null,['Stav'],['Bröstrygg (rörlighet)'],['Bål'],'Håll staven över axlarna och stå stadigt. Vrid överkroppen lugnt åt ena hållet och sedan åt andra. Höften står stilla.'],
+  ['E150','Stick Side Bend',null,['Stav'],['Bål'],['Rygg'],'Håll staven över huvudet eller snett bakom nacken. Luta överkroppen rakt åt sidan utan att vrida. Byt sida.'],
+  ['E151','Stick Overhead Reach',null,['Stav'],['Axlar'],['Bröstrygg (rörlighet)'],'Håll staven brett med raka armar. För den lugnt upp över huvudet så långt det går utan att svanka, och tillbaka.'],
+  ['E152','Bent-over Stick Rotation',null,['Stav'],['Bröstrygg (rörlighet)'],['Baksida lår'],'Fäll framåt med staven över axlarna. Vrid överkroppen så att ena änden pekar mot taket och den andra mot golvet. Byt sida lugnt.'],
+  ['E153','Suspended Split Squat',null,['TRX'],['Framsida lår','Säte'],['Bål','Baksida lår'],'Lägg bakre foten i TRX-slyngan och stå på främre benet. Sänk dig rakt ner med händerna på höften tills främre låret är nästan vågrätt. Tryck upp genom främre hälen.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
 const techniqueUpdates={
@@ -165,7 +175,8 @@ const exerciseCategories={
   E112:'mobility',E113:'cardio',E114:'mobility',E115:'mobility',E116:'mobility',E117:'mobility',
   E118:'mobility',E119:'cardio',E120:'mobility',E121:'mobility',E122:'mobility',E123:'mobility',
   E124:'mobility',E125:'mobility',E126:'mobility',
-  E127:'power',E128:'power',E131:'power'
+  E127:'power',E128:'power',E131:'power',
+  E148:'mobility',E149:'mobility',E150:'mobility',E151:'mobility',E152:'mobility'
 };
 const technicalAlternatives={
   E080:'Höftlyft på golv eller Hip Thrust utan stång.',
@@ -197,11 +208,15 @@ const technicalAlternatives={
   E141:'Barbell Deadlift eller Dumbbell Romanian Deadlift.',
   E142:'Dumbbell Shoulder Press med en arm.',
   E143:'Kettlebell Swing.',
-  E144:'Seated Row.'
+  E144:'Seated Row.',
+  E145:'Russian Twist utan vikt.',
+  E146:'Good morning med stav eller raka marklyft med hantlar.',
+  E147:'Väggsittning utan boll.',
+  E153:'Bulgarisk utfallsböj med bakre foten på en bänk.'
 };
 // New exercises and passes wait for their pictures: hidden from the library and
 // the passbank until the images are approved and installed (Elin 2026-12-15).
-const exercisesAwaitingImages=new Set([]);
+const exercisesAwaitingImages=new Set(['E145','E146','E147','E148','E149','E150','E151','E152','E153']);
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},
@@ -214,6 +229,7 @@ const additionalPasses=[
   {id:'P081',name:'Full Body – Cables & Machines',profileOnly:'sculpt',place:'Gym',plan:'Helkropp i kabel och maskiner, lätt att ställa in och variera.'},
   {id:'P082',name:'Full Body – Heavy Lifts',profileOnly:'performance',place:'Gym',plan:'Tunga baslyft för hela kroppen med lång vila.'},
   {id:'P083',name:'Full Body – Power & Speed',profileOnly:'performance',place:'Gym',plan:'Explosivitet, styrka och bärövningar i ett helkroppspass.'},
+  {id:'P086',name:'Full Body – Strength & Rotation',profileOnly:'sculpt',place:'Gym',warmupRoutine:'U012',waitsForImages:true,plan:'Helkropp med ben, rygg och bröst, och bålrotation på slutet. Uppvärmning med stav.'},
   {id:'P074',name:'Stark med hantlar',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
   {id:'P075',name:'Glad helkroppsgympa',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa'},
   {id:'P076',name:'Trappor och starka ben',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
@@ -224,7 +240,7 @@ const planChanges={
   P046:{name:'Ben – styrka',englishName:'Legs – Strength'},P047:{name:'Överkropp – styrka',englishName:'Upper Body – Strength'},P051:{name:'Underkropp – baksida',englishName:'Lower Body – Posterior Chain'},
   P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E037']]},P041:{supersets:[['E099','E038']]},
   P053:{supersets:[['E098','E099']]},
-  P080:{supersets:[['E136','E089']]},P081:{supersets:[['E087','E100']]},P083:{supersets:[['E106','E101']]}
+  P080:{supersets:[['E136','E089']]},P081:{supersets:[['E087','E100']]},P083:{supersets:[['E106','E101']]},P086:{supersets:[['E109','E094'],['E145','E015']]}
 };
 // Varje rad anger övnings-ID, arbetsset, rekommenderad dos, vila och vid behov arbetstid i sekunder.
 const revisedPrograms={
@@ -527,6 +543,14 @@ const revisedPrograms={
     ["E136",2,"12–15",0],["E089",2,"15–20",60],
     ["E102",2,"20–30 m / sida",60]
   ]},
+  // Elin's gym photos (2026-12-19)
+  P086:{focus:"full",warmup:6,exercises:[
+    ["E032",3,"10–12",120],["E146",3,"10–12",90],
+    ["E040",3,"10–12",75],["E153",3,"8–10 / ben",75],
+    ["E109",3,"8–12",0],["E094",3,"10–12 / arm",75],
+    ["E147",2,"30–45 sek",45],
+    ["E145",2,"10–12 / sida",0],["E015",2,"10–12",60]
+  ]},
   P081:{focus:"full",warmup:8,exercises:[
     ["E032",3,"10–12",120],["E035",3,"10–12",90],
     ["E133",3,"12–15",75],["E034",3,"8–12",90],
@@ -626,7 +650,7 @@ function defineProgram(pass,program,getExercise){
     exposures[step.id]={sets:step.sets*rounds,category};
     if(category==='strength'||category==='power')volume+=step.sets*rounds;
     const prefix=step.continuous?'':rounds>1?rounds+' varv × ':step.sets+' set × ';
-    const restText=paired?' · byt till '+getExercise(paired[1]).name
+    const restText=paired?' · byt till '+((typeof swedishNames!=='undefined'&&swedishNames[paired[1]])||getExercise(paired[1]).name)
       :step.rest&&(step.sets>1||rounds>1)?' · vila '+step.rest+' sek':'';
     doses[step.id]=prefix+step.dose+restText;
   }
@@ -651,9 +675,9 @@ function defineProgram(pass,program,getExercise){
 }
 // Swedish exercise names, shown as the title in passes and the library with the
 // English name under it. Exercises without an entry already have a Swedish name.
-const swedishNames = {"E001": "Utfallshopp", "E002": "Korsutfall", "E003": "Enbensbalans med räckning", "E004": "Höftböjarstretch på knä", "E005": "Enbens höftlyft mot vägg", "E006": "Knäböjshopp", "E007": "Höftöppnare", "E008": "Sidoknäböj med tåtapp", "E009": "Enbens sidoräckning med håll", "E010": "Knäindrag och bensträck på foamroller", "E011": "Handvandring från knä med blockpress", "E012": "Sidohåll med diagonalt knälyft", "E013": "Axelkombination med hantlar", "E014": "Höftlyft med pullover", "E015": "Bensänkning med vikt", "E016": "Björnplanka med utsteg", "E017": "Bröstöppnare", "E018": "Y–T–W-lyft på mage", "E019": "Axelrullningar", "E020": "Bakåtutfall", "E021": "Knäböj till tåhävning", "E022": "Dead bug med hälnudd", "E023": "Fågelhund", "E024": "Sidogång med band", "E025": "Höftlyft med band", "E026": "Väggglidning med band", "E027": "Armhävning mot vägg", "E028": "Knäböj mot stol", "E029": "Enbens tåhävning", "E030": "Sittande rodd", "E031": "Höftlyft mot bänk", "E032": "Benpress", "E033": "Repdrag mot ansiktet", "E034": "Bröstpress", "E035": "Latsdrag", "E036": "Raka marklyft med hantlar", "E037": "Sidolyft med hantlar", "E038": "Tricepspress i kabel", "E039": "Pallofpress", "E040": "Lårcurl", "E041": "Bicepscurl", "E042": "Bröstrygg på foamroller", "E046": "Sidosteg med armlyft", "E080": "Höftlyft med skivstång", "E081": "Bulgarisk utfallsböj med hantlar", "E082": "Raka marklyft med skivstång", "E083": "Knäböj med skivstång", "E084": "Bägarknäböj", "E085": "Marklyft med skivstång", "E086": "Gående utfall med hantlar", "E087": "Bakåtspark i kabel", "E088": "Uppsteg med hantlar", "E089": "Höftabduktion i maskin", "E090": "Bänkpress med skivstång", "E091": "Lutande hantelpress", "E092": "Axelpress med hantlar", "E093": "Stående axelpress med skivstång", "E094": "Enarms hantelrodd", "E095": "Skivstångsrodd", "E096": "Chins", "E097": "Assisterade chins i maskin", "E098": "Flyes med hantlar", "E099": "Hammarcurl", "E100": "Sidolyft i kabel", "E101": "Bärgång med två vikter", "E102": "Bärgång med en vikt", "E103": "Crunch i kabel", "E104": "Hängande knälyft", "E105": "Sidoplanka", "E106": "Kettlebellsving", "E107": "Skjuta släde", "E108": "Axelpress i maskin", "E109": "Hantelpress på plan bänk", "E110": "Isärdrag med miniband", "E127": "Lådhopp", "E128": "Stötpress", "E129": "Frontböj", "E131": "Ryck med hantel", "E132": "Armhävning", "E133": "Höftdrag i kabel", "E134": "Ryggresning", "E135": "Enbens raka marklyft", "E136": "Omvända flyes med hantlar", "E137": "Sumoknäböj med kettlebell", "E138": "Bröststödd hantelrodd", "E139": "Arnoldpress", "E140": "Magrulle", "E141": "Marklyft med trapbar", "E142": "Landminepress", "E143": "Medicinbollsslam", "E144": "Inverterad rodd"};
+const swedishNames = {"E001": "Utfallshopp", "E002": "Korsutfall", "E003": "Enbensbalans med räckning", "E004": "Höftböjarstretch på knä", "E005": "Enbens höftlyft mot vägg", "E006": "Knäböjshopp", "E007": "Höftöppnare", "E008": "Sidoknäböj med tåtapp", "E009": "Enbens sidoräckning med håll", "E010": "Knäindrag och bensträck på foamroller", "E011": "Handvandring från knä med blockpress", "E012": "Sidohåll med diagonalt knälyft", "E013": "Axelkombination med hantlar", "E014": "Höftlyft med pullover", "E015": "Bensänkning med vikt", "E016": "Björnplanka med utsteg", "E017": "Bröstöppnare", "E018": "Y–T–W-lyft på mage", "E019": "Axelrullningar", "E020": "Bakåtutfall", "E021": "Knäböj till tåhävning", "E022": "Dead bug med hälnudd", "E023": "Fågelhund", "E024": "Sidogång med band", "E025": "Höftlyft med band", "E026": "Väggglidning med band", "E027": "Armhävning mot vägg", "E028": "Knäböj mot stol", "E029": "Enbens tåhävning", "E030": "Sittande rodd", "E031": "Höftlyft mot bänk", "E032": "Benpress", "E033": "Repdrag mot ansiktet", "E034": "Bröstpress", "E035": "Latsdrag", "E036": "Raka marklyft med hantlar", "E037": "Sidolyft med hantlar", "E038": "Tricepspress i kabel", "E039": "Pallofpress", "E040": "Lårcurl", "E041": "Bicepscurl", "E042": "Bröstrygg på foamroller", "E046": "Sidosteg med armlyft", "E080": "Höftlyft med skivstång", "E081": "Bulgarisk utfallsböj med hantlar", "E082": "Raka marklyft med skivstång", "E083": "Knäböj med skivstång", "E084": "Bägarknäböj", "E085": "Marklyft med skivstång", "E086": "Gående utfall med hantlar", "E087": "Bakåtspark i kabel", "E088": "Uppsteg med hantlar", "E089": "Höftabduktion i maskin", "E090": "Bänkpress med skivstång", "E091": "Lutande hantelpress", "E092": "Axelpress med hantlar", "E093": "Stående axelpress med skivstång", "E094": "Enarms hantelrodd", "E095": "Skivstångsrodd", "E096": "Chins", "E097": "Assisterade chins i maskin", "E098": "Flyes med hantlar", "E099": "Hammarcurl", "E100": "Sidolyft i kabel", "E101": "Bärgång med två vikter", "E102": "Bärgång med en vikt", "E103": "Crunch i kabel", "E104": "Hängande knälyft", "E105": "Sidoplanka", "E106": "Kettlebellsving", "E107": "Skjuta släde", "E108": "Axelpress i maskin", "E109": "Hantelpress på plan bänk", "E110": "Isärdrag med miniband", "E127": "Lådhopp", "E128": "Stötpress", "E129": "Frontböj", "E131": "Ryck med hantel", "E132": "Armhävning", "E133": "Höftdrag i kabel", "E134": "Ryggresning", "E135": "Enbens raka marklyft", "E136": "Omvända flyes med hantlar", "E137": "Sumoknäböj med kettlebell", "E138": "Bröststödd hantelrodd", "E139": "Arnoldpress", "E140": "Magrulle", "E141": "Marklyft med trapbar", "E142": "Landminepress", "E143": "Medicinbollsslam", "E144": "Inverterad rodd", "E145": "Russian twist med kettlebell", "E146": "Good morning med viktskiva", "E147": "Väggsittning med pilatesboll", "E148": "Good morning med stav", "E149": "Bålrotation med stav", "E150": "Sidoböj med stav", "E151": "Stav över huvudet", "E152": "Rotation i framåtfällning med stav", "E153": "Bulgarisk utfallsböj i TRX"};
 // English names for exercises that are named in Swedish, shown as the grey subtitle.
 const englishNames = {"E043": "Walking or Marching", "E044": "Stationary Bike", "E045": "Rowing Machine", "E047": "Squat", "E048": "Wall Push-up", "E049": "Glute Bridge", "E050": "Side Lunge", "E051": "Diagonal Knee Raise", "E052": "Side Step with Arm Raise", "E053": "Calf Raise", "E054": "Band Row", "E055": "Heel-Toe Rocks", "E056": "Shoulder Rolls", "E057": "Chest Opener", "E058": "Thoracic Rotation", "E059": "Side Bend with Reach", "E060": "Lateral Weight Shift", "E061": "Side Step with Arm Reach", "E062": "Heel-to-Toe Walk", "E063": "Standing Leg Extension", "E064": "Hip Opener", "E065": "Hip Hinge", "E066": "Heel Tap with Arm Swing", "E067": "Skater Step (no jump)", "E068": "Step-up", "E069": "Reverse Lunge", "E070": "Single-leg Stand with Toe Reach", "E071": "Band Squat", "E072": "Backpack Squat", "E073": "Band External Rotation", "E074": "Band Pallof Press", "E075": "Single-leg Hip Hinge", "E076": "Single-leg Calf Raise", "E077": "Band Hip Hinge", "E078": "Suitcase Carry", "E079": "Countertop Push-up", "E112": "Calm Breathing", "E113": "Bounce and Shake Out", "E114": "Arm Swings Up and Down", "E115": "Cross-body Arm Swings", "E116": "Loose-arm Twists", "E117": "Roll Down and Up", "E118": "Arm Circles", "E119": "Marching Knee Raises", "E120": "Lunge with Rotation", "E121": "Hip Circles", "E122": "Cat-Cow", "E123": "Child's Pose", "E124": "Lying Glute Stretch", "E125": "Standing Hamstring Stretch", "E126": "Standing Quad Stretch"};
 // Swedish pass names (Elin 2026-12-15). Applied in state.js; the English name is kept as
 // englishName and shown under the heading in the pass view.
-const swedishPassNames = {"P008": "Hållning & säte", "P009": "Styrka & form", "P010": "Helkroppsstyrka på gym", "P011": "Styrka för löpning & skidor", "P012": "Bål & överkropp", "P013": "Helkropp express", "P014": "Helkroppsstyrka", "P015": "Pilatesinspirerat", "P016": "Styrka & balans", "P017": "Helkroppsflöde", "P018": "Hemmastyrka express", "P019": "Lugnt & kontrollerat", "P020": "Säte & bål", "P021": "Hållning & axlar", "P022": "Balans för löpning & skidor", "P023": "Bål & kontroll", "P024": "Rörlighet & återhämtning", "P025": "Kontorspaus", "P026": "Helkropp – omstart", "P027": "Bröst & rygg", "P028": "Axlar & armar", "P029": "Skidstyrka", "P030": "Helkropp – styrka", "P031": "Helkropp – express", "P032": "Säte & baksida lår", "P033": "Ben & säte", "P034": "Formande överkropp", "P035": "Rygg & axlar", "P036": "Helkroppsstyrka", "P037": "Sätesfokus", "P038": "Bål & överkropp", "P039": "Atletiska ben", "P040": "Helkropp express", "P041": "Armar & axlar", "P042": "Styrka & kondition", "P043": "Rörlighet & bål", "P044": "Pressstyrka", "P045": "Dragstyrka", "P046": "Benstyrka", "P047": "Bröst & rygg", "P048": "Axlar & armar", "P049": "Helkroppsstyrka", "P050": "Atletisk prestation", "P051": "Baksida kropp", "P052": "Helkropp express", "P053": "Muskelbygge överkropp", "P054": "Styrka & kondition", "P055": "Rörlighet & bål", "P068": "Kontorspaus – höfter & ben", "P069": "Kontorspaus", "P070": "Kontorspaus", "P071": "Kontorspaus", "P072": "Helkropp – hantlar", "P078": "Helkropp – skivstång", "P079": "Helkropp – fria vikter", "P080": "Helkropp – säte & rygg", "P081": "Helkropp – kabel & maskin", "P082": "Helkropp – tunga lyft", "P083": "Helkropp – kraft & fart", "P084": "Rörlighet & bål", "P085": "Helkropp hemma – miniband"};
+const swedishPassNames = {"P008": "Hållning & säte", "P009": "Styrka & form", "P010": "Helkroppsstyrka på gym", "P011": "Styrka för löpning & skidor", "P012": "Bål & överkropp", "P013": "Helkropp express", "P014": "Helkroppsstyrka", "P015": "Pilatesinspirerat", "P016": "Styrka & balans", "P017": "Helkroppsflöde", "P018": "Hemmastyrka express", "P019": "Lugnt & kontrollerat", "P020": "Säte & bål", "P021": "Hållning & axlar", "P022": "Balans för löpning & skidor", "P023": "Bål & kontroll", "P024": "Rörlighet & återhämtning", "P025": "Kontorspaus", "P026": "Helkropp – omstart", "P027": "Bröst & rygg", "P028": "Axlar & armar", "P029": "Skidstyrka", "P030": "Helkropp – styrka", "P031": "Helkropp – express", "P032": "Säte & baksida lår", "P033": "Ben & säte", "P034": "Formande överkropp", "P035": "Rygg & axlar", "P036": "Helkroppsstyrka", "P037": "Sätesfokus", "P038": "Bål & överkropp", "P039": "Atletiska ben", "P040": "Helkropp express", "P041": "Armar & axlar", "P042": "Styrka & kondition", "P043": "Rörlighet & bål", "P044": "Pressstyrka", "P045": "Dragstyrka", "P046": "Benstyrka", "P047": "Bröst & rygg", "P048": "Axlar & armar", "P049": "Helkroppsstyrka", "P050": "Atletisk prestation", "P051": "Baksida kropp", "P052": "Helkropp express", "P053": "Muskelbygge överkropp", "P054": "Styrka & kondition", "P055": "Rörlighet & bål", "P068": "Kontorspaus – höfter & ben", "P069": "Kontorspaus", "P070": "Kontorspaus", "P071": "Kontorspaus", "P072": "Helkropp – hantlar", "P078": "Helkropp – skivstång", "P079": "Helkropp – fria vikter", "P080": "Helkropp – säte & rygg", "P081": "Helkropp – kabel & maskin", "P082": "Helkropp – tunga lyft", "P083": "Helkropp – kraft & fart", "P084": "Rörlighet & bål", "P085": "Helkropp hemma – miniband", "P086": "Helkropp – styrka & rotation"};
