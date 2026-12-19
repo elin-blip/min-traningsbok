@@ -3989,3 +3989,23 @@ html[data-profile='active-life'] #app .profile-avatar {
 #app .own-picker .own-chips {
   margin-bottom: 4px;
 }
+/* Own photos keep their proportions everywhere (Elin 2026-12-19). */
+#app img.own-photo-preview {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+#app .own-visual img.own-photo {
+  width: auto;
+  height: auto;
+  max-width: 72%;
+  max-height: 200px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+#app .own-exercise-picture img[src^='data:'] {
+  object-fit: contain;
+  background: #f4f4f4;
+}
