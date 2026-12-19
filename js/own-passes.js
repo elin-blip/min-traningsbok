@@ -331,8 +331,17 @@ let ownExerciseDraft = null;
 function openOwnExerciseForm(id) {
   const own = id && (db.ownExercises || []).find(item => item.id === id);
   ownExerciseDraft = own
-    ? { ...own, primary: [...(own.primary || [])] }
-    : { id: null, name: '', category: 'strength', primary: [], dose: '3 set × 10', technique: '', photo: '' };
+    ? { ...own, primary: [...(own.primary || [])], musclesTouched: true }
+    : {
+        id: null,
+        name: '',
+        category: 'strength',
+        primary: [],
+        dose: '3 set × 10',
+        technique: '',
+        photo: '',
+        musclesTouched: false
+      };
   renderOwnExerciseForm();
   window.scrollTo(0, 0);
 }
@@ -344,7 +353,7 @@ function renderOwnExerciseForm() {
     <h1>${draft.id ? 'Ändra egen övning' : 'Egen övning'}</h1>
     <p class="muted">För övningar från gymmet som inte finns i appen.</p>
     <label class="own-label" for="own-ex-name">Namn</label>
-    <input id="own-ex-name" type="text" maxlength="40" value="${esc(draft.name)}" placeholder="Till exempel Kabelrotation" oninput="ownExerciseDraft.name=this.value">
+    <input id="own-ex-name" type="text" maxlength="40" value="${esc(draft.name)}" placeholder="Till exempel Kabelrotation" oninput="ownExerciseDraft.name=this.value;suggestOwnMuscles()">
     <span class="own-label">Bild (valfritt)</span>
     ${
       draft.photo
@@ -362,7 +371,7 @@ function renderOwnExerciseForm() {
           `<button type="button" aria-pressed="${draft.category === value}" onclick="ownExerciseDraft.category='${value}';renderOwnExerciseForm()">${label}</button>`
       )
       .join('')}</div>
-    <span class="own-label">Muskler som jobbar</span>
+    <span class="own-label">Muskler som jobbar${draft.musclesTouched ? '' : ' <small class="own-suggest-note">föreslås utifrån namnet</small>'}</span>
     <div class="own-chips" role="group" aria-label="Muskler som jobbar">${ownExerciseMuscles
       .map(
         muscle =>
@@ -379,6 +388,7 @@ function renderOwnExerciseForm() {
 }
 
 function toggleOwnMuscle(muscle) {
+  ownExerciseDraft.musclesTouched = true;
   const list = ownExerciseDraft.primary;
   const index = list.indexOf(muscle);
   if (index >= 0) list.splice(index, 1);
@@ -500,4 +510,51 @@ function deleteOwnExercise() {
   if (ownDraft) ownDraft.ids = ownDraft.ids.filter(id => id !== own.id);
   ownExerciseDraft = null;
   closeOwnExerciseForm();
+}
+
+// Muscle groups suggested from the name (Elin 2026-12-19), no AI: first an
+// exercise in the bank whose name is in the typed name (or the other way
+// round), then common words. Only until the person picks muscles by hand.
+const ownMuscleWords = [
+  [/axelpress|militärpress|sidolyft|axellyft|face ?pull|axel/, ['Axlar']],
+  [/rodd|drag|pulldown|pull-?up|chins|latsdrag|ryggresning|rygg/, ['Rygg']],
+  [/bänkpress|bröstpress|flyes|fly\b|armhävning|bröst|push-?up/, ['Bröst', 'Armar']],
+  [/knäböj|squat|utfall|lunge|benpress|uppsteg|step-?up|bensträck|leg ?press|leg ?ext/, ['Framsida lår', 'Säte']],
+  [/marklyft|deadlift|höftlyft|hip ?thrust|kickback|abduktion|abduction|glute|säte|bäcken|bridge/, ['Säte', 'Baksida lår']],
+  [/lårcurl|leg ?curl|bencurl|baksida/, ['Baksida lår']],
+  [/curl|biceps|triceps|dips|pushdown|arm/, ['Armar']],
+  [/planka|plank|crunch|situp|sit-?up|rotation|mage|bål|core|pallof|benlyft/, ['Bål']],
+  [/tåhävning|vad|calf/, ['Vader']]
+];
+function suggestedOwnMuscles(name) {
+  const text = name.toLocaleLowerCase('sv-SE').trim();
+  if (text.length < 3) return [];
+  const toGroups = labels =>
+    labels.flatMap(label => {
+      const group = label.replace(/ \(.*\)$/, '');
+      if (group === 'Övre rygg') return ['Rygg'];
+      if (group === 'Ben') return ['Framsida lår', 'Säte'];
+      return ownExerciseMuscles.includes(group) ? [group] : [];
+    });
+  const match = bank.find(exercise => {
+    if (exercise.own) return false;
+    const names = [exercise.name, exerciseTitle(exercise).title].map(item =>
+      item.toLocaleLowerCase('sv-SE')
+    );
+    return names.some(item => item.length > 3 && (text.includes(item) || item.includes(text)));
+  });
+  if (match) return [...new Set(toGroups(match.primary))];
+  return [...new Set(ownMuscleWords.filter(([pattern]) => pattern.test(text)).flatMap(([, groups]) => groups))];
+}
+function suggestOwnMuscles() {
+  const draft = ownExerciseDraft;
+  if (!draft || draft.musclesTouched) return;
+  draft.primary = suggestedOwnMuscles(draft.name);
+  for (const button of app.querySelectorAll('.own-chips[aria-label="Muskler som jobbar"] button'))
+    button.setAttribute('aria-pressed', String(draft.primary.includes(button.textContent)));
+  if (/stretch|töj|rörlighet|mobility/.test(draft.name.toLocaleLowerCase('sv-SE')) && draft.category === 'strength') {
+    draft.category = 'mobility';
+    for (const button of app.querySelectorAll('.own-chips[aria-label="Typ"] button'))
+      button.setAttribute('aria-pressed', String(button.textContent === 'Rörlighet'));
+  }
 }
