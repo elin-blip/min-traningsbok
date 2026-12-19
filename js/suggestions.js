@@ -146,6 +146,18 @@ function suggestedPasses() {
   }
   const heaviestTarget = Math.max(...Object.values(target));
   const mapNeed = group => (1 - Math.min(1, (mapWork[group] || 0) / 3)) * ((target[group] || 0) / heaviestTarget);
+  // How uneven the map is among the profile's main groups (weight half of the
+  // heaviest or more): 0 when they are equally rested, 1 when one is red and
+  // another just trained. An uneven map shrinks the full-body bonus, so a
+  // focused pass for the red part can win (Elin 2026-12-19).
+  const mainRest = Object.keys(target)
+    .filter(group => target[group] >= heaviestTarget / 2)
+    .map(group => 1 - Math.min(1, (mapWork[group] || 0) / 3));
+  const mapUneven = recent.length && mainRest.length ? Math.max(...mainRest) - Math.min(...mainRest) : 0;
+  // Positive for red groups, negative for green ones (just trained), so a pass
+  // that mostly repeats what was just trained loses points (Elin 2026-12-19).
+  const mapValue = group =>
+    ((target[group] || 0) / heaviestTarget) * (0.6 - Math.min(1, (mapWork[group] || 0) / 3));
 
   const latestPasses = db.versions
     .filter(version => !warmupIds.has(version.pass))
@@ -231,22 +243,22 @@ function suggestedPasses() {
       }, 0) / ids.length;
     // How much of the pass trains what the map shows as red: per strength
     // exercise, the need of its primary groups; averaged over the whole pass,
-    // so a pass of mostly mobility gets little. Up to about 45 points.
+    // so a pass of mostly mobility gets little; green groups count against. About −25 to +30 points.
     const mapFit =
       recent.length
-        ? (45 *
+        ? (60 *
             ids.reduce((sum, id) => {
               const exercise = get(id);
               if (!exercise || !['strength', 'power'].includes(exercise.category)) return sum;
               const groups = normalize(exercise.primary).filter(group => group in target);
-              return groups.length ? sum + groups.reduce((s, g) => s + mapNeed(g), 0) / groups.length : sum;
+              return groups.length ? sum + groups.reduce((s, g) => s + mapValue(g), 0) / groups.length : sum;
             }, 0)) /
           ids.length
         : 0;
     // Fewer than three passes a week: full body. Three or more: split passes,
     // taking turns between upper and lower body.
     const often = Math.max(weeklyPasses, strengthDays) >= 3;
-    const fullBody = pass.full ? (often ? 5 : 22) : 0;
+    const fullBody = pass.full ? (often ? 5 : 22 * (1 - 0.75 * mapUneven)) : 0;
     const split = ['upper', 'lower'].includes(pass.focus) && often
       ? 10 + (lastPass?.focus && lastPass.focus !== pass.focus ? 12 : 0)
       : 0;
