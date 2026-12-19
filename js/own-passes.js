@@ -4,7 +4,7 @@
 // its version in db.versions like every other pass, so ticking, weights,
 // thumbs, the summary, history, statistics, suggestions and Mina muskler work
 // as usual. The pass objects are added to `passes` in state.js (ownPassObject).
-const ownPassLimit = 2;
+const ownPassLimit = 5;
 const ownPassPlaces = ['Gym', 'Hemma', 'Utomhus'];
 let ownDraft = null;
 let ownPickerQuery = '';
@@ -51,7 +51,7 @@ function ownPassSection() {
   return `<section class="passbank-list own-passes${foldedSection('own') ? ' folded' : ''}" aria-labelledby="own-passes-title">
       <h2 class="passbank-list-heading fold-heading" id="own-passes-title">${foldButton('own', 'Mina egna pass')}</h2>
       ${cards}${add}
-      ${own.length ? '' : '<p class="muted own-pass-note">Upp till två pass med övningar från biblioteket eller gymmet.</p>'}
+      ${own.length ? '' : '<p class="muted own-pass-note">Upp till fem pass med övningar från biblioteket eller gymmet.</p>'}
     </section>`;
 }
 
@@ -238,7 +238,7 @@ function saveOwnPass() {
   let own = ownDraft.id && db.ownPasses.find(item => item.id === ownDraft.id);
   if (!own) {
     if (ownPassesShown().length >= ownPassLimit) {
-      alert('Det går att ha två egna pass. Ta bort ett för att skapa ett nytt.');
+      alert('Det går att ha fem egna pass. Ta bort ett för att skapa ett nytt.');
       return;
     }
     own = { id: 'O' + Date.now().toString(36), created: new Date().toISOString() };
