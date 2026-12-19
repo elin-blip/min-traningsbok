@@ -1,6 +1,66 @@
 const activeLifeProfile = 'active-life';
 const activeLifeCategories = ['Mjuk gympa', 'Aktiv hemmagympa', 'Stark hela livet'];
 const activeLifeExercises = [
+  // Fun exercises that feel like training, without dumbbells (Elin 2026-12-19).
+  // Pictures come later from ChatGPT; until then "Bild kommer snart".
+  {
+    id: 'E157',
+    name: 'Skuggboxning',
+    primary: ['Axlar', 'Bål'],
+    secondary: ['Armar', 'Ben'],
+    types: ['Kondition'],
+    technique:
+      'Stå med mjuka knän och ena foten lite framför. Slå raka slag och krokar i luften i jämn takt med händerna uppe vid hakan mellan slagen. Vrid lätt i höften med varje slag.'
+  },
+  {
+    id: 'E158',
+    name: 'Bollkast mot vägg',
+    primary: ['Axlar', 'Armar'],
+    secondary: ['Bål', 'Ben'],
+    equipment_required: ['Boll', 'Vägg'],
+    types: ['Kondition', 'Balans & kontroll'],
+    technique:
+      'Stå en meter från väggen med en lätt boll. Kasta mot väggen i huvudhöjd och fånga med båda händerna. Böj lätt i knäna i takt med kasten.'
+  },
+  {
+    id: 'E159',
+    name: 'Resa sig från stol',
+    primary: ['Framsida lår', 'Säte'],
+    secondary: ['Bål'],
+    equipment_required: ['Stol'],
+    types: ['Styrka'],
+    technique:
+      'Sitt längst fram på stolen med fötterna höftbrett och armarna i kors. Luta dig lätt framåt och res dig utan att ta hjälp av händerna. Sätt dig långsamt igen.'
+  },
+  {
+    id: 'E160',
+    name: 'Handduksdrag',
+    primary: ['Övre rygg', 'Axlar'],
+    secondary: ['Armar'],
+    equipment_required: ['Handduk'],
+    types: ['Styrka'],
+    technique:
+      'Håll en handduk med raka armar framför bröstet. Dra utåt så hårt du kan i 5 sekunder och släpp. Gör varannan gång med handduken ovanför huvudet.'
+  },
+  {
+    id: 'E161',
+    name: 'Ansiktsdrag med gummiband',
+    primary: ['Övre rygg', 'Axlar'],
+    secondary: ['Armar'],
+    equipment_required: ['Gummiband'],
+    types: ['Styrka'],
+    technique:
+      'Håll bandet med raka armar framför dig i axelhöjd. Dra händerna mot ansiktet med armbågarna högt tills händerna är vid öronen. Släpp tillbaka långsamt.'
+  },
+  {
+    id: 'E162',
+    name: 'Häl- och tågång',
+    primary: ['Vader'],
+    secondary: ['Fotledsstabilisatorer', 'Framsida lår'],
+    types: ['Balans & kontroll'],
+    technique:
+      'Gå 10 steg på tå med höga hälar. Vänd och gå 10 steg på hälarna med tårna uppe. Ha en vägg nära om du behöver stöd.'
+  },
   {
     id: 'E113',
     name: 'Studsa och skaka loss',
@@ -351,6 +411,35 @@ const activeLifeSetup = [
   'Värm upp i 3–4 minuter med små sidosteg, armrörelser och grunda knäböj. Håll ett tempo där du kan prata i hela meningar. Avsluta med 2 minuter mjuka rörelser.',
   'Värm upp i 4–5 minuter med lätta versioner av de första övningarna. Vila 60–90 sekunder mellan styrkeseten, eller längre vid behov. Lämna 2–3 repetitioner i reserv. När du klarar övre delen av repetitionsintervallet i alla set med god kontroll under två pass kan du öka motståndet lite.'
 ];
+
+// "Så ska det kännas" and "Vill du ha mer?" on every Active Life pass, so a
+// pass feels like training and can be made harder (Elin 2026-12-19).
+const activeLifeFeelText = {
+  calm: 'Lugnt och skönt. Du blir varm men inte andfådd.',
+  pulse: 'Lite andfådd, men du kan prata i hela meningar.',
+  strong: 'De sista 2–3 repetitionerna ska kännas tunga, men tekniken håller.'
+};
+const activeLifeFeel = {
+  P056: ['calm', 'Gör ett tredje varv, eller stanna 2 sekunder längst ner i knäböjen.'],
+  P057: ['calm', 'Dra rodden långsamt tillbaka på 3 sekunder, eller gör ett tredje varv.'],
+  P058: ['calm', 'Gå på linjen med blicken framåt i stället för ner mot fötterna.'],
+  P059: ['calm', 'Gör sidoutfallen lite djupare och lägg till ett tredje varv.'],
+  P060: ['pulse', 'Jobba 45 sekunder i stället för 35, eller gör ett fjärde varv.'],
+  P061: ['pulse', 'Halvera vilan mellan övningarna.'],
+  P062: ['pulse', 'Gör uppstegen på ett högre steg, eller lägg till ett fjärde varv.'],
+  P063: ['pulse', 'Använd ett starkare band, eller gör ett fjärde varv.'],
+  P064: ['strong', 'Sänk dig på 3 sekunder i knäböjen och bakåtutfallen.'],
+  P065: ['strong', 'Håll 2 sekunder i rodden med skulderbladen ihop.'],
+  P066: ['strong', 'Lägg till ett set i uppstegen.'],
+  P067: ['strong', 'Gör ett tredje set i alla övningar.'],
+  P074: ['strong', 'Sänk vikterna långsamt, på 3 sekunder, i varje repetition.'],
+  P075: ['pulse', 'Gör ett fjärde varv och gör armrörelserna större.'],
+  P076: ['strong', 'Använd ett högre steg eller bär en ryggsäck med lite vikt.'],
+  P077: ['pulse', 'Gör de raska delarna 2 minuter i stället för 90 sekunder.'],
+  P087: ['pulse', 'Slå snabbare och lägg till ett tredje varv.'],
+  P088: ['pulse', 'Promenera i backe mellan stationerna, eller gör ett fjärde varv.'],
+  P089: ['pulse', 'Gör hela låtar utan paus och större armrörelser.']
+};
 const activeLifeFocus = {
   P056: 'full',
   P057: 'upper',

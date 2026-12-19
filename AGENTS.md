@@ -402,3 +402,10 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Tänk på-texten har 6 px extra luft under knapparna (16 px var för mycket) Byt ut/Klar när den är utfälld (Elin 19/12).
 - exerciseTitle().sub får " · Rörlighet" för övningar av typen "Rörlighet & stretch" (syns i pass, bibliotek, byt ut, uppvärmning). Filtret finns redan: Bibliotek → Filter → Typ → Rörlighet & stretch.
 - P009 Styrka & form (Balance, gym): Bakåtutfall E020 → Gående utfall med hantlar E086, Dead bug E022 → Pallofpress E039, så att gympasset använder redskap (Elin 19/12). Övriga gympass behåller fågelhund, enbens tåhävning och dead bug där passet redan har en bålövning med redskap. Hemmapass oförändrade.
+
+## 2026-12-19 Active Life: roligare och mer träning (utan hantlar)
+- Nya övningar i activeLifeExercises: E157 Skuggboxning (cardio), E158 Bollkast mot vägg (cardio, Boll+Vägg), E159 Resa sig från stol (Stol), E160 Handduksdrag (Handduk), E161 Ansiktsdrag med gummiband, E162 Häl- och tågång (balance). Engelska namn via Object.assign(englishNames). Bilder saknas: "Bild kommer snart". ChatGPT-prompt med Active Life-referensen skickad till Elin.
+- E119 Knälyft i marsch delas nu med Active Life (activeSharedNames).
+- Nya pass (additionalPasses + revisedPrograms, Aktiv hemmagympa): P087 Boxning & balans (Hemma, 2 varv, ca 25 min), P088 Parkpasset (Utomhus, rask gång + stationer vid parkbänk, 3 varv), P089 Dans & puls (till musik, 3 varv). E158 och E161 finns i biblioteket men ännu inte i något pass.
+- Varje Active Life-pass har "Så ska det kännas:" (calm/pulse/strong, `activeLifeFeelText`) och en hopfälld "Vill du ha mer?" med en valfri utmaning (`activeLifeFeel` i profiles-active-life.js), visas ovanför övningarna via passEssentials.
+- Ej gjort ännu (punkt 4): byta ut några av de vanligaste upprepningarna (sidosteg med armlyft, diagonala knälyft) mot de nya övningarna när bilderna finns.

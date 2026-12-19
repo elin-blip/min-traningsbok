@@ -4106,3 +4106,21 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   display: block;
   margin-top: 6px;
 }
+
+/* Active Life: "Så ska det kännas" and "Vill du ha mer?" above the exercises (Elin 2026-12-19). */
+#app .pass-feel {
+  margin: 8px 0 4px;
+  color: #555;
+}
+#app .pass-more {
+  margin: 0 0 10px;
+}
+#app .pass-more > summary {
+  cursor: pointer;
+  color: #8a6a1f;
+  font-weight: 600;
+}
+#app .pass-more > p {
+  margin: 6px 0 0;
+  color: #555;
+}

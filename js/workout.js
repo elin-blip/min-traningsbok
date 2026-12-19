@@ -652,7 +652,11 @@ function passEssentials(pass) {
   const clear = rounds
     ? `${rounds[1]} varv av alla övningar i följd. ${text.replace(rounds[0], '')}`.trim()
     : text;
-  return clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '';
+  const feel = isActiveLife && typeof activeLifeFeel !== 'undefined' && activeLifeFeel[pass.id];
+  const feelLines = feel
+    ? `<p class="pass-feel"><strong>Så ska det kännas:</strong> ${esc(activeLifeFeelText[feel[0]])}</p><details class="pass-more"><summary>Vill du ha mer?</summary><p>${esc(feel[1])}</p></details>`
+    : '';
+  return (clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '') + feelLines;
 }
 // The round count is said once above the exercises, so it is left out of each dose.
 function doseWithoutRounds(dose) {
