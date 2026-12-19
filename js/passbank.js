@@ -17,8 +17,6 @@ function aboutTrainingBook() {
       <div class="about-photos-row">
         <img class="about-portrait" src="bilder/om-elin.webp" width="480" height="640"
           loading="lazy" alt="Elin i träningskläder">
-        <img src="bilder/om-gruppfoto.webp" width="840" height="840" loading="lazy"
-          alt="Fem personer tillsammans i träningskläder i profilernas färger">
       </div>
       <figcaption>Träningsglädje framför prestation. Min Träningsbok har fem profiler.</figcaption>
     </figure>
@@ -483,7 +481,6 @@ function home(showSupportPasses = false) {
     </header>
     ${welcomeBlock()}
     ${buildNotice()}
-    ${installBanner()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
@@ -613,14 +610,21 @@ function toggleFoldedSection(key, button) {
   button.querySelector('.fold-mark').textContent = folded ? '▶' : '▼';
 }
 
-// New users (no registered pass in any profile) see the group picture with a
-// short line under it; it goes away after the first pass (Elin 2026-12-15).
+// New users (no registered pass in any profile) choose a profile in a row of
+// five round photos, with the chosen profile's guide line under it; it goes
+// away after the first pass (roadmap step 4, Elin 2026-12-19: calmer first
+// screen, so "Mitt nästa pass" shows straight away).
 function welcomeBlock() {
   const started = Object.values(historyByProfile()).some(data =>
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><img src="bilder/valkommen.webp?v=2" alt="Fem glada personer i träningskläder i profilernas färger" width="1280" height="596"><p>Fem profiler i en träningsbok.</p><ul class="profile-cards welcome-profiles" aria-label="Välj träningsprofil">${profileOrder()
-    .map(entry => profileCard(entry, false))
-    .join('')}</ul></section>`;
+  return `<section class="welcome-block" aria-label="Välkommen"><p>Fem profiler i en träningsbok. Välj den som passar dig.</p><ul class="profile-avatars" aria-label="Välj träningsprofil">${profileOrder()
+    .map(
+      ([id, item]) =>
+        `<li><button type="button" class="profile-avatar" data-p="${id}" aria-pressed="${id === profile}" onclick="switchProfile('${id}')"><span class="profile-avatar-photo" style="background-image:url('bilder/profil-${id}.webp?v=${heroPhotoVersion}')" aria-hidden="true"></span>${esc(item.name)}</button></li>`
+    )
+    .join('')}</ul>${
+    trainingProfiles[profile].guide ? `<p class="welcome-guide">${esc(trainingProfiles[profile].guide)}</p>` : ''
+  }</section>`;
 }

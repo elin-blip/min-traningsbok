@@ -844,6 +844,7 @@ function showPassSummary(pass) {
       <div><b>${weekPasses}</b><small>pass denna vecka</small></div>
       <div><b>${weekMinutes}</b><small>min denna vecka</small></div>
     </div>
+    ${typeof installBanner === 'function' ? installBanner() : ''}
     <button class="pass-summary-home" onclick="home();window.scrollTo(0,0)">Till min passbank</button>
   </section>`;
   window.scrollTo(0, 0);

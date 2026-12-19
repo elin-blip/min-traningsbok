@@ -38,6 +38,8 @@ function installDevice() {
   if (/Android/i.test(agent)) return 'android';
   return 'computer';
 }
+// Shown in the summary after a registered pass (roadmap step 4, Elin 2026-12-19),
+// no longer on the passbank.
 function installBanner() {
   if (isTrainingBookInstalled() || installBannerDismissed()) return '';
   const device = installDevice();
@@ -56,7 +58,7 @@ function installBanner() {
   return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
       ${picture}
       <div class="install-banner-text">
-        <strong>${device === 'computer' ? 'Bäst i mobilen' : 'Ha den som app'}</strong>
+        <strong>${device === 'computer' ? 'Bäst i mobilen' : 'Spara appen på hemskärmen'}</strong>
         <small>${text}</small>
       </div>
       <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>

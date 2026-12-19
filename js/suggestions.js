@@ -390,7 +390,7 @@ function suggestionButton(pass, featured = false) {
 // profile's photo, the pass name and time, one line on why, and a start button.
 // The photos in bilder/profil-<profile>.webp are cut from the group picture
 // until Elin's own photo-like pictures per profile are ready.
-const heroPhotoVersion = 1;
+const heroPhotoVersion = 2;
 function nextPassHero(pass) {
   const version = latest(pass);
   const why = nextPassReason
