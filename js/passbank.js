@@ -521,6 +521,7 @@ function home(showSupportPasses = false) {
       </article>
     </section>
     <footer>
+      ${muscleNeedMap(suggestion)}
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}

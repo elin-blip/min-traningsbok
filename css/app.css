@@ -3605,3 +3605,49 @@ html[data-profile='active-life'] #app .profile-avatar {
 #app .about-photos-row {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Roadmap step 6 (Elin 2026-12-19): "Mina muskler", need map green to red. */
+#app .need-sub {
+  margin: 8px 0 4px;
+  color: #666;
+  font-size: 13.5px;
+}
+#app .need-map {
+  width: min(250px, 80%);
+  margin: 6px auto 0;
+}
+#app .need-map .muscle-map {
+  width: 100%;
+}
+#app .muscle-region.need {
+  opacity: 0.9;
+}
+#app .need-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: #666;
+  font-size: 12px;
+}
+#app .need-legend i {
+  width: 120px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(112 193 140), rgb(242 201 76), rgb(226 92 72));
+}
+#app .need-next {
+  margin: 10px 0 0;
+  color: #333;
+  font-size: 14px;
+  text-align: center;
+}
+#app .need-next .library-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}

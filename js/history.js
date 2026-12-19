@@ -516,6 +516,86 @@ function workoutStats() {
   };
 }
 
+// "Mina muskler" (roadmap step 6, Elin 2026-12-19): a need map. Each muscle
+// region goes from green (just trained) through yellow to red (time to train
+// again), weighted by the profile's focus (`weights` in trainingProfiles), so a
+// profile's main groups turn red first and groups outside its focus get no
+// colour. Full red after 10 days of rest. Counts strength and other main work
+// from passes and the library in every profile (warm-ups do not count). Under
+// the map: the recommended next pass, as a link, with the red groups it trains.
+// Hidden for users with no history.
+const needColours = [
+  [0, [112, 193, 140]],
+  [0.5, [242, 201, 76]],
+  [1, [226, 92, 72]]
+];
+function needColour(value) {
+  const index = value <= 0.5 ? 0 : 1;
+  const [from, start] = needColours[index];
+  const [to, end] = needColours[index + 1];
+  const share = (value - from) / (to - from);
+  return `rgb(${start.map((channel, k) => Math.round(channel + (end[k] - channel) * share)).join(',')})`;
+}
+function muscleNeedMap(nextPass) {
+  const started = Object.values(historyByProfile()).some(
+    data =>
+      data.versions?.some(version => version.logs?.length) || data.exerciseActivity?.length
+  );
+  if (!started) return '';
+  const now = Date.now();
+  const day = 86400000;
+  const groupName = label => (label === 'Övre rygg' ? 'Rygg' : label.replace(/ \(.*\)$/, ''));
+  const weights = trainingProfiles[profile].weights;
+  const heaviest = Math.max(...Object.values(weights));
+  const lastRegion = {};
+  const lastGroup = {};
+  for (const { id, time, effort } of recommendationActivity(now)) {
+    const exercise = get(id);
+    if (!exercise || effort !== 1) continue;
+    for (const [region, groups] of Object.entries(muscleRegions))
+      if (exercise.primary.some(label => groups.includes(label)))
+        lastRegion[region] = Math.max(lastRegion[region] || 0, time);
+    for (const label of exercise.primary) {
+      const group = groupName(label);
+      lastGroup[group] = Math.max(lastGroup[group] || 0, time);
+    }
+  }
+  const need = (time, weight) => Math.min(1, (time ? (now - time) / day : 14) / 10) * weight;
+  const regions = Object.entries(muscleRegions);
+  const highlights = regions
+    .map(([region, groups], index) => {
+      const weight = Math.max(0, ...groups.map(label => weights[groupName(label)] || 0)) / heaviest;
+      if (weight < 0.3) return '';
+      const row = (index / (regions.length - 1)) * 100;
+      return `<span class="muscle-region need" style="--mask-row:${row}%;background:${needColour(
+        need(lastRegion[region], weight)
+      )}"></span>`;
+    })
+    .join('');
+  const picture = artworkMarkup(muscleMapAsset + '.png', '', muscleMapAsset + '-mask.png');
+  let next = '';
+  if (nextPass) {
+    const trains = [
+      ...new Set(latest(nextPass).ids.flatMap(id => (get(id)?.primary || []).map(groupName)))
+    ]
+      .filter(group => (weights[group] || 0) >= 10)
+      .map(group => ({ group, value: need(lastGroup[group], weights[group] / heaviest) }))
+      .filter(item => item.value >= 0.5)
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 2)
+      .map(item => groupNames[item.group] || item.group.toLowerCase());
+    next = `<p class="need-next">Rekommenderat nästa pass: <button class="library-link" onclick="openPass(${latest(nextPass).id})">${esc(nextPass.name)}</button>${
+      trains.length ? `, tränar ${esc(trains.join(' och '))}` : ''
+    }.</p>`;
+  }
+  return `<details class="need-panel" open><summary>Mina muskler</summary>
+    <p class="need-sub">Grönt = nyss tränat, rött = dags igen. Det viktigaste i min profil blir rött först.</p>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyss tränat, rött är dags igen" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Nyss tränat</span><i></i><span>Dags igen</span></div>
+    ${next}
+  </details>`;
+}
+
 function weeklyWorkoutHistory() {
   return `<details class="weekly-history" open><summary>Träningsstatistik</summary>
     <div class="stats-mode" role="group" aria-label="Visa per">
