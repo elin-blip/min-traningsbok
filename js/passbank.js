@@ -18,7 +18,7 @@ function aboutTrainingBook() {
         <img class="about-portrait" src="bilder/om-elin.webp" width="480" height="640"
           loading="lazy" alt="Elin i träningskläder">
       </div>
-      <figcaption>Träningsglädje framför prestation. Min Träningsbok har fem profiler.</figcaption>
+      <figcaption>Träningsglädje framför prestation.</figcaption>
     </figure>
   </details>`;
 }
