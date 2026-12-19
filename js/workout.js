@@ -309,9 +309,52 @@ function plannedExposure(pass, version, exercise) {
   return exercise.category === 'strength' ? 2 : 1;
 }
 
+// Progression tip (roadmap step 7, Elin 2026-12-19): one short grey line right
+// under the dose of the pass's first two exercises that take a weight and a rep
+// count. With a saved weight: "Klarar jag 10 med kraft kvar: prova 42,5 kg."
+// (step per equipment in progressionSteps); without: "Öka vikten när 10
+// repetitioner känns lätta." Not for time doses, warm-ups or cool-downs.
+const progressionSteps = {
+  dumbbell: 1,
+  barbell: 2.5,
+  machine: 5,
+  kettlebell: 4,
+  load: 2.5,
+  sled: 10,
+  assistance: 5
+};
+function progressionReps(dose) {
+  const match = String(dose || '').match(/×\s*(\d+)(?:\s*[–-]\s*(\d+))?(\s*\S*)/);
+  if (!match || /^\s*(sek|s|min|m|meter)\b/.test(match[3] || '')) return null;
+  return Number(match[2] || match[1]);
+}
+function progressionIndexes(pass) {
+  const result = new Set();
+  session.forEach((entry, index) => {
+    const exercise = get(entry.id);
+    if (result.size < 2 && exercise?.weight && !entry.skip && progressionReps(plannedDose(exercise, pass, active)))
+      result.add(index);
+  });
+  return result;
+}
+function progressionTip(exercise, pass, lastWeights) {
+  const reps = progressionReps(plannedDose(exercise, pass, active));
+  if (!reps) return '';
+  const kg = lastWeights.get(exercise.id)?.kg;
+  const format = value => String(Math.round(value * 10) / 10).replace('.', ',');
+  const text =
+    kg === undefined
+      ? `Öka vikten när ${reps} repetitioner känns lätta.`
+      : exercise.weight === 'assistance'
+        ? `Klarar jag ${reps} i alla set: prova ${format(Math.max(0, kg - progressionSteps.assistance))} kg assistans.`
+        : `Klarar jag ${reps} med kraft kvar: prova ${format(kg + (progressionSteps[exercise.weight] || 2.5))} kg.`;
+  return `<p class="progression-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg><span>${esc(text)}</span></p>`;
+}
+
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
+  const tipIndexes = ending || pass.routine ? new Set() : progressionIndexes(pass);
   app.innerHTML = `<button onclick="leavePass()">← Min passbank</button><h1>${esc(pass.name)}</h1>${pass.englishName ? `<small class="pass-english">${esc(pass.englishName)}</small>` : ''}<small class="version-meta">${passMetaLine(pass)}</small>${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : `<div class="expand-all-row">${expandAllButton()}</div>`}${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
@@ -344,7 +387,7 @@ function render() {
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${isActiveLife ? technique : ''}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : technique + alternativeText}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ''}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${isActiveLife ? technique : ''}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : technique + alternativeText}`}</article>`;
     })
     .join(
       ''

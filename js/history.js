@@ -547,23 +547,32 @@ function muscleNeedMap(nextPass) {
   const groupName = label => (label === 'Övre rygg' ? 'Rygg' : label.replace(/ \(.*\)$/, ''));
   const weights = trainingProfiles[profile].weights;
   const heaviest = Math.max(...Object.values(weights));
-  const lastRegion = {};
-  const lastGroup = {};
-  for (const { id, time, effort } of recommendationActivity(now)) {
+  // How worked each region and group still is: every exercise in the last ten
+  // days adds effort × √sets (primary 1, secondary 0.4), fading linearly over
+  // ten days. Fully worked (2 or more) is deep green; a light or old load only
+  // lowers the need a little (yellow-green to orange) (Elin 2026-12-19).
+  const workRegion = {};
+  const workGroup = {};
+  for (const { id, time, effort, sets } of recommendationActivity(now)) {
     const exercise = get(id);
-    if (!exercise || effort !== 1) continue;
-    for (const [region, groups] of Object.entries(muscleRegions))
-      if (exercise.primary.some(label => groups.includes(label)))
-        lastRegion[region] = Math.max(lastRegion[region] || 0, time);
-    for (const label of exercise.primary) {
-      const group = groupName(label);
-      lastGroup[group] = Math.max(lastGroup[group] || 0, time);
+    const fade = 1 - (now - time) / day / 10;
+    if (!exercise || fade <= 0) continue;
+    const load = effort * Math.sqrt(sets) * fade;
+    for (const [region, groups] of Object.entries(muscleRegions)) {
+      const share = exercise.primary.some(label => groups.includes(label))
+        ? 1
+        : exercise.secondary.some(label => groups.includes(label))
+          ? 0.4
+          : 0;
+      if (share) workRegion[region] = (workRegion[region] || 0) + load * share;
     }
+    const primary = exercise.primary.map(groupName);
+    for (const group of new Set([...primary, ...exercise.secondary.map(groupName)]))
+      workGroup[group] = (workGroup[group] || 0) + load * (primary.includes(group) ? 1 : 0.4);
   }
   // Weight 1 reaches full red; the rest of the profile's groups at least orange
   // (0.5 + 0.5 × weight), so a long break shows mostly orange (Elin 2026-12-19).
-  const need = (time, weight) =>
-    Math.min(1, (time ? (now - time) / day : 14) / 10) * (0.5 + 0.5 * weight);
+  const need = (work, weight) => (1 - Math.min(1, (work || 0) / 2)) * (0.5 + 0.5 * weight);
   const regions = Object.entries(muscleRegions);
   const highlights = regions
     .map(([region, groups], index) => {
@@ -571,7 +580,7 @@ function muscleNeedMap(nextPass) {
       if (weight < 0.3) return '';
       const row = (index / (regions.length - 1)) * 100;
       return `<span class="muscle-region need" style="--mask-row:${row}%;background:${needColour(
-        need(lastRegion[region], weight)
+        need(workRegion[region], weight)
       )}"></span>`;
     })
     .join('');
@@ -588,7 +597,7 @@ function muscleNeedMap(nextPass) {
       ...new Set(latest(nextPass).ids.flatMap(id => (get(id)?.primary || []).map(groupName)))
     ]
       .filter(group => (weights[group] || 0) >= 10)
-      .map(group => ({ group, value: need(lastGroup[group], weights[group] / heaviest) }))
+      .map(group => ({ group, value: need(workGroup[group], weights[group] / heaviest) }))
       .filter(item => item.value >= 0.5)
       .sort((a, b) => b.value - a.value)
       .slice(0, 2)
