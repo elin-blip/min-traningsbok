@@ -466,7 +466,7 @@ const activeLifePasses = [
     steps: [
       ['E055', '30 sek', 'Sitt och växla mellan att lyfta tår och hälar.'],
       ['E056', '6 åt varje håll', 'Rulla axlarna sittande.'],
-      ['E047', '6–10 grunda knäböj', 'Sitt och sträck ut ett knä i taget, 6 per ben.'],
+      ['E159', '6–10 repetitioner', 'Ta stöd med händerna mot låren när du reser dig.'],
       ['E051', '6 per sida', 'Lyft ett knä sittande och för motsatt hand mot det.'],
       ['E057', '6–8 repetitioner', 'Öppna armarna sittande med fötterna i golvet.']
     ]
@@ -535,7 +535,7 @@ const activeLifePasses = [
       '3 varv. Jobba 35 sek per övning med 20 sek för byte eller vila. Vila 45 sek mellan varven.',
     steps: [
       ['E052', '35 sek', 'Ta kortare steg eller håll armarna lägre.'],
-      ['E051', '35 sek'],
+      ['E157', '35 sek'],
       ['E066', '35 sek'],
       ['E047', '35 sek med armarna framåt'],
       ['E067', '35 sek', 'Sätt foten bredvid i stället för att nudda bakom.']
@@ -556,7 +556,7 @@ const activeLifePasses = [
       ['E048', '8–12 repetitioner', 'Flytta fötterna längre från väggen för mer motstånd.'],
       ['E049', '10–14 repetitioner', 'Golvfritt: stående höftfällning, 10–14 repetitioner.'],
       ['E050', '6–8 per ben', 'Ta kortare steg för mindre rörelseomfång.'],
-      ['E061', '40 sek']
+      ['E158', '40 sek']
     ]
   },
   {
@@ -592,14 +592,14 @@ const activeLifePasses = [
     format:
       '3 varv. Vila 20–30 sek mellan övningarna och 60 sek mellan varven. Använd ett långt gummiband.',
     steps: [
-      ['E052', '45 sek'],
+      ['E119', '45 sek'],
       ['E071', '8–12 repetitioner', 'Utan band: knäböj med kroppsvikt.'],
       [
         'E054',
         '10–14 repetitioner',
         'Utan band: stå vid väggen och låt underarmarna glida uppåt och nedåt, 8–12 gånger.'
       ],
-      ['E051', '40 sek'],
+      ['E161', '10–12 repetitioner'],
       ['E048', '8–12 repetitioner']
     ]
   },

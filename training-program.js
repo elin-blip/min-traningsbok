@@ -584,7 +584,7 @@ const revisedPrograms={
   ]},
   P075:{focus:"full",warmup:4,rounds:3,setup:"Gör övningarna i följd. Börja i lugn rytm och ge armarna större rörelse när stegen sitter.",exercises:[
     ["E052",1,"45 sek",25,45],["E047",1,"10–12",25,40],
-    ["E051",1,"40 sek",25,40],["E048",1,"8–12",25,35],
+    ["E157",1,"40 sek",25,40],["E048",1,"8–12",25,35],
     ["E067",1,"40 sek",45,40]
   ]},
   P076:{focus:"lower",warmup:6,setup:"Välj ett lågt, stadigt trappsteg. Ett räcke eller en vägg får ge lätt stöd för balansen.",exercises:[
