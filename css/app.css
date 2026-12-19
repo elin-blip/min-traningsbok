@@ -3673,7 +3673,7 @@ html[data-profile='active-life'] #app .profile-avatar {
   font-style: normal;
 }
 #app .need-legend-label {
-  margin-top: 16px;
+  margin-top: 6px;
 }
 
 /* Roadmap step 7 (Elin 2026-12-19): progression tip right under the dose. */
@@ -4098,11 +4098,11 @@ html[data-profile='active-life'] #app .profile-avatar {
 #app .breath-tip {
   display: block;
   margin-top: 6px;
-  color: #6f8fa6 !important;
+  color: #4f7fa3 !important;
 }
 
 /* More room between the Klar/Byt ut buttons and the opened Tänk på text (Elin 2026-12-19). */
 html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > summary + small {
   display: block;
-  margin-top: 16px;
+  margin-top: 6px;
 }
