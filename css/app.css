@@ -4014,3 +4014,15 @@ html[data-profile='active-life'] #app .profile-avatar {
   font-size: 12px;
   font-weight: 400;
 }
+/* Exercises without a picture yet (Elin 2026-12-19). */
+#app .image-coming {
+  display: grid;
+  place-items: center;
+  width: 72%;
+  min-height: 110px;
+  border: 1px dashed #d8d8d8;
+  border-radius: 10px;
+  background: #f7f7f7;
+  color: #888;
+  font-size: 13px;
+}

@@ -152,8 +152,10 @@ function exerciseVisual(exercise, note = '', underImage = '', withTechnique = tr
     return `<div class="exercise-visual own-visual">${picture}${muscleMap([exercise.id])}</div>${underImage}${technique}`;
   }
   const technique = withTechnique ? exerciseTechnique(exercise, isActiveLife, note) : '';
-  // Without an illustration the muscle map is left out too; the text takes its place.
-  if (!illustration) return `${underImage}${technique}`;
+  // No picture yet: a box saying one is coming, next to the muscle map (Elin
+  // 2026-12-19: new exercises can be used before their pictures are made).
+  if (!illustration)
+    return `<div class="exercise-visual image-coming-visual"><span class="image-coming">Bild kommer snart</span>${muscleMap([exercise.id])}</div>${underImage}${technique}`;
   return `<div class="exercise-visual">${illustration}${muscleMap([exercise.id])}</div>${underImage}${technique}`;
 }
 

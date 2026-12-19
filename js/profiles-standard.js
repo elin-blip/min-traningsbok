@@ -615,7 +615,6 @@ const supportPasses = [
     profiles: ['sculpt'],
     place: 'Gym',
     duration: 'Ca 6 min',
-    waitsForImages: true,
     plan: 'Rörlighet med stav för axlar, bröstrygg, sidor och baksida lår inför styrkepasset.',
     doses: {
       E151: '8 lugna repetitioner',

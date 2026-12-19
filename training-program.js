@@ -216,7 +216,7 @@ const technicalAlternatives={
 };
 // New exercises and passes wait for their pictures: hidden from the library and
 // the passbank until the images are approved and installed (Elin 2026-12-15).
-const exercisesAwaitingImages=new Set(['E145','E146','E147','E148','E149','E150','E151','E152','E153']);
+const exercisesAwaitingImages=new Set([]);
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},
@@ -229,7 +229,7 @@ const additionalPasses=[
   {id:'P081',name:'Full Body – Cables & Machines',profileOnly:'sculpt',place:'Gym',plan:'Helkropp i kabel och maskiner, lätt att ställa in och variera.'},
   {id:'P082',name:'Full Body – Heavy Lifts',profileOnly:'performance',place:'Gym',plan:'Tunga baslyft för hela kroppen med lång vila.'},
   {id:'P083',name:'Full Body – Power & Speed',profileOnly:'performance',place:'Gym',plan:'Explosivitet, styrka och bärövningar i ett helkroppspass.'},
-  {id:'P086',name:'Full Body – Strength & Rotation',profileOnly:'sculpt',place:'Gym',warmupRoutine:'U012',waitsForImages:true,plan:'Helkropp med ben, rygg och bröst, och bålrotation på slutet. Uppvärmning med stav.'},
+  {id:'P086',name:'Full Body – Strength & Rotation',profileOnly:'sculpt',place:'Gym',warmupRoutine:'U012',plan:'Helkropp med ben, rygg och bröst, och bålrotation på slutet. Uppvärmning med stav.'},
   {id:'P074',name:'Stark med hantlar',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
   {id:'P075',name:'Glad helkroppsgympa',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa'},
   {id:'P076',name:'Trappor och starka ben',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
