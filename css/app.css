@@ -4077,3 +4077,19 @@ html[data-profile='active-life'] #app .profile-avatar {
 :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select) {
   font-size: 16px !important;
 }
+
+/* Round buttons stand apart from the last exercise: space and a line above
+   (Elin 2026-12-19). */
+#app .round-row {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid #e4e4e4;
+}
+#app .round-row {
+  align-items: center;
+}
+#app .round-label {
+  margin-right: auto;
+  font-size: 13.5px;
+  color: #666;
+}

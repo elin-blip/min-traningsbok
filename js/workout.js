@@ -83,7 +83,7 @@ function roundButtons(pass) {
   const count = passRoundCount(pass);
   if (!count) return '';
   const ticked = todayRounds(active.id)?.ticked || [];
-  return `<div class="round-row">${Array.from({ length: count }, (_, k) => {
+  return `<div class="round-row"><span class="round-label">Bocka av varv</span>${Array.from({ length: count }, (_, k) => {
     const on = ticked.includes(k + 1);
     return `<button type="button" class="done-button round-button${on ? ' is-done' : ''}" aria-pressed="${on}" onclick="toggleRound(${k + 1},${count})"><span class="done-mark" aria-hidden="true">${on ? '✓' : ''}</span>Varv ${k + 1}</button>`;
   }).join('')}</div>`;
