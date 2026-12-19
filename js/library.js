@@ -308,7 +308,7 @@ function removeEverywhere(id) {
   const affected = passes.map(latest).filter(version => version?.ids.includes(id));
   if (
     !confirm(
-      'Dölj ' + get(id).name + ' i biblioteket och ta bort övningen från den här profilens pass?'
+      'Dölj ' + exerciseTitle(get(id)).title + ' i biblioteket och ta bort övningen från den här profilens pass?'
     )
   )
     return;
@@ -348,7 +348,7 @@ function archiveExercise(id, restore) {
     !restore &&
     !confirm(
       'Ta bort ' +
-        get(id).name +
+        exerciseTitle(get(id)).title +
         ' från biblioteket? Övningen försvinner från nya övningsval. Befintliga pass och historik behålls.'
     )
   )

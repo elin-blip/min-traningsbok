@@ -432,7 +432,7 @@ function editHistory(index) {
         '<label><input type="checkbox" ' +
         (entry.done && !entry.skip ? 'checked' : '') +
         '> ' +
-        esc(get(entry.id)?.name || entry.id) +
+        esc((get(entry.id) && exerciseTitle(get(entry.id)).title) || entry.id) +
         '</label>'
     )
     .join('');

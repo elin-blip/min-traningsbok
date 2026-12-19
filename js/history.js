@@ -149,6 +149,12 @@ function findHistoryRecord(edit) {
   return entry ? { bundle, data, entry } : null;
 }
 
+// Exercise names in the history in Swedish (Elin 2026-12-19).
+function historyExerciseName(id) {
+  const exercise = recommendationBank.get(id) || get(id);
+  return exercise ? exerciseTitle(exercise).title : '';
+}
+
 // Edit a registration from the training history, in any profile.
 function editHistoryRecord(profileName, kind, a, b) {
   recordEdit = { profileName, kind, a, b };
@@ -159,7 +165,7 @@ function editHistoryRecord(profileName, kind, a, b) {
     ? planChanges[found.version.pass]?.name ||
       passes.find(item => item.id === found.version.pass)?.name ||
       'Pass'
-    : recommendationBank.get(found.entry.id)?.name || 'Övning';
+    : historyExerciseName(found.entry.id) || 'Övning';
   document.getElementById('record-edit-context').textContent =
     title + ' · ' + trainingProfiles[profileName].name;
   document.getElementById('record-date').value = isLog
@@ -177,7 +183,7 @@ function editHistoryRecord(profileName, kind, a, b) {
       .map(
         entry =>
           `<label><input type="checkbox" ${entry.done && !entry.skip ? 'checked' : ''}> ${esc(
-            recommendationBank.get(entry.id)?.name || entry.id
+            historyExerciseName(entry.id) || entry.id
           )}</label>`
       )
       .join('');
