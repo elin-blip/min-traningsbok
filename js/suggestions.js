@@ -6,7 +6,9 @@ function recommendationProfiles() {
   return Object.values(historyByProfile());
 }
 
-function recommendationActivity(now) {
+// registeredOnly (Mina muskler): leave out exercises ticked in a pass that was
+// never registered, so the map shows what the history shows (Elin 2026-12-19).
+function recommendationActivity(now, registeredOnly = false) {
   const since = now - 28 * recommendationDay;
   const distinct = new Map();
   function add(id, date, effort, sets = 1) {
@@ -28,6 +30,7 @@ function recommendationActivity(now) {
       source.versions.filter(version => warmupIds.has(version.pass)).map(version => version.id)
     );
     for (const entry of source.exerciseActivity || []) {
+      if (registeredOnly && entry.versionId != null) continue;
       add(entry.id, entry.at, warmupVersions.has(entry.versionId) ? 0.25 : 1, entry.plannedSets);
     }
     for (const version of source.versions) {
@@ -57,7 +60,7 @@ function suggestedPasses() {
     )
   ];
   const now = Date.now();
-  const recent = recommendationActivity(now);
+  const recent = recommendationActivity(now, true);
   const muscleVolume = {};
   const muscleLoad = {};
   const practiceVolume = {};

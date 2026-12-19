@@ -558,7 +558,7 @@ function muscleNeedMap(nextPass) {
   const fadeDays = 10;
   const workRegion = {};
   const workGroup = {};
-  for (const { id, time, effort, sets } of recommendationActivity(now)) {
+  for (const { id, time, effort, sets } of recommendationActivity(now, true)) {
     const exercise = get(id);
     const fade = Math.max(0, 1 - (now - time) / day / fadeDays) ** 2;
     if (!exercise || fade <= 0) continue;
