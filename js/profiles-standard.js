@@ -612,7 +612,7 @@ const supportPasses = [
     id: 'U012',
     name: 'Rörlighet med stav',
     routine: 'warmup',
-    profiles: ['sculpt'],
+    profiles: ['female'],
     place: 'Gym',
     duration: 'Ca 9 min',
     plan: 'Rörlighet med stav och boll för axlar, bröstrygg, sidor och baksida lår inför styrkepasset.',

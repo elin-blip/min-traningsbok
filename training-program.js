@@ -233,7 +233,7 @@ const additionalPasses=[
   {id:'P081',name:'Full Body – Cables & Machines',profileOnly:'sculpt',place:'Gym',plan:'Helkropp i kabel och maskiner, lätt att ställa in och variera.'},
   {id:'P082',name:'Full Body – Heavy Lifts',profileOnly:'performance',place:'Gym',plan:'Tunga baslyft för hela kroppen med lång vila.'},
   {id:'P083',name:'Full Body – Power & Speed',profileOnly:'performance',place:'Gym',plan:'Explosivitet, styrka och bärövningar i ett helkroppspass.'},
-  {id:'P086',name:'Full Body – Strength & Rotation',profileOnly:'sculpt',place:'Gym',warmupRoutine:'U012',plan:'Helkropp med ben, rygg och bröst, och bålrotation på slutet. Uppvärmning med stav.'},
+  {id:'P086',name:'Full Body – Strength & Rotation',place:'Gym',warmupRoutine:'U012',plan:'Helkropp med ben, rygg och bröst, och bålrotation på slutet. Uppvärmning med stav.'},
   {id:'P074',name:'Stark med hantlar',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
   {id:'P075',name:'Glad helkroppsgympa',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa'},
   {id:'P076',name:'Trappor och starka ben',profileOnly:'active-life',place:'Hemma',category:'Stark hela livet'},
