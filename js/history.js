@@ -832,7 +832,33 @@ function mergeBackupLogs(existing, incoming) {
 }
 
 function mergeBackupProfile(current, incoming) {
+  // Own exercises first, so their ids count as known below (step 8).
+  const ownExercises = (Array.isArray(incoming?.ownExercises) ? incoming.ownExercises : [])
+    .filter(own => own && typeof own.id === 'string' && /^X[0-9a-z]{4,14}$/.test(own.id))
+    .map(own => ({
+      id: own.id,
+      name: String(own.name || 'Egen övning').slice(0, 40),
+      category: ['strength', 'mobility', 'conditioning'].includes(own.category)
+        ? own.category
+        : 'strength',
+      primary: (Array.isArray(own.primary) ? own.primary : [])
+        .filter(item => ownExerciseMuscles.includes(item))
+        .slice(0, 9),
+      dose: String(own.dose || '').slice(0, 60),
+      technique: String(own.technique || '').slice(0, 200),
+      ...(typeof own.photo === 'string' &&
+      own.photo.startsWith('data:image/') &&
+      own.photo.length < 600000
+        ? { photo: own.photo }
+        : {}),
+      ...(own.deleted ? { deleted: true } : {}),
+      ...(own.created ? { created: String(own.created) } : {})
+    }));
+  for (const own of ownExercises) registerOwnExercise(own, false);
   const next = structuredClone(singlePassVersions(current || { versions: [] }));
+  for (const own of ownExercises)
+    if (!(next.ownExercises || []).some(item => item.id === own.id))
+      (next.ownExercises ??= []).push(own);
   const importVersions = [];
   for (const old of incoming.versions) {
     if (

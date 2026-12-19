@@ -183,16 +183,17 @@ function library(showArchived = false) {
   const doneInPassToday = exercisesDoneInPassToday();
   // The profile's own exercises first, then the rest of the shared bank under
   // its own heading (Elin 2026-12-15).
-  const ownIds = new Set(
-    passes.flatMap(pass => [...(pass.ids || []), ...(latest(pass)?.ids || [])])
-  );
+  const ownIds = new Set([
+    ...passes.flatMap(pass => [...(pass.ids || []), ...(latest(pass)?.ids || [])]),
+    ...bank.filter(exercise => exercise.own).map(exercise => exercise.id)
+  ]);
   const entry = e => {
     const equipment = exerciseEquipment(e);
     const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
     return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
         <div class="row"><div><h2>${esc(exerciseTitle(e).title)}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
           <div class="library-row-actions">
-            <button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
+            ${e.own && !showArchived ? `<button class="archive-link" onclick="openOwnExerciseForm('${e.id}')">Ändra</button>` : ''}<button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
         </div>${exerciseVisual(e, '', `<div class="dose-row library-check-row"><span class="library-checks">${showArchived ? '' : `<label class="library-today"><input type="checkbox" aria-label="Gjort idag: ${esc(e.name)}" ${doneInPassToday.has(e.id) || todayExerciseActivity(e.id) ? 'checked' : ''} onchange="${doneInPassToday.has(e.id) ? 'uncheckPassActivity' : 'checkLibraryActivity'}('${e.id}',this)"> Gjort idag</label>`}<label class="library-tested"><input type="checkbox" aria-label="Gjort tidigare: ${esc(e.name)}" ${tested ? 'checked' : ''} onchange="markLibraryTested('${e.id}',this)"> Gjort tidigare</label></span>${showArchived || typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, 'library')}</div>`)}${e.equipment_required?.length ? textDetail('Redskap', `<small>${esc(equipment.join(' · '))}</small>`) : ''}
         </article>`;

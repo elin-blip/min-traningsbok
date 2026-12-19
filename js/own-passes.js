@@ -69,10 +69,9 @@ function renderOwnPassEditor() {
     .map((id, index) => {
       const exercise = get(id);
       if (!exercise) return '';
-      const source = exerciseIllustrationPath(exercise);
       return `<li class="own-exercise">
-        <span class="own-exercise-picture">${source ? artworkMarkup(source, '') : ''}</span>
-        <span class="own-exercise-name">${esc(exerciseTitle(exercise).title)}<small>${esc(friendlyRest(plannedDose(exercise, { id: 'own' }, {})))}</small></span>
+        <span class="own-exercise-picture">${ownThumb(exercise)}</span>
+        <span class="own-exercise-name">${esc(exerciseTitle(exercise).title)}<small>${esc(friendlyRest(plannedDose(exercise, { id: 'own' }, {})))}</small>${exercise.own ? `<button type="button" class="own-change" onclick="openOwnExerciseForm('${exercise.id}')">Ändra övningen</button>` : ''}</span>
         <span class="own-exercise-actions">
           <button type="button" aria-label="Flytta upp" onclick="moveOwnExercise(${index},-1)" ${index ? '' : 'disabled'}>↑</button>
           <button type="button" aria-label="Flytta ner" onclick="moveOwnExercise(${index},1)" ${index === ownDraft.ids.length - 1 ? 'disabled' : ''}>↓</button>
@@ -95,8 +94,11 @@ function renderOwnPassEditor() {
       .join('')}</div>
     <span class="own-label">Övningar (${ownDraft.ids.length})</span>
     ${rows ? `<ul class="own-exercises">${rows}</ul>` : '<p class="muted">Inga övningar än.</p>'}
-    <button type="button" class="own-add-exercise" onclick="openOwnPicker()">+ Lägg till övningar från biblioteket</button>
-    <p class="muted own-hint">Upplägget (set, repetitioner och vila) följer övningens typ, som i de andra passen.</p>
+    <div class="own-add-row">
+      <button type="button" class="own-add-exercise" onclick="openOwnPicker()">+ Från biblioteket</button>
+      <button type="button" class="own-add-exercise" onclick="openOwnExerciseForm()">+ Egen övning</button>
+    </div>
+    <p class="muted own-hint">Övningar från biblioteket får samma upplägg (set, repetitioner och vila) som i de andra passen. En egen övning är till för övningar från gymmet som inte finns i appen.</p>
     <button class="primary own-save" onclick="saveOwnPass()">Spara passet</button>
     ${ownDraft.id ? '<button class="own-delete" onclick="deleteOwnPass()">Ta bort passet</button>' : ''}
   </section>`;
@@ -134,7 +136,19 @@ function ownPickerExercises() {
         !exercisesAwaitingImages.has(exercise.id) &&
         !(db.archived || []).includes(exercise.id)
     )
-    .sort((a, b) => exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'));
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.own)) - Number(Boolean(a.own)) ||
+        exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv')
+    );
+}
+function ownThumb(exercise) {
+  if (exercise.own)
+    return exercise.photo
+      ? `<img src="${exercise.photo}" alt="">`
+      : '<span class="own-thumb-empty" aria-hidden="true">Egen</span>';
+  const source = exerciseIllustrationPath(exercise);
+  return source ? artworkMarkup(source, '') : '';
 }
 function renderOwnPicker() {
   const all = ownPickerExercises();
@@ -151,10 +165,9 @@ function renderOwnPicker() {
       .join('')}</div>
     <ul class="own-exercises own-picker-list">${all
       .map(exercise => {
-        const source = exerciseIllustrationPath(exercise);
         const added = ownDraft.ids.includes(exercise.id);
         return `<li class="own-exercise" data-name="${esc((exercise.name + ' ' + exerciseTitle(exercise).title).toLocaleLowerCase('sv-SE'))}" data-muscles="${esc(exerciseMuscles(exercise).join('|'))}">
-          <span class="own-exercise-picture">${source ? artworkMarkup(source, '') : ''}</span>
+          <span class="own-exercise-picture">${ownThumb(exercise)}</span>
           <span class="own-exercise-name">${esc(exerciseTitle(exercise).title)}<small>${esc(exerciseMuscles(exercise).join(', '))}</small></span>
           <button type="button" class="own-pick${added ? ' added' : ''}" aria-pressed="${added}" onclick="toggleOwnExercise('${exercise.id}',this)">${added ? '✓ Tillagd' : 'Lägg till'}</button>
         </li>`;
@@ -263,4 +276,201 @@ function findOwnPass(passId) {
   for (const data of Object.values(historyByProfile()))
     for (const own of data.ownPasses || []) if (own.id === passId) return own;
   return null;
+}
+
+// Own exercises (roadmap step 8, round 2, Elin 2026-12-19): for exercises from
+// the gym that are not in the app. Stored in db.ownExercises as
+// { id: 'X…', name, category: 'strength' | 'mobility' | 'conditioning', primary,
+// dose, technique, photo, deleted? }. The photo is a reduced JPEG copy (data
+// URL, longest side 480 px) kept in the app's own storage, so it stays when the
+// original is deleted from the phone, and it is part of backups. Everything can
+// be changed afterwards.
+const ownExerciseMuscles = [
+  'Rygg',
+  'Säte',
+  'Bål',
+  'Axlar',
+  'Bröst',
+  'Armar',
+  'Framsida lår',
+  'Baksida lår',
+  'Vader'
+];
+let ownExerciseDraft = null;
+
+function openOwnExerciseForm(id) {
+  const own = id && (db.ownExercises || []).find(item => item.id === id);
+  ownExerciseDraft = own
+    ? { ...own, primary: [...(own.primary || [])] }
+    : { id: null, name: '', category: 'strength', primary: [], dose: '3 set × 10', technique: '', photo: '' };
+  renderOwnExerciseForm();
+  window.scrollTo(0, 0);
+}
+
+function renderOwnExerciseForm() {
+  const draft = ownExerciseDraft;
+  app.innerHTML = `<section class="own-editor own-exercise-form">
+    <button onclick="closeOwnExerciseForm()">← Tillbaka</button>
+    <h1>${draft.id ? 'Ändra egen övning' : 'Egen övning'}</h1>
+    <p class="muted">För övningar från gymmet som inte finns i appen.</p>
+    <label class="own-label" for="own-ex-name">Namn</label>
+    <input id="own-ex-name" type="text" maxlength="40" value="${esc(draft.name)}" placeholder="Till exempel Kabelrotation" oninput="ownExerciseDraft.name=this.value">
+    <span class="own-label">Bild (valfritt)</span>
+    ${
+      draft.photo
+        ? `<img class="own-photo-preview" src="${draft.photo}" alt="Bild på övningen">
+           <div class="own-add-row">
+             <label class="own-add-exercise own-file">Byt bild<input type="file" accept="image/*" onchange="pickOwnPhoto(this)"></label>
+             <button type="button" class="own-add-exercise" onclick="ownExerciseDraft.photo='';renderOwnExerciseForm()">Ta bort bild</button>
+           </div>`
+        : `<label class="own-photo-drop">Ta ett foto eller välj en bild<small>Till exempel maskinen eller en egen skiss</small><input type="file" accept="image/*" onchange="pickOwnPhoto(this)"></label>`
+    }
+    <span class="own-label">Typ</span>
+    <div class="own-chips" role="group" aria-label="Typ">${Object.entries(ownExerciseCategories)
+      .map(
+        ([value, label]) =>
+          `<button type="button" aria-pressed="${draft.category === value}" onclick="ownExerciseDraft.category='${value}';renderOwnExerciseForm()">${label}</button>`
+      )
+      .join('')}</div>
+    <span class="own-label">Muskler som jobbar</span>
+    <div class="own-chips" role="group" aria-label="Muskler som jobbar">${ownExerciseMuscles
+      .map(
+        muscle =>
+          `<button type="button" aria-pressed="${draft.primary.includes(muscle)}" onclick="toggleOwnMuscle('${muscle}')">${muscle}</button>`
+      )
+      .join('')}</div>
+    <label class="own-label" for="own-ex-dose">Upplägg</label>
+    <input id="own-ex-dose" type="text" maxlength="60" value="${esc(draft.dose)}" placeholder="Till exempel 3 set × 10 · vila 60 sek" oninput="ownExerciseDraft.dose=this.value">
+    <label class="own-label" for="own-ex-tech">Tänk på (valfritt)</label>
+    <textarea id="own-ex-tech" rows="2" maxlength="200" oninput="ownExerciseDraft.technique=this.value">${esc(draft.technique)}</textarea>
+    <button class="primary own-save" onclick="saveOwnExercise()">${draft.id ? 'Spara övningen' : 'Lägg till i passet'}</button>
+    ${draft.id ? '<button class="own-delete" onclick="deleteOwnExercise()">Ta bort övningen</button>' : ''}
+  </section>`;
+}
+
+function toggleOwnMuscle(muscle) {
+  const list = ownExerciseDraft.primary;
+  const index = list.indexOf(muscle);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(muscle);
+  renderOwnExerciseForm();
+}
+
+// Reduce the photo to at most 480 px on the longest side, as JPEG.
+function pickOwnPhoto(input) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    const scale = Math.min(1, 480 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    ownExerciseDraft.photo = canvas.toDataURL('image/jpeg', 0.75);
+    renderOwnExerciseForm();
+  };
+  image.onerror = () => {
+    URL.revokeObjectURL(url);
+    alert('Bilden kunde inte läsas. Prova en annan bild.');
+  };
+  image.src = url;
+}
+
+function closeOwnExerciseForm() {
+  ownExerciseDraft = null;
+  if (ownDraft) {
+    renderOwnPassEditor();
+    window.scrollTo(0, 0);
+  } else home();
+}
+
+function saveOwnExercise() {
+  const draft = ownExerciseDraft;
+  const name = draft.name.trim();
+  if (!name) {
+    alert('Ge övningen ett namn.');
+    document.getElementById('own-ex-name')?.focus();
+    return;
+  }
+  if (!draft.primary.length) {
+    alert('Välj minst en muskel som jobbar.');
+    return;
+  }
+  const before = structuredClone(db.ownExercises || []);
+  db.ownExercises = db.ownExercises || [];
+  let own = draft.id && db.ownExercises.find(item => item.id === draft.id);
+  const isNew = !own;
+  if (!own) {
+    own = { id: 'X' + Date.now().toString(36), created: new Date().toISOString() };
+    db.ownExercises.push(own);
+  }
+  Object.assign(own, {
+    name,
+    category: draft.category,
+    primary: [...draft.primary],
+    dose: draft.dose.trim() || '3 set × 10',
+    technique: draft.technique.trim(),
+    photo: draft.photo || ''
+  });
+  if (!own.photo) delete own.photo;
+  if (!persist()) {
+    db.ownExercises = before;
+    alert(
+      draft.photo
+        ? 'Övningen kunde inte sparas. Utrymmet i appen kan vara fullt; prova utan bild eller med en annan bild.'
+        : 'Övningen kunde inte sparas.'
+    );
+    return;
+  }
+  registerOwnExercise(own);
+  ownExerciseDraft = null;
+  if (ownDraft && isNew) ownDraft.ids.push(own.id);
+  // Passes using the exercise get a new time estimate.
+  for (const item of db.ownPasses || []) {
+    if (!item.ids.includes(own.id)) continue;
+    item.minutes = ownPassMinutes(latest({ id: item.id })?.ids || item.ids);
+    const pass = passes.find(entry => entry.id === item.id);
+    if (pass) Object.assign(pass, ownPassObject(item));
+  }
+  persist();
+  closeOwnExerciseForm();
+}
+
+function deleteOwnExercise() {
+  const own = (db.ownExercises || []).find(item => item.id === ownExerciseDraft.id);
+  if (!own) return;
+  const used = Object.values(historyByProfile()).some(data =>
+    data.versions?.some(version =>
+      version.logs?.some(log => log.session?.some(entry => entry.id === own.id && entry.done))
+    )
+  );
+  if (!confirm('Ta bort övningen? Den tas också bort ur mina egna pass.')) return;
+  if (used) own.deleted = true;
+  else db.ownExercises = db.ownExercises.filter(item => item !== own);
+  for (const version of db.versions) {
+    if (version.ids.includes(own.id) && String(version.pass).startsWith('O'))
+      version.ids = version.ids.filter(id => id !== own.id);
+  }
+  for (const item of db.ownPasses || []) {
+    item.ids = item.ids.filter(id => id !== own.id);
+    item.minutes = ownPassMinutes(item.ids.length ? item.ids : []);
+    const pass = passes.find(entry => entry.id === item.id);
+    if (pass) Object.assign(pass, ownPassObject(item));
+  }
+  persist();
+  if (used) registerOwnExercise(own);
+  else {
+    const index = bank.findIndex(item => item.id === own.id);
+    if (index >= 0) bank.splice(index, 1);
+    catalogById.delete(own.id);
+  }
+  if (ownDraft) ownDraft.ids = ownDraft.ids.filter(id => id !== own.id);
+  ownExerciseDraft = null;
+  closeOwnExerciseForm();
 }

@@ -144,6 +144,13 @@ function friendlyRest(text) {
 }
 function exerciseVisual(exercise, note = '', underImage = '', withTechnique = true) {
   const illustration = exerciseIllustration(exercise);
+  if (exercise.own) {
+    const technique = withTechnique ? exerciseTechnique(exercise, isActiveLife, note) : '';
+    const picture = exercise.photo
+      ? `<img class="illustration own-photo" src="${exercise.photo}" alt="${esc(exercise.name)}">`
+      : '<span class="own-photo-empty">Egen övning</span>';
+    return `<div class="exercise-visual own-visual">${picture}${muscleMap([exercise.id])}</div>${underImage}${technique}`;
+  }
   const technique = withTechnique ? exerciseTechnique(exercise, isActiveLife, note) : '';
   // Without an illustration the muscle map is left out too; the text takes its place.
   if (!illustration) return `${underImage}${technique}`;
@@ -188,6 +195,7 @@ function textDetail(label, body, expanded = false, note = '') {
 }
 
 function exerciseTechnique(exercise, expanded = false, note = '') {
+  if (!exercise.technique) return '';
   // Active Life: the advice is shown as plain text, without a "Tänk på…" heading.
   if (isActiveLife) return `<p class="technique-text">${esc(exercise.technique)}</p>`;
   return textDetail('Tänk på…', `<small>${esc(exercise.technique)}</small>`, expanded, note);

@@ -714,6 +714,41 @@ const catalogById = new Map(bank.map(exercise => [exercise.id, exercise]));
 const sharedCatalogById = new Map(
   [...standardCatalog, ...activeCatalog].map(exercise => [exercise.id, exercise])
 );
+// Own exercises (roadmap step 8, round 2, own-passes.js): db.ownExercises as
+// exercises in the profile's bank, so passes, the library, swaps, weights,
+// thumbs, the history and the muscle maps can use them like any other.
+const ownExerciseCategories = { strength: 'Styrka', mobility: 'Rörlighet', conditioning: 'Kondition' };
+function ownExerciseObject(own) {
+  const category = Object.hasOwn(ownExerciseCategories, own.category) ? own.category : 'strength';
+  return {
+    id: own.id,
+    name: own.name,
+    own: true,
+    photo: own.photo || '',
+    ownDose: own.dose || '',
+    category,
+    primary: Array.isArray(own.primary) && own.primary.length ? [...own.primary] : ['Bål'],
+    secondary: [],
+    technique: own.technique || '',
+    equipment_required: [],
+    ...(category === 'strength' ? { weight: 'load' } : {})
+  };
+}
+function registerOwnExercise(own, inBank = true) {
+  const exercise = ownExerciseObject(own);
+  sharedCatalogById.set(exercise.id, exercise);
+  if (!inBank) return exercise;
+  catalogById.set(exercise.id, exercise);
+  const index = bank.findIndex(item => item.id === exercise.id);
+  if (own.deleted) {
+    if (index >= 0) bank.splice(index, 1);
+  } else if (index >= 0) bank[index] = exercise;
+  else bank.push(exercise);
+  return exercise;
+}
+for (const own of Array.isArray(db.ownExercises) ? db.ownExercises : []) {
+  if (own?.id) registerOwnExercise(own);
+}
 for (const pass of passes) {
   const program = revisedPrograms[pass.id];
   if (!program || !profileCanUsePass(pass)) continue;
