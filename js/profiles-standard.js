@@ -614,14 +614,13 @@ const supportPasses = [
     routine: 'warmup',
     profiles: ['female'],
     place: 'Gym',
-    duration: 'Ca 9 min',
-    plan: 'Rörlighet med stav och boll för axlar, bröstrygg, sidor och baksida lår inför styrkepasset.',
+    duration: 'Ca 8 min',
+    plan: 'Rörlighet med stav för axlar, bröstrygg, sidor och baksida lår inför styrkepasset.',
     doses: {
       E151: '8 lugna repetitioner',
       E156: '20–30 sek',
       E150: '6 per sida',
       E149: '6 per sida',
-      E155: '6 per sida',
       E148: '8 lugna repetitioner',
       E152: '5 per sida',
       E154: '5 lugna repetitioner'
