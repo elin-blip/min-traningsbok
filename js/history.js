@@ -573,6 +573,12 @@ function muscleNeedMap(nextPass) {
     })
     .join('');
   const picture = artworkMarkup(muscleMapAsset + '.png', '', muscleMapAsset + '-mask.png');
+  // "Fokus i Balance: ryggen, sätet och bålen blir röda först." (Elin 2026-12-19)
+  const focus = Object.entries(weights)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([group]) => groupNames[group] || group.toLowerCase());
+  const focusLine = `Fokus i ${trainingProfiles[profile].name}: ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)} blir röda först.`;
   let next = '';
   if (nextPass) {
     const trains = [
@@ -591,7 +597,7 @@ function muscleNeedMap(nextPass) {
   return `<details class="need-panel" open><summary>Mina muskler</summary>
     <p class="need-sub">Musklerna behöver både träning och vila. Rött visar vilka som är mest redo för träning.</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyligen tränat, rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i><b>5</b></i><span>10+ dagar</span></div><p class="need-legend-label">Dagar sedan musklerna tränades</p>
+    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i><b>5</b></i><span>10+ dagar</span></div><p class="need-legend-label">${esc(focusLine)}</p>
     ${next}
   </details>`;
 }

@@ -3665,8 +3665,8 @@ html[data-profile='active-life'] #app .profile-avatar {
 }
 #app .need-legend-label {
   margin: 8px 0 0;
-  color: #888;
-  font-size: 11.5px;
+  color: #555;
+  font-size: 13px;
   text-align: center;
 }
 #app .need-legend i b {
