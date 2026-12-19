@@ -25,7 +25,7 @@ function aboutTrainingBook() {
   </details>`;
 }
 // Temporary notice while the app is being built. Set to false to remove it.
-const showBuildNotice = true;
+const showBuildNotice = false;
 const buildNoticeKey = 'min-traningsbok-build-notice-dismissed';
 function buildNotice() {
   let dismissed = false;
