@@ -589,9 +589,9 @@ function muscleNeedMap(nextPass) {
     }.</p>`;
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
-    <p class="need-sub">Grönt = nyss tränat, rött = dags igen. Det viktigaste i min profil blir rött först.</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyss tränat, rött är dags igen" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>Nyss tränat</span><i></i><span>Dags igen</span></div>
+    <p class="need-sub">Musklerna behöver både träning och vila. Rött visar vilka som är mest redo för träning.</p>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyligen tränat, rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i><b>5</b></i><span>10+ dagar</span></div><p class="need-legend-label">Dagar sedan musklerna tränades</p>
     ${next}
   </details>`;
 }

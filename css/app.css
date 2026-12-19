@@ -3651,3 +3651,27 @@ html[data-profile='active-life'] #app .profile-avatar {
   font-weight: 600;
   text-decoration: underline;
 }
+#app .need-legend i {
+  position: relative;
+}
+#app .need-legend i b {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #666;
+  font-size: 11px;
+  font-weight: 400;
+}
+#app .need-legend-label {
+  margin: 8px 0 0;
+  color: #888;
+  font-size: 11.5px;
+  text-align: center;
+}
+#app .need-legend i b {
+  font-style: normal;
+}
+#app .need-legend-label {
+  margin-top: 16px;
+}
