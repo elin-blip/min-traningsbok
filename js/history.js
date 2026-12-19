@@ -670,8 +670,9 @@ function muscleNeedMap(nextPass) {
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
     <p class="need-sub">Musklerna behöver både träning och vila. Rött visar vilka som är mest redo för träning.</p>
+    <p class="need-focus">${esc(focusLine)}</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt är nyligen tränat, rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i></i><span>${Math.round(fadeDays)}+ dagar</span></div><p class="need-legend-label">${esc(focusLine)}</p>
+    <div class="need-legend" aria-hidden="true"><span>0 dagar</span><i></i><span>${Math.round(fadeDays)}+ dagar</span></div>
     ${next}
   </details>`;
 }
