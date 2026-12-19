@@ -37,6 +37,7 @@ function ownPassMinutes(ids) {
 }
 
 function ownPassSection() {
+  if (isActiveLife) return '';
   const own = ownPassesShown();
   const cards = own
     .map(item => passes.find(pass => pass.id === item.id))
@@ -249,7 +250,13 @@ function saveOwnPass() {
       logs: []
     });
   }
-  Object.assign(own, { name, place: ownDraft.place, ids: [...ownDraft.ids], minutes });
+  Object.assign(own, {
+    name,
+    place: ownDraft.place,
+    ids: [...ownDraft.ids],
+    minutes,
+    updated: new Date().toISOString()
+  });
   const version = latest({ id: own.id });
   version.ids = [...ownDraft.ids];
   if (!persist()) {
@@ -258,6 +265,7 @@ function saveOwnPass() {
     alert('Passet kunde inte sparas.');
     return;
   }
+  saveOwnShared();
   const pass = passes.find(item => item.id === own.id);
   if (pass) Object.assign(pass, ownPassObject(own));
   else passes.push(ownPassObject(own));
@@ -269,7 +277,9 @@ function deleteOwnPass() {
   const own = (db.ownPasses || []).find(item => item.id === ownDraft.id);
   if (!own) return;
   const version = latest({ id: own.id });
-  const done = version?.logs.length || 0;
+  const done = Object.values(historyByProfile()).some(data =>
+    data.versions?.some(item => item.pass === own.id && item.logs?.length)
+  );
   if (
     !confirm(
       done
@@ -278,17 +288,14 @@ function deleteOwnPass() {
     )
   )
     return;
-  if (done) own.deleted = true;
-  else {
-    db.ownPasses = db.ownPasses.filter(item => item !== own);
-    db.versions = db.versions.filter(item => item.pass !== own.id);
-  }
+  // Kept as deleted (shared with the other profiles, so an older copy there
+  // cannot bring it back); its history still opens.
+  own.deleted = true;
+  own.updated = new Date().toISOString();
   persist();
+  saveOwnShared();
   const index = passes.findIndex(item => item.id === own.id);
-  if (index >= 0) {
-    if (done) passes[index].hidden = true;
-    else passes.splice(index, 1);
-  }
+  if (index >= 0) passes[index].hidden = true;
   ownDraft = null;
   home();
   document.getElementById('own-passes-title')?.scrollIntoView();
@@ -439,7 +446,8 @@ function saveOwnExercise() {
     primary: [...draft.primary],
     dose: draft.dose.trim() || '3 set × 10',
     technique: draft.technique.trim(),
-    photo: draft.photo || ''
+    photo: draft.photo || '',
+    updated: new Date().toISOString()
   });
   if (!own.photo) delete own.photo;
   if (!persist()) {
@@ -451,6 +459,7 @@ function saveOwnExercise() {
     );
     return;
   }
+  saveOwnShared();
   registerOwnExercise(own);
   ownExerciseDraft = null;
   if (ownDraft && isNew) ownDraft.ids.push(own.id);
@@ -458,41 +467,36 @@ function saveOwnExercise() {
   for (const item of db.ownPasses || []) {
     if (!item.ids.includes(own.id)) continue;
     item.minutes = ownPassMinutes(latest({ id: item.id })?.ids || item.ids);
+    item.updated = new Date().toISOString();
     const pass = passes.find(entry => entry.id === item.id);
     if (pass) Object.assign(pass, ownPassObject(item));
   }
   persist();
+  saveOwnShared();
   closeOwnExerciseForm();
 }
 
 function deleteOwnExercise() {
   const own = (db.ownExercises || []).find(item => item.id === ownExerciseDraft.id);
   if (!own) return;
-  const used = Object.values(historyByProfile()).some(data =>
-    data.versions?.some(version =>
-      version.logs?.some(log => log.session?.some(entry => entry.id === own.id && entry.done))
-    )
-  );
   if (!confirm('Ta bort övningen? Den tas också bort ur mina egna pass.')) return;
-  if (used) own.deleted = true;
-  else db.ownExercises = db.ownExercises.filter(item => item !== own);
+  own.deleted = true;
+  own.updated = new Date().toISOString();
   for (const version of db.versions) {
     if (version.ids.includes(own.id) && String(version.pass).startsWith('O'))
       version.ids = version.ids.filter(id => id !== own.id);
   }
   for (const item of db.ownPasses || []) {
+    if (!item.ids.includes(own.id)) continue;
     item.ids = item.ids.filter(id => id !== own.id);
     item.minutes = ownPassMinutes(item.ids.length ? item.ids : []);
+    item.updated = new Date().toISOString();
     const pass = passes.find(entry => entry.id === item.id);
     if (pass) Object.assign(pass, ownPassObject(item));
   }
   persist();
-  if (used) registerOwnExercise(own);
-  else {
-    const index = bank.findIndex(item => item.id === own.id);
-    if (index >= 0) bank.splice(index, 1);
-    catalogById.delete(own.id);
-  }
+  saveOwnShared();
+  registerOwnExercise(own);
   if (ownDraft) ownDraft.ids = ownDraft.ids.filter(id => id !== own.id);
   ownExerciseDraft = null;
   closeOwnExerciseForm();

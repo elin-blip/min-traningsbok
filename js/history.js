@@ -35,7 +35,9 @@ function sharedHistory() {
           title:
             planChanges[version.pass]?.name ||
             pass?.name ||
-            (source.ownPasses || []).find(own => own.id === version.pass)?.name ||
+            [...(isActiveLife ? ownShared.ownPasses : db.ownPasses || []), ...(source.ownPasses || [])].find(
+              own => own.id === version.pass
+            )?.name ||
             version.pass,
           date: log.date,
           rating: log.rating,
@@ -892,7 +894,8 @@ function mergeBackupProfile(current, incoming) {
         ? { photo: own.photo }
         : {}),
       ...(own.deleted ? { deleted: true } : {}),
-      ...(own.created ? { created: String(own.created) } : {})
+      ...(own.created ? { created: String(own.created) } : {}),
+      ...(own.updated ? { updated: String(own.updated) } : {})
     }));
   for (const own of ownExercises) registerOwnExercise(own, false);
   const next = structuredClone(singlePassVersions(current || { versions: [] }));
@@ -1010,7 +1013,8 @@ function mergeBackupProfile(current, incoming) {
       ids: (Array.isArray(own.ids) ? own.ids : []).filter(id => recommendationBank.has(id)),
       minutes: Math.min(240, Math.max(5, Math.round(Number(own.minutes) || 30))),
       ...(own.deleted ? { deleted: true } : {}),
-      ...(own.created ? { created: String(own.created) } : {})
+      ...(own.created ? { created: String(own.created) } : {}),
+      ...(own.updated ? { updated: String(own.updated) } : {})
     });
   }
   // Thumbs: keep the newest opinion per exercise.

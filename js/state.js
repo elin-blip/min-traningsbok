@@ -707,8 +707,67 @@ function ownPassObject(own) {
     duration: 'Ca ' + (own.minutes || 30) + ' min'
   };
 }
-for (const own of Array.isArray(db.ownPasses) ? db.ownPasses : []) {
-  if (own?.id && Array.isArray(own.ids)) passes.push(ownPassObject(own));
+// Own passes and own exercises are shared by Balance, Build Up, Sculpt and
+// Performance (Elin 2026-12-19), not Active Life. The shared copy lives in
+// localStorage 'min-traningsbok-own-v1'; each of the four profiles also keeps a
+// mirror in its db, so backups carry them. At start-up all copies are merged by
+// id, the most recently changed (`updated`) entry winning; deletions are kept as
+// `deleted` entries so an older mirror cannot bring them back.
+const ownSharedKey = 'min-traningsbok-own-v1';
+const ownSharedProfiles = ['female', 'male', 'sculpt', 'performance'];
+function ownStamp(item) {
+  return Date.parse(item?.updated || item?.created || 0) || 0;
+}
+function mergeOwnLists(...lists) {
+  const byId = new Map();
+  for (const item of lists.flat()) {
+    if (!item?.id) continue;
+    const known = byId.get(item.id);
+    if (!known || ownStamp(item) > ownStamp(known)) byId.set(item.id, item);
+  }
+  return [...byId.values()];
+}
+function loadOwnShared() {
+  const sources = [];
+  try {
+    sources.push(JSON.parse(localStorage.getItem(ownSharedKey) || '{}'));
+  } catch (e) {}
+  for (const name of ownSharedProfiles) {
+    if (name === profile) {
+      sources.push(db);
+      continue;
+    }
+    try {
+      sources.push(JSON.parse(localStorage.getItem(profileStorageKey(name)) || '{}'));
+    } catch (e) {}
+  }
+  const shared = {
+    ownPasses: mergeOwnLists(...sources.map(item => (Array.isArray(item?.ownPasses) ? item.ownPasses : []))),
+    ownExercises: mergeOwnLists(
+      ...sources.map(item => (Array.isArray(item?.ownExercises) ? item.ownExercises : []))
+    )
+  };
+  try {
+    localStorage.setItem(ownSharedKey, JSON.stringify(shared));
+  } catch (e) {}
+  return shared;
+}
+function saveOwnShared() {
+  if (isActiveLife) return;
+  try {
+    localStorage.setItem(
+      ownSharedKey,
+      JSON.stringify({ ownPasses: db.ownPasses || [], ownExercises: db.ownExercises || [] })
+    );
+  } catch (e) {}
+}
+const ownShared = loadOwnShared();
+if (!isActiveLife) {
+  if (ownShared.ownPasses.length) db.ownPasses = ownShared.ownPasses;
+  if (ownShared.ownExercises.length) db.ownExercises = ownShared.ownExercises;
+  for (const own of Array.isArray(db.ownPasses) ? db.ownPasses : []) {
+    if (own?.id && Array.isArray(own.ids)) passes.push(ownPassObject(own));
+  }
 }
 const catalogById = new Map(bank.map(exercise => [exercise.id, exercise]));
 const sharedCatalogById = new Map(
@@ -746,8 +805,8 @@ function registerOwnExercise(own, inBank = true) {
   else bank.push(exercise);
   return exercise;
 }
-for (const own of Array.isArray(db.ownExercises) ? db.ownExercises : []) {
-  if (own?.id) registerOwnExercise(own);
+for (const own of isActiveLife ? ownShared.ownExercises : db.ownExercises || []) {
+  if (own?.id) registerOwnExercise(own, !isActiveLife);
 }
 for (const pass of passes) {
   const program = revisedPrograms[pass.id];
@@ -771,6 +830,12 @@ for (const p of passes) {
       logs: [],
       programRevision: p.programRevision
     });
+}
+// An own pass changed in another profile: this profile's version follows it.
+for (const p of passes) {
+  if (!p.own) continue;
+  for (const version of db.versions)
+    if (version.pass === p.id && version.ids.join() !== p.ids.join()) version.ids = [...p.ids];
 }
 let active = null,
   session = [],

@@ -486,7 +486,9 @@ function savePassExercises(ids) {
   if (own && typeof ownPassMinutes === 'function') {
     own.ids = [...ids];
     own.minutes = ownPassMinutes(ids);
+    own.updated = new Date().toISOString();
     persist();
+    saveOwnShared();
     const pass = passes.find(item => item.id === own.id);
     if (pass) Object.assign(pass, ownPassObject(own));
   }
