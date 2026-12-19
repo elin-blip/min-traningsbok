@@ -662,7 +662,7 @@ function muscleNeedMap(nextPass) {
         .map(([group]) => groupNames[group]);
       if (parts.length) trains = [list(parts)];
     }
-    next = `<p class="need-next">Rekommenderat nästa pass: <button class="library-link" onclick="openPass(${latest(nextPass).id})">${esc(nextPass.name)}</button>${
+    next = `<p class="need-next">Nästa pass: <button class="library-link" onclick="openPass(${latest(nextPass).id})">${esc(nextPass.name)}</button>${
       trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
