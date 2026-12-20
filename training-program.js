@@ -229,6 +229,11 @@ const additionalPasses=[
   {id:'P078',name:'Full Body – Skivstång',maleOnly:true,place:'Gym',stepTwo:true},
   {id:'P079',name:'Full Body – Fria vikter',maleOnly:true,place:'Gym'},
   {id:'P084',name:'Mobility & Core',maleOnly:true,place:'Hemma',plan:'Lugnt pass för stela höfter, bröstrygg och axlar, med bålstabilitet.'},
+  {id:'P090',name:'Kom igång hemma',maleOnly:true,place:'Hemma',plan:'Ett kort helkroppspass utan redskap. Gör gärna armhävningarna på knä.'},
+  {id:'P091',name:'Helkropp utan redskap',maleOnly:true,place:'Hemma',plan:'Träna ben, bröst, rygg och bål med kroppsvikten.'},
+  {id:'P092',name:'Överkropp & bål hemma',maleOnly:true,place:'Hemma',plan:'Varva armhävningar och ryggövningar med stabilitet för bålen. Inga redskap behövs.'},
+  {id:'P093',name:'Ben & säte hemma',maleOnly:true,place:'Hemma',plan:'Styrka och balans för ben och säte utan redskap.'},
+  {id:'P094',name:'Styrka & puls hemma',maleOnly:true,place:'Hemma',plan:'Höj pulsen med marsch och sidosteg mellan styrkeövningarna. Utan hopp eller redskap.'},
   {id:'P085',name:'Full Body – Home with Miniband',maleOnly:true,place:'Hemma',plan:'Helkropp hemma med kroppsvikt och ett miniband.'},
   {id:'P080',name:'Full Body – Glutes & Back',profileOnly:'sculpt',place:'Gym',plan:'Helkropp med extra fokus på säte, rygg och axlar.'},
   {id:'P081',name:'Full Body – Cables & Machines',profileOnly:'sculpt',place:'Gym',plan:'Helkropp i kabel och maskiner, lätt att ställa in och variera.'},
@@ -539,6 +544,27 @@ const revisedPrograms={
     ["E004",1,"30 sek per sida",0],["E017",1,"30 sek",0,30],
     ["E124",1,"45 sek per sida",0]
   ]},
+  // Build Up at home. No equipment needed, including for the floor exercises.
+  P090:{focus:"full",restart:true,optionalMat:true,warmup:0,exercises:[
+    ["E021",2,"8–10",60],["E132",2,"4–8",75],["E018",2,"3 varv",60],
+    ["E023",2,"6 per sida",60],["E022",2,"6 per sida",60]
+  ]},
+  P091:{focus:"full",optionalMat:true,warmup:0,exercises:[
+    ["E020",3,"8 per ben",45],["E132",3,"6–10",60],["E021",3,"10–12",45],
+    ["E018",3,"3 varv",45],["E016",2,"6 per sida",45],["E105",2,"20 sek per sida",45]
+  ]},
+  P092:{focus:"upper",optionalMat:true,warmup:0,exercises:[
+    ["E132",3,"6–10",60],["E018",3,"3 varv",45],["E023",2,"6 per sida",45],
+    ["E105",2,"20 sek per sida",45],["E022",3,"8 per sida",45]
+  ]},
+  P093:{focus:"lower",optionalMat:true,warmup:0,exercises:[
+    ["E021",3,"10–12",45],["E020",3,"8 per ben",45],["E008",2,"8 per sida",45],
+    ["E003",2,"8 per ben",60],["E002",2,"8 per ben",45]
+  ]},
+  P094:{focus:"full",optionalMat:true,warmup:0,rounds:3,exercises:[
+    ["E119",1,"45 sek",15],["E021",1,"10–12",15],["E046",1,"45 sek",15],
+    ["E020",1,"6 per ben",20],["E132",1,"5–8",20],["E016",1,"20 sek",30]
+  ]},
   P085:{focus:"full",warmup:3,exercises:[
     ["E020",3,"8–10 per ben",60],["E132",3,"6–12",60],
     ["E025",2,"12–15",45],["E110",2,"12–15",45],
@@ -693,7 +719,8 @@ function defineProgram(pass,program,getExercise){
   return {
     ...changes,ids:steps.map(step=>step.id),doses,exposures,minutes,duration:'Ca '+minutes+' min',
     exerciseSeconds,baseSeconds:program.warmup*60+(program.cooldown||0)*60,
-    equipment:equipment.join(', '),setup,plan:pass.plan,focus:program.focus,
+    equipment:program.optionalMat && equipment.every(item=>item==='Matta')
+      ? 'Utan redskap' : equipment.join(', '),setup,plan:pass.plan,focus:program.focus,
     full:program.focus==='full',programRevision,volume
   };
 }

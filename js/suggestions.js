@@ -309,9 +309,10 @@ function suggestedPasses() {
             : -20;
     // The restart pass only while it is not among the last three passes;
     // someone who trains every third week should not restart every time.
-    const restartDone = latestPasses.some(log => log.pass === 'P026');
+    const restartId = placeFilter === 'Hemma' ? 'P090' : 'P026';
+    const restartDone = latestPasses.some(log => log.pass === restartId);
     const startingPreference = restarting
-      ? pass.id === 'P026' && !restartDone
+      ? pass.id === restartId && !restartDone
         ? 38
         : pass.full
           ? Math.max(0, 25 - pass.minutes / 4)
@@ -534,7 +535,7 @@ function nextPassHero(pass) {
 function clearPassFilters(event) {
   event.preventDefault();
   event.stopPropagation();
-  placeFilter = 'Alla';
+  placeFilter = hasTrainingPlaceChoice() ? preferredPlace() : 'Alla';
   categoryFilter = '';
   timeFilter = '';
   passFiltersOpen = false;
@@ -566,10 +567,10 @@ function passSuggestions(first) {
     )
   ];
   const activeFilters =
-    Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== 'Alla');
+    Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== (hasTrainingPlaceChoice() ? preferredPlace() : 'Alla'));
   const placeSelect =
     places.length > 2
-      ? `<div><label for="pass-place">Plats</label><select id="pass-place" onchange="changePassFilter(this)">
+      ? `<div><label for="pass-place">${hasTrainingPlaceChoice() ? 'Plats för tillfället' : 'Plats'}</label><select id="pass-place" onchange="changePassFilter(this)">
           ${places.map(place => `<option value="${place}" ${place === placeFilter ? 'selected' : ''}>${place === 'Alla' ? 'Alla platser' : place}</option>`).join('')}
         </select></div>`
       : '';

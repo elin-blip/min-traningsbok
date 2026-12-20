@@ -973,7 +973,16 @@ async function loadSharedArchive() {
   // Only redraw the passbank if it is still showing, so an open pass is not replaced.
   if (!document.getElementById('app').firstElementChild || document.querySelector('.passbank-header')) home();
 }
-let placeFilter = 'Alla',
+// A device preference per profile, separate from the training history.
+const trainingPlaceKey = 'min-traningsbok-place-' + profile;
+function preferredPlace() {
+  try {
+    const saved = localStorage.getItem(trainingPlaceKey);
+    if (['Hemma', 'Gym'].includes(saved)) return saved;
+  } catch (e) {}
+  return 'Alla';
+}
+let placeFilter = preferredPlace(),
   timeFilter = '',
   passFiltersOpen = false,
   categoryFilter = '';

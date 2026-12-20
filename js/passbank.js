@@ -480,7 +480,36 @@ function passbankCard(pass, image) {
   </article>`;
 }
 
+function hasTrainingPlaceChoice() {
+  return ['Hemma', 'Gym'].every(place =>
+    passes.some(pass => !pass.office && !pass.own && !pass.routine && pass.id >= 'P008' &&
+      profileCanUsePass(pass) && latest(pass)?.ids.length && (pass.place || 'Hemma / Gym').includes(place))
+  );
+}
+
+function trainingPlaceChoice() {
+  if (!hasTrainingPlaceChoice()) return '';
+  return `<div class="training-place" role="group" aria-label="Var vill du träna?">
+    <span>Var vill du träna?</span>
+    ${['Hemma', 'Gym', 'Alla'].map(place =>
+      `<button type="button" data-place="${place}" aria-pressed="${placeFilter === place}"
+        onclick="chooseTrainingPlace('${place}')">${place === 'Alla' ? 'Båda' : place}</button>`
+    ).join('')}
+  </div>`;
+}
+
+function chooseTrainingPlace(place) {
+  try {
+    localStorage.setItem(trainingPlaceKey, place);
+  } catch (e) {}
+  placeFilter = place;
+  home();
+  document.querySelector('.training-place [aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+
 function home(showSupportPasses = false) {
+  if (placeFilter !== 'Alla' && placeFilter === preferredPlace() && !hasTrainingPlaceChoice())
+    placeFilter = 'Alla';
   active = null;
   const [suggestion, ...alternatives] = suggestedPasses();
   const eligible = matching();
@@ -513,6 +542,7 @@ function home(showSupportPasses = false) {
       </div>
     </header>
     ${welcomeBlock()}
+    ${trainingPlaceChoice()}
     ${buildNotice()}
     ${passSuggestions(suggestion)}
     <div class="manual-add-row"><button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button></div>
