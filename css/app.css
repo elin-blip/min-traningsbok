@@ -4262,3 +4262,7 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   color: white;
   font-weight: 600;
 }
+/* "Var vill du träna?" left-aligned (Elin 2026-12-20). */
+#app .training-place span {
+  text-align: left;
+}
