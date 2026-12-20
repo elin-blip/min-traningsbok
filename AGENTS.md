@@ -457,5 +457,5 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Glödlampsrutan i Mitt nästa pass har länken "Se Mina muskler ›" (när det finns historik), som fäller ut och scrollar till kartan (showNeedMap).
 - Den flytande knappen på startsidan heter "↑ Till toppen" och scrollar upp till Mitt nästa pass (startade tidigare passet). Visas som förut när hero inte syns.
 - 2026-12-20: Om Min Träningsbok har Elins egen text ("Hej! Jag heter Elin och skapade Min Träningsbok för att samla mina favoritövningar …" t.o.m. "/Elin"), följt av Kontakta mig och bilden.
-- Delningstext: "Kolla in Min Träningsbok – för enkel och rolig träning. Den föreslår nästa pass och förklarar övningarna. Gratis och utan inloggning." (Elin 2026-12-20).
+- Delningstext: "Kolla in Min Träningsbok – för enkel och rolig träning. Den föreslår nästa pass. Gratis och utan inloggning." (Elin 2026-12-20).
 - Raden heter "Alternativa nästa pass" (Elin 2026-12-20).
