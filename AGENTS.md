@@ -474,3 +474,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - E163 (Balance), E165–E168 saknar bilder i flera profiler: "Bild kommer snart".
 - 2026-12-20: Raden "Alternativ" under krävande övningar heter nu "Enklare variant" (motsats till "Gör det tuffare"). Alla `technicalAlternatives` skrivna med appens svenska övningsnamn. Active Life behåller egen etikett.
 - 2026-12-20: "Enklare variant" (`technicalAlternatives`) och "Gör det tuffare" (`harderVariants`) använder `{Eid}` i texten. `variantHtml` gör dem till klickbara namn som öppnar `showVariants`: kort med bild och "Välj", som byter övningen bara idag (som "Byt ut övning"). Övningar som inte finns i profilen visas som vanlig text.
+- 2026-12-20: Build Up-beskrivningen kortad till två rader som de andra profilerna: "Helkroppsstyrka i din takt, hemma eller på gym. Bra för att komma igång."
