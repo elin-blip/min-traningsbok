@@ -774,10 +774,10 @@ function scrollStep(direction) {
   cancelAnimationFrame(scrollStepFrame);
   const from = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 0.6)));
+  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 0.9)));
   const start = performance.now();
   const step = now => {
-    const t = Math.min(1, (now - start) / 260);
+    const t = Math.min(1, (now - start) / 450);
     window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
     if (t < 1) scrollStepFrame = requestAnimationFrame(step);
   };
