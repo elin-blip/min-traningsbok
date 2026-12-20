@@ -605,13 +605,13 @@ function updatePassbankShortcut() {
   const inOwnForm = Boolean(app.querySelector('.own-exercise-form'));
   const inOwnEditor = !inOwnForm && Boolean(app.querySelector('.own-editor'));
   button.hidden =
-    window.scrollY < 300 || inOwnEditor || (onPassbank && (!name || inFooter || heroVisible));
+    window.scrollY < 300 || inOwnEditor || (onPassbank && (!name || heroVisible));
   const inLibrary = Boolean(app.querySelector('.library-nav'));
   const inSwap = Boolean(app.querySelector('.swap-view'));
   button.textContent = inOwnPicker || inOwnForm
     ? '← Tillbaka till passet'
     : onPassbank
-    ? 'Gå till mitt nästa pass ›'
+    ? '↑ Till toppen'
     : inLibrary
       ? '← Tillbaka'
       : inSwap
@@ -629,7 +629,8 @@ function usePassbankShortcut() {
     window.scrollTo(0, 0);
     return;
   }
-  if (suggestion) suggestion.click();
+  // On the passbank: back up to Mitt nästa pass (Elin 2026-12-20).
+  if (suggestion) return window.scrollTo({ top: 0, behavior: 'smooth' });
   else if (typeof historyReturn !== 'undefined' && historyReturn) return leavePass();
   else home();
   window.scrollTo(0, 0);

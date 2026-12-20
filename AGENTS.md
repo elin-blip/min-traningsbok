@@ -455,3 +455,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Mina muskler är alltid utfälld när sidan visas (Elin). needPanelOpen/rememberNeedPanel används inte längre.
 - "+ Registrera egen träning" är högerställd (.manual-add-row).
 - Glödlampsrutan i Mitt nästa pass har länken "Se Mina muskler ›" (när det finns historik), som fäller ut och scrollar till kartan (showNeedMap).
+- Den flytande knappen på startsidan heter "↑ Till toppen" och scrollar upp till Mitt nästa pass (startade tidigare passet). Visas som förut när hero inte syns.
