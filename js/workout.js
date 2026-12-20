@@ -426,7 +426,7 @@ function showVariants(i, ids, first, label) {
     .filter(Boolean)
     .map(e => (taken.has(e.id) ? swapChoice(e, i, false, false).replace(/<button type="button" class="swap-pick"[^>]*>Välj<\/button>/, '<small class="muted">Finns i passet</small>') : swapChoice(e, i, false, false)))
     .join('');
-  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller tills du lämnar passet.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
+  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller bara under passet.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
   window.scrollTo(0, 0);
 }
 
@@ -692,7 +692,7 @@ function pickExercise(i, add, hide = false) {
     ? `<p class="muted">${esc(name)} döljs i biblioteket och tas bort ur profilens pass. Välj en övning att ersätta den med i det här passet, eller dölj den utan att ersätta.</p><button onclick="removeEverywhere('${original.id}')">Dölj utan att ersätta</button>`
     : add
       ? ''
-      : '<p class="muted swap-note">Bytet gäller tills du lämnar passet.</p>';
+      : '<p class="muted swap-note">Bytet gäller bara under passet.</p>';
   app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
     list || '<p>Alla övningar finns redan i passet.</p>'
   }</div></div>`;
