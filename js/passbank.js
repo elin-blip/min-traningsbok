@@ -481,7 +481,7 @@ function passbankCard(pass, image) {
 }
 
 function hasTrainingPlaceChoice() {
-  return ['Hemma', 'Gym'].every(place =>
+  return placeChoiceProfiles.includes(profile) && ['Hemma', 'Gym'].every(place =>
     passes.some(pass => !pass.office && !pass.own && !pass.routine && pass.id >= 'P008' &&
       profileCanUsePass(pass) && latest(pass)?.ids.length && (pass.place || 'Hemma / Gym').includes(place))
   );

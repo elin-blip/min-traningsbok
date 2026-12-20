@@ -975,7 +975,10 @@ async function loadSharedArchive() {
 }
 // A device preference per profile, separate from the training history.
 const trainingPlaceKey = 'min-traningsbok-place-' + profile;
+// Only Balance and Build Up have the place choice (Elin 2026-12-20).
+const placeChoiceProfiles = ['female', 'male'];
 function preferredPlace() {
+  if (!placeChoiceProfiles.includes(profile)) return 'Alla';
   try {
     const saved = localStorage.getItem(trainingPlaceKey);
     if (['Hemma', 'Gym'].includes(saved)) return saved;
