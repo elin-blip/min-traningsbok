@@ -513,7 +513,7 @@ function home(showSupportPasses = false) {
     ${welcomeBlock()}
     ${buildNotice()}
     ${passSuggestions(suggestion)}
-    <button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button>
+    <div class="manual-add-row"><button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button></div>
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}

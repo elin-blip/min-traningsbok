@@ -453,3 +453,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Knappen heter "+ Registrera egen träning" (dialogrubriken likaså), Elin 2026-12-20.
 - Glödlampsraden i Mitt nästa pass och sloganen högst upp visas utan avslutande punkt (Elin 2026-12-20).
 - 2026-12-20: Mina muskler är alltid utfälld när sidan visas (Elin). needPanelOpen/rememberNeedPanel används inte längre.
+- "+ Registrera egen träning" är högerställd (.manual-add-row).

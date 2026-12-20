@@ -4205,3 +4205,13 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   width: auto;
   margin: 16px 0 6px;
 }
+/* Registrera egen träning, right-aligned under Mitt nästa pass (Elin 2026-12-20). */
+#app .manual-add-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 16px 0 6px;
+}
+#app .manual-add-row .manual-add {
+  width: auto;
+  margin: 0;
+}
