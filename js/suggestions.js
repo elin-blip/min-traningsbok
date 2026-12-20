@@ -516,7 +516,7 @@ const heroPhotoVersion = 3;
 function nextPassHero(pass) {
   const version = latest(pass);
   const why = nextPassReason
-    ? `<p class="next-hero-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>${esc(nextPassReason)}</span></p>`
+    ? `<p class="next-hero-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>${esc(nextPassReason.replace(/\.$/, ""))}</span></p>`
     : '';
   return `<article class="next-hero">
     <img class="next-hero-photo" src="bilder/hero-${profile}.webp?v=1" alt="" aria-hidden="true">

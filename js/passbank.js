@@ -500,7 +500,7 @@ function home(showSupportPasses = false) {
     .filter(Boolean);
   app.innerHTML = `
     <header class="passbank-header">
-      <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning.</small></div>
+      <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning</small></div>
       <div class="profile-select">
         <span id="profile-label">Träningsprofil</span>
         <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="profile-options" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
