@@ -545,13 +545,6 @@ function home(showSupportPasses = false) {
     ${trainingPlaceChoice()}
     ${buildNotice()}
     ${passSuggestions(suggestion)}
-    ${profile === 'male' && placeFilter === 'Hemma' ? `
-      <details class="pass-more">
-        <summary>Så tränar du hemma med Build Up</summary>
-        <p>För ett eller två pass i veckan passar helkropp bra. Börja gärna med Kom igång hemma. Nästa gång kan du prova Helkropp vid stolen med ett miniband.</p>
-        <p>Vill du träna en tredje gång? Välj ett kortare pass för överkropp eller ben, eller Rörlighet &amp; bål för ett lugnare tempo.</p>
-        <p>Börja i den lägre delen av repetitionsintervallet. När du klarar alla set med god kontroll kan du lägga till en repetition i taget. I varje styrkepass finns ett eget tips under Så kan du gå vidare.</p>
-      </details>` : ''}
     <div class="manual-add-row"><button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button></div>
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Fler förslag', 'other-suggestions', alternatives)}
