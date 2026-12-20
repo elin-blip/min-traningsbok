@@ -545,7 +545,7 @@ function heroPhotoSrc() {
   const count = heroPhotoCount[profile] || 1;
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   const n = (((day + heroPhotoOffset) % count) + count) % count;
-  return n ? `bilder/hero-${profile}-${n + 1}.webp?v=3` : `bilder/hero-${profile}.webp?v=1`;
+  return n ? `bilder/hero-${profile}-${n + 1}.webp?v=4` : `bilder/hero-${profile}.webp?v=1`;
 }
 function nextHeroPhoto(img) {
   heroPhotoOffset++;
