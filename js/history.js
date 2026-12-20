@@ -600,7 +600,7 @@ function muscleNeedMap(nextPass) {
   // The target group's passes a week, which sets how fast the colours turn (Elin 2026-12-19).
   const perWeek = trainingProfiles[profile].weeklyPasses || 2;
   const goal = Number.isInteger(perWeek) ? String(perWeek) : `${Math.floor(perWeek)}–${Math.ceil(perWeek)}`;
-  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler med högre prioritet. Bygger på din registrerade träning.`;
+  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan.`;
   let next = '';
   if (nextPass) {
     // The pass's own focus: the muscle groups most of its exercises train
@@ -650,21 +650,15 @@ function muscleNeedMap(nextPass) {
       trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
-  // Elin 2026-12-20: the map sits right under Mitt nästa pass, folded, and
-  // opens with what the suggestion leans on.
-  const readyGroups = Object.entries(groupNeed)
-    .filter(([group, value]) => value >= 0.45 && groupNames[group])
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([group]) => groupNames[group]);
-  const leanList =
-    readyGroups.length > 1 ? readyGroups.slice(0, -1).join(', ') + ' och ' + readyGroups.at(-1) : readyGroups[0];
-  const lean = leanList ? `Utifrån din senaste träning föreslår vi lite extra fokus på ${leanList}. ` : '';
   return `<details class="need-panel"${needPanelOpen() ? ' open' : ''} ontoggle="rememberNeedPanel(this)"><summary class="passbank-tool-row"><span>Mina muskler</span></summary>
-    <p class="need-focus">${esc(lean + focusLine)}</p>
+    <p class="need-focus">Kartan visar vilka muskelgrupper som kan prioriteras utifrån din träningsprofil och tidigare träning.</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött har högre prioritet" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
     <div class="need-legend" aria-hidden="true"><span>Lägre prioritet</span><i></i><span>Högre prioritet</span></div>
     ${next}
+    <details class="need-how"><summary>Så beräknas prioriteringen</summary>
+      <p>${esc(focusLine)}</p>
+      <p>Prioriteringen väger ihop två saker: hur din styrketräning har fördelats över muskelgrupperna de senaste fyra veckorna jämfört med profilens fokus, och hur mycket varje grupp har tränats de senaste tio dagarna. Grupper som är viktiga för profilen får högre prioritet snabbare. Kartan bygger bara på din registrerade träning och kan inte se hur kroppen faktiskt känns.</p>
+    </details>
   </details>`;
 }
 

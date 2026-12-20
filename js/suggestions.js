@@ -606,6 +606,5 @@ function passSuggestions(first) {
   return `<section class="pass-suggestions${first ? ' has-hero' : ''}" aria-labelledby="suggestions-title">
     ${first ? '' : '<h2 id="suggestions-title">Mitt nästa pass</h2>'}
     ${first ? nextPassHero(first) : '<p class="muted">Inga pass matchar mina filter.</p>'}
-    <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
   </section>`;
 }

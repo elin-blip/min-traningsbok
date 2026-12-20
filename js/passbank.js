@@ -518,6 +518,7 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
+    <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
     ${
       favorites.length
         ? `<section class="passbank-list favorite-passes${foldedSection('fav') ? ' folded' : ''}" aria-labelledby="favorite-passes-title">
