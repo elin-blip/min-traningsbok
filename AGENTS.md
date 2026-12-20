@@ -423,3 +423,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Profilkorten i profilvalet visar hero-<id>.webp (samma bild som Mitt nästa pass) i stället för profil-<id>.webp, Elin tyckte de var snyggare. Runda avatarer i välkomstblocket använder fortfarande profil-<id>.webp.
 - Om Min Träningsbok: bildtexten är bara "Träningsglädje framför prestation." ("Min Träningsbok har fem profiler." borttagen, Elin 2026-12-20).
 - 2026-12-20: Elin fick vit app på morgonen; gick inte att återskapa (alla profiler, egna pass/övningar, favoriter testade). Felrutan i index.html visar nu felmeddelande och fil:rad i liten grå text och slår till när #app saknar synlig text (inte bara när den saknar barn).
+- 2026-12-20: Sculpt E138 Bröststödd hantelrodd fick egen bild. E137 och E139 från ChatGPT saknade ansikte (lånat från Active Life-stilen i samma konversation) och görs om.
