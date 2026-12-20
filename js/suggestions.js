@@ -112,7 +112,7 @@ function isBuildUpHome(pass) {
 
 function buildUpHomeExercise(exercise) {
   return Boolean(exercise) && (exercise.equipment_required || []).every(item =>
-    ['Miniband', 'Matta', 'Vägg', 'Stol', 'Trappsteg'].includes(item)
+    ['Miniband', 'Matta', 'Vägg', 'Stol', 'Trappsteg', 'Handduk'].includes(item)
   );
 }
 
