@@ -657,7 +657,7 @@ function muscleNeedMap(nextPass) {
     ${next}
     <details class="need-how"><summary>Så beräknas prioriteringen</summary>
       <p>${esc(focusLine)}</p>
-      <p>Prioriteringen väger ihop två saker: hur din styrketräning har fördelats över muskelgrupperna de senaste fyra veckorna jämfört med profilens fokus, och hur mycket varje grupp har tränats de senaste tio dagarna. Grupper som är viktiga för profilen får högre prioritet snabbare. Kartan bygger bara på din registrerade träning och kan inte se hur kroppen faktiskt känns.</p>
+      <p>Prioriteringen jämför din registrerade styrketräning de senaste fyra veckorna med profilens fokus. Det du tränat de senaste dagarna får lägre prioritet.</p>
     </details>
   </details>`;
 }
