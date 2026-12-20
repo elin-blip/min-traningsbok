@@ -678,8 +678,14 @@ function usePassbankShortcut() {
   }
   // On the passbank: back up to Mitt nästa pass (Elin 2026-12-20).
   if (suggestion) return window.scrollTo({ top: 0, behavior: 'smooth' });
-  else if (typeof historyReturn !== 'undefined' && historyReturn) return leavePass();
-  else home();
+  // From an open pass, leave the same way as "← Min passbank" at the top, so a
+  // swapped exercise gives the same warning (Elin 2026-12-20).
+  else if (app.querySelector('.pass-main-heading') || (typeof historyReturn !== 'undefined' && historyReturn)) {
+    if (!app.querySelector('.pass-main-heading') || typeof leavePass !== 'function') return leavePass();
+    const before = app.firstElementChild;
+    leavePass();
+    if (app.firstElementChild === before) return;
+  } else home();
   window.scrollTo(0, 0);
 }
 window.addEventListener('scroll', updatePassbankShortcut, { passive: true });
