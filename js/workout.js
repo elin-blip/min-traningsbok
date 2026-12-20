@@ -933,8 +933,8 @@ document.addEventListener('click', event => {
 });
 
 // Summary after a registered pass (roadmap step 3, Elin 2026-12-19): the muscle
-// map of this pass only (its done main exercises; Elin 2026-12-19), minutes
-// today, and passes and minutes this week. No "next pass" line: the suggestion
+// map of this pass only (its done main exercises; Elin 2026-12-19). No minutes or
+// week figures (Elin 2026-12-20). No "next pass" line: the suggestion
 // can change when more is done later the same day, and the hero on the passbank
 // always shows the current one.
 // One warm, true line after a pass (Elin 2026-12-20): no medals or streaks,
@@ -953,14 +953,7 @@ function summaryPraise(log, ids, exercises, byDay, today, monday, todayMinutes) 
   const fresh = ids.filter(id => !before.has(id)).length;
   const words = ['', 'en', 'två', 'tre', 'fyra', 'fem', 'sex'];
   if (fresh >= 2) return `I dag testade du ${words[fresh] || fresh} nya övningar.`;
-  const upper = ['Rygg', 'Övre rygg', 'Bröst', 'Axlar', 'Armar'];
-  const lower = ['Säte', 'Framsida lår', 'Baksida lår', 'Ben', 'Vader'];
-  const week = new Set();
-  for (const entry of typeof recommendationActivity === 'function' ? recommendationActivity(Date.now(), true) : [])
-    if (entry.time >= monday.getTime() - 43200000)
-      for (const name of get(entry.id)?.primary || []) week.add(name.replace(/ \(.*\)$/, ''));
-  if ([...week].some(name => upper.includes(name)) && [...week].some(name => lower.includes(name)) && week.has('Bål'))
-    return 'Den här veckan har du tränat hela kroppen.';
+  // No week line or numbers here (Elin 2026-12-20): the summary is about today.
   const kinds = new Set(exercises.map(exercise => exercise.category));
   if ((kinds.has('strength') || kinds.has('power')) && kinds.has('mobility'))
     return 'Du har fått in både styrka och rörlighet i din träning.';
@@ -983,16 +976,7 @@ function showPassSummary(pass) {
   today.setHours(12, 0, 0, 0);
   const monday = new Date(today);
   monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-  let weekSeconds = 0;
-  let weekPasses = 0;
-  for (let date = new Date(monday); date <= today; date.setDate(date.getDate() + 1)) {
-    const item = byDay.get(activityDay(date));
-    if (!item) continue;
-    weekSeconds += item.seconds;
-    weekPasses += item.passes;
-  }
   const todayMinutes = Math.round((byDay.get(activityDay(today))?.seconds || 0) / 60);
-  const weekMinutes = Math.round(weekSeconds / 60);
   const praise = summaryPraise(log, ids, exercises, byDay, today, monday, todayMinutes);
   const groupWord = { 'Övre rygg': 'Rygg', Ben: 'Ben' };
   // The groups most exercises worked, most first.
@@ -1025,11 +1009,6 @@ function showPassSummary(pass) {
             .join('')}${secondary.map(name => `<span class="secondary">${esc(name)}</span>`).join('')}</p>`
         : ''
     }
-    <div class="pass-summary-stats">
-      <div><b>${todayMinutes}</b><small>min idag</small></div>
-      <div><b>${weekPasses}</b><small>pass denna vecka</small></div>
-      <div><b>${weekMinutes}</b><small>min denna vecka</small></div>
-    </div>
     ${typeof installBanner === 'function' ? installBanner() : ''}
     <button class="pass-summary-home" onclick="home();window.scrollTo(0,0)">Till min passbank</button>
   </section>`;
