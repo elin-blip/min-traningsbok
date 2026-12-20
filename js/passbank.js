@@ -514,11 +514,10 @@ function home(showSupportPasses = false) {
     ${buildNotice()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
-      ${muscleNeedMap(suggestion)}
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
-      ${passFiltersHtml}
     </nav>
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
+    <div class="passbank-tools need-tools">${muscleNeedMap(suggestion)}</div>
     ${
       favorites.length
         ? `<section class="passbank-list favorite-passes${foldedSection('fav') ? ' folded' : ''}" aria-labelledby="favorite-passes-title">
@@ -530,6 +529,7 @@ function home(showSupportPasses = false) {
     ${typeof ownPassSection === 'function' ? ownPassSection() : ''}
     <section class="passbank-list${foldedSection('all') ? ' folded' : ''}" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading fold-heading" id="passbank-list-title">${foldButton('all', 'Alla träningspass')}</h2>
+      <div class="passbank-tools list-filter">${passFiltersHtml}</div>
       ${
         isActiveLife
           ? activeLifeCategories

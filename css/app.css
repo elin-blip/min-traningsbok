@@ -4210,3 +4210,16 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   width: auto;
   margin: -8px 0 22px;
 }
+/* Order (Elin 2026-12-20): next pass, Alternativa pass, Lägg till egen träning,
+   Mina muskler; Filter sits under Alla träningspass. */
+#app .passbank-tools + .manual-add {
+  margin: 0 0 14px;
+}
+#app .need-tools:empty {
+  display: none;
+}
+#app .list-filter {
+  margin: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
