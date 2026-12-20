@@ -536,15 +536,18 @@ function suggestionButton(pass, featured = false) {
 // (valkommen.webp); the profile picker uses bilder/profil-<profile>.webp from the
 // second group picture (Elin 2026-12-19).
 const heroPhotoVersion = 3;
-// Several photos per profile, one per day in turn, so the hero is not the same
+// Several photos per profile, a new one per registered training, so the hero is not the same
 // every time (Elin 2026-12-20). Tapping the photo shows the next one. Cut from
 // the newer pictures with the same person (bench, lunge, phone, group pictures).
 const heroPhotoCount = { female: 5, male: 4, sculpt: 4, performance: 5, 'active-life': 4 };
 let heroPhotoOffset = 0;
 function heroPhotoSrc() {
   const count = heroPhotoCount[profile] || 1;
-  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-  const n = (((day + heroPhotoOffset) % count) + count) % count;
+  // A new photo each time a pass or own training is registered (Elin 2026-12-20).
+  const registered =
+    (db.versions || []).reduce((sum, version) => sum + (version.logs?.length || 0), 0) +
+    (db.manualActivity?.length || 0);
+  const n = (((registered + heroPhotoOffset) % count) + count) % count;
   return n ? `bilder/hero-${profile}-${n + 1}.webp?v=5` : `bilder/hero-${profile}.webp?v=${profile === 'performance' ? 2 : 1}`;
 }
 function nextHeroPhoto(img) {
