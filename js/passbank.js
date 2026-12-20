@@ -513,11 +513,11 @@ function home(showSupportPasses = false) {
     ${welcomeBlock()}
     ${buildNotice()}
     ${passSuggestions(suggestion)}
+    <button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button>
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
-    <button class="manual-add" onclick="editManualActivity()">+ Registrera egen träning</button>
     ${
       favorites.length
         ? `<section class="passbank-list favorite-passes${foldedSection('fav') ? ' folded' : ''}" aria-labelledby="favorite-passes-title">

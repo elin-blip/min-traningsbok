@@ -4200,3 +4200,8 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   border-top: 0;
   border-bottom: 0;
 }
+#app .pass-suggestions + .manual-add {
+  display: inline-flex;
+  width: auto;
+  margin: 16px 0 6px;
+}
