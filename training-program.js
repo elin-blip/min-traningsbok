@@ -263,9 +263,10 @@ const additionalPasses=[
   {id:'P089',name:'Dans & puls',profileOnly:'active-life',place:'Hemma',category:'Aktiv hemmagympa',plan:'Rytmiska steg och armrörelser till musik du gillar. Höjer pulsen och tränar koordinationen.'}
 ];
 const planChanges={
+  P038:{name:'Överkropp, bål & ben',englishName:'Upper Body, Core & Legs'},
   P027:{name:'Helkropp – bröst & rygg',englishName:'Full Body – Chest & Back'}, P028:{name:'Helkropp – axlar & armar',englishName:'Full Body – Shoulders & Arms'},
   P046:{name:'Ben – styrka',englishName:'Legs – Strength'},P047:{name:'Överkropp – styrka',englishName:'Upper Body – Strength'},P051:{name:'Underkropp – baksida',englishName:'Lower Body – Posterior Chain'},
-  P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E037']]},P041:{supersets:[['E099','E038']]},
+  P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E037']]},P041:{name:'Axlar, armar & ben',englishName:'Shoulders, Arms & Legs',supersets:[['E099','E038']]},
   P053:{supersets:[['E098','E099']]},
   P080:{supersets:[['E136','E089']]},P081:{supersets:[['E087','E100']]},P083:{supersets:[['E106','E101']]},P086:{supersets:[['E109','E094'],['E145','E015']]}
 };
@@ -429,9 +430,9 @@ const revisedPrograms={
     ["E135",3,"8–10 / ben",90],["E084",2,"10–12",75],
     ["E089",2,"15–20",60],["E134",3,"10–15",75]
   ]},
-  P038:{focus:"upper",warmup:8,exercises:[
+  P038:{focus:"full",warmup:8,exercises:[
     ["E091",2,"8–12",75],["E094",3,"8–12 per sida",90],
-    ["E037",2,"12–16",60],["E034",3,"8–12",90],
+    ["E037",2,"12–16",60],["E081",3,"8–10 per ben",90],
     ["E097",3,"6–10",105],["E033",3,"12–16",75],
     ["E104",2,"6–12",60],["E022",2,"6–10 / sida",45]
   ]},
@@ -444,10 +445,10 @@ const revisedPrograms={
     ["E084",3,"8–12",90],["E091",3,"8–12",90],
     ["E030",3,"8–12",90],["E039",2,"8–10 / sida",45]
   ]},
-  P041:{focus:"upper",warmup:7,exercises:[
+  P041:{focus:"full",warmup:7,exercises:[
     ["E092",3,"6–10",120],["E109",2,"8–12",90],
     ["E099",3,"10–15",75],["E038",3,"10–15",75],
-    ["E030",3,"8–12",90],["E100",3,"12–18 / arm",60],
+    ["E086",3,"10 per ben",75],["E100",3,"12–18 / arm",60],
     ["E136",3,"12–15",60]
   ]},
   P042:{focus:"full",warmup:8,finisher:["E044",10,"Jämnt tempo där du kan prata"],exercises:[
