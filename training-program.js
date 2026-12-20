@@ -436,7 +436,7 @@ const revisedPrograms={
     ["E104",2,"6–12",60],["E022",2,"6–10 / sida",45]
   ]},
   P039:{focus:"lower",warmup:9,exercises:[
-    ["E106",3,"10–15",90],["E036",3,"6–10",135],
+    ["E106",3,"10–15",90],["E088",3,"8–10 per ben",75],
     ["E081",3,"8–10 / ben",105],["E101",3,"25–40 m",75],
     ["E032",3,"8–12",120],["E029",2,"12–16 / ben",60]
   ]},
@@ -451,7 +451,7 @@ const revisedPrograms={
     ["E136",3,"12–15",60]
   ]},
   P042:{focus:"full",warmup:8,finisher:["E044",10,"Jämnt tempo där du kan prata"],exercises:[
-    ["E036",3,"6–10",135],["E091",3,"8–12",90],
+    ["E084",3,"10–12",75],["E091",3,"8–12",90],
     ["E094",3,"8–12 / sida",90],["E107",3,"15–20 m",90]
   ]},
   P043:{focus:"recovery",warmup:5,exercises:[
@@ -502,7 +502,7 @@ const revisedPrograms={
     ["E107",3,"15–25 m",90,45]
   ]},
   P051:{focus:"lower",warmup:9,exercises:[
-    ["E106",3,"8–10",90],["E082",3,"6–8",150],
+    ["E084",3,"8–10",90],["E082",3,"6–8",150],
     ["E080",3,"8–10",120],["E081",2,"8–10 / ben",105],
     ["E135",3,"8 per ben",75],["E029",2,"8–12 per ben",75],
     ["E102",2,"20–30 m / sida",75]
@@ -611,7 +611,7 @@ const revisedPrograms={
   P080:{focus:"full",warmup:8,exercises:[
     ["E080",4,"8–12",120],["E138",3,"10–12",90],
     ["E137",3,"10–12",90],["E139",3,"8–12",90],
-    ["E136",2,"12–15",0],["E089",2,"15–20",60],
+    ["E136",2,"12–15",0],["E086",2,"10 per ben",75],
     ["E102",2,"20–30 m / sida",60]
   ]},
   // Elin's gym photos (2026-12-19)
@@ -636,7 +636,7 @@ const revisedPrograms={
   P083:{focus:"full",warmup:10,exercises:[
     ["E143",4,"5",75],["E129",3,"5–8",150],
     ["E142",3,"6–10 / arm",90],["E144",3,"8–12",90],
-    ["E106",3,"12–15",0],["E101",3,"30 m",90,40]
+    ["E106",3,"12–15",0],["E086",3,"8 per ben",75,40]
   ]},
   // Active Life – nya pass
   P074:{focus:"full",warmup:6,setup:"Välj hantlar du kan kontrollera. Öka lite när övre delen av repetitionsintervallet går jämnt i alla set.",exercises:[
