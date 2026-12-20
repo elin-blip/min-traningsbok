@@ -351,6 +351,47 @@ function progressionTip(exercise, pass, lastWeights) {
   return `<p class="progression-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg><span>${esc(text)}</span></p>`;
 }
 
+// Bodyweight and band exercises: the next harder step, as the weight tip is
+// for weights (Elin 2026-12-20). Shown under the dose when there is no weight tip.
+const harderVariants = {
+  E027: 'armhävning mot en bänk eller på knä',
+  E048: 'armhävning mot köksbänken',
+  E079: 'armhävning på knä på golvet',
+  E132: 'fötterna på en stol',
+  E166: 'sänk dig långsamt på 3 sekunder',
+  E167: 'fötterna på en stol',
+  E028: 'knäböj utan stol',
+  E047: 'knäböj med ryggsäck',
+  E072: 'tyngre ryggsäck eller långsam nedgång',
+  E159: 'sätt dig långsamt på 3 sekunder',
+  E021: 'bulgarisk utfallsböj mot stol',
+  E020: 'bulgarisk utfallsböj mot stol',
+  E069: 'stanna 2 sekunder längst ner',
+  E165: 'stanna 2 sekunder längst ner',
+  E025: 'enbens höftlyft',
+  E049: 'enbens höftlyft',
+  E005: 'bencurl med handduk',
+  E168: 'en fot i taget',
+  E110: 'starkare band eller kortare grepp',
+  E163: 'starkare band eller kortare grepp',
+  E164: 'starkare band',
+  E026: 'starkare band',
+  E054: 'starkare band',
+  E161: 'starkare band',
+  E018: 'håll 3 sekunder i varje läge',
+  E022: 'sträck benet nästan rakt',
+  E023: 'håll 3 sekunder i varje läge',
+  E105: 'lyft det övre benet',
+  E029: 'stå på en trappkant',
+  E053: 'en fot i taget',
+  E068: 'högre steg'
+};
+function harderTip(exercise) {
+  const next = harderVariants[exercise.id];
+  if (!next || exercise.weight) return '';
+  return `<p class="progression-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg><span>Gör det tuffare: ${esc(next)}</span></p>`;
+}
+
 function render() {
   const pass = passes.find(p => p.id === active.pass);
   const weights = recentWeights();
@@ -387,7 +428,7 @@ function render() {
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ''}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ending || pass.routine ? '' : harderTip(e)}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
     })
     .join(
       ''

@@ -481,7 +481,7 @@ const activeLifePasses = [
     steps: [
       ['E056', '6 åt varje håll', 'Rulla axlarna sittande.'],
       ['E058', '6 per sida', 'Vrid bröstkorgen sittande med båda fötterna i golvet.'],
-      ['E048', '6–10 repetitioner', 'Sitt och pressa handflatorna mot varandra, 5 sek × 5.'],
+      ['E074', '8–10 per sida'],
       [
         'E054',
         '8–12 repetitioner',
@@ -569,7 +569,7 @@ const activeLifePasses = [
     plan: 'Sidosteg och enbensövningar tränar benstyrka, fotarbete och stabilitet.',
     format: '3 varv. Vila 20–30 sek mellan övningarna och 45–60 sek mellan varven.',
     steps: [
-      ['E052', '40 sek med två steg per håll'],
+      ['E065', '8–10 repetitioner'],
       ['E050', '6–8 per sida'],
       ['E068', '6–8 per ben', 'Utan trappsteg: bakåtutfall med litet steg, 6–8 per ben.'],
       ['E053', '10–15 repetitioner med långsam sänkning'],
@@ -600,7 +600,7 @@ const activeLifePasses = [
         'Utan band: stå vid väggen och låt underarmarna glida uppåt och nedåt, 8–12 gånger.'
       ],
       ['E161', '10–12 repetitioner'],
-      ['E048', '8–12 repetitioner']
+      ['E077', '10–12 repetitioner']
     ]
   },
   {
