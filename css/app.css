@@ -4266,3 +4266,5 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 #app .training-place span {
   text-align: left;
 }
+.variant-link{all:unset;cursor:pointer;color:#6b4fa3;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.variant-link:focus-visible{outline:2px solid #6b4fa3;outline-offset:2px;border-radius:3px}

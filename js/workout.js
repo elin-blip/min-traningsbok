@@ -353,24 +353,27 @@ function progressionTip(exercise, pass, lastWeights) {
 
 // Bodyweight and band exercises: the next harder step, as the weight tip is
 // for weights (Elin 2026-12-20). Shown under the dose when there is no weight tip.
+// Bodyweight and band exercises: the next harder step, as the weight tip is
+// for weights (Elin 2026-12-20). Shown under the dose when there is no weight tip.
+// {Eid} becomes a link to the exercise, where it can be swapped in for today.
 const harderVariants = {
-  E027: 'armhävning mot en bänk eller på knä',
-  E048: 'armhävning mot köksbänken',
+  E027: 'armhävning på knä eller {E132}',
+  E048: '{E079}',
   E079: 'armhävning på knä på golvet',
-  E132: 'fötterna på en stol',
+  E132: '{E166}',
   E166: 'sänk dig långsamt på 3 sekunder',
   E167: 'fötterna på en stol',
-  E028: 'knäböj utan stol',
-  E047: 'knäböj med ryggsäck',
+  E028: 'knäböj utan stol eller {E165}',
+  E047: '{E072}',
   E072: 'tyngre ryggsäck eller långsam nedgång',
   E159: 'sätt dig långsamt på 3 sekunder',
-  E021: 'bulgarisk utfallsböj mot stol',
-  E020: 'bulgarisk utfallsböj mot stol',
+  E021: '{E165}',
+  E020: '{E165}',
   E069: 'stanna 2 sekunder längst ner',
   E165: 'stanna 2 sekunder längst ner',
-  E025: 'enbens höftlyft',
+  E025: '{E005}',
   E049: 'enbens höftlyft',
-  E005: 'bencurl med handduk',
+  E005: '{E168}',
   E168: 'en fot i taget',
   E110: 'starkare band eller kortare grepp',
   E163: 'starkare band eller kortare grepp',
@@ -383,13 +386,47 @@ const harderVariants = {
   E023: 'håll 3 sekunder i varje läge',
   E105: 'lyft det övre benet',
   E029: 'stå på en trappkant',
-  E053: 'en fot i taget',
+  E053: '{E076}',
   E068: 'högre steg'
 };
-function harderTip(exercise) {
+// Turns "{E084} eller {E032}." into text with tappable exercise names. A name
+// that is not in this profile's bank stays plain text.
+function variantHtml(template, i, label) {
+  const ids = [...template.matchAll(/\{(E\d+)\}/g)].map(m => m[1]).filter(id => get(id));
+  return template
+    .split(/(\{E\d+\})/)
+    .map((part, n) => {
+      const m = part.match(/^\{(E\d+)\}$/);
+      if (!m) return esc(part);
+      const e = get(m[1]);
+      let name = e ? exerciseTitle(e).title : (typeof swedishNames !== 'undefined' && swedishNames[m[1]]) || m[1];
+      if (n > 0 && template.split(/(\{E\d+\})/).slice(0, n).join('').trim()) name = name.charAt(0).toLowerCase() + name.slice(1);
+      return e
+        ? `<button type="button" class="variant-link" onclick="showVariants(${i},'${ids.join(',')}','${m[1]}','${label}')">${esc(name)}</button>`
+        : esc(name);
+    })
+    .join('');
+}
+function harderTip(exercise, i) {
   const next = harderVariants[exercise.id];
   if (!next || exercise.weight) return '';
-  return `<p class="progression-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg><span>Gör det tuffare: ${esc(next)}</span></p>`;
+  return `<p class="progression-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg><span>Gör det tuffare: ${variantHtml(next, i, 'Tuffare variant')}</span></p>`;
+}
+// Shows the suggested variants as cards; "Välj" swaps for today like "Byt ut övning".
+function showVariants(i, ids, first, label) {
+  if (ending) return;
+  if (!app.querySelector('.swap-view')) passScrollY = window.scrollY;
+  const original = get(session[i]?.id);
+  const taken = new Set(session.map(entry => entry.id));
+  const list = ids
+    .split(',')
+    .sort((a, b) => (b === first) - (a === first))
+    .map(get)
+    .filter(Boolean)
+    .map(e => (taken.has(e.id) ? swapChoice(e, i, false, false).replace(/<button type="button" class="swap-pick"[^>]*>Välj<\/button>/, '<small class="muted">Finns i passet</small>') : swapChoice(e, i, false, false)))
+    .join('');
+  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller bara idag.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
+  window.scrollTo(0, 0);
 }
 
 function render() {
@@ -404,7 +441,7 @@ function render() {
       const names = exerciseTitle(e);
       const technique = exerciseTechnique(e, isActiveLife, 'tech-' + e.id);
       const alternativeText = alternative
-        ? textDetail(pass.alternativeLabel || 'Enklare variant', `<small>${esc(alternative)}</small>`, false, 'alt-' + e.id)
+        ? textDetail(pass.alternativeLabel || 'Enklare variant', `<small>${pass.alternatives?.[e.id] ? esc(alternative) : variantHtml(alternative, i, 'Enklare variant')}</small>`, false, 'alt-' + e.id)
         : '';
       const shown = shownDone(s);
       const doneButton = `<button type="button" class="done-button${shown ? ' is-done' : ''}" aria-pressed="${shown}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!shown})"><span class="done-mark" aria-hidden="true">${shown ? '✓' : ''}</span>Klar</button>`;
@@ -428,7 +465,7 @@ function render() {
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ending || pass.routine ? '' : harderTip(e)}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
+</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ending || pass.routine ? '' : harderTip(e, i)}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
     })
     .join(
       ''
