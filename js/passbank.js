@@ -118,7 +118,7 @@ function profileOrder() {
 function profileCard([id, item], inMenu) {
   return `<li><button type="button" ${inMenu ? 'role="option"' : ''} class="profile-option profile-card" data-p="${id}" aria-selected="${
     id === profile
-  }" onclick="${inMenu ? 'closeProfileMenu();' : ''}switchProfile('${id}')"><span class="profile-card-photo" style="background-image:url('bilder/profilkort-${id}.webp?v=1')" aria-hidden="true"></span><span class="profile-card-text"><span class="profile-card-top"><span class="profile-option-name">${esc(item.name)}</span>${profileDots(item)}</span>${
+  }" onclick="${inMenu ? 'closeProfileMenu();' : ''}switchProfile('${id}')"><span class="profile-card-photo" style="background-image:url('bilder/hero-${id}.webp?v=${heroPhotoVersion}')" aria-hidden="true"></span><span class="profile-card-text"><span class="profile-card-top"><span class="profile-option-name">${esc(item.name)}</span>${profileDots(item)}</span>${
     item.guide ? `<small class="profile-guide">${esc(item.guide)}</small>` : ''
   }</span></button></li>`;
 }
