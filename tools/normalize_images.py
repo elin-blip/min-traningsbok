@@ -334,7 +334,7 @@ if __name__ == '__main__':
             print('FAIL', p, e)
 
 
-def normalize_compact(path, folder, exercise='', inner=160, min_dist=44):
+def normalize_compact(path, folder, exercise='', inner=160, min_dist=44, box_gap=96):
     """Active Life layout (Elin 2026-12-14): figures packed so the free space at
     arrow height is always `inner` px (arrow + equal margins), never closer than
     `min_dist` px anywhere, the arrow exactly in the middle of that space, and the
@@ -383,6 +383,10 @@ def normalize_compact(path, folder, exercise='', inner=160, min_dist=44):
         both = np.isfinite(ar) & np.isfinite(bl)
         if both.any():
             off = max(off, np.max(ar[both] - bl[both]) + min_dist)
+        # Elin 2026-12-20: no limb may reach in under or over the arrow, so the
+        # whole figures keep box_gap px apart (not only at arrow height).
+        if box_gap and np.isfinite(ar).any() and np.isfinite(bl).any():
+            off = max(off, np.nanmax(np.where(np.isfinite(ar), ar, np.nan)) - np.nanmin(np.where(np.isfinite(bl), bl, np.nan)) + box_gap)
         xs_off.append(int(round(off)))
         arrows_at.append(((L + off + R0) / 2, cy))
     left_ext = min(0, min(xs_off))
