@@ -790,7 +790,7 @@ const trainingProfiles = {
   male: {
     level: 2.5,
     weeklyPasses: 1.5,
-    guide: 'Helkroppsstyrka med tydliga steg för att börja eller komma tillbaka.',
+    guide: 'Bygg upp styrkan i din takt. Träna hela kroppen hemma med kroppsvikt och miniband eller på gym.',
     name: 'Build Up',
     weights: {
       Rygg: 20,

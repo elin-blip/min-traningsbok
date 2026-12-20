@@ -106,6 +106,21 @@ function muscleNeeds(now = Date.now()) {
   return { need, started: activity.length > 0, normalize };
 }
 
+function isBuildUpHome(pass) {
+  return profile === 'male' && pass?.place?.includes('Hemma') && !pass.office;
+}
+
+function buildUpHomeExercise(exercise) {
+  return Boolean(exercise) && (exercise.equipment_required || []).every(item =>
+    ['Miniband', 'Matta', 'Vägg', 'Stol', 'Trappsteg'].includes(item)
+  );
+}
+
+function homeBandLabel(pass) {
+  return isBuildUpHome(pass) && latest(pass)?.ids.some(id =>
+    get(id)?.equipment_required?.includes('Miniband')) ? ' · Miniband' : '';
+}
+
 function suggestedPasses() {
   const { weights: target, practice: practiceGoals } = trainingProfiles[profile];
   const normalize = labels => [
@@ -201,7 +216,11 @@ function suggestedPasses() {
     )
     .filter(log => Number.isFinite(log.time))
     .sort((a, b) => b.time - a.time)
-    .slice(0, 3);
+    .slice(0, 6);
+  // Count completed Build Up sessions, excluding warm-ups and office breaks.
+  const buildSessions = latestPasses.filter(log =>
+    passes.some(pass => pass.id === log.pass && pass.maleOnly && pass.focus !== 'recovery')
+  ).length;
   const strengthDays = new Set(
     recent
       .filter(
@@ -310,7 +329,7 @@ function suggestedPasses() {
     // The restart pass only while it is not among the last three passes;
     // someone who trains every third week should not restart every time.
     const restartId = placeFilter === 'Hemma' ? 'P090' : 'P026';
-    const restartDone = latestPasses.some(log => log.pass === restartId);
+    const restartDone = latestPasses.slice(0, 3).some(log => log.pass === restartId);
     const startingPreference = restarting
       ? pass.id === restartId && !restartDone
         ? 38
@@ -321,7 +340,13 @@ function suggestedPasses() {
     // Counted in passes, not days, so it works just as well for someone who
     // trains every other week: −25 for the latest pass, −15 and −8 for the two before.
     const recentIndex = latestPasses.findIndex(log => log.pass === pass.id);
-    const recentPassPenalty = recentIndex < 0 ? 0 : [25, 15, 8][recentIndex];
+    const recentPassPenalty = [25, 15, 8][recentIndex] || 0;
+    // At home there are enough full-body sessions to vary the movements across weeks.
+    const homeBuild = isBuildUpHome(pass) && placeFilter === 'Hemma';
+    const rotationPenalty = homeBuild && !restarting ? [26, 23, 19, 16, 11, 6][recentIndex] || 0 : 0;
+    const homeProgress = !homeBuild ? 0
+      : pass.id === 'P095' && buildSessions === 1 ? 18
+      : pass.stepTwo && buildSessions >= 4 && !restarting ? 6 : 0;
     // A pass done many times is probably liked (+1 per time, up to +4, kept
     // small so a few passes do not lock into a loop). Passes not tried yet get
     // +6 so the whole passbank comes up over time.
@@ -352,8 +377,8 @@ function suggestedPasses() {
       activeLifeFit +
       startingPreference +
       ratingBias -
-      recentPassPenalty -
-      (pass.stepTwo && (restarting || loggedPasses < 4) ? 30 : 0)
+      recentPassPenalty - rotationPenalty + homeProgress -
+      (pass.stepTwo && (restarting || (isBuildUpHome(pass) ? buildSessions : loggedPasses) < 4) ? 30 : 0)
     );
   }
 
@@ -422,7 +447,9 @@ function suggestedPasses() {
     return 'Det här passet tränar det som fått minst fokus på sistone.';
   }
 
-  const eligible = matching();
+  const eligible = matching().filter(pass =>
+    !isBuildUpHome(pass) || latest(pass).ids.every(id => buildUpHomeExercise(get(id)))
+  );
   const workouts = eligible.filter(pass => !pass.office);
   const sorted = (workouts.length ? workouts : eligible).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
   try {
@@ -503,7 +530,7 @@ function warmupTip(pass) {
 function suggestionButton(pass, featured = false) {
   const version = latest(pass);
   return `<button class="suggestion-pass ${featured ? 'suggestion-featured' : ''}" onclick="openPass(${version.id})">
-    <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</small></span>
+    <span>${esc(pass.name)}<small>${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}${homeBandLabel(pass)}</small></span>
     ${featured ? '<span class="suggestion-open">Öppna pass <span aria-hidden="true">›</span></span>' : '<span class="passbank-chevron" aria-hidden="true"></span>'}
   </button>`;
 }
@@ -524,7 +551,7 @@ function nextPassHero(pass) {
     <div class="next-hero-text">
       <h2 id="suggestions-title" class="next-hero-label">Mitt nästa pass</h2>
       <h3 class="next-hero-name">${esc(pass.name)}</h3>
-      <p class="next-hero-meta">${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}</p>
+      <p class="next-hero-meta">${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}${homeBandLabel(pass)}</p>
       ${why}
       <button class="next-hero-start suggestion-featured" data-name="${esc(pass.name)}" onclick="openPass(${version.id})">Starta passet <span aria-hidden="true">›</span></button>
     </div>

@@ -586,8 +586,9 @@ function pickExercise(i, add, hide = false) {
   if (!app.querySelector('.swap-view')) passScrollY = window.scrollY;
   const original = get(session[i]?.id);
   const taken = new Set([...active.ids, ...session.map(entry => entry.id)]);
+  const homeBuild = isBuildUpHome(passes.find(pass => pass.id === active.pass));
   const candidates = bank.filter(
-    e => !taken.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
+    e => (!homeBuild || buildUpHomeExercise(e)) && !taken.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
   );
   let list;
   if (add || !original) {
@@ -642,6 +643,25 @@ function passTotalLine(pass) {
 }
 // Only the parts of the old "Passupplägg" text needed to do the pass right:
 // rounds and superset pairs. Warm-up, rest and progression live elsewhere.
+function homeProgression(pass) {
+  if (!isBuildUpHome(pass) || pass.own || pass.focus === 'recovery') return '';
+  const hints = {
+    P090: 'Börja på knä om du vill. Prova en armhävning på tå när du är redo.',
+    P091: 'När utfallen känns stadiga kan du ta tre sekunder på vägen ner.',
+    P092: 'Prova att hålla sidoplankan fem sekunder längre på varje sida.',
+    P093: 'Gör en kort paus i botten av varje utfall när du har hittat balansen.',
+    P094: 'Börja med två varv om du vill. Lägg till det tredje när det känns bra.',
+    P095: 'Sätt dig mjukt på stolen. Prova sedan att bara nudda sitsen innan du reser dig.',
+    P096: 'Börja med sex drag per arm. Öka till åtta innan du provar ett trögare band.',
+    P097: 'Pausa en sekund i toppläget på höftlyften när du kan hålla bäckenet rakt.',
+    P098: 'Öka med en repetition i taget. Välj ett trögare band först när tio drag per arm känns lätta.',
+    P099: 'Prova att sänka handen långsamt under tre sekunder i varje bicepscurl.',
+    P085: 'Gör först fler repetitioner inom intervallet. Byt sedan till ett trögare band.'
+  };
+  if (!hints[pass.id] || !hasStandardPassExercises(pass, active)) return '';
+  return `<details class="pass-more"><summary>Så kan du gå vidare</summary><p>${esc(hints[pass.id])}</p></details>`;
+}
+
 function passEssentials(pass) {
   const text = (pass.setup || '')
     .split(/(?<=\.)\s+/)
@@ -656,7 +676,7 @@ function passEssentials(pass) {
   const feelLines = feel
     ? `<p class="pass-feel"><strong>Så ska det kännas:</strong> ${esc(activeLifeFeelText[feel[0]])}</p><details class="pass-more"><summary>Vill du ha mer?</summary><p>${esc(feel[1])}</p></details>`
     : '';
-  return (clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '') + feelLines;
+  return (clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '') + feelLines + homeProgression(pass);
 }
 // The round count is said once above the exercises, so it is left out of each dose.
 function doseWithoutRounds(dose) {

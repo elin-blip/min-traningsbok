@@ -1,4 +1,6 @@
 const illustrationAssets = {
+  "illustrationer/strength-build/E163.png": ["buildup-e163-v1.webp", 920, 460],
+  "illustrationer/strength-build/E164.png": ["buildup-e164-v1.webp", 920, 460],
   "illustrationer/E128.png": ["42b00f7f838fcd881cd2.webp", 920, 460],
   "illustrationer/E135.png": ["98172ea05643c35d4436.webp", 920, 460],
   "illustrationer/E134.png": ["30cea067fb2b0e9db69c.webp", 920, 460],
