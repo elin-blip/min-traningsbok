@@ -774,10 +774,10 @@ function scrollStep(direction) {
   cancelAnimationFrame(scrollStepFrame);
   const from = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 0.9)));
+  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 1.6)));
   const start = performance.now();
   const step = now => {
-    const t = Math.min(1, (now - start) / 450);
+    const t = Math.min(1, (now - start) / 600);
     window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
     if (t < 1) scrollStepFrame = requestAnimationFrame(step);
   };
@@ -788,8 +788,18 @@ function scrollStep(direction) {
   const steps = document.getElementById('scroll-steps');
   if (!steps) return;
   let touchedAt = 0;
+  // iPhone does not move the page from a script while the finger is still on
+  // the screen, so the touch only stops the glide and the step starts when the
+  // finger lifts (Elin 2026-12-20).
   steps.addEventListener(
     'touchstart',
+    event => {
+      if (event.target.closest('button[data-step]')) event.preventDefault();
+    },
+    { passive: false }
+  );
+  steps.addEventListener(
+    'touchend',
     event => {
       const button = event.target.closest('button[data-step]');
       if (!button || button.disabled) return;
