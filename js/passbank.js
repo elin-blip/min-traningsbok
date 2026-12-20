@@ -752,3 +752,24 @@ function welcomeBlock() {
     trainingProfiles[profile].guide ? `<p class="welcome-guide">${esc(trainingProfiles[profile].guide)}</p>` : ''
   }</section>`;
 }
+
+// iPhone swallows the first tap while the page is still gliding after a swipe
+// (it only stops the scroll). Act on the touch itself so one tap is enough
+// (Elin 2026-12-20); the click that may follow is ignored.
+(() => {
+  const button = document.getElementById('passbank-shortcut');
+  if (!button) return;
+  let touchedAt = 0;
+  button.addEventListener(
+    'touchstart',
+    event => {
+      event.preventDefault();
+      touchedAt = Date.now();
+      usePassbankShortcut();
+    },
+    { passive: false }
+  );
+  button.addEventListener('click', () => {
+    if (Date.now() - touchedAt > 800) usePassbankShortcut();
+  });
+})();

@@ -4271,3 +4271,4 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 #app .next-hero-photo{cursor:pointer}
 #app .next-hero-text{pointer-events:none}
 #app .next-hero-text button,#app .next-hero-text a{pointer-events:auto}
+#passbank-shortcut{touch-action:manipulation}

@@ -487,3 +487,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Hero-utsnitten 2–5 görs om utifrån ansiktets läge (tools/hero_crops.py): inzoomade, ansiktet ca 62 % in från vänster, ?v=4.
 - 2026-12-20: Justerat Build Up bänkbild (personen mer åt vänster), Performance bänkbild (inzoomad) och Performance huvudbild hero-performance.webp (mannen mer åt höger, från valkommen.webp).
 - 2026-12-20: Flytande knappen på passbanken följer scrollriktningen: "↓ Till botten" när man scrollar ner, "↑ Till toppen" när man scrollar upp eller är nära slutet.
+- 2026-12-20: Flytande knappen reagerar på touchstart (iPhone tar annars första trycket till att stoppa scrollningen). Ingen inline onclick; click-lyssnare för mus, ignoreras direkt efter touch.
