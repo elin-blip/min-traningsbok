@@ -633,18 +633,8 @@ function home(showSupportPasses = false) {
 
 // Floating shortcut once you have scrolled down a page: "← Passbank" on other
 // pages, and the suggested pass on the Passbank itself.
-// On the passbank the button follows the scroll direction (Elin 2026-12-20):
-// "↓ Till botten" while scrolling down, "↑ Till toppen" while scrolling up or near the end.
-let shortcutLastY = window.scrollY;
-let shortcutDown = false;
 function updatePassbankShortcut() {
-  const y = window.scrollY;
-  if (Math.abs(y - shortcutLastY) > 4) {
-    shortcutDown = y > shortcutLastY;
-    shortcutLastY = y;
-  }
-  const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
-  const towardBottom = shortcutDown && !nearEnd;
+  const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 40;
   const button = document.getElementById('passbank-shortcut');
   if (!button) return;
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
@@ -662,14 +652,19 @@ function updatePassbankShortcut() {
   const inOwnPicker = Boolean(app.querySelector('.own-picker'));
   const inOwnForm = Boolean(app.querySelector('.own-exercise-form'));
   const inOwnEditor = !inOwnForm && Boolean(app.querySelector('.own-editor'));
-  button.hidden =
-    window.scrollY < 300 || inOwnEditor || (onPassbank && (!name || heroVisible));
+  button.hidden = window.scrollY < 300 || inOwnEditor || onPassbank;
+  // On the passbank: up and down buttons that move one step at a time (Elin 2026-12-20).
+  const steps = document.getElementById('scroll-steps');
+  if (steps) {
+    steps.hidden = !onPassbank || window.scrollY < 300 || !name || heroVisible;
+    steps.querySelector('[data-step="1"]').disabled = nearEnd;
+  }
   const inLibrary = Boolean(app.querySelector('.library-nav'));
   const inSwap = Boolean(app.querySelector('.swap-view'));
   button.textContent = inOwnPicker || inOwnForm
     ? '← Tillbaka till passet'
     : onPassbank
-    ? (towardBottom ? '↓ Till botten' : '↑ Till toppen')
+    ? ''
     : inLibrary
       ? '← Tillbaka'
       : inSwap
@@ -688,10 +683,7 @@ function usePassbankShortcut() {
     return;
   }
   // On the passbank: back up to Mitt nästa pass (Elin 2026-12-20).
-  if (suggestion) {
-    const down = document.getElementById('passbank-shortcut')?.textContent.includes('botten');
-    return window.scrollTo({ top: down ? document.documentElement.scrollHeight : 0, behavior: 'smooth' });
-  }
+  if (suggestion) return window.scrollTo({ top: 0, behavior: 'smooth' });
   // From an open pass, leave the same way as "← Min passbank" at the top, so a
   // swapped exercise gives the same warning (Elin 2026-12-20).
   else if (app.querySelector('.pass-main-heading') || (typeof historyReturn !== 'undefined' && historyReturn)) {
@@ -771,5 +763,44 @@ function welcomeBlock() {
   );
   button.addEventListener('click', () => {
     if (Date.now() - touchedAt > 800) usePassbankShortcut();
+  });
+})();
+
+// One step up or down per tap. Moved frame by frame from the script, so a tap
+// during the glide after a swipe moves the page at once (iPhone otherwise only
+// stops the glide).
+let scrollStepFrame = 0;
+function scrollStep(direction) {
+  cancelAnimationFrame(scrollStepFrame);
+  const from = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 0.6)));
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / 260);
+    window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) scrollStepFrame = requestAnimationFrame(step);
+  };
+  window.scrollTo(0, from);
+  scrollStepFrame = requestAnimationFrame(step);
+}
+(() => {
+  const steps = document.getElementById('scroll-steps');
+  if (!steps) return;
+  let touchedAt = 0;
+  steps.addEventListener(
+    'touchstart',
+    event => {
+      const button = event.target.closest('button[data-step]');
+      if (!button || button.disabled) return;
+      event.preventDefault();
+      touchedAt = Date.now();
+      scrollStep(Number(button.dataset.step));
+    },
+    { passive: false }
+  );
+  steps.addEventListener('click', event => {
+    const button = event.target.closest('button[data-step]');
+    if (button && Date.now() - touchedAt > 800) scrollStep(Number(button.dataset.step));
   });
 })();
