@@ -633,7 +633,18 @@ function home(showSupportPasses = false) {
 
 // Floating shortcut once you have scrolled down a page: "← Passbank" on other
 // pages, and the suggested pass on the Passbank itself.
+// On the passbank the button follows the scroll direction (Elin 2026-12-20):
+// "↓ Till botten" while scrolling down, "↑ Till toppen" while scrolling up or near the end.
+let shortcutLastY = window.scrollY;
+let shortcutDown = false;
 function updatePassbankShortcut() {
+  const y = window.scrollY;
+  if (Math.abs(y - shortcutLastY) > 4) {
+    shortcutDown = y > shortcutLastY;
+    shortcutLastY = y;
+  }
+  const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 300;
+  const towardBottom = shortcutDown && !nearEnd;
   const button = document.getElementById('passbank-shortcut');
   if (!button) return;
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
@@ -658,7 +669,7 @@ function updatePassbankShortcut() {
   button.textContent = inOwnPicker || inOwnForm
     ? '← Tillbaka till passet'
     : onPassbank
-    ? '↑ Till toppen'
+    ? (towardBottom ? '↓ Till botten' : '↑ Till toppen')
     : inLibrary
       ? '← Tillbaka'
       : inSwap
@@ -677,7 +688,10 @@ function usePassbankShortcut() {
     return;
   }
   // On the passbank: back up to Mitt nästa pass (Elin 2026-12-20).
-  if (suggestion) return window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (suggestion) {
+    const down = document.getElementById('passbank-shortcut')?.textContent.includes('botten');
+    return window.scrollTo({ top: down ? document.documentElement.scrollHeight : 0, behavior: 'smooth' });
+  }
   // From an open pass, leave the same way as "← Min passbank" at the top, so a
   // swapped exercise gives the same warning (Elin 2026-12-20).
   else if (app.querySelector('.pass-main-heading') || (typeof historyReturn !== 'undefined' && historyReturn)) {
