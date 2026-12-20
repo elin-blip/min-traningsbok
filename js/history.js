@@ -1188,6 +1188,8 @@ function scrollToHistory() {
 }
 // "← Min passbank" in a pass: back to the history if the pass was opened there.
 function leavePass() {
+  if (typeof confirmLeaveSwaps === 'function' && !confirmLeaveSwaps()) return;
+  passSwaps = {};
   const back = historyReturn;
   historyReturn = null;
   if (back && back.profile !== profile) {

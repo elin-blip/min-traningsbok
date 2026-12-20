@@ -169,31 +169,32 @@ function uncheckPassActivity(id, checkbox) {
 
 const swapIcon =
   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>';
-// Swaps made with "Byt ut övning" only count for today: { versionId: { date, swaps } }.
-function todaySwaps(versionId) {
-  const entry = db.daySwaps?.[versionId];
-  return entry && entry.date === activityDay(new Date()) ? entry.swaps : {};
-}
+// Swaps ("Byt ut övning" or an easier or harder variant) only last while the
+// pass is open; leaving the pass brings the planned exercises back (Elin 2026-12-20).
+// { planned id: chosen id }
+let passSwaps = {};
 function swapForToday(i, id) {
   const oldId = session[i]?.id;
   if (!oldId || !get(id)) return;
-  const stored = active.ids.includes(oldId)
+  const planned = active.ids.includes(oldId)
     ? oldId
-    : Object.keys(todaySwaps(active.id)).find(key => todaySwaps(active.id)[key] === oldId) || oldId;
-  const swaps = { ...todaySwaps(active.id), [stored]: id };
-  if (swaps[stored] === stored) delete swaps[stored];
-  db.daySwaps = { ...(db.daySwaps || {}), [active.id]: { date: activityDay(new Date()), swaps } };
-  persist();
+    : Object.keys(passSwaps).find(key => passSwaps[key] === oldId) || oldId;
+  passSwaps = { ...passSwaps, [planned]: id };
+  if (passSwaps[planned] === planned) delete passSwaps[planned];
   session[i] = { id, done: false, skip: false };
   backToPass();
+}
+// Asks before leaving a pass with swaps that would be lost. Not after the pass is registered.
+function confirmLeaveSwaps() {
+  if (ending || !Object.keys(passSwaps).length || !app.querySelector('.pass-main-heading, .swap-view')) return true;
+  return confirm('Om du lämnar passet sparas inte övningsbytet. Vill du lämna passet?');
 }
 function openPass(id) {
   activeLifeNotes.clear();
   active = db.versions.find(version => version.id === id);
-  const swaps = todaySwaps(active.id);
+  passSwaps = {};
   session = active.ids
     .filter(id => !sharedArchived.includes(id))
-    .map(id => swaps[id] || id)
     .map(id => {
       const checked = todayExerciseActivity(id, active.id);
       return checked
@@ -425,7 +426,7 @@ function showVariants(i, ids, first, label) {
     .filter(Boolean)
     .map(e => (taken.has(e.id) ? swapChoice(e, i, false, false).replace(/<button type="button" class="swap-pick"[^>]*>Välj<\/button>/, '<small class="muted">Finns i passet</small>') : swapChoice(e, i, false, false)))
     .join('');
-  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller bara idag.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
+  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller tills du lämnar passet.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
   window.scrollTo(0, 0);
 }
 
@@ -573,7 +574,7 @@ function savePassExercises(ids) {
   const byId = new Map(session.map(entry => [entry.id, entry]));
   session = ids
     .filter(id => !sharedArchived.includes(id))
-    .map(id => byId.get(id) || { id, done: false, skip: false });
+    .map(id => byId.get(passSwaps[id] || id) || { id: passSwaps[id] || id, done: false, skip: false });
   render();
 }
 function change(i, remove) {
@@ -691,7 +692,7 @@ function pickExercise(i, add, hide = false) {
     ? `<p class="muted">${esc(name)} döljs i biblioteket och tas bort ur profilens pass. Välj en övning att ersätta den med i det här passet, eller dölj den utan att ersätta.</p><button onclick="removeEverywhere('${original.id}')">Dölj utan att ersätta</button>`
     : add
       ? ''
-      : '<p class="muted swap-note">Bytet gäller bara idag.</p>';
+      : '<p class="muted swap-note">Bytet gäller tills du lämnar passet.</p>';
   app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
     list || '<p>Alla övningar finns redan i passet.</p>'
   }</div></div>`;
