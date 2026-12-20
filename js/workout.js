@@ -404,7 +404,7 @@ function render() {
       const names = exerciseTitle(e);
       const technique = exerciseTechnique(e, isActiveLife, 'tech-' + e.id);
       const alternativeText = alternative
-        ? textDetail(pass.alternativeLabel || 'Alternativ', `<small>${esc(alternative)}</small>`, false, 'alt-' + e.id)
+        ? textDetail(pass.alternativeLabel || 'Enklare variant', `<small>${esc(alternative)}</small>`, false, 'alt-' + e.id)
         : '';
       const shown = shownDone(s);
       const doneButton = `<button type="button" class="done-button${shown ? ' is-done' : ''}" aria-pressed="${shown}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!shown})"><span class="done-mark" aria-hidden="true">${shown ? '✓' : ''}</span>Klar</button>`;

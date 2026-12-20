@@ -472,3 +472,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - Resultat (mål/före→efter, %): Balance hemma rygg 20/12→20, baksida lår 8/3→7, bål 15/23→17; Balance gym bröst 7/14→10; Build Up hemma baksida 8/3→8, säte 8/18→13; Sculpt axlar 10/18→15; Active Life bål 14/8→14. Kvar att bevaka: framsida lår lågt i Sculpt (9/15) och Performance (7/12), Build Up hemma rygg (~13/20).
 - Nytt: "Gör det tuffare: …" under dosen för kroppsvikts- och bandövningar utan vikttips (`harderVariants` i workout.js), t.ex. armhävning → fötterna på en stol.
 - E163 (Balance), E165–E168 saknar bilder i flera profiler: "Bild kommer snart".
+- 2026-12-20: Raden "Alternativ" under krävande övningar heter nu "Enklare variant" (motsats till "Gör det tuffare"). Alla `technicalAlternatives` skrivna med appens svenska övningsnamn. Active Life behåller egen etikett.
