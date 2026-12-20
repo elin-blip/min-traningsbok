@@ -467,5 +467,8 @@ const illustrationAssets = {
   "illustrationer/strength-build/E039.png": ["f64db7bc1116c7e5a93b.webp", 920, 460],
   "illustrationer/strength-build/E040.png": ["88819eab449d1af822e4.webp", 920, 460],
   "illustrationer/strength-build/E041.png": ["c84aa8a92895152ed26b.webp", 920, 460],
-  "illustrationer/strength-build/E042.png": ["45ef58b84c6e1a1e0082.webp", 920, 460]
+  "illustrationer/strength-build/E042.png": ["45ef58b84c6e1a1e0082.webp", 920, 460],
+  "illustrationer/strength-build/E168.png": ["e507ec2ed0f1b7637851.webp", 920, 460],
+  "illustrationer/strength-build/E165.png": ["ab7d97a2d8e84922544d.webp", 920, 460],
+  "illustrationer/E168.png": ["a0fafd0a2472cdbd9950.webp", 920, 460]
 };
