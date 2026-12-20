@@ -633,8 +633,16 @@ function home(showSupportPasses = false) {
 
 // Floating shortcut once you have scrolled down a page: "← Passbank" on other
 // pages, and the suggested pass on the Passbank itself.
+// One button that follows the scroll direction: "↓ Ner" while scrolling down,
+// "↑ Upp" while scrolling up or at the end (Elin 2026-12-20).
+let stepLastY = window.scrollY;
+let stepDown = true;
 function updatePassbankShortcut() {
   const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 40;
+  if (!scrollStepFrame && Math.abs(window.scrollY - stepLastY) > 6) {
+    stepDown = window.scrollY > stepLastY;
+    stepLastY = window.scrollY;
+  }
   const button = document.getElementById('passbank-shortcut');
   if (!button) return;
   const onPassbank = Boolean(app.querySelector('.passbank-header'));
@@ -657,7 +665,9 @@ function updatePassbankShortcut() {
   const steps = document.getElementById('scroll-steps');
   if (steps) {
     steps.hidden = !onPassbank || window.scrollY < 300 || !name || heroVisible;
-    steps.querySelector('[data-step="1"]').disabled = nearEnd;
+    const down = stepDown && !nearEnd;
+    steps.querySelector('[data-step="1"]').hidden = !down;
+    steps.querySelector('[data-step="-1"]').hidden = down;
   }
   const inLibrary = Boolean(app.querySelector('.library-nav'));
   const inSwap = Boolean(app.querySelector('.swap-view'));
@@ -780,6 +790,11 @@ function scrollStep(direction) {
     const t = Math.min(1, (now - start) / 600);
     window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
     if (t < 1) scrollStepFrame = requestAnimationFrame(step);
+    else {
+      scrollStepFrame = 0;
+      stepLastY = window.scrollY;
+      updatePassbankShortcut();
+    }
   };
   window.scrollTo(0, from);
   scrollStepFrame = requestAnimationFrame(step);

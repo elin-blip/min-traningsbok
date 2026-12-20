@@ -4283,3 +4283,6 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 #app #profile-menu .profile-card[aria-selected='true']{background:#f7f6f4;border:2px solid var(--dot)}
 #app .profile-card.profile-card{background:#f7f6f4;border:1px solid #ecebe8;box-shadow:none}
 #app .profile-card.profile-card[aria-selected='true']{background:#f7f6f4;border:2px solid var(--dot)}
+.scroll-steps button{width:auto;padding:0 20px;font-size:17px}
+.scroll-steps button[hidden]{display:none}
+.scroll-steps button+button{border-left:0}
