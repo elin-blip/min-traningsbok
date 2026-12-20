@@ -4268,3 +4268,6 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 }
 .variant-link{all:unset;cursor:pointer;color:#6b4fa3;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .variant-link:focus-visible{outline:2px solid #6b4fa3;outline-offset:2px;border-radius:3px}
+#app .next-hero-photo{cursor:pointer}
+#app .next-hero-text{pointer-events:none}
+#app .next-hero-text button,#app .next-hero-text a{pointer-events:auto}

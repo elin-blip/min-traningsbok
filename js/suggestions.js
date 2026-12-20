@@ -536,13 +536,28 @@ function suggestionButton(pass, featured = false) {
 // (valkommen.webp); the profile picker uses bilder/profil-<profile>.webp from the
 // second group picture (Elin 2026-12-19).
 const heroPhotoVersion = 3;
+// Several photos per profile, one per day in turn, so the hero is not the same
+// every time (Elin 2026-12-20). Tapping the photo shows the next one. Cut from
+// the newer pictures with the same person (bench, lunge, phone, group pictures).
+const heroPhotoCount = { female: 5, male: 4, sculpt: 4, performance: 5, 'active-life': 4 };
+let heroPhotoOffset = 0;
+function heroPhotoSrc() {
+  const count = heroPhotoCount[profile] || 1;
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  const n = (((day + heroPhotoOffset) % count) + count) % count;
+  return n ? `bilder/hero-${profile}-${n + 1}.webp?v=1` : `bilder/hero-${profile}.webp?v=1`;
+}
+function nextHeroPhoto(img) {
+  heroPhotoOffset++;
+  img.src = heroPhotoSrc();
+}
 function nextPassHero(pass) {
   const version = latest(pass);
   const why = nextPassReason
     ? `<p class="next-hero-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>${esc(nextPassReason.replace(/\.$/, ""))}${hasTrainingHistory() ? '<button type="button" class="why-link" onclick="showNeedMap()">Se Mina muskler ›</button>' : ''}</span></p>`
     : '';
   return `<article class="next-hero">
-    <img class="next-hero-photo" src="bilder/hero-${profile}.webp?v=1" alt="" aria-hidden="true">
+    <img class="next-hero-photo" src="${heroPhotoSrc()}" alt="" aria-hidden="true" onclick="nextHeroPhoto(this)">
     <div class="next-hero-text">
       <h2 id="suggestions-title" class="next-hero-label">Mitt nästa pass</h2>
       <h3 class="next-hero-name">${esc(pass.name)}</h3>
