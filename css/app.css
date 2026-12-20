@@ -4150,30 +4150,7 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   font-size: clamp(24px, 7.4vw, 32px);
   white-space: nowrap;
 }
-/* Mina muskler as a row among Alternativa pass and Filter, same triangle (Elin 2026-12-20). */
-#app .need-panel > summary {
-  justify-content: flex-start;
-}
-#app .need-panel > summary > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-#app .need-panel > summary > span:first-child::before {
-  content: '';
-  border-style: solid;
-  border-width: 5px 0 5px 8px;
-  border-color: transparent transparent transparent #252525;
-  margin-right: 2px;
-}
-#app .need-panel[open] > summary > span:first-child::before {
-  border-width: 8px 5px 0 5px;
-  border-color: #252525 transparent transparent transparent;
-  margin-right: 0;
-}
-#app .need-panel[open] {
-  padding-bottom: 12px;
-}
+
 #app .passbank-header h1 {
   font-size: clamp(22px, 6.6vw, 30px);
 }

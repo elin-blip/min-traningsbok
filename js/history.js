@@ -650,7 +650,7 @@ function muscleNeedMap(nextPass) {
       trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
-  return `<details class="need-panel"${needPanelOpen() ? ' open' : ''} ontoggle="rememberNeedPanel(this)"><summary class="passbank-tool-row"><span>Mina muskler</span></summary>
+  return `<details class="need-panel"${needPanelOpen() ? ' open' : ''} ontoggle="rememberNeedPanel(this)"><summary>Mina muskler</summary>
     <p class="need-focus">Kartan visar vilka muskelgrupper som kan prioriteras utifrån din träningsprofil och tidigare träning.</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött har högre prioritet" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
     <div class="need-legend" aria-hidden="true"><span>Lägre prioritet</span><i></i><span>Högre prioritet</span></div>

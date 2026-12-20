@@ -517,7 +517,6 @@ function home(showSupportPasses = false) {
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
     </nav>
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
-    <div class="passbank-tools need-tools">${muscleNeedMap(suggestion)}</div>
     ${
       favorites.length
         ? `<section class="passbank-list favorite-passes${foldedSection('fav') ? ' folded' : ''}" aria-labelledby="favorite-passes-title">
@@ -563,6 +562,7 @@ function home(showSupportPasses = false) {
       </article>
     </section>
     <footer>
+      ${muscleNeedMap(suggestion)}
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
