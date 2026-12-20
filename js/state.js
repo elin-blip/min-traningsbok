@@ -75,22 +75,22 @@ try {
   storage = false;
 }
 const standardPasses = [
-  { id: 'P001', name: 'Ben, balans & spänst', ids: ['E001', 'E002', 'E003'] },
-  { id: 'P002', name: 'Höftrörlighet & sätesstyrka', ids: ['E004', 'E005'], equipment: 'Vägg' },
-  { id: 'P003', name: 'Skidstyrka & höftkontroll', ids: ['E006', 'E007', 'E008', 'E009'] },
+  { id: 'P001', name: 'Ben, balans & spänst', ids: ['E001', 'E002', 'E003'], duration: 'Ca 12 min' },
+  { id: 'P002', name: 'Höftrörlighet & sätesstyrka', ids: ['E004', 'E005'], equipment: 'Vägg', duration: 'Ca 8 min' },
+  { id: 'P003', name: 'Skidstyrka & höftkontroll', ids: ['E006', 'E007', 'E008', 'E009'], duration: 'Ca 15 min' },
   {
     id: 'P004',
     name: 'Bålkontroll & bäckenstabilitet',
     ids: ['E010', 'E011'],
     equipment: 'Foam roller, kloss',
-    duration: 'Tid ej angiven'
+    duration: 'Ca 8 min'
   },
   {
     id: 'P005',
     name: 'Axlar & stående bålstyrka',
     ids: ['E012', 'E013'],
     equipment: 'Hantlar',
-    duration: 'Tid ej angiven'
+    duration: 'Ca 8 min'
   },
   {
     id: 'P006',

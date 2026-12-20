@@ -51,10 +51,25 @@ function hasStandardPassExercises(pass, version) {
 function listDuration(text) {
   return text.replace(/^Ca /, '');
 }
+// Every pass shows a time (Elin 2026-12-20). A pass with changed exercises, or
+// an own pass, is estimated from the time each exercise takes in the passes.
 function passDuration(pass, version) {
-  return hasStandardPassExercises(pass, version)
-    ? pass.duration || 'Ca 10–15 min'
-    : 'Tid ej uppskattad';
+  if (version && hasStandardPassExercises(pass, version) && /\d/.test(pass.duration || '')) return pass.duration;
+  return estimatedPassDuration(pass, version);
+}
+function estimatedPassDuration(pass, version) {
+  const ids = version?.ids || pass.ids || [];
+  const model = typeof passTimeModel === 'function' ? passTimeModel(pass.id) : null;
+  const seconds =
+    (model?.base || 0) +
+    ids.reduce(
+      (sum, id) =>
+        sum +
+        (model?.each?.[id] ??
+          (typeof estimatedExerciseSeconds === 'function' ? estimatedExerciseSeconds({ id }, []) : 180)),
+      0
+    );
+  return 'Ca ' + Math.max(5, Math.round(seconds / 300) * 5) + ' min';
 }
 // Warm-up and cool-down passes, shown as ordinary pass cards in their own section.
 // Not shown on the passbank any more: warm-ups and cool-downs live inside each pass.
