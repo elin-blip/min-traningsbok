@@ -425,3 +425,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Elin fick vit app på morgonen; gick inte att återskapa (alla profiler, egna pass/övningar, favoriter testade). Felrutan i index.html visar nu felmeddelande och fil:rad i liten grå text och slår till när #app saknar synlig text (inte bara när den saknar barn).
 - 2026-12-20: Sculpt E138 Bröststödd hantelrodd fick egen bild. E137 och E139 från ChatGPT saknade ansikte (lånat från Active Life-stilen i samma konversation) och görs om.
 - 2026-12-20: Performance fick egna bilder för E140 Magrulle, E141 Marklyft med trapbar, E142 Landminepress, E143 Medicinbollsslam, E144 Inverterad rodd. Kvar: Sculpt E137, E139 (görs om med ansikte), Active Life E162 (häl- och tågång otydlig).
+- 2026-12-20: Active Life E162 Häl- och tågång: Elins senaste bild, högra halvan spegelvänd så att hon går åt vänster i hälgången (vänder, som texten säger).
