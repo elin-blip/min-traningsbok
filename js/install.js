@@ -142,7 +142,7 @@ async function shareTrainingBook() {
     try {
       await navigator.share({
         title: 'Min Träningsbok',
-        text: 'Kolla in Min Träningsbok – för enkel och rolig träning. Den föreslår nästa pass. Gratis och utan inloggning.',
+        text: 'Jag vill tipsa om Min Träningsbok! En gratis träningsapp som föreslår ditt nästa pass för enkel och rolig träning. Ingen inloggning behövs.',
         url
       });
     } catch (e) {}
