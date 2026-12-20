@@ -4215,3 +4215,17 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
   width: auto;
   margin: 0;
 }
+/* "Se Mina muskler" under the reason in Mitt nästa pass. */
+#app .next-hero-why .why-link {
+  display: block;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--profile-accent, #a0526e);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}

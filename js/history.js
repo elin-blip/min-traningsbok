@@ -563,6 +563,19 @@ function rememberNeedPanel(panel) {
   } catch (e) {}
 }
 
+// Link from the reason in Mitt nästa pass down to the map (Elin 2026-12-20).
+function hasTrainingHistory() {
+  return Object.values(historyByProfile()).some(
+    data => data.versions?.some(version => version.logs?.length) || data.exerciseActivity?.length
+  );
+}
+function showNeedMap() {
+  const panel = document.querySelector('.need-panel');
+  if (!panel) return;
+  panel.open = true;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function muscleNeedMap(nextPass) {
   const started = Object.values(historyByProfile()).some(
     data =>
