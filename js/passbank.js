@@ -515,6 +515,7 @@ function home(showSupportPasses = false) {
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
+      ${passFiltersHtml}
     </nav>
     <button class="manual-add" onclick="editManualActivity()">+ Lägg till egen träning</button>
     ${
@@ -528,7 +529,6 @@ function home(showSupportPasses = false) {
     ${typeof ownPassSection === 'function' ? ownPassSection() : ''}
     <section class="passbank-list${foldedSection('all') ? ' folded' : ''}" aria-labelledby="passbank-list-title">
       <h2 class="passbank-list-heading fold-heading" id="passbank-list-title">${foldButton('all', 'Alla träningspass')}</h2>
-      <div class="passbank-tools list-filter">${passFiltersHtml}</div>
       ${
         isActiveLife
           ? activeLifeCategories
