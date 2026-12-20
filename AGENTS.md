@@ -11,6 +11,14 @@ Instructions for any AI assistant or developer working on this repo (Codex, Chat
 
 Read the whole file before you start.
 
+
+## Tonalitet (Elin 2026-12-20, gäller all text framöver)
+Min Träningsbok ska kännas som en kunnig, vänlig och diskret träningskompis.
+- Kunnig: korrekt och faktabaserad, påstå inget appen inte vet (t.ex. kroppens återhämtning).
+- Vänlig: varm, vuxen och avslappnad. Du-form. Inga moralkakor, ingen prestationspress.
+- Diskret: kort, lågmäld, ingen konfetti, inga medaljer eller sviter, inga påminnelser om missade mål.
+- Personifiera inte musklerna. Beskriv vad användaren har gjort.
+
 ## App
 
 - A Swedish, mobile-first static training log, hosted on GitHub Pages.
