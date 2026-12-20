@@ -334,7 +334,7 @@ if __name__ == '__main__':
             print('FAIL', p, e)
 
 
-def normalize_compact(path, folder, exercise='', inner=124, min_dist=30):
+def normalize_compact(path, folder, exercise='', inner=160, min_dist=44):
     """Active Life layout (Elin 2026-12-14): figures packed so the free space at
     arrow height is always `inner` px (arrow + equal margins), never closer than
     `min_dist` px anywhere, the arrow exactly in the middle of that space, and the

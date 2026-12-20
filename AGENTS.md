@@ -426,3 +426,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Sculpt E138 Bröststödd hantelrodd fick egen bild. E137 och E139 från ChatGPT saknade ansikte (lånat från Active Life-stilen i samma konversation) och görs om.
 - 2026-12-20: Performance fick egna bilder för E140 Magrulle, E141 Marklyft med trapbar, E142 Landminepress, E143 Medicinbollsslam, E144 Inverterad rodd. Kvar: Sculpt E137, E139 (görs om med ansikte), Active Life E162 (häl- och tågång otydlig).
 - 2026-12-20: Active Life E162 Häl- och tågång: Elins senaste bild, högra halvan spegelvänd så att hon går åt vänster i hälgången (vänder, som texten säger).
+- 2026-12-20: Active Life-bilderna har mer luft runt pilen: normalize_compact inner 124→160 px och min_dist 30→44 px (Elin). Alla active-life-bilder omnormaliserade; E055, E062 och E075 kunde inte (ingen pil hittad / tom figurgrupp) och är oförändrade.
