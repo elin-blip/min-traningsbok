@@ -385,8 +385,6 @@ function suggestedPasses() {
       return (
         (never || days >= 21 ? 'Det var ett tag sedan du tränade ' : `Det var ${days} dagar sedan du tränade `) +
         label +
-        '. Det här passet fokuserar på ' +
-        groupPronoun(names) +
         '.'
       );
     }
