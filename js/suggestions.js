@@ -403,16 +403,11 @@ function suggestedPasses() {
       .sort((a, b) => b.days - a.days || (target[b.group] || 0) - (target[a.group] || 0))
       .slice(0, 2);
     if (resting.length) {
-      const days = Math.floor(Math.min(...resting.map(item => item.days)));
-      const never = resting.every(item => !lastTrained[item.group]);
       const names = resting.map(item => muscleWords[item.group] || item.group.toLowerCase());
       const label = names.join(' och ');
       // About what you did, not about the body (Elin 2026-12-20).
-      return (
-        (never || days >= 21 ? 'Det var ett tag sedan du tränade ' : `Det var ${days} dagar sedan du tränade `) +
-        label +
-        '.'
-      );
+      // No day count: a number can feel like pressure (Elin 2026-12-20).
+      return 'Du har inte tränat ' + label + ' på ett tag.';
     }
     // The red groups on the map that the pass trains (Elin 2026-12-19).
     const ready = [
