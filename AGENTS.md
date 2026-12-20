@@ -485,3 +485,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Mitt nästa pass har flera foton per profil (heroPhotoCount i suggestions.js): bilder/hero-<profil>.webp plus hero-<profil>-2..5.webp. Utsnitt av samma person från bänkbilden, utfallsbilden, mobilbilden (v2), gruppbild 1 och 3 och Sculpts knäböjsbild. Ett nytt foto per dag; tryck på fotot för nästa. .next-hero-text har pointer-events:none (knapparna auto) så att tryck når fotot. Originalen ligger i /home/claude ("Hero kandidat …").
 - 2026-12-20: Hero-utsnitten 2–5 förskjutna så att personen står längre till höger (bort från texten); ?v=2.
 - 2026-12-20: Hero-utsnitten 2–5 görs om utifrån ansiktets läge (tools/hero_crops.py): inzoomade, ansiktet ca 62 % in från vänster, ?v=4.
+- 2026-12-20: Justerat Build Up bänkbild (personen mer åt vänster), Performance bänkbild (inzoomad) och Performance huvudbild hero-performance.webp (mannen mer åt höger, från valkommen.webp).
