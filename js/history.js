@@ -585,7 +585,7 @@ function muscleNeedMap(nextPass) {
   // The target group's passes a week, which sets how fast the colours turn (Elin 2026-12-19).
   const perWeek = trainingProfiles[profile].weeklyPasses || 2;
   const goal = Number.isInteger(perWeek) ? String(perWeek) : `${Math.floor(perWeek)}–${Math.ceil(perWeek)}`;
-  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler i störst behov av träning. Bygger på din registrerade träning.`;
+  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler som är mest redo för träning. Bygger på din registrerade träning.`;
   let next = '';
   if (nextPass) {
     // The pass's own focus: the muscle groups most of its exercises train
@@ -635,10 +635,20 @@ function muscleNeedMap(nextPass) {
       trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
-  return `<details class="need-panel" open><summary>Mina muskler</summary>
-    <p class="need-focus">${esc(focusLine)}</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: grönt har minst behov av träning, rött störst" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>Minst behov</span><i></i><span>Störst behov</span></div>
+  // Elin 2026-12-20: the map sits right under Mitt nästa pass, folded, and
+  // opens with what the suggestion leans on.
+  const readyGroups = Object.entries(groupNeed)
+    .filter(([group, value]) => value >= 0.45 && groupNames[group])
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([group]) => groupNames[group]);
+  const leanList =
+    readyGroups.length > 1 ? readyGroups.slice(0, -1).join(', ') + ' och ' + readyGroups.at(-1) : readyGroups[0];
+  const lean = leanList ? `Utifrån din senaste träning föreslår vi lite extra fokus på ${leanList}. ` : '';
+  return `<details class="need-panel"><summary class="passbank-tool-row"><span>Mina muskler</span></summary>
+    <p class="need-focus">${esc(lean + focusLine)}</p>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Mindre redo</span><i></i><span>Mest redo</span></div>
     ${next}
   </details>`;
 }

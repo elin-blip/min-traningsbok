@@ -360,10 +360,10 @@ function suggestedPasses() {
   // (roadmap step 1, Elin 2026-12-19). Taken from the same signals as rank().
   function reason(pass) {
     const minutes = passMinutes(pass);
-    if (newUser) return isActiveLife ? 'Ett lugnt pass att börja med.' : `Ett kort pass att börja med, ${minutes} min.`;
+    if (newUser) return isActiveLife ? 'Ett lugnt pass att börja med.' : `Ett kort pass att komma igång med, ${minutes} min.`;
     const lastAny = Math.max(0, ...recent.filter(entry => entry.effort === 1).map(entry => entry.time));
     if (now - lastAny >= 21 * recommendationDay && (pass.id === 'P026' || pass.full))
-      return 'Det var ett tag sedan. Ett helkroppspass att komma igång med.';
+      return 'Vill du komma igång igen? Här är ett helkroppspass att börja med.';
     const resting = [
       ...new Set(latest(pass).ids.flatMap(id => normalize(get(id)?.primary || [])))
     ]
@@ -381,12 +381,13 @@ function suggestedPasses() {
       const never = resting.every(item => !lastTrained[item.group]);
       const names = resting.map(item => groupNames[item.group] || item.group.toLowerCase());
       const label = names.join(' och ');
+      // Warm wording (Elin 2026-12-20), same facts as before.
       return (
-        label.charAt(0).toUpperCase() +
-        label.slice(1) +
-        (never || days >= 21
-          ? ' har inte styrketränats på länge.'
-          : ` har inte styrketränats på ${days} dagar.`)
+        (never || days >= 21 ? 'Det var ett tag sedan ' : `Det var ${days} dagar sedan `) +
+        label +
+        ' fick styrketräna. Här får ' +
+        groupPronoun(names) +
+        ' lite extra uppmärksamhet.'
       );
     }
     // The red groups on the map that the pass trains (Elin 2026-12-19).
@@ -403,23 +404,23 @@ function suggestedPasses() {
       .map(group => groupNames[group] || group.toLowerCase());
     if (ready.length) {
       const label = ready.join(' och ');
-      return label.charAt(0).toUpperCase() + label.slice(1) + ' har störst behov av träning.';
+      return label.charAt(0).toUpperCase() + label.slice(1) + ' är mest redo för träning. Här får ' + groupPronoun(ready) + ' extra fokus.';
     }
     if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
       return pass.focus === 'lower'
-        ? 'Förra passet var för överkroppen, nu är det benens tur.'
-        : 'Förra passet var för benen, nu är det överkroppens tur.';
+        ? 'Du har nyligen tränat överkroppen. I dag ligger fokus på benen.'
+        : 'Du har nyligen tränat benen. I dag ligger fokus på överkroppen.';
     const placeWord = { Gym: 'på gym', Hemma: 'hemma' };
     if (profile === 'female' && placeWord[lastPass?.place] && placeWord[pass.place] && pass.place !== lastPass.place)
-      return `Omväxling: förra passet var ${placeWord[lastPass.place]}, det här är ${placeWord[pass.place]}.`;
+      return `Lite omväxling: förra passet var ${placeWord[lastPass.place]}, i dag blir det ${placeWord[pass.place]}.`;
     const liked = latest(pass).ids.filter(id => db.exerciseThumbs?.[id]?.thumb === 'up').length;
-    if (liked >= 2) return `Med ${liked} övningar jag har gett tumme upp.`;
+    if (liked >= 2) return `Med ${liked} övningar du har gett tumme upp.`;
     const timesDone = db.versions
       .filter(version => version.pass === pass.id)
       .reduce((sum, version) => sum + version.logs.length, 0);
-    if (!timesDone) return 'Ett pass jag inte har provat än.';
-    if (pass.full && weeklyPasses < 3) return 'Helkropp passar när jag tränar 1–2 gånger i veckan.';
-    return 'Tränar det som har fått minst fokus på sistone.';
+    if (!timesDone) return 'Ett pass du inte har provat än. Kul med något nytt!';
+    if (pass.full && weeklyPasses < 3) return 'Bra variation på sistone. I dag blir det helkropp.';
+    return 'Det här passet tränar det som fått minst fokus på sistone.';
   }
 
   const eligible = matching();
@@ -433,6 +434,11 @@ function suggestedPasses() {
   return sorted;
 }
 let nextPassReason = '';
+// "den", "det" or "dem" for one or more muscle groups in a sentence.
+function groupPronoun(names) {
+  if (names.length > 1 || ['axlarna', 'armarna', 'vaderna', 'benen'].includes(names[0])) return 'dem';
+  return ['sätet', 'bröstet'].includes(names[0]) ? 'det' : 'den';
+}
 // Muscle groups as they read in a sentence ("Sätet har vilat i 6 dagar.").
 const groupNames = {
   Rygg: 'ryggen',

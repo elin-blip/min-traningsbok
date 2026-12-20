@@ -500,7 +500,7 @@ function home(showSupportPasses = false) {
     .filter(Boolean);
   app.innerHTML = `
     <header class="passbank-header">
-      <div><small>MIN TRÄNINGSBOK</small><h1>Min passbank</h1></div>
+      <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning.</small></div>
       <div class="profile-select">
         <span id="profile-label">Träningsprofil</span>
         <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="profile-options" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
@@ -514,6 +514,7 @@ function home(showSupportPasses = false) {
     ${buildNotice()}
     ${passSuggestions(suggestion)}
     <nav class="passbank-tools" aria-label="Träningsverktyg">
+      ${muscleNeedMap(suggestion)}
       ${passbankDisclosure('Alternativa pass', 'other-suggestions', alternatives)}
       ${passFiltersHtml}
     </nav>
@@ -561,7 +562,6 @@ function home(showSupportPasses = false) {
       </article>
     </section>
     <footer>
-      ${muscleNeedMap(suggestion)}
       ${weeklyWorkoutHistory()}
       ${sharedHistory()}
       ${aboutTrainingBook()}
@@ -674,7 +674,7 @@ function welcomeBlock() {
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><p>Fem profiler i en träningsbok. Välj den som passar dig.</p><ul class="profile-avatars" aria-label="Välj träningsprofil">${profileOrder()
+  return `<section class="welcome-block" aria-label="Välkommen"><p>Här får du hjälp att välja nästa pass, förstå övningarna och skapa variation i din träning. I din egen takt, mot dina egna mål.</p><p>Välj den profil som passar dig.</p><ul class="profile-avatars" aria-label="Välj träningsprofil">${profileOrder()
     .map(
       ([id, item]) =>
         `<li><button type="button" class="profile-avatar" data-p="${id}" aria-pressed="${id === profile}" onclick="switchProfile('${id}')"><span class="profile-avatar-photo" style="background-image:url('bilder/profil-${id}.webp?v=${heroPhotoVersion}')" aria-hidden="true"></span>${esc(item.name)}</button></li>`

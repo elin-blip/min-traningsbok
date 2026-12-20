@@ -857,6 +857,37 @@ document.addEventListener('click', event => {
 // today, and passes and minutes this week. No "next pass" line: the suggestion
 // can change when more is done later the same day, and the hero on the passbank
 // always shows the current one.
+// One warm, true line after a pass (Elin 2026-12-20): no medals or streaks,
+// just what the data shows, the first that fits.
+function summaryPraise(log, ids, exercises, byDay, today, monday, todayMinutes) {
+  const todayKey = activityDay(today);
+  const earlier = [...byDay.keys()].filter(key => key < todayKey).sort();
+  if (!earlier.length) return 'Kul att du har kommit igång!';
+  const last = new Date(earlier.at(-1) + 'T12:00:00');
+  if ((today - last) / 86400000 >= 14) return 'Kul att du är igång igen!';
+  const before = new Set();
+  for (const version of db.versions || [])
+    for (const other of version.logs || [])
+      if (other !== log) for (const entry of other.session || []) if (entry.done) before.add(entry.id);
+  for (const entry of db.exerciseActivity || []) if (!log?.at || entry.at < log.at) before.add(entry.id);
+  const fresh = ids.filter(id => !before.has(id)).length;
+  const words = ['', 'en', 'två', 'tre', 'fyra', 'fem', 'sex'];
+  if (fresh >= 2) return `I dag testade du ${words[fresh] || fresh} nya övningar.`;
+  if (todayMinutes && todayMinutes <= 20) return 'Ett kort pass räknas också.';
+  const upper = ['Rygg', 'Övre rygg', 'Bröst', 'Axlar', 'Armar'];
+  const lower = ['Säte', 'Framsida lår', 'Baksida lår', 'Ben', 'Vader'];
+  const week = new Set();
+  for (const entry of typeof recommendationActivity === 'function' ? recommendationActivity(Date.now(), true) : [])
+    if (entry.time >= monday.getTime() - 43200000)
+      for (const name of get(entry.id)?.primary || []) week.add(name.replace(/ \(.*\)$/, ''));
+  if ([...week].some(name => upper.includes(name)) && [...week].some(name => lower.includes(name)) && week.has('Bål'))
+    return 'Den här veckan har du tränat hela kroppen.';
+  const kinds = new Set(exercises.map(exercise => exercise.category));
+  if ((kinds.has('strength') || kinds.has('power')) && kinds.has('mobility'))
+    return 'Du har fått in både styrka och rörlighet i din träning.';
+  return '';
+}
+
 function showPassSummary(pass) {
   const log = active?.logs?.[active.logs.length - 1];
   const ids = [
@@ -883,11 +914,29 @@ function showPassSummary(pass) {
   }
   const todayMinutes = Math.round((byDay.get(activityDay(today))?.seconds || 0) / 60);
   const weekMinutes = Math.round(weekSeconds / 60);
+  const praise = summaryPraise(log, ids, exercises, byDay, today, monday, todayMinutes);
+  const groupWord = { 'Övre rygg': 'Rygg', Ben: 'Ben' };
+  // The groups most exercises worked, most first.
+  const groupCount = {};
+  for (const exercise of exercises.filter(exercise => exercise.category !== 'mobility'))
+    for (const name of new Set(exercise.primary.map(name => groupWord[name] || name.replace(/ \(.*\)$/, ''))))
+      groupCount[name] = (groupCount[name] || 0) + 1;
+  const trainedNames = Object.entries(groupCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([name]) => (typeof groupNames !== 'undefined' && groupNames[name]) || name.toLowerCase());
+  const trainedLine = trainedNames.length
+    ? `I dag har du framför allt tränat ${
+        trainedNames.length > 1 ? trainedNames.slice(0, -1).join(', ') + ' och ' + trainedNames.at(-1) : trainedNames[0]
+      }.`
+    : '';
   app.innerHTML = `<section class="pass-summary" aria-labelledby="pass-summary-title">
     <div class="pass-summary-top">
       <div class="pass-summary-check" aria-hidden="true">✓</div>
-      <h1 id="pass-summary-title">Starkt jobbat!</h1>
-      <p>${esc(pass.name)} är registrerat.</p>
+      <h1 id="pass-summary-title">Härligt, du är klar!</h1>
+      <p>${esc(pass.name)} är registrerat${ids.length ? ` · ${ids.length} ${ids.length === 1 ? 'övning' : 'övningar'}` : ''}.</p>
+      ${trainedLine ? `<p class="pass-summary-trained">${esc(trainedLine)}</p>` : ''}
+      ${praise ? `<p class="pass-summary-praise">${esc(praise)}</p>` : ''}
       ${ids.length ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
     </div>
     ${
