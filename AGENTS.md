@@ -459,3 +459,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Om Min Träningsbok har Elins egen text ("Hej! Jag heter Elin och skapade Min Träningsbok för att samla mina favoritövningar …" t.o.m. "/Elin"), följt av Kontakta mig och bilden.
 - Delningstext: "Jag vill tipsa om Min Träningsbok! En gratis träningsapp som föreslår ditt nästa pass för enkel och rolig träning. Ingen inloggning behövs." (Elin 2026-12-20).
 - Raden med alternativa pass heter "Fler förslag" (Elin 2026-12-20).
+- 2026-12-20: Om-texten justerad av Elin ("samla favoritövningar", "Nu hoppas jag att fler får glädje av den.", "efter egna förutsättningar"), bildtexten "För enkel och rolig träning!".

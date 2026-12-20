@@ -8,10 +8,10 @@ function storageText() {
 function aboutTrainingBook() {
   return `<details class="about-book">
     <summary>Om Min Träningsbok</summary>
-    <p>Hej! Jag heter Elin och skapade Min Träningsbok för att samla mina favoritövningar, få variation i träningen och slippa fundera på vad jag ska träna nästa gång.</p>
-    <p>Nu hoppas jag att fler ska ha glädje av den!</p>
+    <p>Hej! Jag heter Elin och skapade Min Träningsbok för att samla favoritövningar, få variation i träningen och slippa fundera på vad jag ska träna nästa gång.</p>
+    <p>Nu hoppas jag att fler får glädje av den.</p>
     <p>Appen är gratis, kräver inget konto och sparar din träningshistorik på din egen enhet.</p>
-    <p>Den är utvecklad med hjälp av AI och förbättras löpande. Fel kan förekomma, så anpassa träningen efter dina egna förutsättningar.</p>
+    <p>Den är utvecklad med hjälp av AI och förbättras löpande. Fel kan förekomma, så anpassa träningen efter egna förutsättningar.</p>
     <p>Saknar du något eller har idéer på förbättringar? Tipsa mig gärna!</p>
     <p>/Elin</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Kontakta mig</a></p>
@@ -20,7 +20,7 @@ function aboutTrainingBook() {
         <img class="about-portrait" src="bilder/om-elin.webp" width="480" height="640"
           loading="lazy" alt="Elin i träningskläder">
       </div>
-      <figcaption>För enkel och rolig träning.</figcaption>
+      <figcaption>För enkel och rolig träning!</figcaption>
     </figure>
   </details>`;
 }
