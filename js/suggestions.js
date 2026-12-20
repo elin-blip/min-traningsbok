@@ -379,15 +379,15 @@ function suggestedPasses() {
     if (resting.length) {
       const days = Math.floor(Math.min(...resting.map(item => item.days)));
       const never = resting.every(item => !lastTrained[item.group]);
-      const names = resting.map(item => groupNames[item.group] || item.group.toLowerCase());
+      const names = resting.map(item => muscleWords[item.group] || item.group.toLowerCase());
       const label = names.join(' och ');
-      // Warm wording (Elin 2026-12-20), same facts as before.
+      // About what you did, not about the body (Elin 2026-12-20).
       return (
-        (never || days >= 21 ? 'Det var ett tag sedan ' : `Det var ${days} dagar sedan `) +
+        (never || days >= 21 ? 'Det var ett tag sedan du tränade ' : `Det var ${days} dagar sedan du tränade `) +
         label +
-        ' fick styrketräna. Här får ' +
+        '. Det här passet fokuserar på ' +
         groupPronoun(names) +
-        ' lite extra uppmärksamhet.'
+        '.'
       );
     }
     // The red groups on the map that the pass trains (Elin 2026-12-19).
@@ -401,10 +401,10 @@ function suggestedPasses() {
       .filter(group => mapNeed(group) >= 0.55)
       .sort((a, b) => mapNeed(b) - mapNeed(a))
       .slice(0, 2)
-      .map(group => groupNames[group] || group.toLowerCase());
+      .map(group => muscleWords[group] || group.toLowerCase());
     if (ready.length) {
       const label = ready.join(' och ');
-      return label.charAt(0).toUpperCase() + label.slice(1) + ' är mest redo för träning. Här får ' + groupPronoun(ready) + ' extra fokus.';
+      return label.charAt(0).toUpperCase() + label.slice(1) + ' har fått minst träning på sistone, sett till din profil.';
     }
     if (lastPass?.focus && ['upper', 'lower'].includes(pass.focus) && lastPass.focus !== pass.focus)
       return pass.focus === 'lower'
@@ -436,9 +436,22 @@ function suggestedPasses() {
 let nextPassReason = '';
 // "den", "det" or "dem" for one or more muscle groups in a sentence.
 function groupPronoun(names) {
-  if (names.length > 1 || ['axlarna', 'armarna', 'vaderna', 'benen'].includes(names[0])) return 'dem';
-  return ['sätet', 'bröstet'].includes(names[0]) ? 'det' : 'den';
+  if (names.length > 1 || /(na|benen)$/.test(names[0])) return 'dem';
+  return 'den';
 }
+// Muscle words for the next-pass reasons: what you trained, not how the body feels.
+const muscleWords = {
+  Rygg: 'ryggen',
+  Säte: 'sätesmusklerna',
+  Bål: 'bålen',
+  Axlar: 'axlarna',
+  'Framsida lår': 'lårens framsida',
+  'Baksida lår': 'lårens baksida',
+  Vader: 'vaderna',
+  Armar: 'armarna',
+  Bröst: 'bröstmusklerna',
+  Ben: 'benen'
+};
 // Muscle groups as they read in a sentence ("Sätet har vilat i 6 dagar.").
 const groupNames = {
   Rygg: 'ryggen',

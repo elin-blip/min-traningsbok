@@ -873,7 +873,6 @@ function summaryPraise(log, ids, exercises, byDay, today, monday, todayMinutes) 
   const fresh = ids.filter(id => !before.has(id)).length;
   const words = ['', 'en', 'två', 'tre', 'fyra', 'fem', 'sex'];
   if (fresh >= 2) return `I dag testade du ${words[fresh] || fresh} nya övningar.`;
-  if (todayMinutes && todayMinutes <= 20) return 'Ett kort pass räknas också.';
   const upper = ['Rygg', 'Övre rygg', 'Bröst', 'Axlar', 'Armar'];
   const lower = ['Säte', 'Framsida lår', 'Baksida lår', 'Ben', 'Vader'];
   const week = new Set();

@@ -548,6 +548,21 @@ function needColour(value) {
   const share = (value - from) / (to - from);
   return `rgb(${start.map((channel, k) => Math.round(channel + (end[k] - channel) * share)).join(',')})`;
 }
+// Mina muskler starts open the first time there is history, then remembers the
+// user's last choice (Elin 2026-12-20).
+function needPanelOpen() {
+  try {
+    return localStorage.getItem('min-traningsbok-need-open') !== '0';
+  } catch (e) {
+    return true;
+  }
+}
+function rememberNeedPanel(panel) {
+  try {
+    localStorage.setItem('min-traningsbok-need-open', panel.open ? '1' : '0');
+  } catch (e) {}
+}
+
 function muscleNeedMap(nextPass) {
   const started = Object.values(historyByProfile()).some(
     data =>
@@ -585,7 +600,7 @@ function muscleNeedMap(nextPass) {
   // The target group's passes a week, which sets how fast the colours turn (Elin 2026-12-19).
   const perWeek = trainingProfiles[profile].weeklyPasses || 2;
   const goal = Number.isInteger(perWeek) ? String(perWeek) : `${Math.floor(perWeek)}–${Math.ceil(perWeek)}`;
-  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler som är mest redo för träning. Bygger på din registrerade träning.`;
+  const focusLine = `Vald profil, ${trainingProfiles[profile].name}: Fokuserar på ${focus.slice(0, -1).join(', ')} och ${focus.at(-1)}. Utgår från ${goal} pass i veckan. Rött visar muskler med högre prioritet. Bygger på din registrerade träning.`;
   let next = '';
   if (nextPass) {
     // The pass's own focus: the muscle groups most of its exercises train
@@ -645,10 +660,10 @@ function muscleNeedMap(nextPass) {
   const leanList =
     readyGroups.length > 1 ? readyGroups.slice(0, -1).join(', ') + ' och ' + readyGroups.at(-1) : readyGroups[0];
   const lean = leanList ? `Utifrån din senaste träning föreslår vi lite extra fokus på ${leanList}. ` : '';
-  return `<details class="need-panel"><summary class="passbank-tool-row"><span>Mina muskler</span></summary>
+  return `<details class="need-panel"${needPanelOpen() ? ' open' : ''} ontoggle="rememberNeedPanel(this)"><summary class="passbank-tool-row"><span>Mina muskler</span></summary>
     <p class="need-focus">${esc(lean + focusLine)}</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött är mest redo för träning" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>Mindre redo</span><i></i><span>Mest redo</span></div>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött har högre prioritet" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Lägre prioritet</span><i></i><span>Högre prioritet</span></div>
     ${next}
   </details>`;
 }
