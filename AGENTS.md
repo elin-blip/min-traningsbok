@@ -450,3 +450,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20 ordning på startsidan (Elin): Mitt nästa pass → Alternativa pass → Filter → + Lägg till egen träning → Mina favoriter → Mina egna pass → Alla träningspass → Kontorspaus → Övningsbibliotek → (sidfot) Mina muskler → statistik → historik → Om → Min data.
 - "Så beräknas prioriteringen" kortad (Elin): profilrad + "Prioriteringen jämför din registrerade styrketräning de senaste fyra veckorna med profilens fokus. Det du tränat de senaste dagarna får lägre prioritet."
 - Skälet "Det var N dagar sedan du tränade X." står utan "Det här passet fokuserar på dem." (underförstått, Elin 2026-12-20).
+- Knappen heter "+ Registrera egen träning" (dialogrubriken likaså), Elin 2026-12-20.

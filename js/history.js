@@ -712,7 +712,7 @@ function editManualActivity(profileName, index) {
   manualEdit = entry ? { profileName, index } : null;
   document.getElementById('manual-editor-title').textContent = entry
     ? 'Redigera egen träning'
-    : 'Lägg till egen träning';
+    : 'Registrera egen träning';
   document.getElementById('manual-date').value = activityDay(entry ? entry.at : Date.now());
   document.getElementById('manual-date').max = activityDay(Date.now());
   document.getElementById('manual-minutes').value = entry ? entry.minutes : '';
