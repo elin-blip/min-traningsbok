@@ -8,10 +8,12 @@ function storageText() {
 function aboutTrainingBook() {
   return `<details class="about-book">
     <summary>Om Min Träningsbok</summary>
-    <p>Jag heter Elin och har skapat Min Träningsbok för att göra träningen lite enklare och roligare.</p>
-    <p>Appen är framtagen med hjälp av AI och utvecklas löpande. Fel kan förekomma, så anpassa gärna träningen efter dina egna förutsättningar.</p>
-    <p>Träningshistoriken sparas på enheten. Inget konto behövs.</p>
-    <p>Saknar du en övning, har önskemål om ett specifikt träningspass eller idéer på förbättringar? Tipsa mig gärna!</p>
+    <p>Hej! Jag heter Elin och skapade Min Träningsbok för att samla mina favoritövningar, få variation i träningen och slippa fundera på vad jag skulle träna nästa gång.</p>
+    <p>Nu hoppas jag att fler ska ha glädje av den!</p>
+    <p>Appen är gratis, kräver inget konto och sparar din träningshistorik på din egen enhet.</p>
+    <p>Den är utvecklad med hjälp av AI och förbättras löpande. Fel kan förekomma, så anpassa träningen efter dina egna förutsättningar.</p>
+    <p>Saknar du något eller har idéer på förbättringar? Tipsa mig gärna!</p>
+    <p>/Elin</p>
     <p><a href="#feedback-dialog" onclick="event.preventDefault();openFeedback()">Kontakta mig</a></p>
     <figure class="about-photos">
       <div class="about-photos-row">
