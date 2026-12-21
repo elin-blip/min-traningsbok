@@ -738,7 +738,7 @@ function passEssentials(pass) {
     : text;
   const feel = isActiveLife && typeof activeLifeFeel !== 'undefined' && activeLifeFeel[pass.id];
   const feelLines = feel
-    ? `<p class="pass-feel"><strong>Så ska det kännas:</strong> ${esc(activeLifeFeelText[feel[0]])}</p><details class="pass-more"><summary>Vill du ha mer?</summary><p>${esc(feel[1])}</p></details>`
+    ? `<p class="pass-feel"><strong>Så ska det kännas:</strong> ${esc(activeLifeFeelText[feel[0]])}</p>`
     : '';
   return (clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '') + feelLines;
 }

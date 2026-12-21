@@ -414,6 +414,7 @@ const activeLifeSetup = [
 
 // "Så ska det kännas" and "Vill du ha mer?" on every Active Life pass, so a
 // pass feels like training and can be made harder (Elin 2026-12-19).
+// "Vill du ha mer?" is no longer shown (Elin 2026-12-21); the second value is kept as notes.
 const activeLifeFeelText = {
   calm: 'Lugnt och skönt. Du blir varm men inte andfådd.',
   pulse: 'Lite andfådd, men du kan prata i hela meningar.',
