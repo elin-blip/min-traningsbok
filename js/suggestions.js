@@ -548,7 +548,7 @@ function heroPhotoSrc() {
     (db.versions || []).reduce((sum, version) => sum + (version.logs?.length || 0), 0) +
     (db.manualActivity?.length || 0);
   const n = (((registered + heroPhotoOffset) % count) + count) % count;
-  return n ? `bilder/hero-${profile}-${n + 1}.webp?v=7` : `bilder/hero-${profile}.webp?v=${profile === 'performance' ? 2 : 1}`;
+  return n ? `bilder/hero-${profile}-${n + 1}.webp?v=8` : `bilder/hero-${profile}.webp?v=${profile === 'performance' ? 2 : 1}`;
 }
 function nextHeroPhoto(img) {
   heroPhotoOffset++;

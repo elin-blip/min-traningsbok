@@ -542,3 +542,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Build Up hero-male-6.webp: Elins tecknade bild med axelpress på bänk (med bakgrund). heroPhotoCount male = 6.
 - 2026-12-21: Build Up har inga tecknade foton i Mitt nästa pass (Elin). Kvar: hero-male + 2–4 (gruppbildsutsnitt och Elins fotolika porträtt som -4). heroPhotoCount male = 4, variant-?v=7.
 - 2026-12-21: Sculpt hero-sculpt-5.webp (porträttet) borttaget igen (Elin). heroPhotoCount sculpt = 4.
+- 2026-12-21: Performance hero-performance-2 och -3 inzoomade så att telefonen inte syns (Elin). Variant-?v=8.
