@@ -548,7 +548,7 @@ const standardBank = [
     name: 'Armsvingar från sida till sida',
     primary: ['Axlar'],
     secondary: ['Övre rygg'],
-    technique: 'Svinga armarna snett upp åt ena sidan, sedan åt den andra, fram och tillbaka. Håll överkroppen stilla och vänd framåt.',
+    technique: 'Svinga armarna snett upp åt ena sidan, sedan åt den andra, fram och tillbaka. Håll överkroppen stilla och vänd framåt. Böj på benen om det känns bättre.',
     equipment_required: []
   },
   {
