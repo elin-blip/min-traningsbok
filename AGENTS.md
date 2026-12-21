@@ -544,3 +544,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sculpt hero-sculpt-5.webp (porträttet) borttaget igen (Elin). heroPhotoCount sculpt = 4.
 - 2026-12-21: Performance hero-performance-2 och -3 inzoomade så att telefonen inte syns (Elin). Variant-?v=8.
 - 2026-12-21: Performance hero-performance-3 (inzoomade mobilbilden) borttagen (Elin); -4 och -5 blev -3 och -4. heroPhotoCount performance = 4, variant-?v=9.
+- 2026-12-21: Förhandsvisningen vid delad länk (og:description): "Föreslår ditt nästa pass och hjälper dig förstå övningarna. Gratis, ingen inloggning." (Elin; var "En enkel träningsapp med färdiga pass.").
