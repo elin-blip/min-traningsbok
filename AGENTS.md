@@ -523,3 +523,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Cache-versionen höjs nu även efter bildbyten så att telefonen hämtar nya illustration-assets.js.
 - 2026-12-21: Nya bilder: Active Life E161 Ansiktsdrag med gummiband (manuellt inpassad, ingen pil hittades) och Performance E026 Vägglidning med band (bandet runt handlederna mot väggen).
 - 2026-12-21: Nya Build Up-bilder E044 (pedalerna olika), E031 (riktig bänk, mer detalj), E026 (bandet runt handlederna mot väggen) och E001 (bara utfall → hopp, det tredje läget beskars bort eftersom bytta ben ser likadana ut från sidan). Balance E130 Dips ny (armarnas proportioner).
+- 2026-12-21: Sculpt E033 Repdrag mot ansiktet ny (händerna framför ansiktet, armbågarna högt, nya proportioner).
