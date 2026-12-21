@@ -517,3 +517,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Återuppta-punkten sparar även Övningsbiblioteket (sök, valda filter, utfällda rutor, väg tillbaka och scrollläge), så att appen öppnar biblioteket igen efter appbyte (Elin).
 - 2026-12-21: E116 Vridsvingar med lösa armar ersatt av E171 Vridning med lösa armar i Active Lifes uppvärmning U007 Skaka loss (samma övning, Elin). E116 ligger kvar för historiken men är dold i bibliotek och väljare (retiredExercises i training-program.js).
 - 2026-12-21: E113 Studsa och skaka loss ersatt av E173 Mjuka studsar i Active Life (uppvärmning U007 och P089), samma övning; E173 har Elins justerade text och bilder. E113 dold via retiredExercises.
+- 2026-12-21: Build Up E135: högra figuren uppskalad 7 % (förankrad vid foten) så att båda upplevs lika stora (Elin).
