@@ -539,7 +539,7 @@ const heroPhotoVersion = 4;
 // Several photos per profile, a new one per registered training, so the hero is not the same
 // every time (Elin 2026-12-20). Tapping the photo shows the next one. Cut from
 // the newer pictures with the same person (bench, lunge, phone, group pictures).
-const heroPhotoCount = { female: 6, male: 4, sculpt: 4, performance: 3, 'active-life': 6 };
+const heroPhotoCount = { female: 6, male: 4, sculpt: 4, performance: 2, 'active-life': 6 };
 let heroPhotoOffset = 0;
 function heroPhotoSrc() {
   const count = heroPhotoCount[profile] || 1;
