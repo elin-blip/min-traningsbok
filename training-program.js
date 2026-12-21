@@ -269,7 +269,7 @@ const planChanges={
   P038:{name:'Överkropp, bål & ben',englishName:'Upper Body, Core & Legs'},
   P027:{name:'Helkropp – bröst & rygg',englishName:'Full Body – Chest & Back'}, P028:{name:'Helkropp – axlar & armar',englishName:'Full Body – Shoulders & Arms'},
   P046:{name:'Ben – styrka',englishName:'Legs – Strength'},P047:{name:'Överkropp – styrka',englishName:'Upper Body – Strength'},P051:{name:'Underkropp – baksida',englishName:'Lower Body – Posterior Chain'},
-  P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E037']]},P041:{name:'Axlar, armar & ben',englishName:'Shoulders, Arms & Legs',supersets:[['E099','E038']]},
+  P034:{supersets:[['E100','E038']]},P035:{supersets:[['E033','E039']]},P041:{name:'Axlar, armar & ben',englishName:'Shoulders, Arms & Legs',supersets:[['E099','E038']]},
   P053:{supersets:[['E098','E099']]},
   P080:{supersets:[['E136','E089']]},P081:{supersets:[['E087','E100']]},P083:{supersets:[['E106','E101']]},P086:{supersets:[['E109','E094'],['E145','E015']]}
 };
@@ -420,7 +420,7 @@ const revisedPrograms={
   P035:{focus:"upper",warmup:8,exercises:[
     ["E095",3,"6–10",150],["E092",3,"8–12",90],
     ["E035",3,"8–12",90],["E033",2,"12–16",60],
-    ["E037",2,"12–18",60],["E039",2,"8–12 / sida",60],
+    ["E082",3,"8–10",120],["E039",2,"8–12 / sida",60],
     ["E132",3,"6–12",90]
   ]},
   P036:{focus:"full",warmup:10,exercises:[
@@ -431,7 +431,8 @@ const revisedPrograms={
   P037:{focus:"lower",warmup:8,exercises:[
     ["E080",3,"8–12",120],["E088",3,"8–10 / ben",90],
     ["E135",3,"8–10 / ben",90],["E084",2,"10–12",75],
-    ["E089",2,"15–20",60],["E134",3,"10–15",75]
+    ["E089",2,"15–20",60],["E134",3,"10–15",75],
+    ["E040",2,"10–12",60]
   ]},
   P038:{focus:"full",warmup:8,exercises:[
     ["E091",2,"8–12",75],["E094",3,"8–12 per sida",90],
