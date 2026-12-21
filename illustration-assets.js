@@ -363,7 +363,7 @@ const illustrationAssets = {
   "illustrationer/sculpt/E032.png": ["e708eb47cda36a19a059.webp", 920, 460],
   "illustrationer/sculpt/E033.png": ["24fd22dbf40040811b34.webp", 920, 460],
   "illustrationer/sculpt/E034.png": ["437cf653b6ff68bdbf16.webp", 920, 460],
-  "illustrationer/sculpt/E035.png": ["5a38dc9c444d90cd288c.webp", 920, 460],
+  "illustrationer/sculpt/E035.png": ["b5ea66c327ab2aa77491.webp", 920, 460],
   "illustrationer/sculpt/E036.png": ["8cc65fc41d010ef2dc74.webp", 920, 460],
   "illustrationer/sculpt/E037.png": ["8abfaa4315e473f4bd1c.webp", 920, 460],
   "illustrationer/sculpt/E038.png": ["b055a8b6d0c8172ea91f.webp", 920, 460],
