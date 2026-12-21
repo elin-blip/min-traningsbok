@@ -496,3 +496,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-20: Active Life fick två egna träningsfoton från ChatGPT: hero-active-life-5 (uppsteg hemma) och -6 (promenad i park), stående 1024×1536. heroPhotoCount active-life = 6.
 - 2026-12-20: Installerade bilder: Build Up E165 (bulgarisk utfallsböj mot stol) och E168 (bencurl med handduk), Balance E168. Build Up E167 (pikearmhävning) installerad. E166 och nya Dead bug E022 (Balance, Build Up, Sculpt, Performance) installerade 2026-12-21. Inga övningsbilder saknas.
 - 2026-12-21: Armcirklar (E118): "Byt riktning halvvägs" ersatt med "Gör först cirklarna framåt och sedan lika många bakåt."
+- 2026-12-21: E125 Stående baksida lår-stretch: tekniktexten beskriver nu bakre benet (lätt böjt knä, foten rakt fram, höften bakåt). Nya bilder beställda, eftersom bakre ben och fot var fel vinklade.

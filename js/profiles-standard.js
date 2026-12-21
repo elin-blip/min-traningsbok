@@ -522,7 +522,7 @@ const standardBank = [
     name: 'Stående baksida lår-stretch',
     primary: ['Baksida lår'],
     secondary: ['Vader'],
-    technique: 'Sätt ena hälen framför dig med rakt ben och fäll fram från höften med rak rygg. Byt ben.',
+    technique: 'Sätt ena hälen en liten bit framför dig med rakt ben och tårna uppåt. Böj det bakre knät lätt, med bakre foten pekande rakt fram. Skjut höften bakåt och fäll fram med rak rygg tills det känns i baksidan av låret. Byt ben.',
     equipment_required: []
   },
   {
