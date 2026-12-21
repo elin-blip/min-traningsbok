@@ -743,7 +743,7 @@ function welcomeBlock() {
     data.versions?.some(version => version.logs?.length)
   );
   if (started) return '';
-  return `<section class="welcome-block" aria-label="Välkommen"><p>Här får du hjälp att välja nästa pass, förstå övningarna och skapa variation i din träning. I din egen takt, mot dina egna mål.</p><p>Välj den profil som passar dig.</p><ul class="profile-avatars" aria-label="Välj träningsprofil">${profileOrder()
+  return `<section class="welcome-block" aria-label="Välkommen"><p>Appen föreslår ditt nästa pass för en varierad träning. Börja med att välja den profil som passar dig.</p><ul class="profile-avatars" aria-label="Välj träningsprofil">${profileOrder()
     .map(
       ([id, item]) =>
         `<li><button type="button" class="profile-avatar" data-p="${id}" aria-pressed="${id === profile}" onclick="switchProfile('${id}')"><span class="profile-avatar-photo" style="background-image:url('bilder/profil-${id}.webp?v=${heroPhotoVersion}')" aria-hidden="true"></span>${esc(item.name)}</button></li>`
