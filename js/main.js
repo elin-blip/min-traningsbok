@@ -34,6 +34,16 @@ if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
 if (typeof sendThumbs === 'function') sendThumbs();
 // A pass opened from the history in another profile, or the way back to it,
 // once the shared archive has redrawn the passbank.
+// Back to the last place at once: the shared archive can take long to load on a
+// slow gym network, and the pass must not wait for it (Elin 2026-12-21).
+if (typeof resumeLastPlace === 'function') {
+  let hasNavigation = false;
+  try {
+    hasNavigation = Boolean(sessionStorage.getItem(navigationKey));
+  } catch (e) {}
+  if (!hasNavigation) resumeLastPlace();
+  setTimeout(() => (resumeReady = true), 1600);
+}
 Promise.resolve(loadSharedArchive()).finally(() => {
   if (typeof resumeNavigation === 'function') resumeNavigation();
 });

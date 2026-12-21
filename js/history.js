@@ -1209,7 +1209,10 @@ function leavePass() {
 // today's swaps and "Fäll ut alla") and the scroll position are saved when the
 // app goes to the background and restored on start, within four hours.
 const resumeKey = 'min-traningsbok-resume';
+// Nothing is saved until the start-up has restored the last place (main.js).
+let resumeReady = false;
 function saveResumePoint() {
+  if (!resumeReady) return;
   try {
     const inPass = active && !ending && app.querySelector('.pass-main-heading, .swap-view');
     localStorage.setItem(
@@ -1229,11 +1232,24 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') saveResumePoint();
 });
 window.addEventListener('pagehide', saveResumePoint);
+// Also kept up to date while the app is used, in case iPhone stops the app
+// without a last event (Elin 2026-12-21: it still jumped out of the pass).
+let resumeSaveTimer = null;
+window.addEventListener('scroll', () => {
+  clearTimeout(resumeSaveTimer);
+  resumeSaveTimer = setTimeout(saveResumePoint, 400);
+}, { passive: true });
+new MutationObserver(() => {
+  clearTimeout(resumeSaveTimer);
+  resumeSaveTimer = setTimeout(saveResumePoint, 400);
+}).observe(app, { childList: true });
+let resumeDone = false;
 function resumeLastPlace() {
+  if (resumeDone) return;
+  resumeDone = true;
   let point = null;
   try {
     point = JSON.parse(localStorage.getItem(resumeKey) || 'null');
-    localStorage.removeItem(resumeKey);
   } catch (e) {}
   if (!point || point.profile !== profile || Date.now() - point.at > 4 * 3600000) return;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1263,7 +1279,7 @@ function resumeNavigation() {
     next = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
     sessionStorage.removeItem(navigationKey);
   } catch (e) {}
-  if (!next) return resumeLastPlace();
+  if (!next) return;
   if (next.open && db.versions.some(version => version.id === next.open)) {
     historyReturn = { profile: next.returnProfile };
     openPass(next.open);
