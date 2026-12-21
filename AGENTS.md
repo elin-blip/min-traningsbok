@@ -519,3 +519,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: E113 Studsa och skaka loss ersatt av E173 Mjuka studsar i Active Life (uppvärmning U007 och P089), samma övning; E173 har Elins justerade text och bilder. E113 dold via retiredExercises.
 - 2026-12-21: Build Up E135: högra figuren uppskalad 7 % (förankrad vid foten) så att båda upplevs lika stora (Elin).
 - 2026-12-21: Build Up E165: högra halvan nedskalad 6 % (förankrad vid golvet) så att figurerna upplevs lika stora (Elin).
+- 2026-12-21: Balance E135: högra figuren nedskalad 7 % (förankrad vid foten) så att båda upplevs lika stora (Elin).
