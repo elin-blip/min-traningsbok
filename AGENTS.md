@@ -535,3 +535,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sculpt E130 Dips ny (armarnas proportioner).
 - 2026-12-21: Sculpt E098 Flyes med hantlar ny, från sidan på plan bänk (manuellt inpassad i 920×460, ingen pil hittades).
 - 2026-12-21: Balance E026 Vägglidning med band ny (båda armarna lika, bandet runt handlederna mot väggen).
+- 2026-12-21: Active Life E170 Armsvingar från sida till sida ny (mittenlägets armar har naturlig längd; manuellt inpassad).
