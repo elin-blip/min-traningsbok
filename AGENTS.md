@@ -559,3 +559,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Performance fick två foton till från Elin: hero-performance-3 (grusväg bland björkar) och -4 (på bänk med hantel i gymmet). heroPhotoCount performance = 4, variant-?v=11.
 - 2026-12-21: Performance-fotona ersatta med Elins nya fyra: huvudbild på plyobox, -2 med vattenflaska vid bänk, -3 grusväg bland björkar, -4 på bänk med handduk. heroPhotoCount performance = 4, huvudbildens ?v=5, variant-?v=12, heroPhotoVersion = 6.
 - 2026-12-21: Performance hero-performance-2: fotot med vattenflaskan ersatt av fotot på bänken med hanteln (Elin). Variant-?v=13.
+- 2026-12-21: Performance hero-performance-5: fotot lutad mot skivstångsstället, inzoomat (Elin). heroPhotoCount performance = 5, variant-?v=14.
