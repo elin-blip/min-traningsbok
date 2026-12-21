@@ -144,6 +144,7 @@ function ownPickerExercises() {
       exercise =>
         !sharedArchived.includes(exercise.id) &&
         !exercisesAwaitingImages.has(exercise.id) &&
+        !retiredExercises.has(exercise.id) &&
         !(db.archived || []).includes(exercise.id) &&
         ownPlaceFits(exercise)
     )

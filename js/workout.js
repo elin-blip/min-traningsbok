@@ -671,7 +671,7 @@ function pickExercise(i, add, hide = false) {
   const taken = new Set([...active.ids, ...session.map(entry => entry.id)]);
   const homeBuild = isBuildUpHome(passes.find(pass => pass.id === active.pass));
   const candidates = bank.filter(
-    e => (!homeBuild || buildUpHomeExercise(e)) && !taken.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
+    e => (!homeBuild || buildUpHomeExercise(e)) && !taken.has(e.id) && !retiredExercises.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
   );
   let list;
   if (add || !original) {

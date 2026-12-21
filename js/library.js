@@ -176,6 +176,7 @@ function library(showArchived = false) {
       e =>
         !sharedArchived.includes(e.id) &&
         !exercisesAwaitingImages.has(e.id) &&
+        !retiredExercises.has(e.id) &&
         showArchived === (db.archived || []).includes(e.id)
     )
     .sort((a, b) => exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'));

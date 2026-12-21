@@ -233,6 +233,8 @@ const technicalAlternatives={
 // New exercises and passes wait for their pictures: hidden from the library and
 // the passbank until the images are approved and installed (Elin 2026-12-15).
 const exercisesAwaitingImages=new Set([]);
+// Replaced exercises kept only so old history still shows them (Elin 2026-12-21: E116 = E171).
+const retiredExercises=new Set(["E116"]);
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},

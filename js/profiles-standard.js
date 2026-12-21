@@ -742,7 +742,7 @@ const supportPasses = [
       E113: '1 min · mjuka knän och lösa armar',
       E114: '10–15 svingar',
       E115: '10–15 svingar',
-      E116: '30–45 sek · lugn rytm',
+      E171: '30–45 sek · lugn rytm',
       E117: '3–5 lugna repetitioner'
     },
   },
