@@ -738,7 +738,10 @@ function toggleFoldedSection(key, button) {
 // five round photos, with the chosen profile's guide line under it; it goes
 // away after the first pass (roadmap step 4, Elin 2026-12-19: calmer first
 // screen, so "Mitt nästa pass" shows straight away).
+// Removed by Elin 2026-12-21: new users go straight to Mitt nästa pass. Kept for reference.
+const showWelcomeBlock = false;
 function welcomeBlock() {
+  if (!showWelcomeBlock) return '';
   const started = Object.values(historyByProfile()).some(data =>
     data.versions?.some(version => version.logs?.length)
   );
