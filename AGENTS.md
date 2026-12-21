@@ -533,3 +533,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Balance E025 Höftlyft med band (heltäckande leggings i båda lägena) och Sculpt E012 Sidohåll med diagonalt knälyft nya.
 - 2026-12-21: Nya bilder: Balance E033 Repdrag mot ansiktet; Sculpt E019 Axelrullningar, E017 Bröstöppnare, E029 Enbens tåhävning, E044 Cykling på motionscykel (alla med realistiska proportioner och tydligt olika lägen).
 - 2026-12-21: Sculpt E130 Dips ny (armarnas proportioner).
+- 2026-12-21: Sculpt E098 Flyes med hantlar ny, från sidan på plan bänk (manuellt inpassad i 920×460, ingen pil hittades).
