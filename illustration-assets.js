@@ -477,5 +477,5 @@ const illustrationAssets = {
   "illustrationer/active-life/E170.png": ["ed48fe00f953b8236518.webp", 575, 460],
   "illustrationer/active-life/E171.png": ["a48ad3c14d670ed23ef7.webp", 443, 460],
   "illustrationer/active-life/E172.png": ["ff3342e7e6b342144bb8.webp", 481, 460],
-  "illustrationer/active-life/E173.png": ["e3cde1d52758c35e045a.webp", 366, 460]
+  "illustrationer/active-life/E173.png": ["31a5f37503629d0e8f78.webp", 385, 460]
 };
