@@ -1204,13 +1204,66 @@ function leavePass() {
   home();
   if (back) scrollToHistory();
 }
+// Back to the same place after leaving the app (Elin 2026-12-21): iPhone may
+// reload the app when it has been in the background. The open pass (with
+// today's swaps and "Fäll ut alla") and the scroll position are saved when the
+// app goes to the background and restored on start, within four hours.
+const resumeKey = 'min-traningsbok-resume';
+function saveResumePoint() {
+  try {
+    const inPass = active && !ending && app.querySelector('.pass-main-heading, .swap-view');
+    localStorage.setItem(
+      resumeKey,
+      JSON.stringify({
+        at: Date.now(),
+        profile,
+        pass: inPass ? active.id : null,
+        swaps: inPass && typeof passSwaps !== 'undefined' ? passSwaps : {},
+        expandAll: inPass && typeof expandAll !== 'undefined' ? expandAll : false,
+        y: app.querySelector('.swap-view') && typeof passScrollY !== 'undefined' ? passScrollY : window.scrollY
+      })
+    );
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveResumePoint();
+});
+window.addEventListener('pagehide', saveResumePoint);
+function resumeLastPlace() {
+  let point = null;
+  try {
+    point = JSON.parse(localStorage.getItem(resumeKey) || 'null');
+    localStorage.removeItem(resumeKey);
+  } catch (e) {}
+  if (!point || point.profile !== profile || Date.now() - point.at > 4 * 3600000) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (point.pass && db.versions.some(version => version.id === point.pass)) {
+    openPass(point.pass);
+    if (typeof expandAll !== 'undefined' && point.expandAll) expandAll = true;
+    const swaps = point.swaps || {};
+    if (Object.keys(swaps).length && typeof passSwaps !== 'undefined') {
+      passSwaps = { ...swaps };
+      session = session.map(entry =>
+        swaps[entry.id] && get(swaps[entry.id]) ? { id: swaps[entry.id], done: false, skip: false } : entry
+      );
+    }
+    render();
+  }
+  // Pictures load after the first paint, so try again until the page is long enough.
+  const y = point.y || 0;
+  for (const wait of [60, 300, 800, 1500])
+    setTimeout(() => {
+      if (Math.abs(window.scrollY - y) > 40) window.scrollTo(0, y);
+    }, wait);
+}
+
 function resumeNavigation() {
   let next = null;
   try {
     next = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
     sessionStorage.removeItem(navigationKey);
   } catch (e) {}
-  if (!next) return;
+  if (!next) return resumeLastPlace();
   if (next.open && db.versions.some(version => version.id === next.open)) {
     historyReturn = { profile: next.returnProfile };
     openPass(next.open);
