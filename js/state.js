@@ -52,8 +52,14 @@ const bank = isActiveLife
   : standardCatalog;
 const key = profileStorageKey(profile);
 document.documentElement.dataset.profile = profile;
+// True until someone picks a profile for the first time (Elin 2026-12-21: new users
+// choose a profile on an open list instead of landing in Balance).
+let profileChosen = true;
+try {
+  profileChosen = Boolean(localStorage.getItem('min-traningsbok-profile'));
+} catch (e) {}
 function switchProfile(value) {
-  if (value === profile) return;
+  if (value === profile && profileChosen) return;
   try {
     localStorage.setItem('min-traningsbok-profile', value);
     location.reload();

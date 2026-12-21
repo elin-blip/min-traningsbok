@@ -4334,3 +4334,27 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 #app .profile-avatar[data-p='performance'] .profile-avatar-photo {
   background-position: 85% 8%;
 }
+
+/* First visit: open list of profiles (Elin 2026-12-21). */
+#app .first-profile-choice {
+  margin: 34px 0 24px;
+}
+#app .first-profile-choice h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 600;
+}
+#app .first-profile-choice .first-profile-sub {
+  margin: 0 0 14px;
+  color: #666;
+  font-size: 14px;
+}
+#app .first-profile-choice .profile-menu-caption {
+  padding: 0 4px 6px;
+}
+#app .first-profile-choice .profile-card {
+  min-height: 96px;
+}
+#app .first-profile-choice .profile-card-photo {
+  flex-basis: 84px;
+}

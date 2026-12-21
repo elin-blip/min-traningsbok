@@ -522,7 +522,33 @@ function chooseTrainingPlace(place) {
   document.querySelector('.training-place [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 
+// First visit: an open list of the profiles and nothing else, so nobody lands
+// in one profile without seeing the others (Elin 2026-12-21).
+function needsProfileChoice() {
+  if (profileChosen) return false;
+  const started = Object.values(historyByProfile()).some(data =>
+    data.versions?.some(version => version.logs?.length)
+  );
+  return !started;
+}
+function profileChooser() {
+  active = null;
+  app.innerHTML = `
+    <header class="passbank-header">
+      <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning</small></div>
+    </header>
+    <section class="first-profile-choice" aria-labelledby="first-profile-title">
+      <h2 id="first-profile-title">Välj den profil som passar dig</h2>
+      <p class="first-profile-sub">Du kan byta profil när du vill.</p>
+      <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
+      <ul class="profile-cards">${profileOrder()
+        .map(entry => profileCard(entry, false).replace('aria-selected="true"', 'aria-selected="false"'))
+        .join('')}</ul>
+    </section>`;
+  window.scrollTo(0, 0);
+}
 function home(showSupportPasses = false) {
+  if (needsProfileChoice()) return profileChooser();
   if (placeFilter !== 'Alla' && placeFilter === preferredPlace() && !hasTrainingPlaceChoice())
     placeFilter = 'Alla';
   active = null;
