@@ -538,3 +538,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Active Life E170 Armsvingar från sida till sida ny (mittenlägets armar har naturlig längd; manuellt inpassad).
 - 2026-12-21: Sculpt E037 Sidolyft med hantlar och E039 Pallofpress nya. Alla bilder från Elins genomgång av Balance, Build Up, Sculpt, Performance och Active Life är nu ersatta.
 - 2026-12-21: Sculpt har ett femte foto i Mitt nästa pass, hero-sculpt-5.webp: Elins porträtt med genomskinlig bakgrund. heroPhotoCount sculpt = 5.
+- 2026-12-21: Build Up Mitt nästa pass: bänkbilden hero-male-2.webp (Elin gillade den inte) ersatt av Elins tecknade porträtt, och ett andra nytt porträtt som hero-male-5.webp, båda med genomskinlig bakgrund. heroPhotoCount male = 5. Variantbildernas ?v= höjd till 6.
