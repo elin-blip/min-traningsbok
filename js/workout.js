@@ -968,9 +968,13 @@ function showPassSummary(pass) {
   active = null;
   const exercises = ids.map(get);
   const primary = [...new Set(exercises.flatMap(exercise => exercise.primary))];
-  const secondary = [...new Set(exercises.flatMap(exercise => exercise.secondary))]
-    .filter(name => !primary.includes(name))
-    .slice(0, 4);
+  // A pass of only mobility exercises (Elin 2026-12-21): no muscle map, only main areas.
+  const onlyMobility = exercises.length > 0 && exercises.every(exercise => exercise.category === 'mobility');
+  const secondary = onlyMobility
+    ? []
+    : [...new Set(exercises.flatMap(exercise => exercise.secondary))]
+        .filter(name => !primary.includes(name))
+        .slice(0, 4);
   const byDay = trainingByDay();
   const today = new Date();
   today.setHours(12, 0, 0, 0);
@@ -988,7 +992,11 @@ function showPassSummary(pass) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
     .map(([name]) => (typeof groupNames !== 'undefined' && groupNames[name]) || name.toLowerCase());
-  const trainedLine = trainedNames.length
+  const mobilityNames = primary.map(name => name.replace(/ \(.*\)$/, '').toLowerCase());
+  const listWords = list => (list.length > 1 ? list.slice(0, -1).join(', ') + ' och ' + list.at(-1) : list[0]);
+  const trainedLine = onlyMobility
+    ? `I dag har du tränat rörlighet för ${listWords(mobilityNames)}.`
+    : trainedNames.length
     ? `I dag har du framför allt tränat ${
         trainedNames.length > 1 ? trainedNames.slice(0, -1).join(', ') + ' och ' + trainedNames.at(-1) : trainedNames[0]
       }.`
@@ -1000,11 +1008,11 @@ function showPassSummary(pass) {
       <p>${esc(pass.name)} är registrerat${ids.length ? ` · ${ids.length} ${ids.length === 1 ? 'övning' : 'övningar'}` : ''}.</p>
       ${trainedLine ? `<p class="pass-summary-trained">${esc(trainedLine)}</p>` : ''}
       ${praise ? `<p class="pass-summary-praise">${esc(praise)}</p>` : ''}
-      ${ids.length ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
+      ${ids.length && !onlyMobility ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
     </div>
     ${
       primary.length
-        ? `<h2>Det här fick jobba i passet</h2><p class="pass-summary-chips">${primary
+        ? `<h2>${onlyMobility ? 'Det här fick röra på sig' : 'Det här fick jobba i passet'}</h2><p class="pass-summary-chips">${primary
             .map(name => `<span>${esc(name)}</span>`)
             .join('')}${secondary.map(name => `<span class="secondary">${esc(name)}</span>`).join('')}</p>`
         : ''

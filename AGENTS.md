@@ -506,3 +506,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21 (rättning): Återgång till passet hände inte på gymmet. Orsaken var troligen att resumeNavigation väntade på shared-archive.json (fetch utan timeout), som kan dröja på långsamt nät. Nu körs resumeLastPlace direkt i main.js. Platsen sparas löpande (scroll, ändringar i #app, visibilitychange, pagehide) och nyckeln raderas inte vid start. resumeReady blockerar sparning de första 1,6 s.
 - 2026-12-21: E172: "Böj på benen om det känns bättre" testades och togs bort igen (Elin).
 - 2026-12-21: E170 tekniktext slutar med "Böj på benen om det känns bättre."
+- 2026-12-21: Sammanfattning efter rena rörlighetspass: ingen muskelkarta, raden "I dag har du tränat rörlighet för …", rubriken "Det här fick röra på sig" och bara huvudområden som etiketter.
