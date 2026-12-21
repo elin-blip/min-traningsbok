@@ -234,7 +234,7 @@ const technicalAlternatives={
 // the passbank until the images are approved and installed (Elin 2026-12-15).
 const exercisesAwaitingImages=new Set([]);
 // Replaced exercises kept only so old history still shows them (Elin 2026-12-21: E116 = E171).
-const retiredExercises=new Set(["E116"]);
+const retiredExercises=new Set(["E116","E113"]);
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},
@@ -674,7 +674,7 @@ const revisedPrograms={
   P089:{focus:"cardio",warmup:3,rounds:3,setup:"Sätt på musik du gillar och följ takten. Gör övningarna i följd utan paus och vila 45 sek mellan varven. Gör rörelserna större när du är varm.",exercises:[
     ["E052",1,"45 sek",0,45],["E119",1,"40 sek",0,40],
     ["E066",1,"40 sek",0,40],["E157",1,"40 sek",0,40],
-    ["E067",1,"40 sek",0,40],["E113",1,"30 sek",45,30]
+    ["E067",1,"40 sek",0,40],["E173",1,"30 sek",45,30]
   ]},
   P077:{focus:"cardio",warmup:4,setup:"Promenera i lugnt tempo först och avsluta lugnt. Under de raskare delarna ska du fortfarande kunna prata i korta meningar.",rounds:8,cooldown:4,exercises:[
     ["E043",1,"90 sek rask gång",60,90]

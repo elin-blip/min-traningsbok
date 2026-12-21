@@ -739,7 +739,7 @@ const supportPasses = [
     duration: 'Ca 5 min',
     plan: 'Mjuka studsar och lösa svingar som väcker kroppen, får igång cirkulationen och släpper spänningar. Rör dig avslappnat utan att forcera.',
     doses: {
-      E113: '1 min · mjuka knän och lösa armar',
+      E173: '1 min · mjuka knän och lösa armar',
       E114: '10–15 svingar',
       E115: '10–15 svingar',
       E171: '30–45 sek · lugn rytm',
