@@ -1219,12 +1219,23 @@ function saveResumePoint() {
   if (!resumeReady) return;
   try {
     const inPass = active && !ending && app.querySelector('.pass-main-heading, .swap-view');
+    // The exercise library too (Elin 2026-12-21: it jumped out of the library).
+    const search = !inPass && document.getElementById('library-search');
+    const lib = search
+      ? {
+          q: search.value,
+          chips: [...app.querySelectorAll('.library-chips input:checked')].map(box => box.closest('.library-chips').dataset.filter + '|' + box.value),
+          open: [...app.querySelectorAll('details')].map(d => d.open),
+          back: typeof libraryReturn !== 'undefined' ? libraryReturn : null
+        }
+      : null;
     localStorage.setItem(
       resumeKey,
       JSON.stringify({
         at: Date.now(),
         profile,
         pass: inPass ? active.id : null,
+        library: lib,
         swaps: inPass && typeof passSwaps !== 'undefined' ? passSwaps : {},
         expandAll: inPass && typeof expandAll !== 'undefined' ? expandAll : false,
         y: app.querySelector('.swap-view') && typeof passScrollY !== 'undefined' ? passScrollY : window.scrollY
@@ -1268,6 +1279,20 @@ function resumeLastPlace() {
       );
     }
     render();
+  } else if (point.library && typeof library === 'function') {
+    const lib = point.library;
+    library();
+    libraryReturn = lib.back || null;
+    const panels = [...app.querySelectorAll('details')];
+    if (lib.open && panels.length === lib.open.length) panels.forEach((d, i) => (d.open = lib.open[i]));
+    for (const chip of lib.chips || []) {
+      const [filter, value] = chip.split('|');
+      const box = [...app.querySelectorAll(`.library-chips[data-filter="${filter}"] input`)].find(b => b.value === value);
+      if (box) box.checked = true;
+    }
+    const search = document.getElementById('library-search');
+    if (search) search.value = lib.q || '';
+    if (lib.q || (lib.chips || []).length) filterLibrary();
   }
   // Pictures load after the first paint, so try again until the page is long enough.
   const y = point.y || 0;
