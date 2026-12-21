@@ -528,3 +528,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sculpt E035 Latsdrag ny (naturliga lår, kabel synlig).
 - 2026-12-21: Nya bilder: Sculpt E026 Vägglidning med band, Sculpt E036 Raka marklyft med hantlar, Balance E097 Assisterade chins i maskin (tydligt grepp om stången).
 - 2026-12-21: Balance E012 Sidohåll med diagonalt knälyft och E044 Cykling på motionscykel nya (knät mot armbågen; pedalerna olika, heltäckande leggings). Balance har ett sjätte foto i Mitt nästa pass, hero-female-6.webp: inzoomning av högra figuren i nya E012, med genomskinlig bakgrund (Elin gillade bilden). heroPhotoCount female = 6.
+- 2026-12-21: Balance E022 Dead bug med hälnudd ny (två ben, tidigare bild hade en extra fot).
