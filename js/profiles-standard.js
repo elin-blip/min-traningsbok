@@ -827,7 +827,7 @@ const trainingProfiles = {
   female: {
     level: 2.5,
     weeklyPasses: 1.5,
-    guide: 'Varierad träning för styrka, rörlighet och kroppskontroll, hemma och på gym.',
+    guide: 'Blandad träning för styrka, rörlighet och kroppskontroll, hemma och på gym.',
     name: 'Balance',
     weights: {
       Rygg: 20,
