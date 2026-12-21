@@ -4286,3 +4286,51 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 .scroll-steps button{width:auto;padding:0 20px;font-size:17px}
 .scroll-steps button[hidden]{display:none}
 .scroll-steps button+button{border-left:0}
+
+/* Welcome: only the five profile photos as portrait tiles under a small label (Elin 2026-12-21). */
+#app .welcome-block {
+  text-align: left;
+}
+#app .welcome-block > p.welcome-label {
+  margin: 0 0 8px;
+  color: #777;
+  font-size: 13px;
+}
+#app .profile-avatars {
+  gap: 8px;
+  margin: 0;
+}
+#app .profile-avatar {
+  gap: 6px;
+  padding: 0;
+  color: #555;
+  font-size: 11.5px;
+}
+#app .profile-avatar-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border: 1px solid #ecebe8;
+  border-radius: 14px;
+  background-color: #f7f6f4;
+  background-position: center 8%;
+  background-size: cover;
+  box-shadow: none;
+  opacity: 0.78;
+  transition: opacity 0.15s;
+}
+#app .profile-avatar[aria-pressed='true'] {
+  color: #222;
+  font-weight: 650;
+}
+#app .profile-avatar[aria-pressed='true'] .profile-avatar-photo {
+  border: 2px solid var(--dot);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.12);
+  opacity: 1;
+}
+#app .welcome-block > p.welcome-label {
+  text-align: left;
+}
+#app .profile-avatar[data-p='performance'] .profile-avatar-photo {
+  background-position: 85% 8%;
+}
