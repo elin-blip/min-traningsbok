@@ -521,3 +521,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Build Up E165: högra halvan nedskalad 6 % (förankrad vid golvet) så att figurerna upplevs lika stora (Elin).
 - 2026-12-21: Balance E135: högra figuren nedskalad 7 % (förankrad vid foten) så att båda upplevs lika stora (Elin).
 - 2026-12-21: Cache-versionen höjs nu även efter bildbyten så att telefonen hämtar nya illustration-assets.js.
+- 2026-12-21: Nya bilder: Active Life E161 Ansiktsdrag med gummiband (manuellt inpassad, ingen pil hittades) och Performance E026 Vägglidning med band (bandet runt handlederna mot väggen).
