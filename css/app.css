@@ -3561,8 +3561,8 @@ html[data-profile='active-life'] #app .pass-summary-stats small {
   height: 58px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background-position: center 15%;
-  background-size: cover;
+  background-position: center 14%;
+  background-size: 150% auto;
   box-shadow: 0 0 0 2px var(--dot);
 }
 #app .profile-avatar[aria-pressed='true'] .profile-avatar-photo {
