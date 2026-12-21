@@ -536,3 +536,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sculpt E098 Flyes med hantlar ny, från sidan på plan bänk (manuellt inpassad i 920×460, ingen pil hittades).
 - 2026-12-21: Balance E026 Vägglidning med band ny (båda armarna lika, bandet runt handlederna mot väggen).
 - 2026-12-21: Active Life E170 Armsvingar från sida till sida ny (mittenlägets armar har naturlig längd; manuellt inpassad).
+- 2026-12-21: Sculpt E037 Sidolyft med hantlar och E039 Pallofpress nya. Alla bilder från Elins genomgång av Balance, Build Up, Sculpt, Performance och Active Life är nu ersatta.
