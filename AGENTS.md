@@ -509,3 +509,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sammanfattning efter rena rörlighetspass: ingen muskelkarta, raden "I dag har du tränat rörlighet för …", rubriken "Det här fick röra på sig" och bara huvudområden som etiketter.
 - 2026-12-21: Lämnar man ett pass (← Min passbank eller flytande knappen) hamnar man där man var i passbanken när passet öppnades (passbankReturnY). Efter avslutat pass går "Till min passbank" fortfarande till toppen.
 - 2026-12-21: Active Life: "Vill du ha mer?" (bruna rubriken ovanför övningarna) visas inte längre. "Så ska det kännas" finns kvar.
+- 2026-12-21: Active Life har inga kontorspass. Sektionen (bara Morgonsving) heter "När du känner dig stel" i stället för "Kontorspaus".
