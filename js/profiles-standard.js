@@ -572,7 +572,7 @@ const standardBank = [
     name: 'Mjuka studsar',
     primary: ['Vader'],
     secondary: ['Framsida lår'],
-    technique: 'Fjädra lätt och upprepat i knäna med helt avslappnad överkropp och lösa armar.',
+    technique: 'Håll knäna lätt böjda hela tiden. Studsa mjukt på fötterna så att hälarna lyfter och sjunker, med avslappnad överkropp och lösa armar.',
     equipment_required: []
   }
 ];
