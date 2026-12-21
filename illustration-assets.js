@@ -477,5 +477,10 @@ const illustrationAssets = {
   "illustrationer/active-life/E170.png": ["ed48fe00f953b8236518.webp", 575, 460],
   "illustrationer/active-life/E171.png": ["a48ad3c14d670ed23ef7.webp", 443, 460],
   "illustrationer/active-life/E172.png": ["ff3342e7e6b342144bb8.webp", 481, 460],
-  "illustrationer/active-life/E173.png": ["31a5f37503629d0e8f78.webp", 385, 460]
+  "illustrationer/active-life/E173.png": ["31a5f37503629d0e8f78.webp", 385, 460],
+  "illustrationer/E169.png": ["367a47e1d4250f69ccc3.webp", 920, 460],
+  "illustrationer/E170.png": ["f057ff9cf590cd770272.webp", 920, 460],
+  "illustrationer/E171.png": ["57b22abead099fc79bfa.webp", 920, 460],
+  "illustrationer/E172.png": ["aaf222dbd5c91dbf602d.webp", 920, 460],
+  "illustrationer/E173.png": ["bbae9967400a25e61c16.webp", 920, 460]
 };
