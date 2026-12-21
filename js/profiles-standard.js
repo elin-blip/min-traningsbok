@@ -466,7 +466,7 @@ const standardBank = [
     name: 'Armcirklar',
     primary: ['Axlar'],
     secondary: ['Övre rygg'],
-    technique: 'Stå med mjuka knän och rita stora, lugna cirklar med raka armar. Byt riktning halvvägs.',
+    technique: 'Stå med mjuka knän och rita stora, lugna cirklar med raka armar. Gör först cirklarna framåt och sedan lika många bakåt.',
     equipment_required: []
   },
   {
