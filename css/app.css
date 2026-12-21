@@ -3084,10 +3084,10 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-size: 15px;
   font-weight: 400;
 }
-/* Övningsbibliotek card on the passbank: muted moss green (Elin 2026-12-21; was baby blue). */
+/* Övningsbibliotek card on the passbank: light beige (Elin 2026-12-21; was baby blue, moss green tried). */
 #app .library-card {
-  background: #dde4d2;
-  border-color: #bfcbae;
+  background: #f5f0e6;
+  border-color: #e3d9c6;
 }
 
 #app .expand-all-mark {
@@ -4357,4 +4357,9 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 }
 #app .first-profile-choice .profile-card-photo {
   flex-basis: 84px;
+}
+
+/* Övningsbibliotek card a little taller (Elin 2026-12-21). */
+#app .passbank-list .library-card .pass-map {
+  height: 104px;
 }
