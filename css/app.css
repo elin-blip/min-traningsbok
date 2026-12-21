@@ -1679,7 +1679,7 @@ html[data-profile='active-life'] .manual-add {
 /* Övningsbibliotek card: same height as the pass cards, text centred, and the
    footer line right under it like the line between pass cards. */
 #app .library-card .pass-map {
-  height: 86px;
+  height: 104px;
   align-items: center;
 }
 #app .passbank-list.library-section {
@@ -3084,10 +3084,10 @@ html:not([data-profile='active-life']) .exercise-foot-buttons {
   font-size: 15px;
   font-weight: 400;
 }
-/* Övningsbibliotek card on the passbank: baby blue (Elin 2026-12-15). */
+/* Övningsbibliotek card on the passbank: muted moss green (Elin 2026-12-21; was baby blue). */
 #app .library-card {
-  background: #e8f3fd;
-  border-color: #c7e0f6;
+  background: #dde4d2;
+  border-color: #bfcbae;
 }
 
 #app .expand-all-mark {
