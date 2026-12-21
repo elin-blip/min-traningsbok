@@ -532,6 +532,48 @@ const standardBank = [
     secondary: ['Höftböjare (stretch)'],
     technique: 'Håll i väggen, ta tag om foten och för hälen mot sätet. Håll knäna ihop och byt ben.',
     equipment_required: ['Vägg']
+  },
+  // Morgonsving (Elin 2026-12-21): five relaxed standing swings, inspired by a
+  // "Chinese grandma routine" video. No health claims, short texts.
+  {
+    id: 'E169',
+    name: 'Armsvingar',
+    primary: ['Axlar'],
+    secondary: ['Övre rygg'],
+    technique: 'Stå med mjuka knän. Svinga armarna upp över huvudet och ner bakåt förbi höften, om och om igen.',
+    equipment_required: []
+  },
+  {
+    id: 'E170',
+    name: 'Armsvingar från sida till sida',
+    primary: ['Axlar'],
+    secondary: ['Övre rygg'],
+    technique: 'Svinga armarna snett upp åt ena sidan, sedan åt den andra, fram och tillbaka. Håll överkroppen stilla och vänd framåt.',
+    equipment_required: []
+  },
+  {
+    id: 'E171',
+    name: 'Vridning med lösa armar',
+    primary: ['Bål'],
+    secondary: ['Övre rygg'],
+    technique: 'Vrid överkroppen från sida till sida, fram och tillbaka. Låt armarna hänga löst och svänga med i rörelsen.',
+    equipment_required: []
+  },
+  {
+    id: 'E172',
+    name: 'Framåtfällning med armsving',
+    primary: ['Baksida lår'],
+    secondary: ['Rygg'],
+    technique: 'Böj knäna och svinga armarna bakåt, rulla sedan ner i en avslappnad framåtfällning. Upprepa i lugn rytm. Gå långsamt om du blir yr.',
+    equipment_required: []
+  },
+  {
+    id: 'E173',
+    name: 'Mjuka studsar',
+    primary: ['Vader'],
+    secondary: ['Framsida lår'],
+    technique: 'Fjädra lätt och upprepat i knäna med helt avslappnad överkropp och lösa armar.',
+    equipment_required: []
   }
 ];
 const supportPasses = [
@@ -722,6 +764,19 @@ const supportPasses = [
     },
   }
 ].map(pass => ({ ...pass, ids: Object.keys(pass.doses) }));
+// Morning swings: a short standing routine under Kontorspaus in every profile.
+const morningSwing = {
+  id: 'P100',
+  name: 'Morgonsving',
+  plan: 'En mjuk start på dagen med lugna svingar och vridningar.',
+  doses: {
+    E169: '30 sek',
+    E170: '30 sek',
+    E171: '30 sek',
+    E172: '30 sek',
+    E173: '30 sek'
+  }
+};
 const officeResets = {
   female: {
     id: 'P068',

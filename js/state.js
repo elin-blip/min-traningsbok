@@ -25,7 +25,7 @@ const snapshotsKey = 'min-traningsbok-snapshots';
   } catch (e) {}
 })();
 function profileCanUsePass(pass) {
-  if (pass.own) return true;
+  if (pass.own || pass.allProfiles) return true;
   if (profile === 'female') return !pass.maleOnly && !pass.profileOnly;
   if (profile === 'male') return Boolean(pass.maleOnly);
   return pass.profileOnly === profile;
@@ -680,6 +680,15 @@ for (const pass of [
   }
 }
 if (isActiveLife) passes.push(...supportPasses.filter(pass => pass.profiles?.includes(profile)));
+passes.push({
+  ...morningSwing,
+  office: true,
+  allProfiles: true,
+  minutes: 3,
+  duration: 'Ca 3 min',
+  place: 'Hemma / Gym',
+  ids: Object.keys(morningSwing.doses)
+});
 if (!isActiveLife) {
   passes.push(
     ...supportPasses.filter(
