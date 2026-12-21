@@ -698,9 +698,7 @@ function usePassbankShortcut() {
   // swapped exercise gives the same warning (Elin 2026-12-20).
   else if (app.querySelector('.pass-main-heading') || (typeof historyReturn !== 'undefined' && historyReturn)) {
     if (!app.querySelector('.pass-main-heading') || typeof leavePass !== 'function') return leavePass();
-    const before = app.firstElementChild;
-    leavePass();
-    if (app.firstElementChild === before) return;
+    return leavePass();
   } else home();
   window.scrollTo(0, 0);
 }

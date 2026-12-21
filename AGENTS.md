@@ -507,3 +507,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: E172: "Böj på benen om det känns bättre" testades och togs bort igen (Elin).
 - 2026-12-21: E170 tekniktext slutar med "Böj på benen om det känns bättre."
 - 2026-12-21: Sammanfattning efter rena rörlighetspass: ingen muskelkarta, raden "I dag har du tränat rörlighet för …", rubriken "Det här fick röra på sig" och bara huvudområden som etiketter.
+- 2026-12-21: Lämnar man ett pass (← Min passbank eller flytande knappen) hamnar man där man var i passbanken när passet öppnades (passbankReturnY). Efter avslutat pass går "Till min passbank" fortfarande till toppen.

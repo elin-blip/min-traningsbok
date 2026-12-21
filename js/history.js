@@ -1201,8 +1201,12 @@ function leavePass() {
     switchProfile(back.profile);
     return;
   }
+  const y = back ? null : passbankReturnY;
+  passbankReturnY = null;
   home();
   if (back) scrollToHistory();
+  else if (y) [0, 60, 300].forEach(ms => setTimeout(() => window.scrollTo(0, y), ms));
+  else window.scrollTo(0, 0);
 }
 // Back to the same place after leaving the app (Elin 2026-12-21): iPhone may
 // reload the app when it has been in the background. The open pass (with

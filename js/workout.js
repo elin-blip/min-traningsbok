@@ -189,7 +189,11 @@ function confirmLeaveSwaps() {
   if (ending || !Object.keys(passSwaps).length || !app.querySelector('.pass-main-heading, .swap-view')) return true;
   return confirm('Om du lämnar passet sparas inte övningsbytet. Vill du lämna passet?');
 }
+// Where the passbank was when a pass was opened (Elin 2026-12-21), so leaving
+// the pass goes back to the same place instead of the top.
+let passbankReturnY = null;
 function openPass(id) {
+  passbankReturnY = !active && app.querySelector('.passbank-header') ? window.scrollY : null;
   activeLifeNotes.clear();
   active = db.versions.find(version => version.id === id);
   passSwaps = {};
