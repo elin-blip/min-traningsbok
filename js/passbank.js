@@ -595,7 +595,7 @@ function home(showSupportPasses = false) {
     ${
       office.length
         ? `<section class="passbank-list office-resets${foldedSection('office') ? ' folded' : ''}" aria-labelledby="office-resets-title">
-      <h2 class="fold-heading" id="office-resets-title">${foldButton('office', profile === 'active-life' ? 'När du känner dig stel' : 'Kontorspaus')}</h2>
+      <h2 class="fold-heading" id="office-resets-title">${foldButton('office', profile === 'active-life' ? 'Korta rörlighetspass' : 'Kontorspaus')}</h2>
       ${office.map(pass => passbankCard(pass)).join('')}
     </section>`
         : ''
