@@ -564,7 +564,7 @@ const standardBank = [
     name: 'Framåtfällning med armsving',
     primary: ['Baksida lår'],
     secondary: ['Rygg'],
-    technique: 'Luta dig lätt bakåt med bröstet och blicken mot taket och armarna bakåt. Rulla sedan ner i en avslappnad framåtfällning med mjuka knän. Upprepa i lugn rytm. Gå långsamt om du blir yr.',
+    technique: 'Luta dig lätt bakåt med bröstet och blicken mot taket och armarna sträckta upp och snett bakåt. Rulla sedan ner i en avslappnad framåtfällning med mjuka knän. Upprepa i lugn rytm. Gå långsamt om du blir yr.',
     equipment_required: []
   },
   {
