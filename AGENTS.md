@@ -532,3 +532,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Sculpt E001 Utfallshopp ny, som i Build Up bara utfall → hopp (tredje läget beskuret).
 - 2026-12-21: Balance E025 Höftlyft med band (heltäckande leggings i båda lägena) och Sculpt E012 Sidohåll med diagonalt knälyft nya.
 - 2026-12-21: Nya bilder: Balance E033 Repdrag mot ansiktet; Sculpt E019 Axelrullningar, E017 Bröstöppnare, E029 Enbens tåhävning, E044 Cykling på motionscykel (alla med realistiska proportioner och tydligt olika lägen).
+- 2026-12-21: Sculpt E130 Dips ny (armarnas proportioner).
