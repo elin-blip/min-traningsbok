@@ -530,3 +530,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Balance E012 Sidohåll med diagonalt knälyft och E044 Cykling på motionscykel nya (knät mot armbågen; pedalerna olika, heltäckande leggings). Balance har ett sjätte foto i Mitt nästa pass, hero-female-6.webp: inzoomning av högra figuren i nya E012, med genomskinlig bakgrund (Elin gillade bilden). heroPhotoCount female = 6.
 - 2026-12-21: Balance E022 Dead bug med hälnudd ny (två ben, tidigare bild hade en extra fot).
 - 2026-12-21: Sculpt E001 Utfallshopp ny, som i Build Up bara utfall → hopp (tredje läget beskuret).
+- 2026-12-21: Balance E025 Höftlyft med band (heltäckande leggings i båda lägena) och Sculpt E012 Sidohåll med diagonalt knälyft nya.
