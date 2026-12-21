@@ -686,11 +686,14 @@ function updatePassbankShortcut() {
   const inOwnPicker = Boolean(app.querySelector('.own-picker'));
   const inOwnForm = Boolean(app.querySelector('.own-exercise-form'));
   const inOwnEditor = !inOwnForm && Boolean(app.querySelector('.own-editor'));
-  button.hidden = window.scrollY < 300 || inOwnEditor || onPassbank;
+  // Hidden while the page is pinch-zoomed: a fixed button then sits over the
+  // content and a tap meant for an exercise can leave the pass (Elin 2026-12-21).
+  const zoomed = (window.visualViewport?.scale || 1) > 1.05;
+  button.hidden = window.scrollY < 300 || inOwnEditor || onPassbank || zoomed;
   // On the passbank: up and down buttons that move one step at a time (Elin 2026-12-20).
   const steps = document.getElementById('scroll-steps');
   if (steps) {
-    steps.hidden = !onPassbank || window.scrollY < 300 || !name || heroVisible;
+    steps.hidden = !onPassbank || window.scrollY < 300 || !name || heroVisible || zoomed;
     const down = stepDown && !nearEnd;
     steps.querySelector('[data-step="1"]').hidden = !down;
     steps.querySelector('[data-step="-1"]').hidden = down;
@@ -730,6 +733,7 @@ function usePassbankShortcut() {
 }
 window.addEventListener('scroll', updatePassbankShortcut, { passive: true });
 new MutationObserver(updatePassbankShortcut).observe(app, { childList: true });
+window.visualViewport?.addEventListener('resize', updatePassbankShortcut);
 
 // Pass headings on the passbank fold in and out like the library's sections
 // (open by default, Elin 2026-12-15). Remembered on the device.
