@@ -729,7 +729,7 @@ function passTotalLine(pass) {
 function passEssentials(pass) {
   const text = (pass.setup || '')
     .split(/(?<=\.)\s+/)
-    .filter(sentence => /varv|markerat par|Vila efter den andra/.test(sentence))
+    .filter(sentence => /varv|markerat par|Vila efter den andra/.test(sentence) && !/^Börja första varvet/.test(sentence))
     .join(' ');
   // Say plainly that a round is all exercises in a row, repeated.
   const rounds = text.match(/(?:Gör )?(\d+(?:–\d+)?) varv(?: i lugn takt)?\.\s*/);
@@ -737,10 +737,9 @@ function passEssentials(pass) {
     ? `${rounds[1]} varv av alla övningar i följd. ${text.replace(rounds[0], '')}`.trim()
     : text;
   const feel = isActiveLife && typeof activeLifeFeel !== 'undefined' && activeLifeFeel[pass.id];
-  const feelLines = feel
-    ? `<p class="pass-feel"><strong>Så ska det kännas:</strong> ${esc(activeLifeFeelText[feel[0]])}</p>`
-    : '';
-  return (clear ? `<p class="pass-essentials">${esc(clear)}</p>` : '') + feelLines;
+  // Rounds and how it should feel in one line (Elin 2026-12-21).
+  const line = [clear, feel ? activeLifeFeelText[feel[0]] : ''].filter(Boolean).join(' ');
+  return line ? `<p class="pass-essentials">${esc(line)}</p>` : '';
 }
 // The round count is said once above the exercises, so it is left out of each dose.
 function doseWithoutRounds(dose) {
@@ -753,13 +752,13 @@ const routineWords = {
     title: 'Uppvärmning',
     noun: 'uppvärmning',
     choice: 'warmupChoice',
-    why: 'Varma muskler och leder orkar mer och skadas mindre.'
+    why: ''
   },
   cooldown: {
     title: 'Nedvarvning',
     noun: 'nedvarvning',
     choice: 'cooldownChoice',
-    why: 'Lugnar pulsen och hjälper kroppen att återhämta sig.'
+    why: ''
   }
 };
 const routineOpen = { warmup: false, cooldown: false };
@@ -896,7 +895,7 @@ function routineSection(pass, kind) {
     .join('');
 
   return `<details class="pass-warmup pass-${kind}" ${routineOpen[kind] ? 'open' : ''} ontoggle="routineOpen['${kind}']=this.open">
-    <summary><span>${routineWords[kind].title}<small class="routine-why">${routineWords[kind].why}</small></span><small>+ ${esc(routineMinutesText(pass, kind))}</small></summary>
+    <summary><span>${routineWords[kind].title}${routineWords[kind].why ? `<small class="routine-why">${routineWords[kind].why}</small>` : ''}</span><small>+ ${esc(routineMinutesText(pass, kind))}</small></summary>
     ${routineChooser(pass, kind, routine) || `<p class="routine-name">${esc(routineLabel(routine))}</p>`}
     <ul>${rows}</ul>
   </details>`;

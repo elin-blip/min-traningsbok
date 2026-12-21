@@ -510,3 +510,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21: Lämnar man ett pass (← Min passbank eller flytande knappen) hamnar man där man var i passbanken när passet öppnades (passbankReturnY). Efter avslutat pass går "Till min passbank" fortfarande till toppen.
 - 2026-12-21: Active Life: "Vill du ha mer?" (bruna rubriken ovanför övningarna) visas inte längre. "Så ska det kännas" finns kvar.
 - 2026-12-21: Active Life har inga kontorspass. Sektionen (bara Morgonsving) heter "Korta rörlighetspass" i stället för "Kontorspaus" ("När du känner dig stel" testades och valdes bort).
+- 2026-12-21: Passvyn städad: ingen förklaringsrad under Uppvärmning/Nedvarvning (hälsopåståenden), varv + "så ska det kännas" i en rad utan etikett, "Börja första varvet extra lugnt…" visas inte.
