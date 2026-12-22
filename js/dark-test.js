@@ -74,7 +74,7 @@ function darkTestImage(img) {
     const src = img.getAttribute('src') || '';
     const m = src.match(/illustrationer\/bilder\/([0-9a-f]+)\.webp/);
     if (!m || !darkTestFiles.has(m[1]) || !darkTestActive()) return;
-    img.src = 'illustrationer/dark/' + m[1] + '.webp?v=2';
+    img.src = 'illustrationer/dark/' + m[1] + '.webp?v=3';
     img.style.mixBlendMode = 'normal';
     img.style.background = 'transparent';
   };

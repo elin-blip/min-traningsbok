@@ -4406,7 +4406,7 @@ html.dark-test-on #scroll-steps button {
 }
 /* Dark test: slightly muted figures, muscle colours drawn on the dark body. */
 html.dark-test-on #app .exercise-visual > img {
-  filter: brightness(0.9) saturate(0.8) contrast(0.94) drop-shadow(3px 6px 5px rgba(0, 0, 0, 0.55));
+  filter: brightness(0.9) saturate(0.8) contrast(0.94);
 }
 html.dark-test-on #app .muscle-region {
   mix-blend-mode: normal;

@@ -45,7 +45,24 @@ def illus(im):
     col=im.copy()
     light=(im.min(2)>150)
     col[edge&light]=dark[edge&light]
-    return np.dstack([col,(a*255).astype(np.uint8)])
+    # ground shadow: a soft ellipse under the feet of each figure
+    sh=np.zeros((H,W),np.float32)
+    n4,lab4,st4=comps(fg)
+    for i in range(1,n4):
+        x,y,w,h,ar=st4[i]
+        if h<0.4*H: continue
+        bottom=y+h
+        rows=lab4[max(y,bottom-int(0.06*H)):bottom]==i
+        xs=np.where(rows.any(0))[0]
+        if not len(xs): continue
+        cx=(xs.min()+xs.max())/2; half=max((xs.max()-xs.min())*0.62,0.05*W)
+        cy=bottom-0.006*H
+        cv2.ellipse(sh,(int(cx),int(cy)),(int(half),int(0.022*H)),0,0,360,1.0,-1)
+    sh=cv2.GaussianBlur(sh,(0,0),0.012*H)*0.55
+    A=a+sh*(1-a)
+    safe=np.maximum(A,1e-4)[...,None]
+    col=(col.astype(np.float32)*a[...,None])/safe
+    return np.dstack([col.clip(0,255).astype(np.uint8),(A*255).astype(np.uint8)])
 def mmap(im):
     H0,W0=im.shape[:2]
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
