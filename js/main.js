@@ -108,3 +108,11 @@ if (typeof home === 'function') {
     return result;
   };
 }
+
+// No zooming (Elin 2026-12-23). iOS Safari ignores user-scalable=no, so
+// pinch gestures and double-tap zoom are stopped here as well.
+['gesturestart', 'gesturechange', 'gestureend'].forEach(type =>
+  document.addEventListener(type, event => event.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', event => {
+  if (event.touches && event.touches.length > 1) event.preventDefault();
+}, { passive: false });

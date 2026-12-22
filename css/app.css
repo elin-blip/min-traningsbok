@@ -4435,3 +4435,10 @@ html.dark-test-on #app button.primary:disabled {
   color: #eceae6;
   opacity: 0.55;
 }
+/* No zooming (Elin 2026-12-23): no double-tap zoom, and form fields at 16px so iOS does not zoom in on focus. */
+html {
+  touch-action: manipulation;
+}
+input, textarea, select {
+  font-size: max(16px, 1em);
+}
