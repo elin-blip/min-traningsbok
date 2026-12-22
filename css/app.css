@@ -4404,3 +4404,11 @@ html.dark-test-on #scroll-steps button {
   border-color: #4a4e54;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
+/* Dark test: slightly muted figures, muscle colours drawn on the dark body. */
+html.dark-test-on #app .exercise-visual > img {
+  filter: brightness(0.9) saturate(0.8) contrast(0.94);
+}
+html.dark-test-on #app .muscle-region {
+  mix-blend-mode: normal;
+  opacity: 0.78;
+}
