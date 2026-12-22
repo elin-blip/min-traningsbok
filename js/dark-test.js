@@ -2,7 +2,6 @@
 // only the pass Morgonsving (P100) is shown in graphite, as a trial.
 const darkTestKey = 'min-traningsbok-dark-test';
 const darkTestPass = 'P100';
-const darkTestImages = new Map();
 function darkTestOn() {
   try { return localStorage.getItem(darkTestKey) === '1'; } catch (e) { return false; }
 }
@@ -64,33 +63,22 @@ function applyDarkTest() {
     if (el.tagName === 'IMG' && !/hero-|profil|icons\//.test(el.src)) darkTestImage(el);
   }
 }
-// Exercise pictures and muscle maps: the white paper becomes transparent.
+// Exercise pictures and muscle maps: prepared versions without the white
+// paper (soft edges, no halo) live in illustrationer/dark/.
+const darkTestFiles = new Set(['026aa2d77fbac0f5947b','039d05c69101657e565f','076296aab71cabf0d623','0e403e1c7c4dcfe179be','158d70eb3c33b269037d','1816506bac40c0bfa9fe','27f74bde1aeb0491c518','367a47e1d4250f69ccc3','3ca7e33f5d47c17860e5','3fdc92654ab6b762f2a4','433ba3ef2543126c84c7','4c598d260eaaa5a87ef0','4e3e356f4ca47d63c448','54976d59a8ebe01e5188','574659cf6f61f184de39','57b22abead099fc79bfa','60149b9512214224d992','6f5a86b1830328659950','801b6216a4c93087a6d9','9864281fdbeee15d9d53','99995be27e5dec9bf3ca','a48ad3c14d670ed23ef7','a5dd3747915317bae699','be1477cb7a7ba49288cc','cfb02a76005bd7e2523a','d7f8053d3de551425197','dd9d943e57c1d0771d22','e80d6193d072e6ea01bf','f72c9398658eb21a705c']);
 function darkTestImage(img) {
   if (img.dataset.dkImg) return;
   img.dataset.dkImg = '1';
   const run = () => {
-    const src = img.currentSrc || img.src;
-    if (!src || src.startsWith('data:') || !darkTestActive()) return;
-    if (darkTestImages.has(src)) { img.src = darkTestImages.get(src); img.style.background = 'transparent'; return; }
-    try {
-      const w = img.naturalWidth, h = img.naturalHeight; if (!w || w > 2200) return;
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      const x = cv.getContext('2d'); x.drawImage(img, 0, 0);
-      const d = x.getImageData(0, 0, w, h), p = d.data;
-      const white = i => p[i] > 228 && p[i + 1] > 228 && p[i + 2] > 228;
-      const seen = new Uint8Array(w * h), q = new Int32Array(w * h); let qh = 0, qt = 0;
-      const add = k => { if (!seen[k] && white(k * 4)) { seen[k] = 1; q[qt++] = k; } };
-      for (let i = 0; i < w; i++) { add(i); add((h - 1) * w + i); }
-      for (let j = 0; j < h; j++) { add(j * w); add(j * w + w - 1); }
-      while (qh < qt) { const k = q[qh++]; p[k * 4 + 3] = 0; const cx = k % w; if (cx > 0) add(k - 1); if (cx < w - 1) add(k + 1); if (k >= w) add(k - w); if (k < w * (h - 1)) add(k + w); }
-      x.putImageData(d, 0, 0);
-      const url = cv.toDataURL();
-      darkTestImages.set(src, url);
-      if (img.src === src && darkTestActive()) { img.src = url; img.style.mixBlendMode = 'normal'; img.style.background = 'transparent'; }
-    } catch (e) {}
+    const src = img.getAttribute('src') || '';
+    const m = src.match(/illustrationer\/bilder\/([0-9a-f]+)\.webp/);
+    if (!m || !darkTestFiles.has(m[1]) || !darkTestActive()) return;
+    img.src = 'illustrationer/dark/' + m[1] + '.webp?v=1';
+    img.style.mixBlendMode = 'normal';
+    img.style.background = 'transparent';
   };
   img.addEventListener('load', run);
-  if (img.complete && img.naturalWidth) run();
+  run();
 }
 let darkTestTimer = 0;
 function scheduleDarkTest() {
