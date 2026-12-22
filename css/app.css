@@ -4419,13 +4419,3 @@ html.dark-test-on #app .muscle-region.secondary {
   background: var(--profile-muscle);
   opacity: 0.75;
 }
-html.dark-test-on #app .exercise-visual {
-  margin-inline: -14px;
-  overflow: visible;
-}
-html.dark-test-on #app .exercise-visual > img {
-  transform: scale(1.08);
-}
-html.dark-test-on #app .exercise-visual > .muscle-map {
-  transform: scale(1.12);
-}
