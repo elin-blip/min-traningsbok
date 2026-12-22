@@ -63,7 +63,12 @@ def illus(im):
     safe=np.maximum(A,1e-4)[...,None]
     shc=np.array([14,18,24],np.float32)  # warm near-black (BGR)
     col=(col.astype(np.float32)*a[...,None]+shc*(sh*(1-a))[...,None])/safe
-    return np.dstack([col.clip(0,255).astype(np.uint8),(A*255).astype(np.uint8)])
+    # muted colours baked in (was a CSS filter, which also tinted the room behind)
+    c8=col.clip(0,255).astype(np.uint8)
+    hsv=cv2.cvtColor(c8,cv2.COLOR_BGR2HSV).astype(np.float32); hsv[...,1]*=0.8
+    c=cv2.cvtColor(hsv.clip(0,255).astype(np.uint8),cv2.COLOR_HSV2BGR).astype(np.float32)
+    c=((c/255-0.5)*0.94+0.5)*0.9*255
+    return np.dstack([c.clip(0,255).astype(np.uint8),(A*255).astype(np.uint8)])
 def mmap(im):
     H0,W0=im.shape[:2]
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
