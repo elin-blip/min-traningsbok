@@ -575,3 +575,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-22: Mörkt test: skuggan under figurerna borttagen helt (Elin). Bruna skuggor testades men blev ljusare än grafiten och såg ut som ljussken.
 - 2026-12-22: Mörkt test: förstoringen av figurerna (margin-inline -14px, scale 1.08/1.12) borttagen igen; Elin tyckte bilderna blev ojämna sinsemellan. Förstoring i hela appen görs inte.
 - 2026-12-22: Mörkt test: ett stillsamt rum bakom övningsfigurerna (bara övningsbilden, inte muskelkartan): CSS-bakgrund på .exercise-visual > img med vägg (#2e3135→#2b2e32), horisontlinje vid 70 %, golv (#26282b→#1f2124), mjukt varmt ljus uppifrån och svag golvskugga vid 92 %. Rundade hörn 10px. dark-test.js omfärgar inte längre img-element.
+- 2026-12-22: Mörkt test: rummets tak tonas ut mot sidans grafit (linear-gradient #232528 → transparent vid 38 %), som test för att se skillnaden (Elin).
