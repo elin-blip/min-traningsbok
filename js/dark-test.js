@@ -41,6 +41,7 @@ function applyDarkTest() {
   for (const el of document.querySelectorAll('#app, #app *')) {
     if (el.dataset.dk) continue;
     el.dataset.dk = '1';
+    if (el.classList.contains('muscle-region')) continue;
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
     if (bg && bg.a > 0.05) {
