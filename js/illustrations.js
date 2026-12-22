@@ -50,7 +50,12 @@ function artworkMarkup(source, alt, mask) {
 function showArtwork(img) {
   const { artwork, artworkMask } = img.dataset;
   if (!artwork) return;
-  img.src = 'illustrationer/bilder/' + artwork;
+  // Dark mode loads the prepared dark picture straight away, so no light version flashes by.
+  if (typeof darkTestOn === 'function' && darkTestOn()) {
+    img.addEventListener('error', () => { img.src = 'illustrationer/bilder/' + artwork; }, { once: true });
+    img.src = 'illustrationer/dark/' + artwork + '?v=7';
+    img.dataset.dkImg = '1';
+  } else img.src = 'illustrationer/bilder/' + artwork;
   delete img.dataset.artwork;
   if (artworkMask) {
     img.parentElement.style.setProperty(
