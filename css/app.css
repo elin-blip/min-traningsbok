@@ -4419,3 +4419,11 @@ html.dark-test-on #app .muscle-region.secondary {
   background: var(--profile-muscle);
   opacity: 0.75;
 }
+/* Dark test: a quiet room behind the figures, with wall, floor and soft light (Elin 2026-12-22). */
+html.dark-test-on #app .exercise-visual > img {
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 30%, rgba(255, 244, 228, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 14% at 50% 92%, rgba(0, 0, 0, 0.28), transparent 75%),
+    linear-gradient(to bottom, #2e3135 0%, #2b2e32 70%, #3a3d41 70.6%, #26282b 71.4%, #1f2124 100%);
+}

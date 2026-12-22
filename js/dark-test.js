@@ -42,6 +42,7 @@ function applyDarkTest() {
     if (el.dataset.dk) continue;
     el.dataset.dk = '1';
     if (el.classList.contains('muscle-region')) continue;
+    if (el.tagName === 'IMG') { if (!/hero-|profil|icons\//.test(el.src)) darkTestImage(el); continue; }
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
     if (bg && bg.a > 0.05) {
@@ -61,7 +62,6 @@ function applyDarkTest() {
       if (b && parseFloat(s['border' + side + 'Width']) > 0 && lum(b) > 0.7 && sat(b) < 0.15) el.style['border' + side + 'Color'] = '#3B3E43';
     }
     if (s.boxShadow && s.boxShadow !== 'none') el.style.boxShadow = 'none';
-    if (el.tagName === 'IMG' && !/hero-|profil|icons\//.test(el.src)) darkTestImage(el);
   }
 }
 // Exercise pictures and muscle maps: prepared versions without the white
@@ -76,7 +76,6 @@ function darkTestImage(img) {
     if (!m || !darkTestFiles.has(m[1]) || !darkTestActive()) return;
     img.src = 'illustrationer/dark/' + m[1] + '.webp?v=5';
     img.style.mixBlendMode = 'normal';
-    img.style.background = 'transparent';
   };
   img.addEventListener('load', run);
   run();
