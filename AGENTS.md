@@ -577,3 +577,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-22: Mörkt test: ett stillsamt rum bakom övningsfigurerna (bara övningsbilden, inte muskelkartan): CSS-bakgrund på .exercise-visual > img med vägg (#2e3135→#2b2e32), horisontlinje vid 70 %, golv (#26282b→#1f2124), mjukt varmt ljus uppifrån och svag golvskugga vid 92 %. Rundade hörn 10px. dark-test.js omfärgar inte längre img-element.
 - 2026-12-22: Mörkt test: rummets tak tonas ut mot sidans grafit (linear-gradient #232528 → transparent vid 38 %), som test för att se skillnaden (Elin).
 - 2026-12-23: Mörkt test: kraftigare uttoning av taket, helt grafit 0–30 % och sedan uttoning ner till 67 %, strax ovanför horisonten vid 70 % (Elin).
+- 2026-12-23: Mörkt test: väggen helt i sidans grafit (#232528) ner till 52 %, uttoning till 69,5 % precis vid horisonten; det varma ljuset uppifrån borttaget (Elin: samma svarta som bakgrunden).
