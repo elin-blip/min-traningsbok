@@ -55,13 +55,14 @@ def illus(im):
         rows=lab4[max(y,bottom-int(0.06*H)):bottom]==i
         xs=np.where(rows.any(0))[0]
         if not len(xs): continue
-        cx=(xs.min()+xs.max())/2; half=max((xs.max()-xs.min())*0.62,0.05*W)
-        cy=bottom-0.006*H
-        cv2.ellipse(sh,(int(cx),int(cy)),(int(half),int(0.022*H)),0,0,360,1.0,-1)
-    sh=cv2.GaussianBlur(sh,(0,0),0.012*H)*0.55
+        cx=(xs.min()+xs.max())/2; half=max((xs.max()-xs.min())*0.56,0.045*W)
+        cy=bottom-0.004*H
+        cv2.ellipse(sh,(int(cx),int(cy)),(int(half),int(0.014*H)),0,0,360,1.0,-1)
+    sh=cv2.GaussianBlur(sh,(0,0),0.009*H)*0.8
     A=a+sh*(1-a)
     safe=np.maximum(A,1e-4)[...,None]
-    col=(col.astype(np.float32)*a[...,None])/safe
+    shc=np.array([14,18,24],np.float32)  # warm near-black (BGR)
+    col=(col.astype(np.float32)*a[...,None]+shc*(sh*(1-a))[...,None])/safe
     return np.dstack([col.clip(0,255).astype(np.uint8),(A*255).astype(np.uint8)])
 def mmap(im):
     H0,W0=im.shape[:2]

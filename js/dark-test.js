@@ -45,16 +45,16 @@ function applyDarkTest() {
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
     if (bg && bg.a > 0.05) {
-      if (lum(bg) > 0.93 && sat(bg) < 0.08) el.style.backgroundColor = el.tagName === 'BUTTON' || el.tagName === 'ARTICLE' ? 'rgb(46,49,53)' : 'transparent';
-      else if (lum(bg) > 0.6) el.style.backgroundColor = mix(bg, 0.28);
-      else el.style.backgroundColor = mix(bg, 1.15);
+      if (lum(bg) > 0.93 && sat(bg) < 0.08) el.style.setProperty('background-color', el.tagName === 'BUTTON' || el.tagName === 'ARTICLE' ? 'rgb(46,49,53)' : 'transparent', 'important');
+      else if (lum(bg) > 0.6) el.style.setProperty('background-color', mix(bg, 0.28), 'important');
+      else el.style.setProperty('background-color', mix(bg, 1.15), 'important');
     }
     if (s.backgroundImage && s.backgroundImage.includes('gradient')) el.style.backgroundImage = `linear-gradient(135deg, color-mix(in srgb, ${soft} 20%, rgb(${G})), color-mix(in srgb, ${soft} 32%, rgb(${G})))`;
     const c = parse(s.color);
     if (c) {
-      if (lum(c) < 0.3 && sat(c) < 0.25) el.style.color = '#ECEAE6';
-      else if (lum(c) < 0.62 && sat(c) < 0.15) el.style.color = '#A8A5A0';
-      else if (sat(c) >= 0.25 && lum(c) < 0.55) el.style.color = soft;
+      if (lum(c) < 0.3 && sat(c) < 0.25) el.style.setProperty('color', '#ECEAE6', 'important');
+      else if (lum(c) < 0.62 && sat(c) < 0.15) el.style.setProperty('color', '#A8A5A0', 'important');
+      else if (sat(c) >= 0.25 && lum(c) < 0.55) el.style.setProperty('color', soft, 'important');
     }
     for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
       const b = parse(s['border' + side + 'Color']);
@@ -74,7 +74,7 @@ function darkTestImage(img) {
     const src = img.getAttribute('src') || '';
     const m = src.match(/illustrationer\/bilder\/([0-9a-f]+)\.webp/);
     if (!m || !darkTestFiles.has(m[1]) || !darkTestActive()) return;
-    img.src = 'illustrationer/dark/' + m[1] + '.webp?v=3';
+    img.src = 'illustrationer/dark/' + m[1] + '.webp?v=4';
     img.style.mixBlendMode = 'normal';
     img.style.background = 'transparent';
   };
