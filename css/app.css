@@ -4423,7 +4423,7 @@ html.dark-test-on #app .muscle-region.secondary {
 html.dark-test-on #app .exercise-visual > img {
   border-radius: 10px;
   background:
-    linear-gradient(to bottom, #232528 0%, rgba(35, 37, 40, 0) 38%),
+    linear-gradient(to bottom, #232528 0%, #232528 30%, rgba(35, 37, 40, 0) 67%),
     radial-gradient(ellipse 60% 55% at 50% 30%, rgba(255, 244, 228, 0.07), transparent 70%),
     radial-gradient(ellipse 55% 14% at 50% 92%, rgba(0, 0, 0, 0.28), transparent 75%),
     linear-gradient(to bottom, #2e3135 0%, #2b2e32 70%, #3a3d41 70.6%, #26282b 71.4%, #1f2124 100%);
