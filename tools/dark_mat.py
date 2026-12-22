@@ -58,7 +58,7 @@ def illus(im):
         cx=(xs.min()+xs.max())/2; half=max((xs.max()-xs.min())*0.56,0.045*W)
         cy=bottom-0.004*H
         cv2.ellipse(sh,(int(cx),int(cy)),(int(half),int(0.014*H)),0,0,360,1.0,-1)
-    sh=cv2.GaussianBlur(sh,(0,0),0.009*H)*0.8
+    sh=cv2.GaussianBlur(sh,(0,0),0.009*H)*0.0  # shadow removed (Elin 2026-12-22)
     A=a+sh*(1-a)
     safe=np.maximum(A,1e-4)[...,None]
     shc=np.array([14,18,24],np.float32)  # warm near-black (BGR)
