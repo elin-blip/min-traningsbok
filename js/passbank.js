@@ -650,6 +650,7 @@ function home(showSupportPasses = false) {
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
       ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"><span>Dela mina tummar anonymt så att appen kan bli bättre</span></label>` : ''}
+      ${typeof darkTestSwitch === 'function' ? darkTestSwitch() : ''}
       </details>
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="2.5 2 19 19" aria-hidden="true"><path d="M12 14.5V3.5M7.5 8 12 3.5 16.5 8M5 11.5v6A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></svg>Dela appen med en vän</button>

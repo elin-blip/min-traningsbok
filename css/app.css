@@ -4363,3 +4363,44 @@ html:not([data-profile='active-life']) #app .exercise-foot details.tech[open] > 
 #app .passbank-list .library-card .pass-map {
   height: 104px;
 }
+/* Dark theme test switch in Min data (Elin 2026-12-22). */
+#app .dark-test {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+#app .dark-test > span {
+  font-size: 14px;
+  color: #666;
+}
+#app .dark-test-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #efebe4;
+  border-radius: 999px;
+  padding: 3px;
+}
+#app .dark-test-switch button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 0;
+  margin: 0;
+  color: #555;
+}
+#app .dark-test-switch button.is-on {
+  background: #2f3236;
+  color: #fff;
+}
+#app .dark-test-switch button[data-dark="0"].is-on {
+  background: #fff;
+  color: #252525;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+html.dark-test-on #passbank-shortcut,
+html.dark-test-on #scroll-steps button {
+  background: #2e3135;
+  color: #eceae6;
+  border-color: #4a4e54;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
