@@ -603,3 +603,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Mörkt läge: Övningsbiblioteket-kortet (.library-card) får egen yta (16 % profilton i #2e3135, kant 35 %) så det skiljer sig från sidan (Elin).
 - 2026-12-23: Mörkt läge är förval (nyckeln min-traningsbok-dark-test: "0" = valt ljust, annars mörkt). Temaväxlaren ligger fristående under Min data (inte infällbar). Dela-ikonen inverterad i mörkt (mörk ruta, ljus ikon). Tumdelningen heter "Dela mina tummar så att appen kan bli bättre" med noten "Delningen sker anonymt." (Elin).
 - 2026-12-23: Bytesläget: bara "Tränar samma muskler" har profilton; "Fler övningar" är grafit (Elin).
+- 2026-12-23: Mörkt läge: color-scheme dark (mörka kryssrutor och formulärfält). "Gjort idag"/"Gjort tidigare" i biblioteket dämpade: grå text, kryssruta i mörkare profilfärg, opacity .85 (Elin: för framträdande).

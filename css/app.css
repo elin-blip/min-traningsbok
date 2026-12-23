@@ -4631,3 +4631,14 @@ html.dark-test-on #app .swap-view .swap-others {
   --page-bg: #232528;
   background: transparent !important;
 }
+/* Dark mode: native controls in dark, and quieter "Gjort idag"/"Gjort tidigare" (Elin 2026-12-23). */
+html.dark-test-on {
+  color-scheme: dark;
+}
+html.dark-test-on #app :is(.library-today, .library-tested) {
+  color: #a8a5a0 !important;
+}
+html.dark-test-on #app :is(.library-today, .library-tested) input {
+  accent-color: color-mix(in srgb, var(--profile-muscle) 80%, #232528);
+  opacity: 0.85;
+}
