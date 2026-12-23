@@ -4643,7 +4643,7 @@ html.dark-test-on #app :is(.library-today, .library-tested) {
 }
 /* Box in the same quiet blue-green as the breathing tips: see-through, thin
    border, a check mark in the same colour (Elin 2026-12-23). */
-html.dark-test-on #app :is(.library-today, .library-tested) input {
+html.dark-test-on :is(#app, dialog) input[type='checkbox'] {
   appearance: none;
   -webkit-appearance: none;
   display: inline-grid;
@@ -4655,7 +4655,7 @@ html.dark-test-on #app :is(.library-today, .library-tested) input {
   border-radius: 5px;
   background: transparent;
 }
-html.dark-test-on #app :is(.library-today, .library-tested) input:checked::before {
+html.dark-test-on :is(#app, dialog) input[type='checkbox']:checked::before {
   content: '';
   width: 9px;
   height: 5px;
@@ -4663,4 +4663,20 @@ html.dark-test-on #app :is(.library-today, .library-tested) input:checked::befor
   border-left: 2px solid #86ada6;
   border-bottom: 2px solid #86ada6;
   transform: rotate(-45deg);
+}
+
+/* Dark mode: notes and other text fields in the same quiet blue-green (Elin 2026-12-23). */
+html.dark-test-on :is(#app, dialog) :is(textarea, input[type='text'], input[type='search'], input[type='number'], input:not([type])) {
+  background: transparent !important;
+  border: 1.5px solid color-mix(in srgb, #86ada6 70%, transparent) !important;
+  border-radius: 10px;
+  color: #eceae6 !important;
+}
+html.dark-test-on :is(#app, dialog) :is(textarea, input)::placeholder {
+  color: #86ada6;
+  opacity: 0.9;
+}
+html.dark-test-on :is(#app, dialog) :is(textarea, input):focus {
+  outline: none;
+  border-color: #86ada6 !important;
 }

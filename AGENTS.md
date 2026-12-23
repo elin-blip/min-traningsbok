@@ -609,3 +609,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
   - Horisonten följer varje bild: tools/dark_all.py skriver js/dark-floors.js (lägsta raden med bild, som andel av höjden). showArtwork sätter --floor på bilden. Golvskuggan ligger vid --floor och horisonten 7 % ovanför (--horizon). Kör dark_all.py igen efter nya bilder.
   - "Gjort idag"/"Gjort tidigare": genomskinlig ruta, kant, bock och text i andningsfärgen #86ada6 (Elin).
 - 2026-12-23: Passbankstonen styrs av klassen dk-passbank på html (sätts i dark-test.js), inte :has(), eftersom iOS Safari inte alltid uppdaterade :has() vid första visningen (Elin: grafit först, ton efter att ha varit i ett pass).
+- 2026-12-23: Mörkt läge: alla kryssrutor (även i dialoger) och textfält/anteckningar i andningsfärgen #86ada6: genomskinlig bakgrund, tunn kant, platshållartext i samma färg (Elin).
