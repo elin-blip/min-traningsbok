@@ -4610,3 +4610,8 @@ html.dark-test-on[data-profile='active-life']:has(#app .passbank-list) {
 html.dark-test-on[data-profile='active-life'] #app details.pass-warmup {
   --page-bg: color-mix(in srgb, var(--profile-soft) 6%, #232528);
 }
+/* Dark mode: the exercise library card stands out from the page (Elin 2026-12-23). */
+html.dark-test-on #app .library-card {
+  background: color-mix(in srgb, var(--profile-soft) 16%, #2e3135) !important;
+  border-color: color-mix(in srgb, var(--profile-soft) 35%, #2e3135) !important;
+}
