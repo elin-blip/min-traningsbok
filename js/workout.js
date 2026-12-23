@@ -83,9 +83,10 @@ function roundButtons(pass) {
   const count = passRoundCount(pass);
   if (!count) return '';
   const ticked = todayRounds(active.id)?.ticked || [];
-  return `<div class="round-row"><span class="round-label">Bocka av varv</span>${Array.from({ length: count }, (_, k) => {
+  const word = intervalPasses[pass.id] ? 'Intervall' : 'Varv';
+  return `<div class="round-row"><span class="round-label">Bocka av ${word === 'Varv' ? 'varv' : 'intervaller'}</span>${Array.from({ length: count }, (_, k) => {
     const on = ticked.includes(k + 1);
-    return `<button type="button" class="done-button round-button${on ? ' is-done' : ''}" aria-pressed="${on}" onclick="toggleRound(${k + 1},${count})"><span class="done-mark" aria-hidden="true">${on ? '✓' : ''}</span>Varv ${k + 1}</button>`;
+    return `<button type="button" class="done-button round-button${on ? ' is-done' : ''}" aria-pressed="${on}" onclick="toggleRound(${k + 1},${count})"><span class="done-mark" aria-hidden="true">${on ? '✓' : ''}</span>${word} ${k + 1}</button>`;
   }).join('')}</div>`;
 }
 function toggleRound(round, count) {
@@ -441,10 +442,11 @@ function render() {
   app.innerHTML = `<button onclick="leavePass()">← Min passbank</button><h1>${esc(pass.name)}</h1>${pass.englishName ? `<small class="pass-english">${esc(pass.englishName)}</small>` : ''}<small class="version-meta">${passMetaLine(pass)}</small>${pass.routine || ending ? '' : favoriteStar(pass, ' fav-star-pass')}${pass.own && !pass.hidden && !ending ? `<button class="library-link own-edit-link" onclick="openOwnPassEditor('${pass.id}')">Ändra passet</button>` : ''}${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : `<div class="expand-all-row">${expandAllButton()}</div>`}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
       let e = get(s.id);
-      const dose = doseWithoutRounds(plannedDose(e, pass, active));
+      const interval = intervalPasses[pass.id];
+      const dose = interval?.dose || doseWithoutRounds(plannedDose(e, pass, active));
       const alternative = pass.alternatives?.[e.id] ?? technicalAlternatives[e.id];
       const names = exerciseTitle(e);
-      const technique = exerciseTechnique(e, isActiveLife, 'tech-' + e.id);
+      const technique = exerciseTechnique(interval ? { ...e, technique: interval.technique } : e, isActiveLife, 'tech-' + e.id);
       const alternativeText = alternative
         ? textDetail(pass.alternativeLabel || 'Enklare variant', `<small>${pass.alternatives?.[e.id] ? esc(alternative) : variantHtml(alternative, i, 'Enklare variant')}</small>`, false, 'alt-' + e.id)
         : '';
@@ -735,7 +737,23 @@ function passTotalLine(pass) {
 }
 // Only the parts of the old "Passupplägg" text needed to do the pass right:
 // rounds and superset pairs. Warm-up, rest and progression live elsewhere.
+// Interval passes made of one exercise: told as intervals, not as rounds of
+// several exercises (Elin 2026-12-23).
+const intervalPasses = {
+  P077: {
+    head: '8 intervaller: 90 sek rask gång, sedan 1 min lugn gång.',
+    dose: '90 sek rask gång · 1 min lugn gång',
+    technique: 'Gå med raka steg och låt armarna pendla. Öka tempot under de raska minuterna och sakta ner till lugn gång mellan dem.',
+    noWarmup: true
+  }
+};
 function passEssentials(pass) {
+  const interval = intervalPasses[pass.id];
+  if (interval) {
+    const feel = isActiveLife && typeof activeLifeFeel !== 'undefined' && activeLifeFeel[pass.id];
+    const line = [interval.head, feel ? activeLifeFeelText[feel[0]] : ''].filter(Boolean).join(' ');
+    return `<p class="pass-essentials">${esc(line)}</p>`;
+  }
   const text = (pass.setup || '')
     .split(/(?<=\.)\s+/)
     .filter(sentence => /varv|markerat par|Vila efter den andra/.test(sentence) && !/^Börja första varvet/.test(sentence))
@@ -773,6 +791,7 @@ const routineWords = {
 const routineOpen = { warmup: false, cooldown: false };
 function passRoutine(pass, kind) {
   if (!pass || pass.routine || pass.office) return null;
+  if (kind === 'warmup' && intervalPasses[pass.id]?.noWarmup) return null;
   const options = routineOptions(pass, kind);
   const chosen = db[routineWords[kind].choice]?.[pass.id];
   return options.find(item => item.id === chosen) || options[0] || null;
