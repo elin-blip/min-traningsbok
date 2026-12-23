@@ -4689,3 +4689,13 @@ html.dark-test-on :is(#app, dialog) :is(textarea, input):focus {
   outline: none;
   border-color: #86ada6 !important;
 }
+/* Active Life: the finish panel in plum too, like the next-pass card. */
+html.dark-test-on[data-profile='active-life'] #app .pass-summary-top {
+  background-image: linear-gradient(160deg, color-mix(in srgb, #bd6f8c 24%, #232528), color-mix(in srgb, #bd6f8c 34%, #232528)) !important;
+  background-color: transparent !important;
+}
+/* "Mitt nästa pass": the text stops before the photo starts (Elin 2026-12-23). */
+#app .next-hero-text {
+  width: 55%;
+  padding-right: 6px;
+}

@@ -102,19 +102,25 @@ def mmap(im):
         if st[i][4]>=25: bg|=lab==i
     S=4
     big=cv2.resize(im,(W0*S,H0*S),interpolation=cv2.INTER_CUBIC)
-    m=cv2.resize((~bg).astype(np.float32),(W0*S,H0*S),interpolation=cv2.INTER_LINEAR)
-    m=cv2.GaussianBlur(m,(0,0),1.6)
-    a=np.clip((m-0.35)/0.3,0,1)
-    gb=cv2.GaussianBlur(cv2.cvtColor(big,cv2.COLOR_BGR2GRAY).astype(np.float32),(0,0),0.9)
+    gb=cv2.GaussianBlur(cv2.cvtColor(big,cv2.COLOR_BGR2GRAY).astype(np.float32),(0,0),0.8)
+    # Soft edges: near the background the alpha follows the smoothly
+    # upscaled grey (paper 252 -> 0, the dark outline -> 1), so the
+    # silhouette is antialiased instead of stair-stepped (Elin 2026-12-23).
+    bgb=cv2.resize(bg.astype(np.uint8),(W0*S,H0*S),interpolation=cv2.INTER_NEAREST)
+    zone=cv2.dilate(bgb,np.ones((3,3),np.uint8),iterations=3).astype(bool)
+    a=np.ones_like(gb)
+    a[zone]=np.clip((252-gb[zone])/45,0,1)
+    a[bgb.astype(bool)&(gb>=246)]=0
+    a=cv2.GaussianBlur(a,(0,0),0.7)
     # dark body, light lines
     body=np.array([66,62,58],np.float32)   # BGR
     line=np.array([190,186,182],np.float32)
     t=np.clip((242-gb)/110,0,1)[...,None]
     col=body*(1-t)+line*t
-    # outline: light rim on the silhouette edge
-    edge=np.clip(1-np.abs(m-0.5)*2.6,0,1)[...,None]
-    col=col*(1-edge*0.85)+line*edge*0.85
-    return np.dstack([col.clip(0,255).astype(np.uint8),(a*255).astype(np.uint8)])
+    # outer edge: the outline colour, so the rim is a clean light line
+    rim=(zone&(a<0.98))[...,None]
+    col=np.where(rim,line,col)
+    return np.dstack([col.clip(0,255).astype(np.uint8),(a.clip(0,1)*255).astype(np.uint8)])
 for src,cls in jobs.items():
     im=cv2.imread(root+src,cv2.IMREAD_COLOR)
     out=illus(im) if cls=='exercise-visual' else mmap(im)

@@ -611,3 +611,5 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Passbankstonen styrs av klassen dk-passbank på html (sätts i dark-test.js), inte :has(), eftersom iOS Safari inte alltid uppdaterade :has() vid första visningen (Elin: grafit först, ton efter att ha varit i ett pass).
 - 2026-12-23: Mörkt läge: alla kryssrutor (även i dialoger) och textfält/anteckningar i andningsfärgen #86ada6: genomskinlig bakgrund, tunn kant, platshållartext i samma färg (Elin).
 - 2026-12-23: Active Life i mörkt läge har plommonton (#b07aa1, 9 % i grafit) på passbankssidan, i uppvärmningsrutan och i bytesrutan. Kortet Mitt nästa pass har en lite rödare plommon (#bd6f8c, 24→34 %, mer kontrast enligt Elin).
+- 2026-12-23: Muskelkartor i mörkt läge: mjuka kanter. Alfa följer den uppskalade grånivån nära bakgrunden, och ytterkanten får linjefärgen, så inga trappsteg syns (Elin: pixligt). Active Lifes avslutningspanel (.pass-summary-top) är plommon.
+- 2026-12-23: Mitt nästa pass: textspalten 55 % bred (var 62 %) så rubriken inte går in i fotot (Elin).
