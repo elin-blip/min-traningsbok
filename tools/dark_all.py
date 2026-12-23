@@ -14,6 +14,35 @@ for key, file in assets:
     if '/muskelkartor/' in key: jobs[file] = 'map'
     elif re.search(r'/E\d{3}', key): jobs.setdefault(file, 'ex')
 force = '--force' in sys.argv
+# Shoes lifted off the floor whose white inside was taken for a gap and came out
+# black (Elin 2026-12-23). Inside each box (x0, y0, x1, y1 in the original
+# picture) holes in the figure are filled back with the shoe's own, muted white.
+shoe_boxes = {
+    '92cba220fcb76ec7d0e6.webp': [(40, 300, 130, 410)],   # E003 Performance
+    '37f6319a1e550898663e.webp': [(30, 290, 120, 400)],   # E003 Sculpt
+    'dfaa0f556d78b67eba07.webp': [(410, 160, 510, 260), (30, 310, 130, 420)],  # E003 Build Up
+}
+def keep_shoes(o, im, file):
+    import numpy as np
+    for x0, y0, x1, y1 in shoe_boxes.get(file, []):
+        a = (o[y0:y1, x0:x1, 3] > 100).astype(np.uint8)
+        h, w = a.shape
+        flood = a.copy()
+        m = np.zeros((h + 2, w + 2), np.uint8)
+        for x in range(w):
+            for y in (0, h - 1):
+                if flood[y, x] == 0: cv2.floodFill(flood, m, (x, y), 2)
+        for y in range(h):
+            for x in (0, w - 1):
+                if flood[y, x] == 0: cv2.floodFill(flood, m, (x, y), 2)
+        hole = flood == 0
+        hole = cv2.dilate(hole.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & (o[y0:y1, x0:x1, 3] < 250)
+        src = im[y0:y1, x0:x1].astype(np.float32) * 0.86
+        reg = o[y0:y1, x0:x1]
+        reg[hole, :3] = src[hole].astype(np.uint8)
+        reg[hole, 3] = 255
+    return o
+
 def run(item):
     file, kind = item
     out = root + 'illustrationer/dark/' + file
@@ -23,6 +52,7 @@ def run(item):
     if kind == 'ex':
         o = ns['illus'](im)
         o = cv2.resize(o, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_AREA)
+        o = keep_shoes(o, im, file)
     else:
         o = ns['mmap'](im)
         o = cv2.resize(o, (im.shape[1] * 2, im.shape[0] * 2), interpolation=cv2.INTER_AREA)

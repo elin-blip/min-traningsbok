@@ -639,3 +639,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Rubriken över profilprickarna heter "Intensitet" (förut "Passens kravnivå"), även i aria-label (Elin).
 - 2026-12-23: Mörkt läge: profilmenyn (listan under Träningsprofil) har sidans profilton tydligt ljusare (24 % --profile-soft i #34373c, kant 50 %; Active Life plommon) i stället för grafit (Elin).
 - 2026-12-23: Mörkt läge: profilkorten (meny och profilval) har en tunn guldkant som tonar över kortet (gradient #debe78, 85 % → 12 % → 45 %); valt kort har samma tunna kant men ljusare bakgrund (+9 % vitt).
+- 2026-12-23: E003 Enbensbalans: svarta skor (Performance, Sculpt, Build Up) fixade med shoe_boxes/keep_shoes i tools/dark_all.py: hål i figuren inom angivna rutor fylls med originalets dämpade vita. Mörka bilder ?v=15.
