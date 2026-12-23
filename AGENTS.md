@@ -640,3 +640,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Mörkt läge: profilmenyn (listan under Träningsprofil) har sidans profilton tydligt ljusare (24 % --profile-soft i #34373c, kant 50 %; Active Life plommon) i stället för grafit (Elin).
 - 2026-12-23: Mörkt läge: profilkorten (meny och profilval) har en tunn guldkant som tonar över kortet (gradient #debe78, 85 % → 12 % → 45 %); valt kort har samma 1 px kant (bild och text i linje) plus en guldring utanför (box-shadow 1,5 px) och starkare guld.
 - 2026-12-23: E003 Enbensbalans: svarta skor (Performance, Sculpt, Build Up) fixade med shoe_boxes/keep_shoes i tools/dark_all.py: hål i figuren inom angivna rutor fylls med originalets dämpade vita. Mörka bilder ?v=15.
+- 2026-12-24: Profilkorten i mörkt läge: guldkanterna borttagna (krockade med tonerna). Nu tunn neutral kant rgba(236,234,230,.16); valt kort ljus ring (kant + box-shadow 1 px, .6). Elin valde test A.

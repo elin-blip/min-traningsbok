@@ -4771,15 +4771,14 @@ html.dark-test-on[data-profile='active-life'] .profile-menu {
   background: color-mix(in srgb, #b07aa1 24%, #34373c) !important;
   border-color: color-mix(in srgb, #b07aa1 50%, #34373c) !important;
 }
-/* Dark mode: a thin gold edge around the profile cards that fades across the card (Elin 2026-12-23). */
+/* Dark mode: thin neutral edges on the profile cards, a lighter ring on the
+   chosen one (Elin 2026-12-24: gold clashed with the tinted menu and dots). */
 html.dark-test-on #app .profile-card,
 html.dark-test-on #app .profile-card[aria-selected],
 html.dark-test-on .profile-menu .profile-card {
-  border: 1px solid transparent !important;
-  border-color: transparent !important;
-  background:
-    linear-gradient(var(--card-fill, #2b2e32), var(--card-fill, #2b2e32)) padding-box,
-    linear-gradient(135deg, rgba(222, 190, 120, 0.85), rgba(222, 190, 120, 0.12) 55%, rgba(222, 190, 120, 0.45)) border-box !important;
+  background: var(--card-fill, #2b2e32) !important;
+  border: 1px solid rgba(236, 234, 230, 0.16) !important;
+  box-shadow: none !important;
 }
 html.dark-test-on .profile-menu .profile-card {
   --card-fill: color-mix(in srgb, var(--profile-soft) 18%, #2e3135);
@@ -4788,11 +4787,6 @@ html.dark-test-on[data-profile='active-life'] .profile-menu .profile-card {
   --card-fill: color-mix(in srgb, #b07aa1 18%, #2e3135);
 }
 html.dark-test-on #app .profile-card[aria-selected='true'] {
-  /* Same 1px border as the others so photo and text stay in line; the extra
-     thickness is a ring outside the card (Elin 2026-12-23: 3px looked uneven). */
-  border-width: 1px !important;
-  box-shadow: 0 0 0 1.5px rgba(222, 190, 120, 0.7) !important;
-  background:
-    linear-gradient(var(--card-fill, #2b2e32), var(--card-fill, #2b2e32)) padding-box,
-    linear-gradient(135deg, rgba(232, 200, 128, 1), rgba(222, 190, 120, 0.35) 55%, rgba(232, 200, 128, 0.8)) border-box !important;
+  border-color: rgba(236, 234, 230, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(236, 234, 230, 0.6) !important;
 }
