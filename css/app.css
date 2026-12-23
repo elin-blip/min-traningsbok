@@ -4435,3 +4435,18 @@ html.dark-test-on #app button.primary:disabled {
   color: #eceae6;
   opacity: 0.55;
 }
+/* Dark mode, "Härligt, du är klar!": a light figure on the green panel, with the trained muscles clearly coloured. */
+html.dark-test-on #app .pass-summary-map .muscle-map {
+  mix-blend-mode: normal;
+}
+html.dark-test-on #app .pass-summary-map .muscle-map > img {
+  filter: invert(0.88);
+}
+html.dark-test-on #app .pass-summary-map .muscle-region.primary {
+  background: var(--profile-muscle);
+  opacity: 1;
+}
+html.dark-test-on #app .pass-summary-map .muscle-region.secondary {
+  background: var(--profile-control);
+  opacity: 0.9;
+}
