@@ -4605,12 +4605,21 @@ html.dark-test-on .profile-select select,
 html.dark-test-on #app .profile-select button {
   border-color: #4a4e54 !important;
 }
-/* Active Life's warm yellow turns muddy brown as a page tone, so it is kept fainter. */
-html.dark-test-on.dk-passbank[data-profile='active-life'] {
-  --page-bg: color-mix(in srgb, var(--profile-soft) 5%, #232528);
+/* Active Life: yellow turns muddy brown as a tone, so its dark-mode tone is plum,
+   and the "Mitt nästa pass" card a slightly redder plum (Elin 2026-12-23). */
+html.dark-test-on.dk-passbank[data-profile='active-life'],
+html.dark-test-on.dk-passbank[data-profile='active-life'] body {
+  --page-bg: color-mix(in srgb, #b07aa1 9%, #232528);
+  background: var(--page-bg) !important;
 }
-html.dark-test-on[data-profile='active-life'] #app details.pass-warmup {
-  --page-bg: color-mix(in srgb, var(--profile-soft) 6%, #232528);
+html.dark-test-on[data-profile='active-life'] #app details.pass-warmup,
+html.dark-test-on[data-profile='active-life'] #app .swap-view .swap-same {
+  --page-bg: color-mix(in srgb, #b07aa1 9%, #232528);
+  border-color: color-mix(in srgb, #b07aa1 32%, #232528) !important;
+}
+html.dark-test-on[data-profile='active-life'] #app .next-hero {
+  background-image: linear-gradient(135deg, color-mix(in srgb, #bd6f8c 17%, #232528), color-mix(in srgb, #bd6f8c 25%, #232528)) !important;
+  background-color: transparent !important;
 }
 /* Dark mode: the exercise library card stands out from the page (Elin 2026-12-23). */
 html.dark-test-on #app .library-card {
