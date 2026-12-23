@@ -638,3 +638,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: I webbläsaren visas "Spara appen på hemskärmen" även högst upp på passbanken och profilvalet (installTopBanner i install.js): babyblå (#d6eaf8; mörkt läge dov babyblå #9ec5e3 med mörkblå text #14263a). Krysset döljer den på enheten i 14 dagar (localStorage min-traningsbok-install-top-closed). Visas aldrig i installerad app.
 - 2026-12-23: Rubriken över profilprickarna heter "Intensitet" (förut "Passens kravnivå"), även i aria-label (Elin).
 - 2026-12-23: Mörkt läge: profilmenyn (listan under Träningsprofil) har sidans profilton tydligt ljusare (24 % --profile-soft i #34373c, kant 50 %; Active Life plommon) i stället för grafit (Elin).
+- 2026-12-23: Mörkt läge: profilkorten (meny och profilval) har en tunn guldkant som tonar över kortet (gradient #debe78, 85 % → 12 % → 45 %); valt kort 2 px och starkare guld.
