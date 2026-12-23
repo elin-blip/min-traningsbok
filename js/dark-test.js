@@ -43,7 +43,7 @@ function applyDarkTest() {
     if (el.dataset.dk) continue;
     el.dataset.dk = '1';
     if (el.classList.contains('muscle-region')) continue;
-    if (el.matches('button.primary, .swap-bar, .swap-bar *, .thumb, .thumb *')) continue;
+    if (el.matches('button.primary, .swap-bar, .swap-bar *, .thumb, .thumb *, .record-kind, .training-place button')) continue;
     if (el.tagName === 'IMG') { if (!/hero-|profil|icons\//.test(el.src)) darkTestImage(el); continue; }
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
@@ -70,7 +70,7 @@ function applyDarkTest() {
       else if (lum(c) < 0.62 && sat(c) < 0.15) el.style.setProperty('color', '#A8A5A0', 'important');
       else if (sat(c) >= 0.25 && lum(c) < 0.55)
         // profile colour only on things you press; helper texts turn quiet grey
-        el.style.setProperty('color', el.closest('button, summary') ? soft : '#B5B2AD', 'important');
+        el.style.setProperty('color', /^(BUTTON|SUMMARY|A)$/.test(el.tagName) ? soft : '#B5B2AD', 'important');
     }
     for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
       const b = parse(s['border' + side + 'Color']);

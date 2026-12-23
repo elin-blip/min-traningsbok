@@ -4561,3 +4561,44 @@ html.dark-test-on #app .thumb.flag {
 html.dark-test-on #app .thumb.selected {
   color: var(--profile-soft) !important;
 }
+/* Dark mode contrast fixes (Elin 2026-12-23). */
+html.dark-test-on #app .record-kind {
+  background: color-mix(in srgb, var(--profile-soft) 45%, #232528) !important;
+  color: #f1efeb !important;
+}
+html.dark-test-on #app .record-kind.kind-own,
+html.dark-test-on #app .record-kind.kind-exercise {
+  background: color-mix(in srgb, var(--profile-soft) 22%, #232528) !important;
+}
+html.dark-test-on #app .training-place button {
+  background: transparent !important;
+  border-color: #4a4e54 !important;
+  color: #d6d3ce !important;
+}
+html.dark-test-on #app .training-place button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--profile-muscle) 75%, #232528) !important;
+  border-color: color-mix(in srgb, var(--profile-muscle) 75%, #232528) !important;
+  color: #fff !important;
+}
+html.dark-test-on #app .next-hero-why svg {
+  stroke: var(--profile-soft);
+}
+html.dark-test-on #app .passbank-tools .pass-filters > summary::before,
+html.dark-test-on #app .other-suggestions > summary > span:first-child::before {
+  border-color: transparent transparent transparent #a8a5a0;
+}
+html.dark-test-on #app .passbank-tools .pass-filters[open] > summary::before,
+html.dark-test-on #app .other-suggestions[open] > summary > span:first-child::before {
+  border-color: #a8a5a0 transparent transparent transparent;
+}
+html.dark-test-on .profile-select select,
+html.dark-test-on #app .profile-select button {
+  border-color: #4a4e54 !important;
+}
+/* Active Life's warm yellow turns muddy brown as a page tone, so it is kept fainter. */
+html.dark-test-on[data-profile='active-life']:has(#app .passbank-list) {
+  --page-bg: color-mix(in srgb, var(--profile-soft) 5%, #232528);
+}
+html.dark-test-on[data-profile='active-life'] #app details.pass-warmup {
+  --page-bg: color-mix(in srgb, var(--profile-soft) 6%, #232528);
+}
