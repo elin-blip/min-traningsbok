@@ -637,3 +637,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Återställt (Elin): Active Life har tummarna på dosraden igen, inte under •••.
 - 2026-12-23: I webbläsaren visas "Spara appen på hemskärmen" även högst upp på passbanken och profilvalet (installTopBanner i install.js): babyblå (#d6eaf8; mörkt läge dov babyblå #9ec5e3 med mörkblå text #14263a). Krysset döljer den på enheten i 14 dagar (localStorage min-traningsbok-install-top-closed). Visas aldrig i installerad app.
 - 2026-12-23: Rubriken över profilprickarna heter "Intensitet" (förut "Passens kravnivå"), även i aria-label (Elin).
+- 2026-12-23: Mörkt läge: profilmenyn (listan under Träningsprofil) har sidans profilton ett steg ljusare (14 % --profile-soft i #2e3135; Active Life plommon) i stället för grafit (Elin).

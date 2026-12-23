@@ -4762,3 +4762,12 @@ html.dark-test-on[data-profile='active-life'] #app .dose-row .thumb svg {
 html.dark-test-on #app .install-banner.install-top { background: #9ec5e3 !important; color: #14263a !important; }
 html.dark-test-on #app .install-top small, html.dark-test-on #app .install-top .install-banner-close, html.dark-test-on #app .install-top strong, html.dark-test-on #app .install-top b { color: #14263a !important; }
 html.dark-test-on #app .install-top .share-icon { stroke: #14263a !important; }
+/* Dark mode: the profile menu takes the page's profile tone, a step lighter (Elin 2026-12-23). */
+html.dark-test-on .profile-menu {
+  background: color-mix(in srgb, var(--profile-soft) 14%, #2e3135) !important;
+  border-color: color-mix(in srgb, var(--profile-soft) 30%, #2e3135) !important;
+}
+html.dark-test-on[data-profile='active-life'] .profile-menu {
+  background: color-mix(in srgb, #b07aa1 14%, #2e3135) !important;
+  border-color: color-mix(in srgb, #b07aa1 30%, #2e3135) !important;
+}
