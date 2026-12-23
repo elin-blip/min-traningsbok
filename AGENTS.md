@@ -623,3 +623,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Matting: tunna grå detaljer som står fritt (kablar, stänger, rep) lyfts till ljusgrått (≥ 196) så de syns på mörk botten. Sculpt får ett ljust sken (radial, 16 %) på väggen ovanför horisonten och en något ljusare vägg, så de svarta tightsen syns (Elin).
 - 2026-12-23: Efter en uppdateringsomladdning (applyWaitingVersion, bara i passbanken) sparas scrollY i sessionStorage, och appen scrollar tillbaka dit efter start (Elin).
 - 2026-12-23: Benpress (E032) teknik förtydligad: fötterna höftbrett, tårna lätt utåtvinklade, knäna följer tårnas riktning (Elin).
+- 2026-12-23: Teknik förtydligad (Elin): Sittande rodd (E030): armbågarna längs sidorna, skulderbladen ihop, armarna sträcks fram och skulderbladen glider med en bit, ryggen rak. Bröstpress (E034): fötterna i golvet med tårna under eller strax framför knäna, armbågarna lite under axelhöjd snett utåt-nedåt, inte låsta.
