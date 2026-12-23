@@ -4521,3 +4521,9 @@ html.dark-test-on #app button.primary:not(:disabled) {
   border-color: var(--profile-accent) !important;
   color: #fff !important;
 }
+/* Dark mode: the profile menu lies over the page, so it gets a solid surface (Elin 2026-12-23). */
+html.dark-test-on .profile-menu {
+  background: #2e3135 !important;
+  border-color: #3b3e43;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}

@@ -50,7 +50,9 @@ function applyDarkTest() {
     // Dialogs keep a solid surface (set in CSS); everything else that was white
     // becomes see-through, so no light boxes show around cards and texts.
     if (bg && bg.a > 0.05 && el.tagName !== 'DIALOG') {
-      if (lum(bg) > 0.93 && sat(bg) < 0.08) el.style.setProperty('background-color', 'transparent', 'important');
+      if (lum(bg) > 0.93 && sat(bg) < 0.08)
+        // menus and pop-ups lying over the page need a solid surface
+        el.style.setProperty('background-color', /^(absolute|fixed)$/.test(s.position) && el.offsetHeight > 40 ? '#2e3135' : 'transparent', 'important');
       else if (lum(bg) > 0.6 && sat(bg) >= 0.1 && el.offsetWidth * el.offsetHeight < 25000)
         // small tinted things (chosen chip, bars, tags): full profile colour
         el.style.setProperty('background-color', 'color-mix(in srgb, var(--profile-muscle) 75%, rgb(35,37,40))', 'important');
@@ -87,7 +89,7 @@ function darkTestImage(img) {
     const m = src.match(/illustrationer\/bilder\/([^/?]+\.webp)/);
     if (!m || !darkTestActive()) return;
     img.addEventListener('error', () => { img.src = src; }, { once: true });
-    img.src = 'illustrationer/dark/' + m[1] + '?v=8';
+    img.src = 'illustrationer/dark/' + m[1] + '?v=9';
     img.style.mixBlendMode = 'normal';
   };
   img.addEventListener('load', run);

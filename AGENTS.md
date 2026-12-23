@@ -593,3 +593,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
   - Ersättare med profilens egen figur visas först.
   - Övningar som väntar på bilder visas inte som ersättare.
   - Ny matting i tools/dark_mat.py: bakgrunden räknas från papperevitt (≥246) och växer bara 3 px, så den inte läcker in i vita skor. Inneslutna fält tas bort om de är jämnt pappersvita (p255 ≥ .75, std ≤ 3.2) eller stora (≥ 0.4 % av bilden, p255 ≥ .78, std ≤ 6). Ljus kant skalas av i stället för erosion, så tunna kablar och stänger finns kvar. Alla 501 bilder omgjorda.
+- 2026-12-23: Mörkt läge: profilmenyn och andra menyer/popups som ligger över sidan (position absolute/fixed) har heldragen grafit (#2e3135). Matting: smala vita glipor mellan arm och kropp tas också bort (hög smal komponent: h ≥ 0.1H, h ≥ 2.5w, p255 ≥ .55, std ≤ 5). Alla bilder omgjorda, ?v=9.

@@ -28,11 +28,12 @@ def illus(im):
     n2,lab2,st2=comps(flat)
     for i in range(1,n2):
         x,y,w,h,ar=st2[i]
-        if ar<0.00025*W*H: continue
+        if ar<0.00025*W*H and not (h>=0.1*H and h>=2.5*w and ar>=150): continue
         reg=lab2==i
         px=im[reg]
         p255=(px.min(1)>=252).mean(); big=ar>=0.004*W*H  # shoes are never this big
-        if (p255>=0.75 and px.std()<=3.2) or (big and p255>=0.78 and px.std()<=6):
+        sliver=h>=0.1*H and h>=2.5*w and p255>=0.55 and px.std()<=5  # thin gap between arm and body
+        if (p255>=0.75 and px.std()<=3.2) or (big and p255>=0.78 and px.std()<=6) or sliver:
             grow=cv2.dilate(reg.astype(np.uint8),K3,iterations=3).astype(bool)&white
             bg|=reg|grow
     fg=~bg
