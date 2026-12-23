@@ -4731,3 +4731,16 @@ html.dark-test-on #app .weight-entry button:not(.saved) {
   border: 1.5px solid color-mix(in srgb, var(--profile-soft) 70%, transparent) !important;
   color: #eceae6 !important;
 }
+/* Note above Mina muskler right after a finished pass. */
+#app .need-updated {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--profile-soft) 22%, #fff);
+  color: var(--profile-accent);
+  font-weight: 600;
+}
+html.dark-test-on #app .need-updated {
+  background: color-mix(in srgb, var(--profile-soft) 22%, #232528) !important;
+  color: #eceae6 !important;
+}

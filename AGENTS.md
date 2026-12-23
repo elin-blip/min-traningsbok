@@ -627,3 +627,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Axelpress i maskin (E108): sänk tills handtagen är i axelhöjd; i en maskin man står vid sänks de till ungefär hakhöjd. Ny övning E181 Magcrunch i maskin (Abdominal Crunch Machine, Gymmaskin, Bål), dold tills bilder finns. Bilder och placering i pass behövs för gymprofilerna (Elin).
 - 2026-12-23: Bekräftad vikt syns tydligt: knappen blir en fylld "✓ Sparad" i --profile-accent, och rubriken visar "✓ Idag: X kg". Ändrar man värdet blir knappen "Bekräfta" igen (Elin).
 - 2026-12-23: Ryggresning (E134) har viktfält (typ plate, "kg viktplatta") och tekniktext om viktplatta mot bröstet. Avslutningssidans knapp heter "Se Mina muskler" och landar i passbanken med Mina muskler öppen (showNeedMap) (Elin).
+- 2026-12-23: Efter avslutat pass visas en not överst i Mina muskler: "✓ Passet är registrerat. Kartan visar nu även dagens träning." (showNeedMap(true)).

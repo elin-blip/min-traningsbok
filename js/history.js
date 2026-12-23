@@ -571,10 +571,17 @@ function hasTrainingHistory() {
     data => data.versions?.some(version => version.logs?.length) || data.exerciseActivity?.length
   );
 }
-function showNeedMap() {
+function showNeedMap(justSaved) {
   const panel = document.querySelector('.need-panel');
   if (!panel) return;
   panel.open = true;
+  // Right after a finished pass: say that the map now includes it (Elin 2026-12-23).
+  if (justSaved === true && !panel.querySelector('.need-updated')) {
+    const note = document.createElement('p');
+    note.className = 'need-updated';
+    note.textContent = '✓ Passet är registrerat. Kartan visar nu även dagens träning.';
+    panel.querySelector('summary').insertAdjacentElement('afterend', note);
+  }
   panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
