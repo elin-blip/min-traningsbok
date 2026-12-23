@@ -4467,11 +4467,11 @@ html.dark-test-on {
 }
 /* The pass bank page has a faint profile tint, passes are graphite (Elin 2026-12-23). In the swap
    view the page is graphite and the boxes with choices carry the tint. */
-html.dark-test-on:has(#app .passbank-list) {
+html.dark-test-on.dk-passbank {
   --page-bg: color-mix(in srgb, var(--profile-soft) 10%, #232528);
 }
-html.dark-test-on body:has(#app .passbank-list),
-html.dark-test-on:has(#app .passbank-list) {
+html.dark-test-on.dk-passbank body,
+html.dark-test-on.dk-passbank {
   background: var(--page-bg) !important;
 }
 html.dark-test-on #app .swap-view .swap-same {
@@ -4606,7 +4606,7 @@ html.dark-test-on #app .profile-select button {
   border-color: #4a4e54 !important;
 }
 /* Active Life's warm yellow turns muddy brown as a page tone, so it is kept fainter. */
-html.dark-test-on[data-profile='active-life']:has(#app .passbank-list) {
+html.dark-test-on.dk-passbank[data-profile='active-life'] {
   --page-bg: color-mix(in srgb, var(--profile-soft) 5%, #232528);
 }
 html.dark-test-on[data-profile='active-life'] #app details.pass-warmup {

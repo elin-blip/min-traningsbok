@@ -37,6 +37,9 @@ function applyDarkTest() {
   const mix = (c, t) => `rgb(${Math.round(G[0] + (c.r - G[0]) * t)},${Math.round(G[1] + (c.g - G[1]) * t)},${Math.round(G[2] + (c.b - G[2]) * t)})`;
   const soft = getComputedStyle(root).getPropertyValue('--profile-soft').trim() || '#9fd3b8';
   root.classList.add('dark-test-on');
+  // Which view is showing, as classes (iOS Safari does not always update :has()).
+  root.classList.toggle('dk-passbank', !!document.querySelector('#app .passbank-list'));
+  root.classList.toggle('dk-swap', !!document.querySelector('#app .swap-view'));
   root.style.background = `rgb(${G})`;
   document.body.style.background = `rgb(${G})`;
   for (const el of document.querySelectorAll('body, body *')) {
