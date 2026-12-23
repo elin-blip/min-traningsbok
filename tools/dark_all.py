@@ -34,11 +34,15 @@ if __name__ == '__main__':
     print(len(jobs), 'jobs,', n, 'written')
     # Where the figures stand: the lowest row with picture in it, as a share of
     # the height. The room behind the picture puts its floor there.
+    # E016 Björnplanka med utsteg: the stepping foot reaches below the hands, so
+    # the floor follows the left figure instead (Elin 2026-12-23).
+    left_only = {f.rsplit('.', 1)[0] for k, f in assets if re.search(r'/E016\.png$', k)}
     floors = {}
     for file, kind in sorted(jobs.items()):
         if kind != 'ex': continue
         o = cv2.imread(root + 'illustrationer/dark/' + file, cv2.IMREAD_UNCHANGED)
         if o is None or o.shape[2] < 4: continue
+        if file.rsplit('.', 1)[0] in left_only: o = o[:, : o.shape[1] // 2]
         rows = ((o[..., 3] > 128).sum(1) >= max(3, o.shape[1] * 0.004)).nonzero()[0]
         if len(rows): floors[file.rsplit('.', 1)[0]] = round((rows[-1] + 1) / o.shape[0], 3)
     with open(root + 'js/dark-floors.js', 'w') as f:
