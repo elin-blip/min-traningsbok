@@ -4580,12 +4580,14 @@ html.dark-test-on #app .record-kind.kind-own,
 html.dark-test-on #app .record-kind.kind-exercise {
   background: color-mix(in srgb, var(--profile-soft) 22%, #232528) !important;
 }
-html.dark-test-on #app .training-place button {
+html.dark-test-on #app .training-place button,
+html.dark-test-on #app .stats-mode button {
   background: transparent !important;
   border-color: #4a4e54 !important;
   color: #d6d3ce !important;
 }
-html.dark-test-on #app .training-place button[aria-pressed='true'] {
+html.dark-test-on #app .training-place button[aria-pressed='true'],
+html.dark-test-on #app .stats-mode button[aria-pressed='true'] {
   background: color-mix(in srgb, var(--profile-muscle) 75%, #232528) !important;
   border-color: color-mix(in srgb, var(--profile-muscle) 75%, #232528) !important;
   color: #fff !important;
