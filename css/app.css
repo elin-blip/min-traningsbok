@@ -4420,16 +4420,19 @@ html.dark-test-on #app .muscle-region.secondary {
 /* Dark test: a quiet room behind the figures, with wall, floor and soft light (Elin 2026-12-22). */
 html.dark-test-on #app .exercise-visual > img {
   border-radius: 10px;
+  /* --floor: where the figures stand in this picture (js/dark-floors.js); the
+     horizon lies a little behind them (Elin 2026-12-23). */
+  --horizon: calc(var(--floor, 93%) - 7%);
   background:
-    linear-gradient(to bottom, var(--page-bg) 0%, var(--page-bg) 52%, transparent 69.5%, transparent 84%, var(--page-bg) 100%),
+    linear-gradient(to bottom, var(--page-bg) 0%, var(--page-bg) calc(var(--horizon) - 18%), transparent calc(var(--horizon) - 0.5%), transparent calc(var(--floor, 93%) + 3%), var(--page-bg) 100%),
     linear-gradient(to right, var(--page-bg) 0%, transparent 12%, transparent 88%, var(--page-bg) 100%),
-    radial-gradient(ellipse 55% 14% at 50% 92%, color-mix(in srgb, var(--page-bg) 55%, rgba(0, 0, 0, 0.6)), transparent 75%),
+    radial-gradient(ellipse 55% 10% at 50% calc(var(--floor, 93%) - 1%), color-mix(in srgb, var(--page-bg) 55%, rgba(0, 0, 0, 0.6)), transparent 75%),
     linear-gradient(
       to bottom,
       color-mix(in srgb, var(--page-bg) 88%, #fff) 0%,
-      color-mix(in srgb, var(--page-bg) 92%, #fff) 70%,
-      color-mix(in srgb, var(--page-bg) 82%, #fff) 70.6%,
-      color-mix(in srgb, var(--page-bg) 90%, #000) 71.4%,
+      color-mix(in srgb, var(--page-bg) 92%, #fff) var(--horizon),
+      color-mix(in srgb, var(--page-bg) 82%, #fff) calc(var(--horizon) + 0.6%),
+      color-mix(in srgb, var(--page-bg) 90%, #000) calc(var(--horizon) + 1.4%),
       color-mix(in srgb, var(--page-bg) 78%, #000) 100%
     );
 }
@@ -4636,9 +4639,28 @@ html.dark-test-on {
   color-scheme: dark;
 }
 html.dark-test-on #app :is(.library-today, .library-tested) {
-  color: #a8a5a0 !important;
+  color: #86ada6 !important;
 }
+/* Box in the same quiet blue-green as the breathing tips: see-through, thin
+   border, a check mark in the same colour (Elin 2026-12-23). */
 html.dark-test-on #app :is(.library-today, .library-tested) input {
-  accent-color: color-mix(in srgb, var(--profile-muscle) 80%, #232528);
-  opacity: 0.85;
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #86ada6;
+  border-radius: 5px;
+  background: transparent;
+}
+html.dark-test-on #app :is(.library-today, .library-tested) input:checked::before {
+  content: '';
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid #86ada6;
+  border-bottom: 2px solid #86ada6;
+  transform: rotate(-45deg);
 }

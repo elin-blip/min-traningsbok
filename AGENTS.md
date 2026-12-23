@@ -604,3 +604,7 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Mörkt läge är förval (nyckeln min-traningsbok-dark-test: "0" = valt ljust, annars mörkt). Temaväxlaren ligger fristående under Min data (inte infällbar). Dela-ikonen inverterad i mörkt (mörk ruta, ljus ikon). Tumdelningen heter "Dela mina tummar så att appen kan bli bättre" med noten "Delningen sker anonymt." (Elin).
 - 2026-12-23: Bytesläget: bara "Tränar samma muskler" har profilton; "Fler övningar" är grafit (Elin).
 - 2026-12-23: Mörkt läge: color-scheme dark (mörka kryssrutor och formulärfält). "Gjort idag"/"Gjort tidigare" i biblioteket dämpade: grå text, kryssruta i mörkare profilfärg, opacity .85 (Elin: för framträdande).
+- 2026-12-23: Mörkt läge:
+  - Matting: bleka tonade golvskuggor (blå, lila, rosa fläckar under fötter och maskiner) som rör bakgrunden tas bort. Neutralt vitt (skor) och varma hudtoner rörs inte.
+  - Horisonten följer varje bild: tools/dark_all.py skriver js/dark-floors.js (lägsta raden med bild, som andel av höjden). showArtwork sätter --floor på bilden. Golvskuggan ligger vid --floor och horisonten 7 % ovanför (--horizon). Kör dark_all.py igen efter nya bilder.
+  - "Gjort idag"/"Gjort tidigare": genomskinlig ruta, kant, bock och text i andningsfärgen #86ada6 (Elin).

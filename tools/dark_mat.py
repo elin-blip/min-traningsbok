@@ -22,6 +22,19 @@ def illus(im):
     border=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
     bg=np.isin(lab,list(border))
     bg|=cv2.dilate(bg.astype(np.uint8),K3,iterations=3).astype(bool)&white
+    # pale tinted floor shadows (blue, lilac, pink smudges under feet and
+    # machines) that touch the background go too; neutral whites (shoes) and
+    # warm skin tones never do
+    B,G_,R=[im[...,k].astype(np.int16) for k in range(3)]
+    mean=(B+G_+R)/3
+    skin=(R>G_+8)&(G_>B)
+    pale=(mn>=185)&(mean>=215)&(mx-mn>=6)&(mx-mn<=60)&~skin&~bg
+    n5,lab5,st5=comps(pale)
+    near=cv2.dilate(bg.astype(np.uint8),K3,iterations=2).astype(bool)
+    touch=set(np.unique(lab5[near&pale]))-{0}
+    if touch:
+        bg|=np.isin(lab5,list(touch))
+        bg|=cv2.dilate(bg.astype(np.uint8),K3,iterations=2).astype(bool)&(white|pale)
     # enclosed white fields: only paper-white, flat areas (gaps between arms, legs,
     # cables). Shoes are white too, but shaded, so they stay.
     flat=(mn>=238)&(mx-mn<=10)&~bg
