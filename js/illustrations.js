@@ -53,7 +53,7 @@ function showArtwork(img) {
   // Dark mode loads the prepared dark picture straight away, so no light version flashes by.
   if (typeof darkTestOn === 'function' && darkTestOn()) {
     img.addEventListener('error', () => { img.src = 'illustrationer/bilder/' + artwork; }, { once: true });
-    img.src = 'illustrationer/dark/' + artwork + '?v=7';
+    img.src = 'illustrationer/dark/' + artwork + '?v=8';
     img.dataset.dkImg = '1';
   } else img.src = 'illustrationer/bilder/' + artwork;
   delete img.dataset.artwork;

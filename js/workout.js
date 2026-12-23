@@ -430,7 +430,7 @@ function showVariants(i, ids, first, label) {
     .filter(Boolean)
     .map(e => (taken.has(e.id) ? swapChoice(e, i, false, false).replace(/<button type="button" class="swap-pick"[^>]*>Välj<\/button>/, '<small class="muted">Finns i passet</small>') : swapChoice(e, i, false, false)))
     .join('');
-  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller bara under passet.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
+  app.innerHTML = `<div class="swap-view">${swapBar('Byter ut', original ? exerciseTitle(original).title : '')}<h1>${esc(label)}</h1><p class="muted swap-note">I stället för ${esc(original ? exerciseTitle(original).title.charAt(0).toLowerCase() + exerciseTitle(original).title.slice(1) : '')}. Bytet gäller bara under passet.</p><div id="choices">${list}</div><button type="button" class="library-link" onclick="pickExercise(${i},false)">Se alla övningar ›</button></div>`;
   window.scrollTo(0, 0);
 }
 
@@ -638,16 +638,24 @@ function swapGroups(original, candidates) {
       otherKind: e.category !== original.category
     });
   }
+  // Exercises drawn with the profile's own figure come first (Elin 2026-12-23).
+  const foreignArt = e => (artProfileRank(exerciseIllustrationPath(e)) === ownArtRank() ? 0 : 1);
   same.sort(
     (a, b) =>
+      foreignArt(a.e) - foreignArt(b.e) ||
       a.otherKind - b.otherKind ||
       a.sameGear - b.sameGear ||
       b.primary - a.primary ||
       b.secondary - a.secondary ||
       a.e.name.localeCompare(b.e.name, 'sv')
   );
-  other.sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+  other.sort((a, b) => foreignArt(a) - foreignArt(b) || a.name.localeCompare(b.name, 'sv'));
   return { same: same.map(item => item.e), other };
+}
+// A bar that stays at the top while choosing, so it is clear what is going on
+// and how to get back (Elin 2026-12-23).
+function swapBar(action, name) {
+  return `<div class="swap-bar"><span class="swap-bar-text">${esc(action)}${name ? `: <b>${esc(name)}</b>` : ''}</span><button type="button" class="swap-bar-cancel" onclick="backToPass()">Avbryt</button></div>`;
 }
 function swapChoice(e, i, add, hide) {
   const names = exerciseTitle(e);
@@ -671,13 +679,14 @@ function pickExercise(i, add, hide = false) {
   const taken = new Set([...active.ids, ...session.map(entry => entry.id)]);
   const homeBuild = isBuildUpHome(passes.find(pass => pass.id === active.pass));
   const candidates = bank.filter(
-    e => (!homeBuild || buildUpHomeExercise(e)) && !taken.has(e.id) && !retiredExercises.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
+    e => (!homeBuild || buildUpHomeExercise(e)) && !taken.has(e.id) && !retiredExercises.has(e.id) && !exercisesAwaitingImages.has(e.id) && !(db.archived || []).includes(e.id) && !sharedArchived.includes(e.id)
   );
   let list;
   if (add || !original) {
+    const foreignArt = e => (artProfileRank(exerciseIllustrationPath(e)) === ownArtRank() ? 0 : 1);
     list = candidates
       .slice()
-      .sort((a, b) => exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'))
+      .sort((a, b) => foreignArt(a) - foreignArt(b) || exerciseTitle(a).title.localeCompare(exerciseTitle(b).title, 'sv'))
       .map(e => swapChoice(e, i, add, hide))
       .join('');
   } else {
@@ -697,7 +706,7 @@ function pickExercise(i, add, hide = false) {
     : add
       ? ''
       : '<p class="muted swap-note">Bytet gäller bara under passet.</p>';
-  app.innerHTML = `<div class="swap-view"><button onclick="backToPass()">← Tillbaka till passet</button><h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
+  app.innerHTML = `<div class="swap-view">${swapBar(add ? 'Lägger till övning' : hide ? 'Döljer' : 'Byter ut', add ? '' : name)}<h1>${esc(title)}</h1>${intro}<input aria-label="Sök övning" placeholder="Sök övning" oninput="filterExercises(this.value)" style="width:100%;padding:10px"><div id="choices">${
     list || '<p>Alla övningar finns redan i passet.</p>'
   }</div></div>`;
   window.scrollTo(0, 0);

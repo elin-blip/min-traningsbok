@@ -43,21 +43,32 @@ function applyDarkTest() {
     if (el.dataset.dk) continue;
     el.dataset.dk = '1';
     if (el.classList.contains('muscle-region')) continue;
-    if (el.matches('button.primary')) continue;
+    if (el.matches('button.primary, .swap-bar, .swap-bar *')) continue;
     if (el.tagName === 'IMG') { if (!/hero-|profil|icons\//.test(el.src)) darkTestImage(el); continue; }
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
-    if (bg && bg.a > 0.05) {
-      if (lum(bg) > 0.93 && sat(bg) < 0.08) el.style.setProperty('background-color', el.tagName === 'BUTTON' || el.tagName === 'ARTICLE' ? 'rgb(46,49,53)' : 'transparent', 'important');
+    // Dialogs keep a solid surface (set in CSS); everything else that was white
+    // becomes see-through, so no light boxes show around cards and texts.
+    if (bg && bg.a > 0.05 && el.tagName !== 'DIALOG') {
+      if (lum(bg) > 0.93 && sat(bg) < 0.08) el.style.setProperty('background-color', 'transparent', 'important');
+      else if (lum(bg) > 0.6 && sat(bg) >= 0.1 && el.offsetWidth * el.offsetHeight < 25000)
+        // small tinted things (chosen chip, bars, tags): full profile colour
+        el.style.setProperty('background-color', 'color-mix(in srgb, var(--profile-muscle) 75%, rgb(35,37,40))', 'important');
       else if (lum(bg) > 0.6) el.style.setProperty('background-color', mix(bg, 0.28), 'important');
       else el.style.setProperty('background-color', mix(bg, 1.15), 'important');
     }
-    if (s.backgroundImage && s.backgroundImage.includes('gradient')) el.style.backgroundImage = `linear-gradient(135deg, color-mix(in srgb, ${soft} 20%, rgb(${G})), color-mix(in srgb, ${soft} 32%, rgb(${G})))`;
+    // Large light gradients (cards) turn graphite; thin ones such as the
+    // priority scale keep their colours.
+    if (s.backgroundImage && s.backgroundImage.includes('gradient') && el.offsetHeight >= 30)
+      el.style.backgroundImage = `linear-gradient(135deg, color-mix(in srgb, ${soft} 20%, rgb(${G})), color-mix(in srgb, ${soft} 32%, rgb(${G})))`;
     const c = parse(s.color);
     if (c) {
-      if (lum(c) < 0.3 && sat(c) < 0.25) el.style.setProperty('color', '#ECEAE6', 'important');
+      if (el.closest('.breath-tip')) el.style.setProperty('color', '#86ADA6', 'important');
+      else if (lum(c) < 0.3 && sat(c) < 0.25) el.style.setProperty('color', '#ECEAE6', 'important');
       else if (lum(c) < 0.62 && sat(c) < 0.15) el.style.setProperty('color', '#A8A5A0', 'important');
-      else if (sat(c) >= 0.25 && lum(c) < 0.55) el.style.setProperty('color', soft, 'important');
+      else if (sat(c) >= 0.25 && lum(c) < 0.55)
+        // profile colour only on things you press; helper texts turn quiet grey
+        el.style.setProperty('color', el.closest('button, summary') ? soft : '#B5B2AD', 'important');
     }
     for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
       const b = parse(s['border' + side + 'Color']);
@@ -76,7 +87,7 @@ function darkTestImage(img) {
     const m = src.match(/illustrationer\/bilder\/([^/?]+\.webp)/);
     if (!m || !darkTestActive()) return;
     img.addEventListener('error', () => { img.src = src; }, { once: true });
-    img.src = 'illustrationer/dark/' + m[1] + '?v=7';
+    img.src = 'illustrationer/dark/' + m[1] + '?v=8';
     img.style.mixBlendMode = 'normal';
   };
   img.addEventListener('load', run);

@@ -15,36 +15,45 @@ def illus(im):
     H,W=im.shape[:2]
     mn=im.min(2).astype(np.int16); mx=im.max(2).astype(np.int16)
     white=(mn>=222)&(mx-mn<=18)
-    n,lab,st=comps(white)
+    # background = paper white reached from the edge; it may only grow a few
+    # pixels into lighter greys, so it does not leak into white shoes
+    paper=(mn>=246)&(mx-mn<=8)
+    n,lab,st=comps(paper)
     border=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
     bg=np.isin(lab,list(border))
-    fg=~bg
-    ys=np.where(fg.any(1))[0]; foot=ys.max() if len(ys) else H
-    # enclosed white fields (gaps between arms/legs), not shoes near the floor
-    flat=(mn>=238)&(mx-mn<=10)
-    n2,lab2,st2=comps(flat&~bg)
+    bg|=cv2.dilate(bg.astype(np.uint8),K3,iterations=3).astype(bool)&white
+    # enclosed white fields: only paper-white, flat areas (gaps between arms, legs,
+    # cables). Shoes are white too, but shaded, so they stay.
+    flat=(mn>=238)&(mx-mn<=10)&~bg
+    n2,lab2,st2=comps(flat)
     for i in range(1,n2):
-        x,y,w,h,a=st2[i]
-        cy=y+h/2
-        if a>=0.00025*W*H and (cy<foot-0.11*H or a>=0.004*W*H):
-            reg=lab2==i
-            # grow into the light rim around the field
+        x,y,w,h,ar=st2[i]
+        if ar<0.00025*W*H: continue
+        reg=lab2==i
+        px=im[reg]
+        p255=(px.min(1)>=252).mean(); big=ar>=0.004*W*H  # shoes are never this big
+        if (p255>=0.75 and px.std()<=3.2) or (big and p255>=0.78 and px.std()<=6):
             grow=cv2.dilate(reg.astype(np.uint8),K3,iterations=3).astype(bool)&white
             bg|=reg|grow
     fg=~bg
     # remove tiny specks
     n3,lab3,st3=comps(fg)
     for i in range(1,n3):
-        if st3[i][4]<0.00008*W*H: fg[lab3==i]=False
-    core=cv2.erode(fg.astype(np.uint8),K3,iterations=2)
-    a=cv2.GaussianBlur(core.astype(np.float32),(0,0),1.0)
-    a=np.clip((a-0.15)/0.7,0,1)
+        if st3[i][4]<40: fg[lab3==i]=False
+    # peel the light rim next to the background, but keep dark details such as
+    # outlines, cables and bars, however thin
+    for _ in range(2):
+        rim=fg&cv2.dilate(bg.astype(np.uint8)|(~fg).astype(np.uint8),K3).astype(bool)
+        fg&=~(rim&(im.min(2)>175))
+    a=cv2.GaussianBlur(fg.astype(np.float32),(0,0),0.8)
+    a=np.clip(a*1.3,0,1)
     # edge pixels take the darkest nearby colour, so no light rim remains
     dark=cv2.erode(im,np.ones((5,5),np.uint8))
     edge=(cv2.dilate(fg.astype(np.uint8),K3,iterations=1).astype(bool))&~cv2.erode(fg.astype(np.uint8),K3,iterations=4).astype(bool)
     col=im.copy()
     light=(im.min(2)>150)
     col[edge&light]=dark[edge&light]
+    col[~fg]=dark[~fg]  # soft outer edge gets outline colour, not paper white
     # ground shadow: a soft ellipse under the feet of each figure
     sh=np.zeros((H,W),np.float32)
     n4,lab4,st4=comps(fg)

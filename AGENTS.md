@@ -583,3 +583,13 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Zoomspärren togs bort igen direkt (Elin ångrade sig). Zoom fungerar som förut.
 - 2026-12-23: Mörkt läge i hela appen (Elin), valfritt via "Tema: Ljust/Mörkt" i Min data (nyckel min-traningsbok-dark-test, filen heter fortfarande js/dark-test.js och klassen html.dark-test-on). Testpasslänken borttagen. Omfärgningen sker synkront i en MutationObserver på body, före utritning, så att inget vitt blinkar förbi vid scroll eller omritning. Sidan målas grafit direkt vid laddning och theme-color sätts till #232528. Att stänga av laddar om sidan. Alla övnings- och muskelkartsbilder har mörka versioner i illustrationer/dark/ (501 st, 14 MB), skapade med tools/dark_all.py (kör `python3 tools/dark_all.py` efter nya bilder; --force gör om alla). showArtwork laddar den mörka bilden direkt och faller tillbaka på originalet om den saknas.
 - 2026-12-23: Mörkt läge, sidan "Härligt, du är klar!": muskelgubben ljus (mörka kartan med filter invert(.88)), kartan utan multiply, tränade muskler i profilens färger: primära --profile-muscle, sekundära --profile-control opacity .9 (Elin).
+- 2026-12-23: Elins rättelser av mörkt läge m.m.:
+  - Inga ljusa rutor: vitt blir genomskinligt överallt, även knappar och kort.
+  - Små ljust tonade saker (vald flik Vecka, staplar, Pass-etiketter) får fyllig profilfärg (color-mix 75 % --profile-muscle).
+  - Smala gradienter (prioritetsskalan) behåller sina färger.
+  - Stödtexter i profilfärg blir ljusgrå (#B5B2AD); profilfärg bara i knappar och summary. Andningstips dämpat blågröna (#86ADA6).
+  - Dialoger har heldragen grafit (#2e3135) och mörk backdrop. Avsluta-knappen har --profile-accent med vit text.
+  - Bytesläget har en fast list överst ("Byter ut: X", Avbryt; swapBar() i workout.js) och svag profilton på sidan (ljust och mörkt; i mörkt via --page-bg, som rummet bakom figurerna också använder).
+  - Ersättare med profilens egen figur visas först.
+  - Övningar som väntar på bilder visas inte som ersättare.
+  - Ny matting i tools/dark_mat.py: bakgrunden räknas från papperevitt (≥246) och växer bara 3 px, så den inte läcker in i vita skor. Inneslutna fält tas bort om de är jämnt pappersvita (p255 ≥ .75, std ≤ 3.2) eller stora (≥ 0.4 % av bilden, p255 ≥ .78, std ≤ 6). Ljus kant skalas av i stället för erosion, så tunna kablar och stänger finns kvar. Alla 501 bilder omgjorda.
