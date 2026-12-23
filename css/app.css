@@ -4527,3 +4527,17 @@ html.dark-test-on .profile-menu {
   border-color: #3b3e43;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
 }
+/* Dark mode: warm-up and cool-down boxes in their own, slightly warmer graphite,
+   and pictures never multiply (that turned them black) (Elin 2026-12-23). */
+html.dark-test-on #app details.pass-warmup {
+  --page-bg: #2c2b2e;
+  background: var(--page-bg) !important;
+  border-color: #4d4739 !important;
+}
+html.dark-test-on #app details.pass-warmup li {
+  border-top-color: #3d3a35 !important;
+}
+html.dark-test-on #app .exercise-visual img,
+html.dark-test-on #app .exercise-visual .muscle-map {
+  mix-blend-mode: normal !important;
+}

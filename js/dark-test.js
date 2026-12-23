@@ -49,7 +49,7 @@ function applyDarkTest() {
     const bg = parse(s.backgroundColor);
     // Dialogs keep a solid surface (set in CSS); everything else that was white
     // becomes see-through, so no light boxes show around cards and texts.
-    if (bg && bg.a > 0.05 && el.tagName !== 'DIALOG') {
+    if (bg && bg.a > 0.05 && el.tagName !== 'DIALOG' && !el.matches('.pass-warmup')) {
       if (lum(bg) > 0.93 && sat(bg) < 0.08)
         // menus and pop-ups lying over the page need a solid surface
         el.style.setProperty('background-color', /^(absolute|fixed)$/.test(s.position) && el.offsetHeight > 40 ? '#2e3135' : 'transparent', 'important');
