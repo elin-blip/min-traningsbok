@@ -642,3 +642,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: E003 Enbensbalans: svarta skor (Performance, Sculpt, Build Up) fixade med shoe_boxes/keep_shoes i tools/dark_all.py: hål i figuren inom angivna rutor fylls med originalets dämpade vita. Mörka bilder ?v=15.
 - 2026-12-24: Profilkorten i mörkt läge: guldkanterna borttagna (krockade med tonerna). Nu tunn neutral kant rgba(236,234,230,.16); valt kort ljus ring (kant + box-shadow 1 px, .6). Elin valde test A.
 - 2026-12-24: Mitt nästa pass: textbredden tillbaka till 62 % (Elin tyckte det var snyggare), och kortet har min-height 310px så att höjden och fotots beskärning blir lika mellan pass. Fixat trasig knapptext "Se Mina muskler/button>" på sammanfattningen.
+- 2026-12-24: Flytande Upp/Ner på passbanken: Upp går hela vägen upp, Ner går till Kontorspaus (Korta rörlighetspass i Active Life) och därefter till slutet (scrollStep i passbank.js).

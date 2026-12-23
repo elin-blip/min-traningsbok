@@ -835,7 +835,14 @@ function scrollStep(direction) {
   cancelAnimationFrame(scrollStepFrame);
   const from = window.scrollY;
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  const to = Math.max(0, Math.min(max, from + direction * Math.round(window.innerHeight * 1.6)));
+  // Up goes all the way to the top; down goes to Kontorspaus (Korta
+  // rörlighetspass in Active Life), or to the end once past it (Elin 2026-12-24).
+  const office = document.getElementById('office-resets-title');
+  const officeY = office ? Math.round(office.getBoundingClientRect().top + from - 12) : null;
+  const to =
+    direction < 0
+      ? 0
+      : Math.min(max, officeY !== null && officeY > from + 8 ? officeY : max);
   const start = performance.now();
   const step = now => {
     const t = Math.min(1, (now - start) / 600);
