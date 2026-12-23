@@ -4694,11 +4694,6 @@ html.dark-test-on[data-profile='active-life'] #app .pass-summary-top {
   background-image: linear-gradient(160deg, color-mix(in srgb, #bd6f8c 24%, #232528), color-mix(in srgb, #bd6f8c 34%, #232528)) !important;
   background-color: transparent !important;
 }
-/* "Mitt nästa pass": the text stops before the photo starts (Elin 2026-12-23). */
-#app .next-hero-text {
-  width: 55%;
-  padding-right: 6px;
-}
 /* Dark mode: pictures drawn from above stand on the plain page, no room. */
 html.dark-test-on #app .exercise-visual > img.no-room {
   background: none !important;
@@ -4790,3 +4785,6 @@ html.dark-test-on #app .profile-card[aria-selected='true'] {
   border-color: rgba(236, 234, 230, 0.6) !important;
   box-shadow: 0 0 0 1px rgba(236, 234, 230, 0.6) !important;
 }
+/* "Mitt nästa pass": same height for every pass so the card and the photo's
+   crop don't change between Hemma and Gym (Elin 2026-12-24). */
+#app .next-hero { min-height: 310px; }
