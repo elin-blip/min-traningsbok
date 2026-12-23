@@ -18,9 +18,13 @@ def illus(im):
     # background = paper white reached from the edge; it may only grow a few
     # pixels into lighter greys, so it does not leak into white shoes
     paper=(mn>=246)&(mx-mn<=8)
-    n,lab,st=comps(paper)
+    # cut thin bridges first, so the background cannot slip into a white shoe
+    # through a tiny gap in its outline, then grow back a little
+    core=cv2.erode(paper.astype(np.uint8),K3,iterations=3)
+    n,lab,st=comps(core)
     border=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
     bg=np.isin(lab,list(border))
+    bg=cv2.dilate(bg.astype(np.uint8),K3,iterations=3).astype(bool)&paper
     bg|=cv2.dilate(bg.astype(np.uint8),K3,iterations=3).astype(bool)&white
     # pale tinted floor shadows (blue, lilac, pink smudges under feet and
     # machines) that touch the background go too; neutral whites (shoes) and
@@ -28,13 +32,18 @@ def illus(im):
     B,G_,R=[im[...,k].astype(np.int16) for k in range(3)]
     mean=(B+G_+R)/3
     skin=(R>G_+8)&(G_>B)
-    pale=(mn>=185)&(mean>=215)&(mx-mn>=6)&(mx-mn<=60)&~skin&~bg
+    pale=(mn>=185)&(mean>=215)&(mx-mn>=10)&(mx-mn<=60)&~skin&~bg
     n5,lab5,st5=comps(pale)
     near=cv2.dilate(bg.astype(np.uint8),K3,iterations=2).astype(bool)
-    touch=set(np.unique(lab5[near&pale]))-{0}
+    # only flat smudges low in the picture (floor shadows), never tall things
+    # such as a pink wall, and never small things such as a shoe
+    flatlow={i for i in range(1,n5) if st5[i][3]<=0.09*H and st5[i][2]>=2.2*st5[i][3]
+             and st5[i][1]+st5[i][3]>=0.6*H and st5[i][4]>=0.0012*W*H}
+    touch=(set(np.unique(lab5[near&pale]))-{0})&flatlow
     if touch:
         bg|=np.isin(lab5,list(touch))
         bg|=cv2.dilate(bg.astype(np.uint8),K3,iterations=2).astype(bool)&(white|pale)
+    fgrows=np.where((~bg).sum(1)>=3)[0]; foot=fgrows.max() if len(fgrows) else H
     # enclosed white fields: only paper-white, flat areas (gaps between arms, legs,
     # cables). Shoes are white too, but shaded, so they stay.
     flat=(mn>=238)&(mx-mn<=10)&~bg
@@ -46,7 +55,14 @@ def illus(im):
         px=im[reg]
         p255=(px.min(1)>=252).mean(); big=ar>=0.004*W*H  # shoes are never this big
         sliver=h>=0.1*H and h>=2.5*w and p255>=0.55 and px.std()<=5  # thin gap between arm and body
-        if (p255>=0.75 and px.std()<=3.2) or (big and p255>=0.78 and px.std()<=6) or sliver:
+        # what surrounds the field: gaps between limbs are framed by skin and
+        # clothes (darker), shoes by their own light-grey shading
+        ring=cv2.dilate(reg.astype(np.uint8),K3,iterations=4).astype(bool)&~reg&(mn<230)
+        ringmed=np.median(im[ring].min(1)) if ring.any() else 255
+        framed=ringmed<140 and p255>=0.4 and px.std()<=8
+        # a small white field down by the floor is a shoe, not a gap
+        if not framed and not big and not sliver and y+h>=foot-0.02*H and h<=0.1*H: continue
+        if framed or (p255>=0.75 and px.std()<=3.2) or (big and p255>=0.78 and px.std()<=6) or sliver:
             grow=cv2.dilate(reg.astype(np.uint8),K3,iterations=3).astype(bool)&white
             bg|=reg|grow
     fg=~bg

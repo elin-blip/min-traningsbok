@@ -4699,3 +4699,7 @@ html.dark-test-on[data-profile='active-life'] #app .pass-summary-top {
   width: 55%;
   padding-right: 6px;
 }
+/* Dark mode: pictures drawn from above stand on the plain page, no room. */
+html.dark-test-on #app .exercise-visual > img.no-room {
+  background: none !important;
+}

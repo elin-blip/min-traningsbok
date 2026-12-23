@@ -94,7 +94,7 @@ function darkTestImage(img) {
     const m = src.match(/illustrationer\/bilder\/([^/?]+\.webp)/);
     if (!m || !darkTestActive()) return;
     img.addEventListener('error', () => { img.src = src; }, { once: true });
-    img.src = 'illustrationer/dark/' + m[1] + '?v=11';
+    img.src = 'illustrationer/dark/' + m[1] + '?v=12';
     img.style.mixBlendMode = 'normal';
   };
   img.addEventListener('load', run);

@@ -614,3 +614,9 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Muskelkartor i mörkt läge: mjuka kanter. Alfa följer den uppskalade grånivån nära bakgrunden, och ytterkanten får linjefärgen, så inga trappsteg syns (Elin: pixligt). Active Lifes avslutningspanel (.pass-summary-top) är plommon.
 - 2026-12-23: Mitt nästa pass: textspalten 55 % bred (var 62 %) så rubriken inte går in i fotot (Elin).
 - 2026-12-23: Promenad med tempoväxling (P077) visas som intervallpass via intervalPasses i workout.js: rubriktexten "8 intervaller: 90 sek rask gång, sedan 1 min lugn gång.", dosen "90 sek rask gång · 1 min lugn gång", tekniktext om gång, knapparna "Intervall 1–8" ("Bocka av intervaller") och ingen uppvärmning. Nedvarvningen finns kvar (Elin).
+- 2026-12-23: Bilder ritade ovanifrån får inget rum (darkNoRoom i js/dark-floors.js, klassen .no-room): E018 Y–T–W, E007 Höftöppnare, E098 Flyes (inte Sculpts sidovy).
+- 2026-12-23: Matting:
+  - Bakgrundsfloden kapar smala broar (erode 3), så den inte smiter in i vita skor genom glipor.
+  - Bleka golvfläckar tas bara bort om de är platta, ligger lågt och tydligt tonade (inte rosa väggar).
+  - Inneslutna vita fält tas bort när de omges av mörkare kropp/kläder (median < 140). Små vita fält vid golvet med ljus omgivning räknas som skor och ligger kvar.
+  - Kvar: Vägglidning med band (Performance), höger sko mörk.
