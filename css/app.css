@@ -4790,3 +4790,12 @@ html.dark-test-on #app .profile-card[aria-selected='true'] {
 /* "Mitt nästa pass": same height for every pass so the card and the photo's
    crop don't change between Hemma and Gym (Elin 2026-12-24). */
 #app .next-hero { min-height: 310px; }
+/* The photo keeps one size whatever the card's height (Elin 2026-12-24): fixed
+   height from the top, fading out at the bottom if the card grows taller. */
+#app .next-hero-photo {
+  height: 310px;
+  -webkit-mask-image: linear-gradient(to left, #000 72%, transparent), linear-gradient(to top, transparent, #000 48px);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 72%, transparent), linear-gradient(to top, transparent, #000 48px);
+  mask-composite: intersect;
+}
