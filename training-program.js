@@ -41,7 +41,7 @@ const newExercises=[
   ['E131','Dumbbell Snatch','dumbbell',['Hantlar'],['Säte','Baksida lår'],['Axlar','Rygg','Bål'],'Fäll i höften med hanteln mellan fötterna. Driv upp explosivt med benen och låt armen föra hanteln rakt över huvudet. Sänk med kontroll.'],
   ['E132','Push-up',null,['Matta'],['Bröst','Armar'],['Axlar','Bål'],'Händerna strax utanför axlarna. Håll kroppen rak från huvud till häl och sänk bröstet mot golvet. Gör dem på knä eller mot en bänk tills hela går.'],
   ['E133','Cable Pull-through','machine',['Kabelmaskin','Rep'],['Säte','Baksida lår'],['Bål'],'Stå med ryggen mot kabeln och repet mellan benen. Fäll i höften med rak rygg och för höften framåt tills du står rak. Kläm ihop sätet i toppen.'],
-  ['E134','Back Extension',null,['Ryggresningsbänk'],['Säte','Baksida lår'],['Rygg'],'Lägg höften mot dynan. Fäll framåt med rak rygg och res dig tills kroppen är rak, inte längre.'],
+  ['E134','Back Extension',null,['Ryggresningsbänk'],['Säte','Baksida lår'],['Rygg'],'Lägg höften mot dynan. Fäll framåt med rak rygg och res dig tills kroppen är rak, inte längre. Håll en viktplatta mot bröstet när det blir för lätt.'],
   ['E135','Single-leg Romanian Deadlift','dumbbell',['Hantlar'],['Baksida lår','Säte'],['Bål','Fotledsstabilisatorer'],'Stå på ett ben med lätt böjt knä. Fäll i höften och låt bakre benet följa med bakåt. Res dig med höften riktad mot golvet.'],
   ['E136','Reverse Dumbbell Fly','dumbbell',['Hantlar'],['Axlar','Övre rygg'],[],'Fäll framåt med rak rygg. Lyft hantlarna ut åt sidorna med lätt böjda armbågar och för ihop skulderbladen. Sänk lugnt.'],
   ['E137','Kettlebell Sumo Squat','kettlebell',['Kettlebell'],['Säte','Insida lår'],['Framsida lår','Bål'],'Stå brett med tårna lätt utåt och håll kettlebellen med båda händerna. Sänk rakt ner med knäna i tårnas riktning. Pressa upp och kläm ihop sätet.'],
@@ -167,7 +167,7 @@ const techniqueUpdates={
   E079:'Kontrollera att bänken är stadig. Håll kroppen rak. För armbågarna snett bakåt och bromsa på vägen ned.'
 };
 
-const loadUpdates={
+const loadUpdates={E134:'plate',
   E012:'dumbbell',E013:'dumbbell',E014:'dumbbell',E015:'dumbbell',E030:'machine',
   E032:'machine',E033:'machine',E034:'machine',E035:'machine',E036:'dumbbell',
   E037:'dumbbell',E038:'machine',E039:'machine',E040:'machine',E041:'dumbbell',

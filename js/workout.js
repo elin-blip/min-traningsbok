@@ -231,7 +231,8 @@ const weightUnits = {
   assistance: 'kg assistans',
   kettlebell: 'kg',
   sled: 'kg last på släden',
-  load: 'kg last'
+  load: 'kg last',
+  plate: 'kg viktplatta'
 };
 
 function recentWeights() {
@@ -1049,7 +1050,7 @@ function showPassSummary(pass) {
         : ''
     }
     ${typeof installBanner === 'function' ? installBanner() : ''}
-    <button class="pass-summary-home" onclick="home();window.scrollTo(0,0)">Till min passbank</button>
+    <button class="pass-summary-home" onclick="home();setTimeout(showNeedMap,80)">Se Mina muskler/button>
   </section>`;
   window.scrollTo(0, 0);
 }
