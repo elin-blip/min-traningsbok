@@ -629,3 +629,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Ryggresning (E134) har viktfält (typ plate, "kg viktplatta") och tekniktext om viktplatta mot bröstet. Avslutningssidans knapp heter "Se Mina muskler" och landar i passbanken med Mina muskler öppen (showNeedMap) (Elin).
 - 2026-12-23: Efter avslutat pass visas en not överst i Mina muskler: "✓ Passet är registrerat. Kartan visar nu även dagens träning." (showNeedMap(true)).
 - 2026-12-23: Magcrunch i maskin (E181) visas nu utan bild ("Bild kommer snart") enligt Elin. Inlagd i Build Up P027 (före sidoplankan), Sculpt P034 (ersätter E103 Crunch i kabel) och Performance P045 (före sidoplankan). Bilder behövs för dessa tre profiler.
+- 2026-12-23: Knappen "← Min passbank" reagerar nu när fingret lyfts (inte vid beröring), och bara om fingret inte har rört sig. iPhones app-byte-svep längs nederkanten startade annars knappen och frågade om man ville lämna passet.

@@ -792,10 +792,31 @@ function welcomeBlock() {
   const button = document.getElementById('passbank-shortcut');
   if (!button) return;
   let touchedAt = 0;
+  // Acts when the finger lifts, not when it lands: the button sits near the
+  // bottom edge, and iPhone's app-switch swipe starts there (Elin 2026-12-23:
+  // switching app asked to leave the pass). A moved or cancelled touch does nothing.
+  let start = null;
   button.addEventListener(
     'touchstart',
     event => {
       event.preventDefault();
+      const t = event.touches[0];
+      start = { x: t.clientX, y: t.clientY, at: Date.now() };
+    },
+    { passive: false }
+  );
+  button.addEventListener('touchcancel', () => { start = null; });
+  button.addEventListener(
+    'touchend',
+    event => {
+      const t = event.changedTouches[0];
+      const s = start;
+      start = null;
+      if (!s || !t) return;
+      event.preventDefault();
+      if (Math.abs(t.clientX - s.x) > 12 || Math.abs(t.clientY - s.y) > 12 || Date.now() - s.at > 700) return;
+      const r = button.getBoundingClientRect();
+      if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) return;
       touchedAt = Date.now();
       usePassbankShortcut();
     },
