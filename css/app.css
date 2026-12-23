@@ -4454,13 +4454,13 @@ html.dark-test-on #app .pass-summary-map .muscle-region.secondary {
 html.dark-test-on {
   --page-bg: #232528;
 }
-/* Inside a pass the page has a faint profile tint (Elin 2026-12-23). In the swap
+/* The pass bank page has a faint profile tint, passes are graphite (Elin 2026-12-23). In the swap
    view the page is graphite and the boxes with choices carry the tint. */
-html.dark-test-on:has(#app .finish-box) {
+html.dark-test-on:has(#app .passbank-list) {
   --page-bg: color-mix(in srgb, var(--profile-soft) 10%, #232528);
 }
-html.dark-test-on body:has(#app .finish-box),
-html.dark-test-on:has(#app .finish-box) {
+html.dark-test-on body:has(#app .passbank-list),
+html.dark-test-on:has(#app .passbank-list) {
   background: var(--page-bg) !important;
 }
 html.dark-test-on #app .swap-view .swap-same,
