@@ -43,7 +43,7 @@ function applyDarkTest() {
     if (el.dataset.dk) continue;
     el.dataset.dk = '1';
     if (el.classList.contains('muscle-region')) continue;
-    if (el.matches('button.primary, .swap-bar, .swap-bar *')) continue;
+    if (el.matches('button.primary, .swap-bar, .swap-bar *, .thumb, .thumb *')) continue;
     if (el.tagName === 'IMG') { if (!/hero-|profil|icons\//.test(el.src)) darkTestImage(el); continue; }
     const s = getComputedStyle(el);
     const bg = parse(s.backgroundColor);
