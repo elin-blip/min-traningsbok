@@ -4618,7 +4618,7 @@ html.dark-test-on[data-profile='active-life'] #app .swap-view .swap-same {
   border-color: color-mix(in srgb, #b07aa1 32%, #232528) !important;
 }
 html.dark-test-on[data-profile='active-life'] #app .next-hero {
-  background-image: linear-gradient(135deg, color-mix(in srgb, #bd6f8c 17%, #232528), color-mix(in srgb, #bd6f8c 25%, #232528)) !important;
+  background-image: linear-gradient(135deg, color-mix(in srgb, #bd6f8c 24%, #232528), color-mix(in srgb, #bd6f8c 34%, #232528)) !important;
   background-color: transparent !important;
 }
 /* Dark mode: the exercise library card stands out from the page (Elin 2026-12-23). */
