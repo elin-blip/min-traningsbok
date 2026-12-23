@@ -533,7 +533,7 @@ function needsProfileChoice() {
 }
 function profileChooser() {
   active = null;
-  app.innerHTML = `
+  app.innerHTML = `${typeof installTopBanner === 'function' ? installTopBanner() : ''}
     <header class="passbank-header">
       <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning</small></div>
     </header>
@@ -570,7 +570,7 @@ function home(showSupportPasses = false) {
   const favorites = favoritePasses()
     .map(id => eligible.find(pass => pass.id === id))
     .filter(Boolean);
-  app.innerHTML = `
+  app.innerHTML = `${typeof installTopBanner === 'function' ? installTopBanner() : ''}
     <header class="passbank-header">
       <div><h1>Min Träningsbok</h1><small class="app-slogan">För enkel och rolig träning</small></div>
       <div class="profile-select">

@@ -40,7 +40,23 @@ function installDevice() {
 }
 // Shown in the summary after a registered pass (roadmap step 4, Elin 2026-12-19),
 // no longer on the passbank.
-function installBanner() {
+// Also at the top of the passbank when opened in the browser (Elin 2026-12-23):
+// baby blue, and closing it hides it on this device for two weeks.
+const installTopKey = 'min-traningsbok-install-top-closed';
+function installTopBanner() {
+  if (isTrainingBookInstalled() || installBannerDismissed()) return '';
+  try {
+    if (Date.now() - Number(localStorage.getItem(installTopKey) || 0) < 14 * 24 * 3600 * 1000) return '';
+  } catch (e) {}
+  return installBanner(true);
+}
+function closeInstallTop() {
+  try {
+    localStorage.setItem(installTopKey, String(Date.now()));
+  } catch (e) {}
+  document.getElementById('install-top')?.remove();
+}
+function installBanner(top = false) {
   if (isTrainingBookInstalled() || installBannerDismissed()) return '';
   const device = installDevice();
   const shareIcon =
@@ -55,13 +71,13 @@ function installBanner() {
     device === 'computer'
       ? '<img class="install-qr" src="bilder/qr-app.png?v=1" alt="QR-kod till Min Träningsbok" width="76" height="76">'
       : '<img src="icons/app-192.png?v=3" alt="" width="52" height="52">';
-  return `<aside id="install-banner" class="install-banner" aria-label="Lägg till på hemskärmen">
+  return `<aside id="${top ? 'install-top' : 'install-banner'}" class="install-banner${top ? ' install-top' : ''}" aria-label="Lägg till på hemskärmen">
       ${picture}
       <div class="install-banner-text">
         <strong>${device === 'computer' ? 'Bäst i mobilen' : 'Spara appen på hemskärmen'}</strong>
         <small>${text}</small>
       </div>
-      <button class="install-banner-close" onclick="dismissInstallBanner()" aria-label="Dölj">×</button>
+      <button class="install-banner-close" onclick="${top ? 'closeInstallTop()' : 'dismissInstallBanner()'}" aria-label="Dölj">×</button>
     </aside>`;
 }
 function dismissInstallBanner() {
@@ -72,7 +88,10 @@ function updateInstallButton() {
   const installed = isTrainingBookInstalled();
   const button = document.getElementById('install-app');
   if (button) button.hidden = installed;
-  if (installed) document.getElementById('install-banner')?.remove();
+  if (installed) {
+    document.getElementById('install-banner')?.remove();
+    document.getElementById('install-top')?.remove();
+  }
 }
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
