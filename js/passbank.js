@@ -92,13 +92,13 @@ function supportPassSection() {
 }
 // Intensity on one shared scale, shown in the profile list as five dots.
 // Profile list: own dropdown so the dots can be in each profile's colour.
-// Dots show "Passens kravnivå" on one shared scale (level 0–5 in half steps).
+// Dots show "Intensitet" on one shared scale (level 0–5 in half steps).
 function profileAverage(item) {
   return item.level || 0;
 }
 function profileDots(item) {
   const average = profileAverage(item);
-  return `<span class="profile-dots" aria-label="Kravnivå ${String(average).replace('.', ',')} av 5">${[1, 2, 3, 4, 5]
+  return `<span class="profile-dots" aria-label="Intensitet ${String(average).replace('.', ',')} av 5">${[1, 2, 3, 4, 5]
     .map(n => {
       const fill = Math.round(Math.max(0, Math.min(1, average - (n - 1))) * 100);
       return `<span class="level-dot" style="--fill:${fill}%"></span>`;
@@ -540,7 +540,7 @@ function profileChooser() {
     <section class="first-profile-choice" aria-labelledby="first-profile-title">
       <h2 id="first-profile-title">Välj den profil som passar dig</h2>
       <p class="first-profile-sub">Du kan byta profil när du vill.</p>
-      <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
+      <div class="profile-menu-caption" aria-hidden="true">Intensitet</div>
       <ul class="profile-cards">${profileOrder()
         .map(entry => profileCard(entry, false).replace('aria-selected="true"', 'aria-selected="false"'))
         .join('')}</ul>
@@ -577,7 +577,7 @@ function home(showSupportPasses = false) {
         <span id="profile-label">Träningsprofil</span>
         <button type="button" id="profile" class="profile-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="profile-options" aria-labelledby="profile-label profile" onclick="toggleProfileMenu(event)">${esc(trainingProfiles[profile].name)}<span class="profile-caret" aria-hidden="true"></span></button>
         <div id="profile-menu" class="profile-menu" hidden>
-          <div class="profile-menu-caption" aria-hidden="true">Passens kravnivå</div>
+          <div class="profile-menu-caption" aria-hidden="true">Intensitet</div>
           <ul id="profile-options" class="profile-cards" role="listbox" aria-labelledby="profile-label">${profileMenu()}</ul>
         </div>
       </div>
