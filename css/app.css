@@ -4422,7 +4422,7 @@ html.dark-test-on #app .exercise-visual > img {
   border-radius: 10px;
   /* --floor: where the figures stand in this picture (js/dark-floors.js); the
      horizon lies a little behind them (Elin 2026-12-23). */
-  --horizon: calc(var(--floor, 93%) - 7%);
+  --horizon: calc(var(--floor, 93%) - 14%);
   background:
     linear-gradient(to bottom, var(--page-bg) 0%, var(--page-bg) calc(var(--horizon) - 18%), transparent calc(var(--horizon) - 0.5%), transparent calc(var(--floor, 93%) + 3%), var(--page-bg) 100%),
     linear-gradient(to right, var(--page-bg) 0%, transparent 12%, transparent 88%, var(--page-bg) 100%),
