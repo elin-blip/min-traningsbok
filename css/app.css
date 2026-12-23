@@ -4471,8 +4471,7 @@ html.dark-test-on body:has(#app .passbank-list),
 html.dark-test-on:has(#app .passbank-list) {
   background: var(--page-bg) !important;
 }
-html.dark-test-on #app .swap-view .swap-same,
-html.dark-test-on #app .swap-view .swap-others {
+html.dark-test-on #app .swap-view .swap-same {
   --page-bg: color-mix(in srgb, var(--profile-soft) 10%, #232528);
   background: var(--page-bg) !important;
 }
@@ -4625,4 +4624,10 @@ html.dark-test-on #app #share-app .share-icon {
 /* The theme switch stands on its own under Min data, never folded away. */
 #app .dark-test {
   margin: 18px 0 6px;
+}
+
+/* "Fler övningar" in the swap view stays plain graphite; only "Tränar samma muskler" is tinted (Elin 2026-12-23). */
+html.dark-test-on #app .swap-view .swap-others {
+  --page-bg: #232528;
+  background: transparent !important;
 }
