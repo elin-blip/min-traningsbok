@@ -4408,13 +4408,14 @@ html.dark-test-on #scroll-steps button {
 html.dark-test-on #app .muscle-region {
   mix-blend-mode: normal;
 }
+/* Primary muscles strong, secondary clearly fainter (Elin 2026-12-23). */
 html.dark-test-on #app .muscle-region.primary {
-  background: var(--profile-control);
-  opacity: 0.95;
+  background: var(--profile-soft);
+  opacity: 1;
 }
 html.dark-test-on #app .muscle-region.secondary {
-  background: var(--profile-muscle);
-  opacity: 0.75;
+  background: var(--profile-soft);
+  opacity: 0.38;
 }
 /* Dark test: a quiet room behind the figures, with wall, floor and soft light (Elin 2026-12-22). */
 html.dark-test-on #app .exercise-visual > img {
@@ -4422,8 +4423,15 @@ html.dark-test-on #app .exercise-visual > img {
   background:
     linear-gradient(to bottom, var(--page-bg) 0%, var(--page-bg) 52%, transparent 69.5%, transparent 84%, var(--page-bg) 100%),
     linear-gradient(to right, var(--page-bg) 0%, transparent 12%, transparent 88%, var(--page-bg) 100%),
-    radial-gradient(ellipse 55% 14% at 50% 92%, rgba(0, 0, 0, 0.28), transparent 75%),
-    linear-gradient(to bottom, #2e3135 0%, #2b2e32 70%, #3a3d41 70.6%, #26282b 71.4%, #1f2124 100%);
+    radial-gradient(ellipse 55% 14% at 50% 92%, color-mix(in srgb, var(--page-bg) 55%, rgba(0, 0, 0, 0.6)), transparent 75%),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--page-bg) 88%, #fff) 0%,
+      color-mix(in srgb, var(--page-bg) 92%, #fff) 70%,
+      color-mix(in srgb, var(--page-bg) 82%, #fff) 70.6%,
+      color-mix(in srgb, var(--page-bg) 90%, #000) 71.4%,
+      color-mix(in srgb, var(--page-bg) 78%, #000) 100%
+    );
 }
 /* Dark test: the finish button keeps the profile colour with dark, readable text. */
 html.dark-test-on #app button.primary {
