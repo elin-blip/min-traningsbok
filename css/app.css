@@ -4759,6 +4759,6 @@ html.dark-test-on[data-profile='active-life'] #app .dose-row .thumb svg {
 #app .install-banner.install-top { margin: 0 0 16px; background: #d6eaf8; color: #1f2d3a; }
 #app .install-top small, #app .install-top .install-banner-close { color: #34495e; }
 #app .install-top .share-icon { stroke: #1f2d3a; }
-html.dark-test-on #app .install-banner.install-top { background: #2f4556 !important; color: #e6f0f8 !important; }
-html.dark-test-on #app .install-top small, html.dark-test-on #app .install-top .install-banner-close, html.dark-test-on #app .install-top strong { color: #d6e6f2 !important; }
-html.dark-test-on #app .install-top .share-icon { stroke: #d6e6f2 !important; }
+html.dark-test-on #app .install-banner.install-top { background: #9ec5e3 !important; color: #14263a !important; }
+html.dark-test-on #app .install-top small, html.dark-test-on #app .install-top .install-banner-close, html.dark-test-on #app .install-top strong, html.dark-test-on #app .install-top b { color: #14263a !important; }
+html.dark-test-on #app .install-top .share-icon { stroke: #14263a !important; }
