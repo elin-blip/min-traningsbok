@@ -1074,7 +1074,7 @@ function showPassSummary(pass) {
         : ''
     }
     ${typeof installBanner === 'function' ? installBanner() : ''}
-    <button class="pass-summary-home" onclick="home();setTimeout(()=>showNeedMap(true),80)">Se statistik och Mina muskler</button>
+    <button class="pass-summary-home" onclick="home();setTimeout(()=>showNeedMap(true),80)">Se min träning</button>
   </section>`;
   window.scrollTo(0, 0);
 }

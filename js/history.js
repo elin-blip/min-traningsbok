@@ -543,12 +543,12 @@ const needColours = [
   [0.5, [242, 201, 76]],
   [1, [226, 92, 72]]
 ];
+// One colour in growing strength instead of green → red, so the map reads as
+// "passar härnäst" rather than a warning (Elin 2026-12-24). The hue is set in
+// CSS (--need-hue): the profile colour.
 function needColour(value) {
-  const index = value <= 0.5 ? 0 : 1;
-  const [from, start] = needColours[index];
-  const [to, end] = needColours[index + 1];
-  const share = (value - from) / (to - from);
-  return `rgb(${start.map((channel, k) => Math.round(channel + (end[k] - channel) * share)).join(',')})`;
+  const share = Math.max(0, Math.min(1, value));
+  return `color-mix(in srgb, var(--need-hue) ${Math.round(14 + share * 86)}%, transparent)`;
 }
 // Mina muskler starts open the first time there is history, then remembers the
 // user's last choice (Elin 2026-12-20).
@@ -678,8 +678,8 @@ function muscleNeedMap(nextPass) {
   }
   return `<details class="need-panel" open><summary>Mina muskler</summary>
     <p class="need-focus">Kartan visar vilka muskelgrupper som kan prioriteras utifrån din träningsprofil och tidigare träning.</p>
-    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: rött har högre prioritet" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
-    <div class="need-legend" aria-hidden="true"><span>Lägre prioritet</span><i></i><span>Högre prioritet</span></div>
+    <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: starkare färg passar att träna härnäst" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
+    <div class="need-legend" aria-hidden="true"><span>Kan vänta</span><i></i><span>Passar härnäst</span></div>
     ${next}
     <details class="need-how"><summary>Så beräknas prioriteringen</summary>
       <p>${esc(focusLine)}</p>

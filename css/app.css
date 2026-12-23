@@ -4799,3 +4799,10 @@ html.dark-test-on #app .profile-card[aria-selected='true'] {
   mask-image: linear-gradient(to left, #000 72%, transparent), linear-gradient(to top, transparent, #000 48px);
   mask-composite: intersect;
 }
+/* Mina muskler: the profile colour in growing strength (Elin 2026-12-24). */
+#app { --need-hue: var(--profile-accent); }
+html.dark-test-on #app { --need-hue: var(--profile-soft); }
+#app .muscle-region.need { opacity: 1; }
+#app .need-legend i {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 14%, transparent), var(--need-hue)) !important;
+}
