@@ -84,6 +84,8 @@ function applyWaitingVersion() {
   try {
     if (sessionStorage.getItem('min-traningsbok-reloaded-for') === waitingVersion) return;
     sessionStorage.setItem('min-traningsbok-reloaded-for', waitingVersion);
+    // Remember where on the page the person was, to come back there (Elin 2026-12-23).
+    sessionStorage.setItem('min-traningsbok-restore-y', String(Math.round(scrollY)));
   } catch (e) {}
   location.replace(location.pathname + '?u=' + encodeURIComponent(waitingVersion));
 }
@@ -108,3 +110,15 @@ if (typeof home === 'function') {
     return result;
   };
 }
+
+// After an update reload, go back to the same place on the page.
+(() => {
+  let y = null;
+  try {
+    y = sessionStorage.getItem('min-traningsbok-restore-y');
+    sessionStorage.removeItem('min-traningsbok-restore-y');
+  } catch (e) {}
+  if (!y) return;
+  const target = Number(y) || 0;
+  [0, 120, 400, 1000].forEach(ms => setTimeout(() => { if (showingPassbank()) scrollTo(0, target); }, ms));
+})();

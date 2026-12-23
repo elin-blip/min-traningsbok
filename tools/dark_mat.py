@@ -102,6 +102,18 @@ def illus(im):
     safe=np.maximum(A,1e-4)[...,None]
     shc=np.array([14,18,24],np.float32)  # warm near-black (BGR)
     col=(col.astype(np.float32)*a[...,None]+shc*(sh*(1-a))[...,None])/safe
+    # thin grey details standing alone (cables, bars, ropes) are lifted to a
+    # light grey so they show on the dark page (Elin 2026-12-23)
+    fgu=(a>0.3).astype(np.uint8)
+    body=cv2.morphologyEx(fgu,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+    thin=(fgu>0)&(cv2.dilate(body,K3,iterations=2)==0)
+    cf=col.astype(np.float32)
+    grey=(cf.max(2)-cf.min(2))<40
+    lift=thin&grey
+    cf[lift]=np.maximum(cf[lift],np.array([196,196,200],np.float32))
+    a[lift]=np.maximum(a[lift],0.9)
+    A=a+sh*(1-a)
+    col=cf
     # muted colours baked in (was a CSS filter, which also tinted the room behind)
     c8=col.clip(0,255).astype(np.uint8)
     hsv=cv2.cvtColor(c8,cv2.COLOR_BGR2HSV).astype(np.float32); hsv[...,1]*=0.8
