@@ -4615,3 +4615,14 @@ html.dark-test-on #app .library-card {
   background: color-mix(in srgb, var(--profile-soft) 16%, #2e3135) !important;
   border-color: color-mix(in srgb, var(--profile-soft) 35%, #2e3135) !important;
 }
+/* Dark mode: share icon inverted, a dark tile with a light outline icon (Elin 2026-12-23). */
+html.dark-test-on #share-app .share-icon,
+html.dark-test-on #app #share-app .share-icon {
+  background: #2e3135 !important;
+  border-color: #4a4e54 !important;
+  stroke: var(--profile-soft) !important;
+}
+/* The theme switch stands on its own under Min data, never folded away. */
+#app .dark-test {
+  margin: 18px 0 6px;
+}

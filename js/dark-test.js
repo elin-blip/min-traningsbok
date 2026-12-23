@@ -4,10 +4,11 @@
 const darkTestKey = 'min-traningsbok-dark-test';
 const darkTestPass = 'P100';
 function darkTestOn() {
-  try { return localStorage.getItem(darkTestKey) === '1'; } catch (e) { return false; }
+  // Dark is the default from 2026-12-23 (Elin); '0' means the person chose light.
+  try { return localStorage.getItem(darkTestKey) !== '0'; } catch (e) { return true; }
 }
 function setDarkTest(on) {
-  try { on ? localStorage.setItem(darkTestKey, '1') : localStorage.removeItem(darkTestKey); } catch (e) {}
+  try { localStorage.setItem(darkTestKey, on ? '1' : '0'); } catch (e) {}
   document.querySelectorAll('.dark-test-switch button').forEach(b => b.classList.toggle('is-on', (b.dataset.dark === '1') === on));
   // Turning it off needs a fresh page, since colours were set element by element.
   if (on) applyDarkTest(); else location.reload();
