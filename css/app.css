@@ -4788,8 +4788,8 @@ html.dark-test-on[data-profile='active-life'] .profile-menu .profile-card {
   --card-fill: color-mix(in srgb, #b07aa1 18%, #2e3135);
 }
 html.dark-test-on #app .profile-card[aria-selected='true'] {
-  --card-fill: color-mix(in srgb, #ffffff 9%, color-mix(in srgb, var(--profile-soft) 18%, #2e3135));
-}
-html.dark-test-on[data-profile='active-life'] #app .profile-card[aria-selected='true'] {
-  --card-fill: color-mix(in srgb, #ffffff 9%, color-mix(in srgb, #b07aa1 18%, #2e3135));
+  border-width: 3px !important;
+  background:
+    linear-gradient(var(--card-fill, #2b2e32), var(--card-fill, #2b2e32)) padding-box,
+    linear-gradient(135deg, rgba(232, 200, 128, 1), rgba(222, 190, 120, 0.35) 55%, rgba(232, 200, 128, 0.8)) border-box !important;
 }
