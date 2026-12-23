@@ -242,7 +242,7 @@ const technicalAlternatives={
 };
 // New exercises and passes wait for their pictures: hidden from the library and
 // the passbank until the images are approved and installed (Elin 2026-12-15).
-const exercisesAwaitingImages=new Set(["E181","E175","E176","E177","E178","E179","E180"]);
+const exercisesAwaitingImages=new Set(["E175","E176","E177","E178","E179","E180"]);
 // Replaced exercises kept only so old history still shows them (Elin 2026-12-21: E116 = E171).
 const retiredExercises=new Set(["E116","E113"]);
 
