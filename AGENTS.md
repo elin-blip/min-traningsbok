@@ -644,3 +644,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: Mitt nästa pass: textbredden tillbaka till 62 % (Elin tyckte det var snyggare), och kortet har min-height 310px så att höjden och fotots beskärning blir lika mellan pass. Fixat trasig knapptext "Se Mina muskler/button>" på sammanfattningen.
 - 2026-12-24: Flytande Upp/Ner på passbanken: Upp går hela vägen upp, Ner går till Kontorspaus (Korta rörlighetspass i Active Life) och därefter till slutet (scrollStep i passbank.js).
 - 2026-12-24: Mörkt läge: Vecka/Månad/År i Träningsstatistik följer valet (hoppas över av dark-test.js och stylas med aria-pressed som Hemma/Gym/Båda).
+- 2026-12-24: Träningsstatistik ligger nu ovanför Mina muskler i passbankens fot. Knappen efter avslutat pass heter "Se statistik och Mina muskler" och landar på statistiken (öppnar båda), med raden "✓ Passet är registrerat. Statistiken och kartan visar nu även dagens träning."

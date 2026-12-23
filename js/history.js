@@ -573,16 +573,20 @@ function hasTrainingHistory() {
 }
 function showNeedMap(justSaved) {
   const panel = document.querySelector('.need-panel');
-  if (!panel) return;
-  panel.open = true;
-  // Right after a finished pass: say that the map now includes it (Elin 2026-12-23).
-  if (justSaved === true && !panel.querySelector('.need-updated')) {
+  const stats = document.querySelector('.weekly-history');
+  if (panel) panel.open = true;
+  if (stats) stats.open = true;
+  const target = (justSaved === true && stats) || panel;
+  if (!target) return;
+  // Right after a finished pass: land on the statistics with the map below,
+  // and say that both now include it (Elin 2026-12-24).
+  if (justSaved === true && !document.querySelector('.need-updated')) {
     const note = document.createElement('p');
     note.className = 'need-updated';
-    note.textContent = '✓ Passet är registrerat. Kartan visar nu även dagens träning.';
-    panel.querySelector('summary').insertAdjacentElement('afterend', note);
+    note.textContent = '✓ Passet är registrerat. Statistiken och kartan visar nu även dagens träning.';
+    target.querySelector('summary').insertAdjacentElement('afterend', note);
   }
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function muscleNeedMap(nextPass) {
