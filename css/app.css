@@ -4750,3 +4750,8 @@ html.dark-test-on #app .need-updated {
 #app p.keep-swap.kept { color:#3f7f74; }
 html.dark-test-on #app p.keep-swap.kept { color:#86ADA6 !important; }
 html.dark-test-on #app .keep-swap button { border-color:var(--profile-soft) !important; color:#ECEAE6 !important; }
+/* Dark mode: Active Life's dark thumb stroke made them invisible (Elin 2026-12-23). */
+html.dark-test-on #app .thumb svg,
+html.dark-test-on[data-profile='active-life'] #app .dose-row .thumb svg {
+  stroke: currentColor !important;
+}
