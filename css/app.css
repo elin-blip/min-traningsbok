@@ -4788,7 +4788,10 @@ html.dark-test-on[data-profile='active-life'] .profile-menu .profile-card {
   --card-fill: color-mix(in srgb, #b07aa1 18%, #2e3135);
 }
 html.dark-test-on #app .profile-card[aria-selected='true'] {
-  border-width: 3px !important;
+  /* Same 1px border as the others so photo and text stay in line; the extra
+     thickness is a ring outside the card (Elin 2026-12-23: 3px looked uneven). */
+  border-width: 1px !important;
+  box-shadow: 0 0 0 1.5px rgba(222, 190, 120, 0.7) !important;
   background:
     linear-gradient(var(--card-fill, #2b2e32), var(--card-fill, #2b2e32)) padding-box,
     linear-gradient(135deg, rgba(232, 200, 128, 1), rgba(222, 190, 120, 0.35) 55%, rgba(232, 200, 128, 0.8)) border-box !important;
