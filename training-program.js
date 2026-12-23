@@ -116,7 +116,7 @@ const techniqueUpdates={
   E029:'Stöd handen lätt mot väggen. Lyft hälen utan att fotleden faller åt sidan. Sänk långsamt.',
   E030:'Sitt upprätt med axlarna mjuka. Dra armbågarna mot revbenen. Låt kabeln gå tillbaka utan att runda ryggen.',
   E031:'Placera övre ryggen stadigt mot bänken. Pressa genom fötterna. Stanna när höften är rak.',
-  E032:'Ställ fötterna så att knäna följer tårna. Sänk till det djup där bäckenet ligger kvar mot ryggstödet. Pressa utan att låsa knäna hårt.',
+  E032:'Ställ fötterna höftbrett med tårna lätt utåtvinklade. Låt knäna följa tårnas riktning hela vägen. Sänk till det djup där bäckenet ligger kvar mot ryggstödet. Pressa utan att låsa knäna hårt.',
   E033:'Luta dig lätt bakåt och dra repet mot pannan med armbågarna högt tills händerna är vid öronen. Håll kroppen still och svanka inte. Släpp tillbaka långsamt.',
   E034:'Håll skulderbladen stabila. Andas ut när du pressar. Bromsa på vägen tillbaka.',
   E035:'Håll bröstkorgen stilla. Dra armbågarna nedåt och håll stången framför dig. Släpp upp kontrollerat.',
