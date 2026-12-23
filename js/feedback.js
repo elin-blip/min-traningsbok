@@ -142,7 +142,7 @@ function setThumb(id, passId, value) {
   const previous = { thumbs: db.exerciseThumbs, queue: db.thumbsQueue };
   db.exerciseThumbs = thumbs;
   db.thumbsQueue = [
-    ...(db.thumbsQueue || []).filter(item => item.id !== id),
+    ...(db.thumbsQueue || []).filter(item => item.id !== id || item.thumb === 'swap'),
     ...(next ? [{ id, thumb: next, at, pass: passId }] : [])
   ].slice(-200);
   if (!persist()) {
@@ -240,11 +240,22 @@ function sendThumbs() {
       [fields.profile]: trainingProfiles[profile]?.name || profile,
       [fields.device]: deviceCode(),
       [fields.pass]: item.pass === 'library' ? 'Biblioteket' : passes.find(pass => pass.id === item.pass)?.name || item.pass,
-      [fields.exercise]: get(item.id)?.name || item.id,
-      [fields.thumb]: item.thumb === 'up' ? 'Upp' : 'Ner'
+      [fields.exercise]:
+        item.thumb === 'swap'
+          ? `${get(item.from)?.name || item.from} → ${get(item.id)?.name || item.id}`
+          : get(item.id)?.name || item.id,
+      [fields.thumb]: item.thumb === 'swap' ? 'Utbytt' : item.thumb === 'up' ? 'Upp' : 'Ner'
     });
     fetch(thumbsForm.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
   }
   db.thumbsQueue = [];
   persist();
+}
+
+// A swap kept in a pass ("Behåll i passet") becomes a row in the same sheet:
+// Övning "Gammal → Ny", Tumme "Utbytt" (Elin 2026-12-23).
+function queueSwapReport(from, id, passId) {
+  db.thumbsQueue = [...(db.thumbsQueue || []), { id, from, thumb: 'swap', at: new Date().toISOString(), pass: passId }].slice(-200);
+  persist();
+  sendThumbs();
 }

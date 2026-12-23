@@ -4744,3 +4744,9 @@ html.dark-test-on #app .need-updated {
   background: color-mix(in srgb, var(--profile-soft) 22%, #232528) !important;
   color: #eceae6 !important;
 }
+/* "Behåll i passet" after a swap (Elin 2026-12-23) */
+#app .keep-swap { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:4px 0 8px; font-size:.9rem; color:var(--muted, #6b6b6b); }
+#app .keep-swap button { flex:none; padding:6px 12px; border-radius:999px; border:1.5px solid var(--profile-accent); background:transparent; color:inherit; font-size:.9rem; }
+#app p.keep-swap.kept { color:#3f7f74; }
+html.dark-test-on #app p.keep-swap.kept { color:#86ADA6 !important; }
+html.dark-test-on #app .keep-swap button { border-color:var(--profile-soft) !important; color:#ECEAE6 !important; }

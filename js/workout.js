@@ -473,7 +473,7 @@ function render() {
     </details>
     <span class="exercise-sub">${esc(names.sub)}</span>
   </div>
-</div>${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ending || pass.routine ? '' : harderTip(e, i)}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
+</div>${ending ? '' : Object.values(passSwaps).includes(s.id) ? `<div class="keep-swap"><span>Utbytt idag mot ${esc(exerciseTitle(get(Object.keys(passSwaps).find(key => passSwaps[key] === s.id))).title)}</span><button type="button" onclick="keepSwap(${i})">Behåll i passet</button></div>` : keptSwapId === s.id ? '<p class="keep-swap kept">✓ Sparad i passet framöver</p>' : ''}${s.skip ? '<small>Överhoppad</small>' : `${exerciseVisual(e, '', `<div class="dose-row">${dose ? `<small class="exercise-dose">${esc(friendlyRest(dose))}</small>` : '<span></span>'}${typeof exerciseThumbs !== 'function' ? '' : exerciseThumbs(e.id, pass.id)}</div>${tipIndexes.has(i) ? progressionTip(e, pass, weights) : ending || pass.routine ? '' : harderTip(e, i)}`, false)}<div class="exercise-foot"><div class="exercise-foot-left">${technique}${exerciseWeightControl(e, s, i, weights)}${isActiveLife ? alternativeText : ''}</div><div class="exercise-foot-buttons">${ending ? '' : `<button type="button" class="swap-button-foot" onclick="pickExercise(${i},false)">Byt ut övning<span class="swap-chevron" aria-hidden="true">›</span></button>`}${doneButton}</div></div>${isActiveLife ? '' : alternativeText}`}</article>`;
     })
     .join(
       ''
@@ -553,19 +553,19 @@ function saveHistoryEdit(event) {
   document.querySelector('.pass-history').open = true;
 }
 
-function savePassExercises(ids) {
+function savePassExercises(ids, confirmed = false) {
   if (
     ending ||
     !ids.length ||
-    !confirm('Spara ändringen i passet? Mina tidigare genomföranden bevaras.')
+    (!confirmed && !confirm('Spara ändringen i passet? Mina tidigare genomföranden bevaras.'))
   )
-    return;
+    return false;
   const before = active.ids;
   active.ids = ids;
   if (!persist()) {
     active.ids = before;
     alert('Ändringen kunde inte sparas.');
-    return;
+    return false;
   }
   // Own passes keep their definition in step with the version (time, card).
   const own = (db.ownPasses || []).find(item => item.id === active.pass);
@@ -583,7 +583,31 @@ function savePassExercises(ids) {
     .filter(id => !sharedArchived.includes(id))
     .map(id => byId.get(passSwaps[id] || id) || { id: passSwaps[id] || id, done: false, skip: false });
   render();
+  return true;
 }
+// Keeps today's swap in the pass from now on (Elin 2026-12-23): the saved
+// version gets the new exercise in the old one's place, and the swap is sent
+// as a row to the sheet (with the thumbs, if sharing is on).
+function keepSwap(i) {
+  const newId = session[i]?.id;
+  const planned = Object.keys(passSwaps).find(key => passSwaps[key] === newId);
+  if (ending || !planned) return;
+  const oldName = exerciseTitle(get(planned)).title;
+  const newName = exerciseTitle(get(newId)).title;
+  if (!confirm(`Byta ${oldName} mot ${newName} i passet även framöver? Mina tidigare genomföranden bevaras.`)) return;
+  const swaps = passSwaps;
+  passSwaps = { ...passSwaps };
+  delete passSwaps[planned];
+  const ids = active.ids.map(id => (id === planned ? newId : id)).filter((id, n, all) => all.indexOf(id) === n);
+  if (!savePassExercises(ids, true)) {
+    passSwaps = swaps;
+    return;
+  }
+  if (typeof queueSwapReport === 'function') queueSwapReport(planned, newId, active.pass);
+  keptSwapId = newId;
+  render();
+}
+let keptSwapId = null;
 function change(i, remove) {
   if (ending) return;
   if (!remove) {
