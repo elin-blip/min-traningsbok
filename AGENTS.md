@@ -634,3 +634,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-23: Mörkt läge: tummarna syntes inte i Active Life (dess mörka stroke #3a3a3a); nu stroke currentColor i mörkt läge.
 - 2026-12-23: E016 Björnplanka med utsteg: golvet i mörka rummet följer vänstra figuren (högra foten når längre ner), via left_only i tools/dark_all.py. E011 Handvandring från knä (Sculpt): högra figuren sänkt 27 px så båda står på samma golv; bilden heter nu sculpt-e011-v2.webp. Mörka bilder ?v=14.
 - 2026-12-23: Active Life: tummarna (och ?) ligger i övningskortets huvud under •••, till höger om den engelska rubriken (.head-thumbs), i stället för på dosraden.
+- 2026-12-23: Återställt (Elin): Active Life har tummarna på dosraden igen, inte under •••.

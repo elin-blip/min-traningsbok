@@ -4755,8 +4755,3 @@ html.dark-test-on #app .thumb svg,
 html.dark-test-on[data-profile='active-life'] #app .dose-row .thumb svg {
   stroke: currentColor !important;
 }
-/* Active Life: thumbs under the ••• menu (Elin 2026-12-23). */
-html[data-profile='active-life'] #app .exercise-head .exercise-sub { grid-column: 1; }
-html[data-profile='active-life'] #app .exercise-head .head-thumbs { grid-column: 2; justify-self: end; align-self: start; }
-html[data-profile='active-life'] #app .head-thumbs .thumbs { display: flex; gap: 2px; margin: 0; }
-html[data-profile='active-life'] #app .head-thumbs .thumb svg { width: 19px; height: 19px; }
