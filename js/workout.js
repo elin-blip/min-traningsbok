@@ -290,7 +290,7 @@ function exerciseWeightControl(exercise, entry, index, last) {
   const unit = weightUnits[exercise.weight];
   const caption =
     entry.weightKg !== undefined
-      ? 'Idag: ' + shown + ' ' + unit
+      ? '✓ Idag: ' + shown + ' ' + unit
       : latest
         ? 'Senast ' + shown + ' ' + unit
         : exercise.weight === 'assistance'
@@ -298,8 +298,8 @@ function exerciseWeightControl(exercise, entry, index, last) {
           : 'Ange vikt';
   return `<details class="weight-entry"${typeof expandAll !== 'undefined' && expandAll ? ' open' : ''}><summary>${esc(caption)}</summary>
     <form onsubmit="recordConfirmedWeight(${index},this,event)">
-      <label>Vikt · ${esc(unit)}<input name="weight" type="text" inputmode="decimal" value="${shown}" oninput="this.setCustomValidity('')" required></label>
-      <button>Bekräfta</button>
+      <label>Vikt · ${esc(unit)}<input name="weight" type="text" inputmode="decimal" value="${shown}" oninput="this.setCustomValidity('');const b=this.form.querySelector('button');b.classList.remove('saved');b.textContent='Bekräfta'" required></label>
+      ${entry.weightKg !== undefined ? '<button class="saved">✓ Sparad</button>' : '<button>Bekräfta</button>'}
     </form>
   </details>`;
 }

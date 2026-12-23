@@ -4720,3 +4720,14 @@ html.dark-test-on[data-profile='sculpt'] #app .exercise-visual > img:not(.no-roo
       color-mix(in srgb, var(--page-bg) 78%, #000) 100%
     );
 }
+/* A confirmed weight shows clearly: the button turns into a filled "✓ Sparad" (Elin 2026-12-23). */
+#app .weight-entry button.saved {
+  background: var(--profile-accent) !important;
+  border-color: var(--profile-accent) !important;
+  color: #fff !important;
+}
+html.dark-test-on #app .weight-entry button:not(.saved) {
+  background: transparent !important;
+  border: 1.5px solid color-mix(in srgb, var(--profile-soft) 70%, transparent) !important;
+  color: #eceae6 !important;
+}
