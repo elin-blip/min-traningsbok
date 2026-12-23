@@ -4764,10 +4764,10 @@ html.dark-test-on #app .install-top small, html.dark-test-on #app .install-top .
 html.dark-test-on #app .install-top .share-icon { stroke: #14263a !important; }
 /* Dark mode: the profile menu takes the page's profile tone, a step lighter (Elin 2026-12-23). */
 html.dark-test-on .profile-menu {
-  background: color-mix(in srgb, var(--profile-soft) 14%, #2e3135) !important;
-  border-color: color-mix(in srgb, var(--profile-soft) 30%, #2e3135) !important;
+  background: color-mix(in srgb, var(--profile-soft) 24%, #34373c) !important;
+  border-color: color-mix(in srgb, var(--profile-soft) 50%, #34373c) !important;
 }
 html.dark-test-on[data-profile='active-life'] .profile-menu {
-  background: color-mix(in srgb, #b07aa1 14%, #2e3135) !important;
-  border-color: color-mix(in srgb, #b07aa1 30%, #2e3135) !important;
+  background: color-mix(in srgb, #b07aa1 24%, #34373c) !important;
+  border-color: color-mix(in srgb, #b07aa1 50%, #34373c) !important;
 }
