@@ -57,8 +57,13 @@ function singlePassVersions(data, preferred = new Map()) {
       .flatMap(version => version.logs);
     logs.sort((a, b) => Date.parse(a.at || a.date) - Date.parse(b.at || b.date));
     const { preservedDefault, ...kept } = current;
-    const revision = group.find(version => version.programRevision === programRevision);
-    if (revision) kept.appliedProgramRevision = programRevision;
+    // Remember the newest program revision seen in the group (a pass revised on
+    // its own has "<base>/<date>"), so a kept personal version isn't offered it again.
+    const revisions = group
+      .map(version => version.programRevision)
+      .filter(value => value && value.startsWith(programRevision))
+      .sort();
+    if (revisions.length) kept.appliedProgramRevision = revisions[revisions.length - 1];
     for (const version of group) replacements.set(version.id, kept);
     return { ...kept, logs };
   });
@@ -119,7 +124,7 @@ function initializeProgramUpdates() {
       previous.programRevision = pass.programRevision;
       continue;
     }
-    const before = pass.previousIds || [];
+    const before = pass.revisedFrom || pass.previousIds || [];
     const migrated = [...new Set(before.map(id => swaps[id] || id))];
     const variants = [before, migrated].flatMap(ids => [
       ids,

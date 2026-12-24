@@ -350,9 +350,9 @@ const revisedPrograms={
     ["E028",2,"10–15",45],["E025",2,"12–15",45],
     ["E110",2,"10–15",45],["E163",2,"8–10 per arm",45]
   ]},
-  P019:{focus:"full",warmup:5,exercises:[
+  P019:{focus:"full",warmup:5,revision:"1224",previous:["E020","E025","E026","E027","E029","E163"],exercises:[
     ["E020",3,"6–10 per ben med lugn sänkning",60],["E025",3,"10–14 med paus på toppen",60],
-    ["E026",2,"8–12",45],["E027",3,"8–12",60],
+    ["E026",2,"8–12",45],["E182",2,"5–8 per arm och rörelse",45],["E027",3,"8–12",60],
     ["E029",2,"10–12 per ben",45],["E163",2,"8–10 per arm",45]
   ]},
   P020:{focus:"lower",warmup:5,exercises:[
@@ -389,7 +389,7 @@ const revisedPrograms={
     ["E040",2,"10–15",75],["E030",2,"8–12",90],
     ["E022",2,"6–8 per sida",45]
   ]},
-  P027:{focus:"full",warmup:8,exercises:[
+  P027:{focus:"full",warmup:8,revision:"1224",previous:["E091","E088","E030","E035","E038","E105"],exercises:[
     ["E091",3,"8–12",90,null],["E088",3,"8–10 per ben",105,null],
     ["E030",3,"8–12",90,null],["E035",3,"8–12",90,null],
     ["E038",2,"10–15",75,null],["E181",2,"10–15",60,null],
@@ -427,7 +427,7 @@ const revisedPrograms={
     ["E174",3,"10–15",60],["E032",3,"10–12",120],
     ["E040",2,"10–12",60],["E029",3,"10–15 / ben",60]
   ]},
-  P034:{focus:"upper",warmup:8,exercises:[
+  P034:{focus:"upper",warmup:8,revision:"1224",previous:["E091","E094","E099","E035","E100","E038","E103"],exercises:[
     ["E091",3,"6–10",120],["E094",3,"8–12 / sida",90],
     ["E099",2,"10–15",60],["E035",3,"8–12",90],
     ["E100",3,"12–18 / arm",60],["E038",3,"10–15",60],
@@ -487,7 +487,7 @@ const revisedPrograms={
     ["E130",3,"6–10",105],["E100",2,"12–18 / arm",60],
     ["E039",2,"8–10 per sida",60]
   ]},
-  P045:{focus:"upper",warmup:9,exercises:[
+  P045:{focus:"upper",warmup:9,revision:"1224",previous:["E095","E096","E094","E099","E101","E035","E033","E105"],exercises:[
     ["E095",3,"6–8",150],["E096",3,"4–8",135],
     ["E094",2,"8–12 / sida",90],["E099",2,"8–12",75],
     ["E101",2,"25–35 m",75],["E035",3,"8–10",135],
@@ -779,7 +779,11 @@ function defineProgram(pass,program,getExercise){
     exerciseSeconds,baseSeconds:program.warmup*60+(program.cooldown||0)*60,
     equipment:program.optionalMat && equipment.every(item=>item==='Matta')
       ? 'Utan redskap' : equipment.join(', '),setup,plan:pass.plan,focus:program.focus,
-    full:program.focus==='full',programRevision,volume
+    full:program.focus==='full',volume,
+    // A pass changed after the strength program shipped carries its own revision,
+    // so saved passes pick up the change; revisedFrom is its order before.
+    programRevision:program.revision?programRevision+'/'+program.revision:programRevision,
+    revisedFrom:program.previous
   };
 }
 // Swedish exercise names, shown as the title in passes and the library with the
