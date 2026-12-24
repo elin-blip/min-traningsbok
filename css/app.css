@@ -4827,3 +4827,14 @@ html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
 .week-days strong { white-space: nowrap; font-size: 0.85rem; }
 .week-days strong small { font-weight: 400; font-size: 0.72rem; opacity: 0.8; }
 .year-bars strong { font-size: 0.7rem; letter-spacing: -0.02em; }
+/* Each value sits just above its own bar (Elin 2026-12-24). */
+.week-day-bar { margin-top: 1.5em; }
+.week-days strong.bar-value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-bottom: 4px;
+  min-height: 0;
+  line-height: 1.1;
+  text-align: center;
+}

@@ -537,7 +537,7 @@ function workoutStats() {
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
     chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span></div>
+        (bar, index) => `<li><div class="week-day-bar"><span aria-hidden="true" style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${minutes[index] ? `<strong class="bar-value" style="bottom:${(100 * minutes[index]) / max}%">${barValue(minutes[index])}</strong>` : ''}</div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
       .join('')}</ul><small class="week-total">${statsSummary(byDay, start, end, first)}</small>`
