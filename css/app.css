@@ -4804,5 +4804,5 @@ html.dark-test-on #app .profile-card[aria-selected='true'] {
 html.dark-test-on #app { --need-hue: var(--profile-soft); }
 #app .muscle-region.need { opacity: 1; }
 #app .need-legend i {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 38%, transparent), #f6e08a) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 62%, transparent), #f6e08a) !important;
 }

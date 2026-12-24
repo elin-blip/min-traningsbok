@@ -551,7 +551,7 @@ function needColour(value) {
   // Profile colour = kan vänta, light yellow = passar härnäst (Elin 2026-12-24).
   // The waiting end is the profile colour toned down, so trained and untrained
   // differ clearly (Elin 2026-12-24).
-  return `color-mix(in srgb, #f6e08a ${Math.round(share * 100)}%, color-mix(in srgb, var(--need-hue) 38%, transparent))`;
+  return `color-mix(in srgb, #f6e08a ${Math.round(share * 100)}%, color-mix(in srgb, var(--need-hue) 62%, transparent))`;
 }
 // Mina muskler starts open the first time there is history, then remembers the
 // user's last choice (Elin 2026-12-20).
