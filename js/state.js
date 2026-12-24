@@ -695,6 +695,15 @@ passes.push({
   place: 'Hemma / Gym',
   ids: Object.keys(morningSwing.doses)
 });
+passes.push({
+  ...bandPosture,
+  office: true,
+  allProfiles: true,
+  minutes: 7,
+  duration: 'Ca 7 min',
+  place: 'Hemma / Gym',
+  ids: Object.keys(bandPosture.doses)
+});
 if (!isActiveLife) {
   passes.push(
     ...supportPasses.filter(

@@ -777,6 +777,23 @@ const morningSwing = {
     E173: '30 sek'
   }
 };
+// Band routine for shoulders and posture from Elin's reel (2026-12-24), under
+// Kontorspaus in every profile. On the knees or seated on a chair.
+const bandPosture = {
+  id: 'P101',
+  name: 'Axlar & hållning med band',
+  equipment: 'Miniband',
+  plan: 'Lugna rörelser med miniband för axlar och övre rygg, på knä eller på en stol.',
+  doses: {
+    E110: '10–12',
+    E185: '10',
+    E186: '8–10',
+    E187: '6 per sida',
+    E188: '6 per sida',
+    E189: '20–30 sek',
+    E190: '20–30 sek'
+  }
+};
 // Office resets: standing and seated exercises mixed (Elin 2026-12-24).
 // previousIds = the list before E183/E184 were added, so saved passes follow.
 const officeResets = {

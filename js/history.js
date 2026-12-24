@@ -21,6 +21,7 @@ function sharedHistory() {
         ...standardPasses,
         ...supportPasses,
         morningSwing,
+        bandPosture,
         ...Object.values(officeResets),
         ...activeLifePasses,
         ...additionalPasses
@@ -281,6 +282,7 @@ function passTimeModel(passId) {
     ...supportPasses,
     ...activeLifePasses,
     morningSwing,
+        bandPosture,
     ...Object.values(officeResets)
   ].find(pass => pass.id === passId) || (typeof findOwnPass === 'function' ? findOwnPass(passId) : null);
   const program = revisedPrograms[passId];
