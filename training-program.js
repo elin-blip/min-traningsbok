@@ -247,13 +247,14 @@ const technicalAlternatives={
 // Which profiles the newest exercises are meant for (see AGENTS.md); the
 // library lists them under the profile's own exercises.
 const plannedProfileExercises={
-  female:["E175","E176","E177","E178","E179","E180","E182"],
-  male:["E175","E177","E178","E179","E180","E181","E182"],
-  sculpt:["E175","E176","E177","E178","E179","E180","E181","E182"],
+  female:["E175","E176","E177","E178","E179","E180"],
+  male:["E175","E177","E178","E179","E180","E181"],
+  sculpt:["E175","E176","E177","E178","E179","E180","E181"],
   performance:["E176","E177","E178","E179","E181"]
 };
 // Elin 2026-12-24: exercises without pictures are shown with "Bild kommer snart" instead of hidden.
-const exercisesAwaitingImages=new Set([]);
+// Paused exercises are hidden too (Elin 2026-12-24: Skuldserie på knä paused).
+const exercisesAwaitingImages=new Set(["E182"]);
 // Replaced exercises kept only so old history still shows them (Elin 2026-12-21: E116 = E171).
 const retiredExercises=new Set(["E116","E113"]);
 
@@ -358,9 +359,9 @@ const revisedPrograms={
     ["E028",2,"10–15",45],["E025",2,"12–15",45],
     ["E110",2,"10–15",45],["E163",2,"8–10 per arm",45]
   ]},
-  P019:{focus:"full",warmup:5,revision:"1224b",previous:["E020","E025","E026","E027","E029","E163"],exercises:[
+  P019:{focus:"full",warmup:5,revision:"1224c",previous:["E020","E025","E026","E182","E027","E029","E163"],exercises:[
     ["E020",3,"6–10 per ben med lugn sänkning",60],["E025",3,"10–14 med paus på toppen",60],
-    ["E026",2,"8–12",45],["E182",2,"5–8 per arm och rörelse",45],["E027",3,"8–12",60],
+    ["E026",2,"8–12",45],["E027",3,"8–12",60],
     ["E029",2,"10–12 per ben",45],["E163",2,"8–10 per arm",45]
   ]},
   P020:{focus:"lower",warmup:5,exercises:[
