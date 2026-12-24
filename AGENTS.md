@@ -652,3 +652,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: Mina muskler: mer kontrast. "Kan vänta" = --profile-accent (även i mörkt läge) med 85 %; Active Life använder plommon #9a5f86 eftersom profilens guld låg för nära den ljusgula änden.
 - 2026-12-24: Skalans högra etikett heter "Passar att träna härnäst" (Elin).
 - 2026-12-24: Sektionen "Mina muskler" heter nu "Min muskelkarta", och länken i Mitt nästa pass "Se Min muskelkarta" (Elin).
+- 2026-12-24: Ny övning E182 Skuldserie på knä (Kneeling Shoulder Series; Matta; Rygg, sekundärt Axlar) från Elins reel: armsträck uppåt, Y-lyft, T-lyft, simtag, skulderbladspress, i den ordningen. Bilder behövs för Balance, Build Up, Sculpt. Enligt Elin döljs inte längre övningar utan bild: exercisesAwaitingImages är tom, så E175–E180 och E182 syns med "Bild kommer snart". De ligger inte i några pass än.
