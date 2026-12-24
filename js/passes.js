@@ -124,9 +124,16 @@ function initializeProgramUpdates() {
       previous.programRevision = pass.programRevision;
       continue;
     }
-    const before = pass.revisedFrom || pass.previousIds || [];
+    const before = pass.previousIds || [];
     const migrated = [...new Set(before.map(id => swaps[id] || id))];
-    const variants = [before, migrated].flatMap(ids => [
+    // A pass revised on its own: its order before the revision also counts as
+    // unchanged, in any order (Elin 2026-12-24: hers wasn't picked up).
+    const revisedFrom = pass.revisedFrom || [];
+    const sameSet = ids =>
+      revisedFrom.length > 0 &&
+      ids.length === revisedFrom.length &&
+      revisedFrom.every(id => ids.includes(id));
+    const variants = [before, migrated, revisedFrom].flatMap(ids => [
       ids,
       [
         ...new Set([
@@ -135,7 +142,7 @@ function initializeProgramUpdates() {
         ])
       ]
     ]);
-    const personal = !variants.some(ids => ids.join() === previous.ids.join());
+    const personal = !sameSet(previous.ids) && !variants.some(ids => ids.join() === previous.ids.join());
     const preset = {
       id: nextId++,
       pass: pass.id,
@@ -152,7 +159,10 @@ function initializeProgramUpdates() {
 function plannedDose(exercise, pass, version) {
   if (
     pass.doses?.[exercise.id] &&
-    (pass.programRevision === undefined || version.programRevision === pass.programRevision)
+    (pass.programRevision === undefined ||
+      // Same program family: a version kept from before a pass's own revision
+      // ("<base>/<date>") still gets the program's doses.
+      String(version.programRevision || '').split('/')[0] === pass.programRevision.split('/')[0])
   ) {
     const dose = pass.doses[exercise.id];
     const group = pass.category;

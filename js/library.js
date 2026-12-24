@@ -186,7 +186,10 @@ function library(showArchived = false) {
   // its own heading (Elin 2026-12-15).
   const ownIds = new Set([
     ...passes.flatMap(pass => [...(pass.ids || []), ...(latest(pass)?.ids || [])]),
-    ...bank.filter(exercise => exercise.own).map(exercise => exercise.id)
+    ...bank.filter(exercise => exercise.own).map(exercise => exercise.id),
+    // New exercises meant for this profile count as its own even before they
+    // have a picture or a place in a pass (Elin 2026-12-24).
+    ...(plannedProfileExercises[profile] || [])
   ]);
   const entry = e => {
     const equipment = exerciseEquipment(e);
