@@ -426,8 +426,15 @@ function statsPeriod(offset = statsOffset) {
 }
 
 // Year bars hold a month each, so long totals are shown in hours.
+// Values carry their unit so the bars read at a glance (Elin 2026-12-24).
 function barValue(minutes) {
-  return statsMode === 'year' && minutes >= 60 ? Math.round(minutes / 60) + ' h' : minutes;
+  if (statsMode === 'year') return minutes >= 60 ? Math.round(minutes / 60) + ' h' : '<1 h';
+  return minutes + '<small> min</small>';
+}
+function minutesText(minutes) {
+  if (minutes < 60) return minutes + ' min';
+  const rest = minutes % 60;
+  return Math.floor(minutes / 60) + ' h' + (rest ? ' ' + rest + ' min' : '');
 }
 
 // Each bar is split by profile, in the profile's colour.
@@ -459,7 +466,8 @@ function statsSummary(byDay, start, end, first) {
     }
   }
   const average = days ? Math.round(seconds / 60 / days) : 0;
-  return `Snitt ${average} min per dag · ${trained} ${trained === 1 ? 'dag' : 'dagar'} med träning`;
+  // The total first: easiest to check against the bars (Elin 2026-12-24).
+  return `Totalt ${minutesText(Math.round(seconds / 60))} på ${trained} ${trained === 1 ? 'dag' : 'dagar'} · snitt ${average} min per dag`;
 }
 function workoutStats() {
   const byDay = trainingByDay();
@@ -513,6 +521,10 @@ function workoutStats() {
   const averageLine = average
     ? `<i class="avg-line" style="bottom:${((100 * average) / max).toFixed(1)}%"></i>`
     : '';
+  // The line is named once, at its right end.
+  const averageLabel = average
+    ? `<em class="avg-label" style="bottom:${((100 * average) / max).toFixed(1)}%">snitt ${minutesText(average)}${unit === 'dag' ? '' : '/' + unit}</em>`
+    : '';
   const total = minutes.reduce((sum, value) => sum + value, 0);
   const passCount = bars.reduce((sum, bar) => sum + bar.passes, 0);
   const exerciseCount = bars.reduce((sum, bar) => sum + bar.exercises, 0);
@@ -523,7 +535,7 @@ function workoutStats() {
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
     chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${averageLine}</div>
+        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${averageLine}${index === bars.length - 1 ? averageLabel : ''}</div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
       .join('')}</ul><small class="week-total">${statsSummary(byDay, start, end, first)}</small>`

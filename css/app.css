@@ -1402,10 +1402,24 @@ html[data-profile='active-life'] .manual-add {
   left: -2px;
   right: -2px;
   height: 0;
-  border-top: 1px solid var(--profile-accent);
-  opacity: 0.45;
+  border-top: 1.5px dashed var(--profile-accent);
+  opacity: 0.6;
   pointer-events: none;
 }
+/* Name of the average line, at its right end (Elin 2026-12-24). */
+.avg-label {
+  position: absolute;
+  right: 0;
+  transform: translateY(100%);
+  margin-bottom: -3px;
+  font-style: normal;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--profile-accent);
+  pointer-events: none;
+}
+html.dark-test-on .avg-label { color: var(--profile-soft) !important; }
+html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; }
 /* Optional warm-up as the first part of a pass. */
 .pass-warmup {
   margin: 10px 0 4px;
@@ -4808,3 +4822,8 @@ html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
 #app .need-legend i {
   background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 85%, transparent), #f6e08a) !important;
 }
+
+/* Bar values: number plus a small "min", on one line (Elin 2026-12-24). */
+.week-days strong { white-space: nowrap; font-size: 0.85rem; }
+.week-days strong small { font-weight: 400; font-size: 0.72rem; opacity: 0.8; }
+.year-bars strong { font-size: 0.7rem; letter-spacing: -0.02em; }
