@@ -503,5 +503,20 @@ const illustrationAssets = {
   "illustrationer/sculpt/E174.png": ["8b6f88101c03d23d90a1.webp", 920, 460],
   "illustrationer/performance/E174.png": ["c645a6ed2c5585ebbae3.webp", 920, 460],
   "illustrationer/E097.png": ["14cd4e3c2f7cebae4d79.webp", 920, 460],
-  "illustrationer/E044.png": ["3e7bba21ae913d0ed9e5.webp", 920, 460]
+  "illustrationer/E044.png": ["3e7bba21ae913d0ed9e5.webp", 920, 460],
+  "illustrationer/strength-build/E178.png": ["aa56dfb40df8ae87a3da.webp", 920, 460],
+  "illustrationer/strength-build/E179.png": ["c303ed516dd75ea634b8.webp", 920, 460],
+  "illustrationer/strength-build/E175.png": ["9b12b4cecd405331dfc2.webp", 920, 460],
+  "illustrationer/strength-build/E181.png": ["da9133de63b197a6c1e1.webp", 920, 460],
+  "illustrationer/strength-build/E180.png": ["210be4491cae0566e659.webp", 920, 460],
+  "illustrationer/strength-build/E177.png": ["2f7bad4cdc474870035f.webp", 920, 460],
+  "illustrationer/performance/E178.png": ["a9bd65efffba9576a035.webp", 920, 460],
+  "illustrationer/performance/E179.png": ["db70147245d6f89f54ce.webp", 920, 460],
+  "illustrationer/performance/E176.png": ["4a48a4be33e823fcfce2.webp", 920, 460],
+  "illustrationer/performance/E177.png": ["4b6b2a42cdb46b130c55.webp", 920, 460],
+  "illustrationer/sculpt/E176.png": ["bcf1c001c88372e827b3.webp", 920, 460],
+  "illustrationer/sculpt/E177.png": ["4277982efa6c034f9a41.webp", 920, 460],
+  "illustrationer/sculpt/E180.png": ["8c196bad98ae6c9ff167.webp", 920, 460],
+  "illustrationer/sculpt/E179.png": ["5212c8a01330a7d6674c.webp", 920, 460],
+  "illustrationer/sculpt/E181.png": ["073c8d92b77d97dc33b7.webp", 920, 460]
 };
