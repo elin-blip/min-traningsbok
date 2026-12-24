@@ -649,3 +649,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: Mina muskler: färgskalan grön→gul→röd ersatt av profilfärgen i ökande styrka (needColour: color-mix(--need-hue 14–100 %, transparent); --need-hue = --profile-accent, i mörkt läge --profile-soft). Skalan heter "Kan vänta" → "Passar härnäst".
 - 2026-12-24: Mina muskler: skalan går nu från profilfärgen (Kan vänta) till ljusgul #f6e08a (Passar härnäst), enligt Elin.
 - 2026-12-24: Mina muskler: "Kan vänta"-änden är profilfärgen nedtonad (62 %, lite genomskinlig) så att tränat och otränat skiljer sig tydligt mot den ljusgula änden.
+- 2026-12-24: Mina muskler: mer kontrast. "Kan vänta" = --profile-accent (även i mörkt läge) med 85 %; Active Life använder plommon #9a5f86 eftersom profilens guld låg för nära den ljusgula änden.

@@ -4801,8 +4801,10 @@ html.dark-test-on #app .profile-card[aria-selected='true'] {
 }
 /* Mina muskler: the profile colour in growing strength (Elin 2026-12-24). */
 #app { --need-hue: var(--profile-accent); }
-html.dark-test-on #app { --need-hue: var(--profile-soft); }
+html.dark-test-on #app { --need-hue: var(--profile-accent); }
+/* Active Life's own colour is golden, too close to the yellow end: plum instead (Elin 2026-12-24). */
+html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
 #app .muscle-region.need { opacity: 1; }
 #app .need-legend i {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 62%, transparent), #f6e08a) !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--need-hue) 85%, transparent), #f6e08a) !important;
 }
