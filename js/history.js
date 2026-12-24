@@ -466,8 +466,9 @@ function statsSummary(byDay, start, end, first) {
     }
   }
   const average = days ? Math.round(seconds / 60 / days) : 0;
-  // The total first: easiest to check against the bars (Elin 2026-12-24).
-  return `Totalt ${minutesText(Math.round(seconds / 60))} på ${trained} ${trained === 1 ? 'dag' : 'dagar'} · snitt ${average} min per dag`;
+  // Simplified (Elin 2026-12-24): only days and total, no averages.
+  void average;
+  return `${trained} ${trained === 1 ? 'träningsdag' : 'träningsdagar'} · ${minutesText(Math.round(seconds / 60))} totalt`;
 }
 function workoutStats() {
   const byDay = trainingByDay();
@@ -518,6 +519,7 @@ function workoutStats() {
     ? Math.round(elapsed.reduce((sum, value) => sum + value, 0) / elapsed.length)
     : 0;
   const unit = { week: 'dag', month: 'vecka', year: 'månad' }[statsMode];
+  // No average line any more (Elin 2026-12-24); kept for a possible return.
   const averageLine = average
     ? `<i class="avg-line" style="bottom:${((100 * average) / max).toFixed(1)}%"></i>`
     : '';
@@ -535,7 +537,7 @@ function workoutStats() {
     canGoBack: Boolean(firstDay) && activityDay(start) > firstDay,
     chart: `<ul class="week-days${statsMode === 'year' ? ' year-bars' : ''}" style="grid-template-columns:repeat(${bars.length},minmax(0,1fr))">${bars
       .map(
-        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span>${averageLine}${index === bars.length - 1 ? averageLabel : ''}</div>
+        (bar, index) => `<li><strong>${minutes[index] ? barValue(minutes[index]) : ''}</strong><div class="week-day-bar" aria-hidden="true"><span style="height:${(100 * minutes[index]) / max}%">${barSegments(bar)}</span></div>
         <small class="week-day-label">${esc(bar.label)}</small></li>`
       )
       .join('')}</ul><small class="week-total">${statsSummary(byDay, start, end, first)}</small>`
