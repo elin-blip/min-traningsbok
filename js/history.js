@@ -679,7 +679,7 @@ function muscleNeedMap(nextPass) {
       trains.length ? `, fokuserar på ${esc(trains[0])}` : ''
     }.</p>`;
   }
-  return `<details class="need-panel" open><summary>Mina muskler</summary>
+  return `<details class="need-panel" open><summary>Min muskelkarta</summary>
     <p class="need-focus">Kartan visar vilka muskelgrupper som kan prioriteras utifrån din träningsprofil och tidigare träning.</p>
     <div class="need-map"><div class="muscle-map" role="img" aria-label="Muskelkarta: starkare färg passar att träna härnäst" style="--mask-height:${regions.length * 100}%">${picture}${highlights}</div></div>
     <div class="need-legend" aria-hidden="true"><span>Kan vänta</span><i></i><span>Passar att träna härnäst</span></div>
