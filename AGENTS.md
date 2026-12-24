@@ -650,3 +650,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: Mina muskler: skalan går nu från profilfärgen (Kan vänta) till ljusgul #f6e08a (Passar härnäst), enligt Elin.
 - 2026-12-24: Mina muskler: "Kan vänta"-änden är profilfärgen nedtonad (62 %, lite genomskinlig) så att tränat och otränat skiljer sig tydligt mot den ljusgula änden.
 - 2026-12-24: Mina muskler: mer kontrast. "Kan vänta" = --profile-accent (även i mörkt läge) med 85 %; Active Life använder plommon #9a5f86 eftersom profilens guld låg för nära den ljusgula änden.
+- 2026-12-24: Skalans högra etikett heter "Passar att träna härnäst" (Elin).
