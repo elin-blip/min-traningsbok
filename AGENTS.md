@@ -665,3 +665,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: E182 steg 2 rättat efter Elins bild: "Böj armbågen så att armen bildar ett V, med armbågen ut åt sidan och handen uppåt. Sträck sedan armen upp förbi huvudet och tillbaka till V." (inget simtag, inte snett).
 - 2026-12-24: E182 steg 1 rättat efter Elins bilder: "Sträck armen långt fram och upp förbi huvudet, och dra den sedan tillbaka med böjd armbåge."
 - 2026-12-24: Skuldserie på knä (E182) pausad av Elin ("det blir inte rätt"): dold via exercisesAwaitingImages, borttagen ur P019 (revision 1224c, previous med E182 så att sparade pass följer med) och ur plannedProfileExercises. Bilden (Balance) och texten finns kvar i koden.
+- 2026-12-24: Sculpt E175 Höftlyft med marsch tillagd. Saknas nu bara Performance E181 (och E182 är pausad).
