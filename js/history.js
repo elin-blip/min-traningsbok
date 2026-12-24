@@ -548,7 +548,8 @@ const needColours = [
 // CSS (--need-hue): the profile colour.
 function needColour(value) {
   const share = Math.max(0, Math.min(1, value));
-  return `color-mix(in srgb, var(--need-hue) ${Math.round(14 + share * 86)}%, transparent)`;
+  // Profile colour = kan vänta, light yellow = passar härnäst (Elin 2026-12-24).
+  return `color-mix(in srgb, #f6e08a ${Math.round(share * 100)}%, var(--need-hue))`;
 }
 // Mina muskler starts open the first time there is history, then remembers the
 // user's last choice (Elin 2026-12-20).
