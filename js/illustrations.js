@@ -216,7 +216,10 @@ function textDetail(label, body, expanded = false, note = '') {
 const breathHolds = new Set(['E012', 'E016', 'E105', 'E147']);
 const breathCarries = new Set(['E078', 'E101', 'E102']);
 const breathTwists = new Set(['E039', 'E074', 'E145']);
+// Breathing tips written for one exercise.
+const breathCustom = { E182: 'Andas lugnt genom hela serien.' };
 function breathingTip(exercise) {
+  if (breathCustom[exercise.id]) return breathCustom[exercise.id];
   if (/andas|andning|andan/i.test(exercise.technique || '')) return '';
   const equipment = exercise.equipment_required || [];
   if (breathCarries.has(exercise.id)) return 'Andas lugnt och jämnt medan du går, med magen lätt spänd.';
@@ -244,12 +247,12 @@ function exerciseTechnique(exercise, expanded = false, note = '') {
   const breath = breathingTip(exercise);
   // Active Life: the advice is shown as plain text, without a "Tänk på…" heading.
   if (isActiveLife)
-    return `<p class="technique-text">${esc(exercise.technique)}</p>${
+    return `<p class="technique-text${exercise.technique.includes('\n') ? ' technique-steps' : ''}">${esc(exercise.technique)}</p>${
       breath ? `<p class="technique-text breath-tip">${esc(breath)}</p>` : ''
     }`;
   return textDetail(
     'Tänk på…',
-    `<small>${esc(exercise.technique)}</small>${breath ? `<small class="breath-tip">${esc(breath)}</small>` : ''}`,
+    `<small${exercise.technique.includes('\n') ? ' class="technique-steps"' : ''}>${esc(exercise.technique)}</small>${breath ? `<small class="breath-tip">${esc(breath)}</small>` : ''}`,
     expanded,
     note
   );

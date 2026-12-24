@@ -4838,3 +4838,4 @@ html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
   line-height: 1.1;
   text-align: center;
 }
+.technique-steps { white-space: pre-line; }

@@ -83,7 +83,7 @@ const newExercises=[
   ['E180','Prone Row with Back Lift',null,['Matta'],['Rygg'],['Axlar','Säte'],'Ligg på mage med armarna framåt. Dra armbågarna bakåt mot midjan och lyft bröstet lite från golvet. Håll blicken i golvet och sänk långsamt.'],
   ['E181','Abdominal Crunch Machine','machine',['Gymmaskin'],['Bål'],[],'Sitt med ryggen mot dynan och fatta handtagen. Rulla överkroppen framåt och nedåt med magen, inte armarna. Släpp tillbaka långsamt utan att vikterna slår i.'],
   // Elin's shoulder series from a reel (2026-12-24), done in this order.
-  ['E182','Kneeling Shoulder Series',null,['Matta'],['Rygg'],['Axlar'],'Stå på knä med bröstet lågt och ena handen i golvet. Gör 5–8 per arm av varje rörelse i tur och ordning: armsträck uppåt, Y-lyft, T-lyft och simtag från ländryggen upp förbi huvudet. Avsluta med båda händerna i golvet: pressa isär och dra ihop skulderbladen. Håll nacken lång.'],
+  ['E182','Kneeling Shoulder Series',null,['Matta'],['Rygg'],['Axlar'],'Stå på knä med bröstet lågt och ena handen i golvet under axeln. Gör 5–8 lugna lyft per arm i varje steg:\n1. Armen rakt upp mot taket.\n2. Snett framåt och uppåt, som ett Y.\n3. Rakt ut åt sidan, som ett T.\n4. Simtag: från ländryggen ut och upp förbi huvudet.\n5. Båda händerna i golvet: pressa isär och dra ihop skulderbladen.\nHåll nacken lång och blicken mot golvet.'],
   ['E156','Overhead Arm Stretch',null,[],['Axlar'],['Armar'],'Lyft armarna över huvudet och fatta tag om armbågarna eller händerna. Sträck dig lugnt uppåt utan att svanka. Andas och håll en stund.']
 ].map(([id,name,weight,equipment_required,primary,secondary,technique])=>({id,name,weight,equipment_required,primary,secondary,technique}));
 
