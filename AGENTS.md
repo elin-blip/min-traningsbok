@@ -666,3 +666,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-24: E182 steg 1 rättat efter Elins bilder: "Sträck armen långt fram och upp förbi huvudet, och dra den sedan tillbaka med böjd armbåge."
 - 2026-12-24: Skuldserie på knä (E182) pausad av Elin ("det blir inte rätt"): dold via exercisesAwaitingImages, borttagen ur P019 (revision 1224c, previous med E182 så att sparade pass följer med) och ur plannedProfileExercises. Bilden (Balance) och texten finns kvar i koden.
 - 2026-12-24: Sculpt E175 Höftlyft med marsch tillagd. Performance E181 tillagd samma kväll: alla bilder för E175–E181 klara (E182 pausad).
+- 2026-12-24: Nya kontorsövningar E183 Sittande sidosträck och E184 Sittande bålrotation (Stol, rörlighet), korta texter. Inlagda i alla fyra Office Reset (P068–P071) efter de stående övningarna; previousIds + migrering i state.js gör att sparade, oförändrade kontorspass får dem. Bilder saknas (alla profiler).

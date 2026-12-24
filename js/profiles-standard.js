@@ -777,6 +777,8 @@ const morningSwing = {
     E173: '30 sek'
   }
 };
+// Office resets: standing and seated exercises mixed (Elin 2026-12-24).
+// previousIds = the list before E183/E184 were added, so saved passes follow.
 const officeResets = {
   female: {
     id: 'P068',
@@ -786,8 +788,11 @@ const officeResets = {
     doses: {
       E019: '6 lugna varv åt varje håll',
       E004: '20–30 sek per sida',
-      E021: '8–10 repetitioner'
-    }
+      E021: '8–10 repetitioner',
+      E183: '5 per sida',
+      E184: '3–4 per sida'
+    },
+    previousIds: ['E019', 'E004', 'E021']
   },
   male: {
     id: 'P069',
@@ -798,8 +803,11 @@ const officeResets = {
     doses: {
       E019: '6 lugna varv åt varje håll',
       E017: '20–30 sek per sida',
-      E027: '8–12 armhävningar mot väggen'
-    }
+      E027: '8–12 armhävningar mot väggen',
+      E183: '5 per sida',
+      E184: '3–4 per sida'
+    },
+    previousIds: ['E019', 'E017', 'E027']
   },
   sculpt: {
     id: 'P070',
@@ -807,7 +815,14 @@ const officeResets = {
     profileOnly: 'sculpt',
     equipment: 'Vägg',
     plan: 'En kort rörelsepaus för axlar, höfter och vader.',
-    doses: { E019: '6 lugna varv åt varje håll', E004: '20–30 sek per sida', E029: '8–10 per ben' }
+    doses: {
+      E019: '6 lugna varv åt varje håll',
+      E004: '20–30 sek per sida',
+      E029: '8–10 per ben',
+      E183: '5 per sida',
+      E184: '3–4 per sida'
+    },
+    previousIds: ['E019', 'E004', 'E029']
   },
   performance: {
     id: 'P071',
@@ -818,8 +833,11 @@ const officeResets = {
     doses: {
       E017: '20–30 sek per sida',
       E020: '5–6 lugna repetitioner per ben',
-      E029: '8–10 per ben'
-    }
+      E029: '8–10 per ben',
+      E183: '5 per sida',
+      E184: '3–4 per sida'
+    },
+    previousIds: ['E017', 'E020', 'E029']
   }
 };
 
