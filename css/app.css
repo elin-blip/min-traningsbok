@@ -271,7 +271,7 @@ html[data-profile='active-life'] {
   --profile-accent: #6b4a0e;
   --profile-muscle: #b07a1c;
   --profile-control: #f6dfb0;
-  --profile-soft: #f0c35e;
+  --profile-soft: #e9b764;
 }
 .profile-select {
   display: flex;
@@ -1804,7 +1804,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
   --dot: #8dbbe8;
 }
 .profile-option[data-p='active-life'] {
-  --dot: #f0c35e;
+  --dot: #e9b764;
 }
 .level-dot {
   width: 11px;
@@ -2036,7 +2036,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
 }
 .record-kind[data-p='active-life'] {
   --profile-control: #f6dfb0;
-  --profile-soft: #f0c35e;
+  --profile-soft: #e9b764;
 }
 /* A pass title in the history opens the version that was done. */
 #app .record-title {
@@ -2199,7 +2199,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
 .week-day-bar span i[data-p='male'] { background: #86d3b4; }
 .week-day-bar span i[data-p='sculpt'] { background: #b897de; }
 .week-day-bar span i[data-p='performance'] { background: #8dbbe8; }
-.week-day-bar span i[data-p='active-life'] { background: #f0c35e; }
+.week-day-bar span i[data-p='active-life'] { background: #e9b764; }
 
 /* Library: muscle groups are chips inside Filter, so the filter row is one column. */
 #app .library-filters {
@@ -3595,7 +3595,7 @@ html[data-profile='active-life'] #app .pass-summary-stats small {
   --dot: #8dbbe8;
 }
 .profile-avatar[data-p='active-life'] {
-  --dot: #f0c35e;
+  --dot: #e9b764;
 }
 #app .welcome-block .welcome-guide {
   margin: 10px 6px 0;
@@ -4859,4 +4859,4 @@ html.dark-test-on #app .band-switch{background:#4a4e54}
 html.dark-test-on[data-profile='active-life'] #app :is(.library-today, .library-tested){color:#86ada6!important}
 #app .pass-filter-fields .band-choice{margin:4px 0 0;justify-content:flex-start}
 /* Active Life dark mode: sunny yellow instead of brown on chosen buttons (Elin 2026-12-25). */
-html.dark-test-on[data-profile='active-life'] #app :is(.training-place, .stats-mode) button[aria-pressed='true']{background:#f0c35e!important;border-color:#f0c35e!important;color:#2b2b2b!important}
+html.dark-test-on[data-profile='active-life'] #app :is(.training-place, .stats-mode) button[aria-pressed='true']{background:#e9b764!important;border-color:#e9b764!important;color:#2b2b2b!important}
