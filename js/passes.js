@@ -205,7 +205,8 @@ try {
 } catch (e) {}
 // Only shown and only in effect when Hemma is chosen (Elin 2026-12-25).
 function noBandOn() {
-  return noBandSaved && placeFilter === 'Hemma';
+  // Active Life trains at home, so its switch is always there (Elin 2026-12-25).
+  return noBandSaved && (placeFilter === 'Hemma' || isActiveLife);
 }
 // Things most homes have count as no equipment (Elin 2026-12-25: foam roller is equipment too).
 const householdItems = new Set(['Matta', 'Vägg', 'Stol', 'Handduk', 'Pall', 'Trappsteg']);
@@ -240,7 +241,7 @@ function toggleNoBand() {
   document.querySelector('.band-choice button')?.focus({ preventScroll: true });
 }
 function bandChoice() {
-  if (placeFilter !== 'Hemma') return '';
+  if (placeFilter !== 'Hemma' && !isActiveLife) return '';
   return `<div class="band-choice"><button type="button" role="switch" aria-checked="${noBandOn()}" onclick="toggleNoBand()"><span>Utan redskap</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`;
 }
 function matching() {

@@ -4856,3 +4856,4 @@ html.dark-test-on #app .band-switch{background:#4a4e54}
 #app .library-band-choice{margin:10px 0 4px}
 #app .library-gear-tag{display:none}
 #app .library-nogear .library-gear-tag{display:table;margin:4px 0 0}
+html.dark-test-on[data-profile='active-life'] #app :is(.library-today, .library-tested){color:#86ada6!important}
