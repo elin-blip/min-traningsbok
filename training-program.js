@@ -91,9 +91,9 @@ const newExercises=[
   ['E189','Chest Opener Hands Behind Back',null,[],['Bröst'],['Axlar'],'Knäpp händerna bakom ryggen och lyft bröstet. Håll axlarna låga.'],
   ['E190','Arms Back Stretch',null,[],['Bröst'],['Axlar'],'Armarna rakt ut åt sidorna med handflatorna upp. Stretcha lugnt bakåt.'],
   // Elin's whole-body stretch combo from a reel (2026-12-25): three positions from 90/90 sitting.
-  ['E192','90/90 Lean Back',null,['Matta'],['Höftböjare (stretch)','Framsida lår'],['Bål'],'Sitt med benen i 90/90, ett fram och ett åt sidan. Luta dig långsamt bakåt mot golvet med stöd av armarna. Byt sida.'],
-  ['E193','90/90 Hip Rotation',null,['Matta'],['Höftrotatorer','Säte'],['Bröstrygg (rörlighet)'],'Sitt i 90/90 med händerna i golvet. Vrid bålen mot det främre benet och håll ryggen lång. Byt sida.'],
-  ['E194','90/90 Forward Fold',null,['Matta'],['Säte','Rygg'],['Axlar'],'Sitt i 90/90. Fäll överkroppen fram över det främre benet och sträck armarna längs golvet. Byt sida.'],
+  ['E192','90/90 Lean Back',null,['Matta'],['Höftböjare (stretch)','Framsida lår'],['Bål','Bröst'],'Sitt i 90/90 med händerna i golvet bakom dig. Luta dig bakåt ner mot underarmen och lyft bröstet. Byt sida.'],
+  ['E193','90/90 Hip Rotation',null,['Matta'],['Höftrotatorer','Säte'],['Bröstrygg (rörlighet)'],'Sitt i 90/90. Vrid bålen mot det främre knät och sätt händerna i golvet på var sida om det. Håll ryggen lång. Byt sida.'],
+  ['E194','90/90 Forward Fold',null,['Matta'],['Säte','Rygg'],['Axlar'],'Sitt upprätt i 90/90. Fäll överkroppen fram över det främre benet och sträck armarna framåt längs golvet. Byt sida.'],
   // Elin's seated office exercises (2026-12-24).
   ['E183','Seated Side Stretch',null,['Stol'],['Bål'],['Axlar'],'Sitt rak med armarna sträckta uppåt. Luta lugnt åt ena sidan och sedan åt andra.'],
   ['E184','Seated Trunk Rotation',null,['Stol'],['Bål'],['Rygg'],'Ena handen på knät, den andra bakom dig. Vrid lugnt överkroppen och byt sida.'],
