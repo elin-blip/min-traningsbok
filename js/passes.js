@@ -197,7 +197,7 @@ function plannedDose(exercise, pass, version) {
 // "Utan band" (Elin 2026-12-25): one switch for miniband and long band. Band
 // exercises that work without the band get a tag; the rest are hidden from the
 // pass, and passes with fewer than three exercises left are hidden.
-const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E073', 'E187', 'E071', 'E077', 'E011']);
+const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E071', 'E077', 'E011']);
 const noBandKey = 'min-traningsbok-noband';
 let noBandSaved = false;
 try {
