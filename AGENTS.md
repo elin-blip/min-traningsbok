@@ -686,3 +686,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: Active Lifes ljusa profilfärg (`--profile-soft`, staplar, prickar, historiktaggar) bytt från ockra #d9a441 till honung #e9b764 (Elin: den bruna var inte så vacker; valde först solgul #f0c35e, sedan honung).
 - 2026-12-25: Sculpt och Performance har reglaget "Utan redskap" inne i Filter (inte på startsidan) och det gäller oavsett plats (`noGearInFilter()`); räknas som ett valt filter och nollställs med ×.
 - 2026-12-25: Mörkt läge Active Life: staplarna behåller honungsfärgen (undantagna i dark-test.js), valda knappar (Vecka/Månad/År) honungsfärgade med mörk text.
+- 2026-12-25: "Dela appen med en vän" delar bara länken (ingen inbjudningstext), så att Kopiera i delningsmenyn bara kopierar webbadressen; mottagaren ser länkkortet (og-taggarna) (Elin).

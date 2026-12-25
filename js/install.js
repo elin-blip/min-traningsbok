@@ -159,11 +159,9 @@ async function shareTrainingBook() {
   const status = document.getElementById('share-status');
   if (navigator.share) {
     try {
-      await navigator.share({
-        title: 'Min Träningsbok',
-        text: 'Jag vill tipsa om Min Träningsbok! En gratis träningsapp som föreslår ditt nästa pass för enkel och rolig träning. Ingen inloggning behövs.',
-        url
-      });
+      // Only the link (Elin 2026-12-25): "Kopiera" in the share menu then copies
+      // just the address, and messages show the link preview card instead.
+      await navigator.share({ url });
     } catch (e) {}
     return;
   }
