@@ -223,9 +223,9 @@ function fitsWithoutBand(pass) {
   const ids = latest(pass)?.ids || [];
   return !ids.some(needsBand) || ids.filter(id => !needsBand(id)).length >= 3;
 }
-// Every pass shown while the switch is on works without a band (Elin 2026-12-25).
+// Only passes that normally use equipment get the tag (Elin 2026-12-25).
 function bandTag(pass) {
-  return noBandOn() && fitsWithoutBand(pass) ? '<span class="noband-tag">Utan redskap</span>' : '';
+  return bandAdapted(pass) && fitsWithoutBand(pass) ? '<span class="noband-tag">Går också utan redskap</span>' : '';
 }
 function equipmentWithoutBand(text) {
   if (!noBandOn() || !text) return text;
