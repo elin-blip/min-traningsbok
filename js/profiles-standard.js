@@ -782,10 +782,12 @@ const morningSwing = {
 const bandPosture = {
   id: 'P101',
   name: 'Axlar & hållning med band',
-  equipment: 'Miniband',
-  plan: 'Lugna rörelser med miniband för axlar och övre rygg, på knä eller på en stol.',
+  equipment: 'Gummiband',
+  plan: 'Lugna rörelser med gummiband för axlar och övre rygg, på knä eller på en stol.',
+  // E110 (miniband) swapped for E191 (Elin 2026-12-25): one band for the whole pass.
+  previousIds: ['E110', 'E185', 'E186', 'E187', 'E188', 'E189', 'E190'],
   doses: {
-    E110: '10–12',
+    E191: '10–12',
     E185: '10',
     E186: '8–10',
     E187: '6 per sida',
