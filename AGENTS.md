@@ -695,3 +695,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: E192–E194 omgjorda efter Elins (och Geminis) läsning av reelen: grundställning halv groda (ena knät ut åt sidan, andra benet rakt bakåt), inte 90/90. E192 Halv groda på händerna, E193 Nåltråd i halv groda, E194 Öppen vridning i halv groda. De 15 bilderna för 90/90-versionen är borttagna; nya behövs i alla profiler.
 - 2026-12-25: Ny övning E195 Världens bästa stretch (World's Greatest Stretch, fyra steg, utan redskap), sist i P102 Helkroppsstretch på mattan (3–4 per sida; passet nu ca 8 min) och i biblioteket för alla profiler. Bilder saknas.
 - 2026-12-25: Balance-bilder för E192–E194 (halv groda) inlagda.
+- 2026-12-25: Bilder: Performance E195, Build Up E195 och E192. Grå golvskuggor tvättades bort (ljusa pixlar mn>168 sammanhängande med kanten → vita) innan dark_all.
