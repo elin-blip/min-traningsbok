@@ -171,7 +171,7 @@ const techniqueUpdates={
   E070:'Håll stödknät mjukt och bäckenet jämnt. Nudda golvet med den fria foten. Använd väggstöd där balansen kräver det.',
   E071:'Stå mitt på bandet och håll ändarna stadigt. Håll hälarna kvar under knäböjen. Res dig med jämn kontroll.',
   E072:'Håll ryggsäcken nära bröstet. Håll hela foten i golvet. Vänd med knäna i tårnas riktning.',
-  E073:'Håll armbågarna intill sidorna. För händerna utåt utan att lyfta axlarna. Bromsa tillbaka.',
+  E073:'Håll armbågarna intill sidorna med handflatorna uppåt. För händerna utåt utan att lyfta axlarna. Bromsa tillbaka.',
   E074:'Stå rakt från höft till axlar. Pressa händerna fram utan att vrida kroppen. Håll bandfästet stadigt i brösthöjd.',
   E075:'Tryck ner stödbenets hela fot. Håll bäckenet riktat mot golvet. Låt andra benet gå bakåt när höften fälls.',
   E076:'Tryck jämnt genom tåbasen. Håll fotleden stadig. Sänk hälen långsamt.',
