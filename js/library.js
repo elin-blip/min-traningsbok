@@ -195,7 +195,7 @@ function library(showArchived = false) {
     const equipment = exerciseEquipment(e);
     const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
     return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}" data-gear="${needsBand(e.id) ? 'need' : bandOptionalExercises.has(e.id) ? 'optional' : 'none'}">
-        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}${bandOptionalExercises.has(e.id) ? '<span class="noband-tag library-gear-tag">Går också utan redskap</span>' : ''}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
+        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}${bandOptionalExercises.has(e.id) ? '<span class="noband-tag library-gear-tag">Anpassning utan redskap</span>' : ''}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
           <div class="library-row-actions">
             ${e.own && !showArchived ? `<button class="archive-link" onclick="openOwnExerciseForm('${e.id}')">Ändra</button>` : ''}<button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>

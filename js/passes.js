@@ -226,7 +226,7 @@ function fitsWithoutBand(pass) {
 }
 // Only passes that normally use equipment get the tag (Elin 2026-12-25).
 function bandTag(pass) {
-  return bandAdapted(pass) && fitsWithoutBand(pass) ? '<span class="noband-tag">Går också utan redskap</span>' : '';
+  return bandAdapted(pass) && fitsWithoutBand(pass) ? '<span class="noband-tag">Anpassning utan redskap</span>' : '';
 }
 function equipmentWithoutBand(text) {
   if (!noBandOn() || !text) return text;
