@@ -1027,7 +1027,7 @@ function showPassSummary(pass) {
   active = null;
   const exercises = ids.map(get);
   const primary = [...new Set(exercises.flatMap(exercise => exercise.primary))];
-  // A pass of only mobility exercises (Elin 2026-12-21): no muscle map, only main areas.
+  // A pass of only mobility exercises (Elin 2026-12-21): only main areas; the muscle map came back 2026-12-25.
   const onlyMobility = exercises.length > 0 && exercises.every(exercise => exercise.category === 'mobility');
   const secondary = onlyMobility
     ? []
@@ -1067,7 +1067,7 @@ function showPassSummary(pass) {
       <p>${esc(pass.name)} är registrerat${ids.length ? ` · ${ids.length} ${ids.length === 1 ? 'övning' : 'övningar'}` : ''}.</p>
       ${trainedLine ? `<p class="pass-summary-trained">${esc(trainedLine)}</p>` : ''}
       ${praise ? `<p class="pass-summary-praise">${esc(praise)}</p>` : ''}
-      ${ids.length && !onlyMobility ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
+      ${ids.length ? `<div class="pass-summary-map">${muscleMap(ids)}</div>` : ''}
     </div>
     ${
       primary.length

@@ -506,7 +506,7 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-21 (rättning): Återgång till passet hände inte på gymmet. Orsaken var troligen att resumeNavigation väntade på shared-archive.json (fetch utan timeout), som kan dröja på långsamt nät. Nu körs resumeLastPlace direkt i main.js. Platsen sparas löpande (scroll, ändringar i #app, visibilitychange, pagehide) och nyckeln raderas inte vid start. resumeReady blockerar sparning de första 1,6 s.
 - 2026-12-21: E172: "Böj på benen om det känns bättre" testades och togs bort igen (Elin).
 - 2026-12-21: E170 tekniktext slutar med "Böj på benen om det känns bättre."
-- 2026-12-21: Sammanfattning efter rena rörlighetspass: ingen muskelkarta, raden "I dag har du tränat rörlighet för …", rubriken "Det här fick röra på sig" och bara huvudområden som etiketter.
+- 2026-12-21: Sammanfattning efter rena rörlighetspass: raden "I dag har du tränat rörlighet för …", rubriken "Det här fick röra på sig" och bara huvudområden som etiketter.
 - 2026-12-21: Lämnar man ett pass (← Min passbank eller flytande knappen) hamnar man där man var i passbanken när passet öppnades (passbankReturnY). Efter avslutat pass går "Till min passbank" fortfarande till toppen.
 - 2026-12-21: Active Life: "Vill du ha mer?" (bruna rubriken ovanför övningarna) visas inte längre. "Så ska det kännas" finns kvar.
 - 2026-12-21: Active Life har inga kontorspass. Sektionen (bara Morgonsving) heter "Korta rörlighetspass" i stället för "Kontorspaus" ("När du känner dig stel" testades och valdes bort).
@@ -688,3 +688,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: Mörkt läge Active Life: staplarna behåller honungsfärgen (undantagna i dark-test.js), valda knappar (Vecka/Månad/År) honungsfärgade med mörk text.
 - 2026-12-25: "Dela appen med en vän" skickar inbjudningstext + länk (för SMS); ny knapp "Kopiera länk" under den kopierar bara webbadressen (`copyTrainingBookLink`). Delningsmenyns Kopiera kan inte skilja på mål, därför två knappar (Elin).
 - 2026-12-25: Tvingad uppdatering för gamla versioner (Elin): illustration-cache.js (service worker) frågar vid aktivering varje öppen sida via postMessage `version-check`; sidor som inte svarar inom 3 s (versioner från före den automatiska uppdateringen) laddas om med `client.navigate`. Nya sidor svarar i main.js och kör sin egen `checkForNewVersion` (laddar om bara i passbanken). main.js ber också om ny worker (`reg.update()`) när appen kommer tillbaka till skärmen. Ändra `swVersion` i illustration-cache.js för att trigga samma sak igen.
+- 2026-12-25: Sammanfattningen efter rena rörlighetspass visar nu också muskelkartan (Elin).
