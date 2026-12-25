@@ -197,7 +197,7 @@ function plannedDose(exercise, pass, version) {
 // "Utan band" (Elin 2026-12-25): one switch for miniband and long band. Band
 // exercises that work without the band get a tag; the rest are hidden from the
 // pass, and passes with fewer than three exercises left are hidden.
-const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E110', 'E073', 'E187', 'E071', 'E077']);
+const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E073', 'E187', 'E071', 'E077']);
 const noBandKey = 'min-traningsbok-noband';
 let noBandSaved = false;
 try {
@@ -221,8 +221,9 @@ function fitsWithoutBand(pass) {
   const ids = latest(pass)?.ids || [];
   return !ids.some(needsBand) || ids.filter(id => !needsBand(id)).length >= 3;
 }
+// Every pass shown while the switch is on works without a band (Elin 2026-12-25).
 function bandTag(pass) {
-  return bandAdapted(pass) ? '<span class="noband-tag">Utan band</span>' : '';
+  return noBandOn() && fitsWithoutBand(pass) ? '<span class="noband-tag">Utan band</span>' : '';
 }
 function equipmentWithoutBand(text) {
   if (!noBandOn() || !text) return text;
