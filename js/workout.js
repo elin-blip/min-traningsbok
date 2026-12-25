@@ -212,7 +212,8 @@ function openPass(id) {
             weightAt: checked.weightAt
           }
         : { id, done: false, skip: false };
-    });
+    })
+    .map(entry => (noBand && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
   ending = false;
   trainedWithFriend = null;
   noteDraft = '';
@@ -442,6 +443,7 @@ function render() {
   const tipIndexes = ending || pass.routine ? new Set() : progressionIndexes(pass);
   app.innerHTML = `<button onclick="leavePass()">← Min passbank</button><h1>${esc(pass.name)}</h1>${pass.englishName ? `<small class="pass-english">${esc(pass.englishName)}</small>` : ''}<small class="version-meta">${passMetaLine(pass)}</small>${pass.routine || ending ? '' : favoriteStar(pass, ' fav-star-pass')}${pass.own && !pass.hidden && !ending ? `<button class="library-link own-edit-link" onclick="openOwnPassEditor('${pass.id}')">Ändra passet</button>` : ''}${pass.plan ? `<p class="pass-plan pass-plan-top">${esc(pass.plan)}</p>` : ''}${ending ? '' : `<div class="expand-all-row">${expandAllButton()}</div>`}${ending ? '' : routineSection(pass, 'warmup')}<h2 class="pass-main-heading">Övningar (${session.filter(s => !s.skip).length})</h2>${ending ? '' : passEssentials(pass)}${session
     .map((s, i) => {
+      if (s.noBand) return '';
       let e = get(s.id);
       const interval = intervalPasses[pass.id];
       const dose = interval?.dose || doseWithoutRounds(plannedDose(e, pass, active));
@@ -455,7 +457,7 @@ function render() {
       const doneButton = `<button type="button" class="done-button${shown ? ' is-done' : ''}" aria-pressed="${shown}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!shown})"><span class="done-mark" aria-hidden="true">${shown ? '✓' : ''}</span>Klar</button>`;
       return `<article><div class="exercise-controls">
   <div class="exercise-head">
-    <h3 class="exercise-name">${esc(names.title)}</h3>
+    <h3 class="exercise-name">${esc(names.title)}${noBand && bandOptionalExercises.has(e.id) ? '<span class="noband-tag">Går också utan band</span>' : ''}</h3>
     <details class="exercise-menu" name="exercise-actions">
       <summary aria-label="Fler val för ${esc(names.title)}"><span aria-hidden="true">•••</span></summary>
       <div class="exercise-menu-actions">
@@ -498,7 +500,7 @@ function passCompletionMessage() {
     const last = ticked.includes(count);
     return `<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Varvets alla övningar är klara. ${last ? 'Dags att avsluta passet.' : 'Dags att avsluta passet eller tar du ett varv till?'}</p></div>`;
   }
-  return session.length && session.every(entry => entry.done && !entry.skip)
+  return session.some(entry => !entry.noBand) && session.filter(entry => !entry.noBand).every(entry => entry.done && !entry.skip)
     ? '<div class="pass-completion" id="pass-completion" role="status" tabindex="-1"><strong>Starkt jobbat!</strong><p>Alla övningar är klara. Dags att avsluta passet?</p></div>'
     : '';
 }
@@ -581,7 +583,8 @@ function savePassExercises(ids, confirmed = false) {
   const byId = new Map(session.map(entry => [entry.id, entry]));
   session = ids
     .filter(id => !sharedArchived.includes(id))
-    .map(id => byId.get(passSwaps[id] || id) || { id: passSwaps[id] || id, done: false, skip: false });
+    .map(id => byId.get(passSwaps[id] || id) || { id: passSwaps[id] || id, done: false, skip: false })
+    .map(entry => (noBand && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
   render();
   return true;
 }

@@ -194,6 +194,47 @@ function plannedDose(exercise, pass, version) {
   };
   return ranges[exercise.category] || ranges.strength;
 }
+// "Utan band" (Elin 2026-12-25): one switch for miniband and long band. Band
+// exercises that work without the band get a tag; the rest are hidden from the
+// pass, and passes with fewer than three exercises left are hidden.
+const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E110', 'E073', 'E187', 'E071', 'E077']);
+const noBandKey = 'min-traningsbok-noband';
+let noBand = false;
+try {
+  noBand = localStorage.getItem(noBandKey) === '1';
+} catch (e) {}
+function usesBand(id) {
+  return (get(id)?.equipment_required || []).some(item => item === 'Miniband' || item === 'Gummiband');
+}
+function needsBand(id) {
+  return usesBand(id) && !bandOptionalExercises.has(id);
+}
+function bandAdapted(pass) {
+  return noBand && (latest(pass)?.ids || []).some(usesBand);
+}
+function fitsWithoutBand(pass) {
+  if (!noBand) return true;
+  const ids = latest(pass)?.ids || [];
+  return !ids.some(needsBand) || ids.filter(id => !needsBand(id)).length >= 3;
+}
+function bandTag(pass) {
+  return bandAdapted(pass) ? '<span class="noband-tag">Utan band</span>' : '';
+}
+function equipmentWithoutBand(text) {
+  if (!noBand || !text) return text;
+  return text.split(', ').filter(item => !/band/i.test(item)).join(', ');
+}
+function toggleNoBand() {
+  noBand = !noBand;
+  try {
+    localStorage.setItem(noBandKey, noBand ? '1' : '0');
+  } catch (e) {}
+  home();
+  document.querySelector('.band-choice button')?.focus({ preventScroll: true });
+}
+function bandChoice() {
+  return `<div class="band-choice"><button type="button" aria-pressed="${noBand}" onclick="toggleNoBand()"><span class="band-box" aria-hidden="true">${noBand ? '✓' : ''}</span>Jag tränar utan band</button></div>`;
+}
 function matching() {
   return passes.filter(
     p =>
@@ -203,6 +244,7 @@ function matching() {
       latest(p)?.ids.length &&
       (placeFilter === 'Alla' || (p.place || 'Hemma / Gym').includes(placeFilter)) &&
       matchesPassTime(p) &&
+      fitsWithoutBand(p) &&
       (!categoryFilter || p.category === categoryFilter)
   );
 }

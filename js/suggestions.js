@@ -117,7 +117,7 @@ function buildUpHomeExercise(exercise) {
 }
 
 function homeBandLabel(pass) {
-  return isBuildUpHome(pass) && latest(pass)?.ids.some(id =>
+  return !noBand && isBuildUpHome(pass) && latest(pass)?.ids.some(id =>
     get(id)?.equipment_required?.includes('Miniband')) ? ' · Miniband' : '';
 }
 
@@ -563,7 +563,7 @@ function nextPassHero(pass) {
     <img class="next-hero-photo" src="${heroPhotoSrc()}" alt="" aria-hidden="true" onclick="nextHeroPhoto(this)">
     <div class="next-hero-text">
       <h2 id="suggestions-title" class="next-hero-label">Mitt nästa pass</h2>
-      <h3 class="next-hero-name">${esc(pass.name)}</h3>
+      <h3 class="next-hero-name">${esc(pass.name)}${bandTag(pass)}</h3>
       <p class="next-hero-meta">${esc(pass.place || 'Hemma / gym')} · ${esc(listDuration(passDuration(pass, version)))}${homeBandLabel(pass)}</p>
       ${why}
       <button class="next-hero-start suggestion-featured" data-name="${esc(pass.name)}" onclick="openPass(${version.id})">Starta passet <span aria-hidden="true">›</span></button>
