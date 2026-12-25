@@ -699,8 +699,8 @@ passes.push({
   ...wholeBodyStretch,
   office: true,
   allProfiles: true,
-  minutes: 6,
-  duration: 'Ca 6 min',
+  minutes: 8,
+  duration: 'Ca 8 min',
   place: 'Hemma / Gym',
   ids: Object.keys(wholeBodyStretch.doses)
 });

@@ -806,11 +806,14 @@ const wholeBodyStretch = {
   id: 'P102',
   name: 'Helkroppsstretch på mattan',
   equipment: 'Matta',
-  plan: 'Tre lugna stretchlägen från halv groda för höfter, insida lår, bröstrygg och axlar.',
+  plan: 'Lugna stretchlägen från halv groda och världens bästa stretch för höfter, bröstrygg och axlar.',
+  // Saved versions from before E195 was added follow along.
+  previousIds: ['E192', 'E193', 'E194'],
   doses: {
     E192: '30 sek per sida',
     E193: '30 sek per sida',
-    E194: '30 sek per sida'
+    E194: '30 sek per sida',
+    E195: '3–4 per sida'
   }
 };
 // Office resets: standing and seated exercises mixed (Elin 2026-12-24).
