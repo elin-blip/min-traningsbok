@@ -550,5 +550,14 @@ const illustrationAssets = {
   "illustrationer/performance/E186.png": ["8255149d3a50dbb67379.webp", 920, 460],
   "illustrationer/performance/E073.png": ["426598996f032e00fa5e.webp", 920, 460],
   "illustrationer/performance/E188.png": ["4f2e8c3d9e5b665273a4.webp", 920, 460],
-  "illustrationer/performance/E189.png": ["87f280e6903794a519cd.webp", 920, 460]
+  "illustrationer/performance/E189.png": ["87f280e6903794a519cd.webp", 920, 460],
+  "illustrationer/performance/E185.png": ["f3089ad9562d544e2f89.webp", 920, 460],
+  "illustrationer/E185.png": ["ef289150af2f2d85f74c.webp", 920, 460],
+  "illustrationer/sculpt/E185.png": ["c5a70690a99b6d3cf2b9.webp", 920, 460],
+  "illustrationer/active-life/E186.png": ["819ad7ffc1cc79e294ef.webp", 442, 460],
+  "illustrationer/active-life/E187.png": ["e36a0281cf61a67c1f48.webp", 679, 460],
+  "illustrationer/active-life/E189.png": ["2535ef03801d093f6ac3.webp", 592, 460],
+  "illustrationer/active-life/E185.png": ["b74341e78662a19ff31f.webp", 653, 460],
+  "illustrationer/active-life/E184.png": ["982ac6d921f7d6d8207b.webp", 483, 460],
+  "illustrationer/active-life/E188.png": ["34df7e92cfcc7fadea01.webp", 445, 460]
 };
