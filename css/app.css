@@ -271,7 +271,7 @@ html[data-profile='active-life'] {
   --profile-accent: #6b4a0e;
   --profile-muscle: #b07a1c;
   --profile-control: #f6dfb0;
-  --profile-soft: #d9a441;
+  --profile-soft: #f0c35e;
 }
 .profile-select {
   display: flex;
@@ -1804,7 +1804,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
   --dot: #8dbbe8;
 }
 .profile-option[data-p='active-life'] {
-  --dot: #d9a441;
+  --dot: #f0c35e;
 }
 .level-dot {
   width: 11px;
@@ -2036,7 +2036,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
 }
 .record-kind[data-p='active-life'] {
   --profile-control: #f6dfb0;
-  --profile-soft: #d9a441;
+  --profile-soft: #f0c35e;
 }
 /* A pass title in the history opens the version that was done. */
 #app .record-title {
@@ -2199,7 +2199,7 @@ html.dark-test-on .avg-line { border-top-color: var(--profile-soft) !important; 
 .week-day-bar span i[data-p='male'] { background: #86d3b4; }
 .week-day-bar span i[data-p='sculpt'] { background: #b897de; }
 .week-day-bar span i[data-p='performance'] { background: #8dbbe8; }
-.week-day-bar span i[data-p='active-life'] { background: #d9a441; }
+.week-day-bar span i[data-p='active-life'] { background: #f0c35e; }
 
 /* Library: muscle groups are chips inside Filter, so the filter row is one column. */
 #app .library-filters {
@@ -3595,7 +3595,7 @@ html[data-profile='active-life'] #app .pass-summary-stats small {
   --dot: #8dbbe8;
 }
 .profile-avatar[data-p='active-life'] {
-  --dot: #d9a441;
+  --dot: #f0c35e;
 }
 #app .welcome-block .welcome-guide {
   margin: 10px 6px 0;
