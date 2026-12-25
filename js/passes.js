@@ -197,7 +197,7 @@ function plannedDose(exercise, pass, version) {
 // "Utan band" (Elin 2026-12-25): one switch for miniband and long band. Band
 // exercises that work without the band get a tag; the rest are hidden from the
 // pass, and passes with fewer than three exercises left are hidden.
-const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E073', 'E187', 'E071', 'E077']);
+const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E073', 'E187', 'E071', 'E077', 'E011']);
 const noBandKey = 'min-traningsbok-noband';
 let noBandSaved = false;
 try {
@@ -207,8 +207,10 @@ try {
 function noBandOn() {
   return noBandSaved && placeFilter === 'Hemma';
 }
+// Things most homes have count as no equipment (Elin 2026-12-25: foam roller is equipment too).
+const householdItems = new Set(['Matta', 'Vägg', 'Stol', 'Handduk', 'Pall', 'Trappsteg']);
 function usesBand(id) {
-  return (get(id)?.equipment_required || []).some(item => item === 'Miniband' || item === 'Gummiband');
+  return (get(id)?.equipment_required || []).some(item => !householdItems.has(item));
 }
 function needsBand(id) {
   return usesBand(id) && !bandOptionalExercises.has(id);
@@ -223,11 +225,11 @@ function fitsWithoutBand(pass) {
 }
 // Every pass shown while the switch is on works without a band (Elin 2026-12-25).
 function bandTag(pass) {
-  return noBandOn() && fitsWithoutBand(pass) ? '<span class="noband-tag">Utan band</span>' : '';
+  return noBandOn() && fitsWithoutBand(pass) ? '<span class="noband-tag">Utan redskap</span>' : '';
 }
 function equipmentWithoutBand(text) {
   if (!noBandOn() || !text) return text;
-  return text.split(', ').filter(item => !/band/i.test(item)).join(', ');
+  return text.split(', ').filter(item => householdItems.has(item)).join(', ');
 }
 function toggleNoBand() {
   noBandSaved = !noBandSaved;
@@ -239,7 +241,7 @@ function toggleNoBand() {
 }
 function bandChoice() {
   if (placeFilter !== 'Hemma') return '';
-  return `<div class="band-choice"><button type="button" role="switch" aria-checked="${noBandOn()}" onclick="toggleNoBand()"><span>Utan band</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`;
+  return `<div class="band-choice"><button type="button" role="switch" aria-checked="${noBandOn()}" onclick="toggleNoBand()"><span>Utan redskap</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`;
 }
 function matching() {
   return passes.filter(
