@@ -4840,14 +4840,15 @@ html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
 }
 .technique-steps { white-space: pre-line; }
 
-/* "Jag tränar utan band" (Elin 2026-12-25). */
-#app .band-choice{display:flex;margin:-8px 0 16px}
-#app .band-choice button{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px 8px 10px;min-height:42px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#252525;font-size:15px}
-#app .band-choice .band-box{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.5px solid #8a8a8a;font-size:14px;line-height:1;font-weight:700}
-#app .band-choice button[aria-pressed='true']{border-color:#1f8a5b;background:#1f7a52;color:#fff;font-weight:600}
-#app .band-choice button[aria-pressed='true'] .band-box{background:#fff;border-color:#fff;color:#1f7a52}
+/* "Utan band" switch (Elin 2026-12-25: the checkbox button felt dull). */
+#app .band-choice{display:flex;justify-content:flex-end;margin:-6px 0 16px}
+#app .band-choice button{display:inline-flex;align-items:center;gap:10px;margin:0;padding:4px 2px;min-height:40px;border:0;background:none;color:inherit;font-size:15px;font-weight:500}
+#app .band-switch{position:relative;width:48px;height:28px;border-radius:999px;background:#c9c9c9;transition:background .2s}
+#app .band-switch span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+#app .band-choice button[aria-checked='true'] .band-switch{background:linear-gradient(90deg,#2fbf7f,#26a5c9)}
+#app .band-choice button[aria-checked='true'] .band-switch span{transform:translateX(20px)}
+#app .band-choice button[aria-checked='true'] > span:first-child{background:linear-gradient(90deg,#2fbf7f,#26a5c9);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
 #app .noband-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#2fbf7f,#26a5c9);color:#fff;font-size:12px;font-weight:600;letter-spacing:.01em;vertical-align:middle;white-space:nowrap}
 #app .exercise-name .noband-tag{display:table;margin:4px 0 0}
-html.dark-test-on #app .band-choice button{background:transparent!important;border-color:#4a4e54!important;color:#d6d3ce!important}
-html.dark-test-on #app .band-choice button[aria-pressed='true']{border-color:#1f8a5b!important;background:#1f6f4b!important;color:#fff!important}
-html.dark-test-on #app .band-choice button[aria-pressed='true'] .band-box{background:#fff!important;border-color:#fff!important;color:#1f6f4b!important}
+html.dark-test-on #app .band-choice button{background:none!important;border:0!important;color:#d6d3ce}
+html.dark-test-on #app .band-switch{background:#4a4e54}

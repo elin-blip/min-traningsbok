@@ -239,7 +239,7 @@ function toggleNoBand() {
 }
 function bandChoice() {
   if (placeFilter !== 'Hemma') return '';
-  return `<div class="band-choice"><button type="button" aria-pressed="${noBandOn()}" onclick="toggleNoBand()"><span class="band-box" aria-hidden="true">${noBandOn() ? '✓' : ''}</span>Jag tränar utan band</button></div>`;
+  return `<div class="band-choice"><button type="button" role="switch" aria-checked="${noBandOn()}" onclick="toggleNoBand()"><span>Utan band</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`;
 }
 function matching() {
   return passes.filter(
