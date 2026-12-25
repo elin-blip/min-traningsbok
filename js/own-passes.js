@@ -332,12 +332,13 @@ let ownExerciseDraft = null;
 function openOwnExerciseForm(id) {
   const own = id && (db.ownExercises || []).find(item => item.id === id);
   ownExerciseDraft = own
-    ? { ...own, primary: [...(own.primary || [])], musclesTouched: true }
+    ? { ...own, primary: [...(own.primary || [])], equipment: [...(own.equipment || [])], musclesTouched: true }
     : {
         id: null,
         name: '',
         category: 'strength',
         primary: [],
+        equipment: [],
         dose: '3 set × 10',
         technique: '',
         photo: '',
@@ -379,6 +380,13 @@ function renderOwnExerciseForm() {
           `<button type="button" aria-pressed="${draft.primary.includes(muscle)}" onclick="toggleOwnMuscle('${muscle}')">${muscle}</button>`
       )
       .join('')}</div>
+    <span class="own-label">Redskap (valfritt)</span>
+    <div class="own-chips" role="group" aria-label="Redskap">${ownExerciseEquipment
+      .map(
+        item =>
+          `<button type="button" aria-pressed="${draft.equipment.includes(item)}" onclick="toggleOwnEquipment('${item}')">${item}</button>`
+      )
+      .join('')}</div>
     <label class="own-label" for="own-ex-dose">Upplägg</label>
     <input id="own-ex-dose" type="text" maxlength="60" value="${esc(draft.dose)}" placeholder="Till exempel 3 set × 10 · vila 60 sek" oninput="ownExerciseDraft.dose=this.value">
     <label class="own-label" for="own-ex-tech">Tänk på (valfritt)</label>
@@ -388,6 +396,15 @@ function renderOwnExerciseForm() {
   </section>`;
 }
 
+function toggleOwnEquipment(item) {
+  const list = ownExerciseDraft.equipment;
+  const index = list.indexOf(item);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(item);
+  const y = window.scrollY;
+  renderOwnExerciseForm();
+  window.scrollTo(0, y);
+}
 function toggleOwnMuscle(muscle) {
   ownExerciseDraft.musclesTouched = true;
   const list = ownExerciseDraft.primary;
@@ -455,12 +472,14 @@ function saveOwnExercise() {
     name,
     category: draft.category,
     primary: [...draft.primary],
+    equipment: [...draft.equipment],
     dose: draft.dose.trim() || '3 set × 10',
     technique: draft.technique.trim(),
     photo: draft.photo || '',
     updated: new Date().toISOString()
   });
   if (!own.photo) delete own.photo;
+  if (!own.equipment.length) delete own.equipment;
   if (!persist()) {
     db.ownExercises = before;
     alert(

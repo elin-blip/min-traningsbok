@@ -804,9 +804,34 @@ const sharedCatalogById = new Map(
 // Own exercises (roadmap step 8, round 2, own-passes.js): db.ownExercises as
 // exercises in the profile's bank, so passes, the library, swaps, weights,
 // thumbs, the history and the muscle maps can use them like any other.
+const ownExerciseEquipment = [
+  'Hantlar',
+  'Kettlebell',
+  'Skivstång',
+  'Kabelmaskin',
+  'Gymmaskin',
+  'Bänk',
+  'Miniband',
+  'Gummiband',
+  'Foam roller',
+  'Matta',
+  'Stol',
+  'Vägg'
+];
 const ownExerciseCategories = { strength: 'Styrka', mobility: 'Rörlighet', conditioning: 'Kondition' };
 function ownExerciseObject(own) {
   const category = Object.hasOwn(ownExerciseCategories, own.category) ? own.category : 'strength';
+  // Chosen in the form (Elin 2026-12-25); the weight unit follows the equipment.
+  const equipment = Array.isArray(own.equipment) ? own.equipment.filter(item => ownExerciseEquipment.includes(item)) : [];
+  const weight = equipment.includes('Skivstång')
+    ? 'barbell'
+    : equipment.includes('Hantlar')
+      ? 'dumbbell'
+      : equipment.includes('Kettlebell')
+        ? 'kettlebell'
+        : equipment.some(item => item === 'Gymmaskin' || item === 'Kabelmaskin')
+          ? 'machine'
+          : 'load';
   return {
     id: own.id,
     name: own.name,
@@ -817,8 +842,8 @@ function ownExerciseObject(own) {
     primary: Array.isArray(own.primary) && own.primary.length ? [...own.primary] : ['Bål'],
     secondary: [],
     technique: own.technique || '',
-    equipment_required: [],
-    ...(category === 'strength' ? { weight: 'load' } : {})
+    equipment_required: equipment,
+    ...(category === 'strength' ? { weight } : {})
   };
 }
 function registerOwnExercise(own, inBank = true) {

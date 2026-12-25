@@ -229,7 +229,7 @@ function library(showArchived = false) {
     <div class="library-filters">
       <details class="library-filter-menu"><summary><span id="library-filter-count">Filter</span><button type="button" class="filter-clear" id="library-filter-clear" aria-label="Rensa alla filter" onclick="clearLibraryFilters(event)" hidden>×</button></summary>
         ${libraryChips('Muskelgrupp', 'muscles', [...new Set(exercises.flatMap(exerciseMuscles))])}
-        ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))])}
+        ${libraryChips('Redskap', 'equipment', [...new Set(exercises.flatMap(exerciseEquipment))].filter(item => item !== 'Utan redskap'))}
         ${libraryChips('Typ', 'types', [...new Set(exercises.flatMap(exerciseTypes))])}
         ${libraryChips('Plats', 'place', [['hemma', 'Hemma'], ['gym', 'Gym'], ['utomhus', 'Utomhus']])}
         ${libraryChips('Gjort', 'tested', [['yes', 'Har gjort'], ['no', 'Ej gjort']])}
