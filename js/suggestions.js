@@ -117,7 +117,7 @@ function buildUpHomeExercise(exercise) {
 }
 
 function homeBandLabel(pass) {
-  return !noBand && isBuildUpHome(pass) && latest(pass)?.ids.some(id =>
+  return !noBandOn() && isBuildUpHome(pass) && latest(pass)?.ids.some(id =>
     get(id)?.equipment_required?.includes('Miniband')) ? ' · Miniband' : '';
 }
 

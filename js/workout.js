@@ -213,7 +213,7 @@ function openPass(id) {
           }
         : { id, done: false, skip: false };
     })
-    .map(entry => (noBand && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
+    .map(entry => (noBandOn() && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
   ending = false;
   trainedWithFriend = null;
   noteDraft = '';
@@ -457,7 +457,7 @@ function render() {
       const doneButton = `<button type="button" class="done-button${shown ? ' is-done' : ''}" aria-pressed="${shown}" ${s.skip || ending ? 'disabled' : ''} onclick="checkExercise(${i},${!shown})"><span class="done-mark" aria-hidden="true">${shown ? '✓' : ''}</span>Klar</button>`;
       return `<article><div class="exercise-controls">
   <div class="exercise-head">
-    <h3 class="exercise-name">${esc(names.title)}${noBand && bandOptionalExercises.has(e.id) ? '<span class="noband-tag">Går också utan band</span>' : ''}</h3>
+    <h3 class="exercise-name">${esc(names.title)}${noBandOn() && bandOptionalExercises.has(e.id) ? '<span class="noband-tag">Går också utan band</span>' : ''}</h3>
     <details class="exercise-menu" name="exercise-actions">
       <summary aria-label="Fler val för ${esc(names.title)}"><span aria-hidden="true">•••</span></summary>
       <div class="exercise-menu-actions">
@@ -584,7 +584,7 @@ function savePassExercises(ids, confirmed = false) {
   session = ids
     .filter(id => !sharedArchived.includes(id))
     .map(id => byId.get(passSwaps[id] || id) || { id: passSwaps[id] || id, done: false, skip: false })
-    .map(entry => (noBand && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
+    .map(entry => (noBandOn() && needsBand(entry.id) && !entry.done ? { ...entry, skip: true, noBand: true } : entry));
   render();
   return true;
 }

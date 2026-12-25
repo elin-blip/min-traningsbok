@@ -199,10 +199,14 @@ function plannedDose(exercise, pass, version) {
 // pass, and passes with fewer than three exercises left are hidden.
 const bandOptionalExercises = new Set(['E025', 'E024', 'E026', 'E110', 'E073', 'E187', 'E071', 'E077']);
 const noBandKey = 'min-traningsbok-noband';
-let noBand = false;
+let noBandSaved = false;
 try {
-  noBand = localStorage.getItem(noBandKey) === '1';
+  noBandSaved = localStorage.getItem(noBandKey) === '1';
 } catch (e) {}
+// Only shown and only in effect when Hemma is chosen (Elin 2026-12-25).
+function noBandOn() {
+  return noBandSaved && placeFilter === 'Hemma';
+}
 function usesBand(id) {
   return (get(id)?.equipment_required || []).some(item => item === 'Miniband' || item === 'Gummiband');
 }
@@ -210,10 +214,10 @@ function needsBand(id) {
   return usesBand(id) && !bandOptionalExercises.has(id);
 }
 function bandAdapted(pass) {
-  return noBand && (latest(pass)?.ids || []).some(usesBand);
+  return noBandOn() && (latest(pass)?.ids || []).some(usesBand);
 }
 function fitsWithoutBand(pass) {
-  if (!noBand) return true;
+  if (!noBandOn()) return true;
   const ids = latest(pass)?.ids || [];
   return !ids.some(needsBand) || ids.filter(id => !needsBand(id)).length >= 3;
 }
@@ -221,19 +225,20 @@ function bandTag(pass) {
   return bandAdapted(pass) ? '<span class="noband-tag">Utan band</span>' : '';
 }
 function equipmentWithoutBand(text) {
-  if (!noBand || !text) return text;
+  if (!noBandOn() || !text) return text;
   return text.split(', ').filter(item => !/band/i.test(item)).join(', ');
 }
 function toggleNoBand() {
-  noBand = !noBand;
+  noBandSaved = !noBandSaved;
   try {
-    localStorage.setItem(noBandKey, noBand ? '1' : '0');
+    localStorage.setItem(noBandKey, noBandSaved ? '1' : '0');
   } catch (e) {}
   home();
   document.querySelector('.band-choice button')?.focus({ preventScroll: true });
 }
 function bandChoice() {
-  return `<div class="band-choice"><button type="button" aria-pressed="${noBand}" onclick="toggleNoBand()"><span class="band-box" aria-hidden="true">${noBand ? '✓' : ''}</span>Jag tränar utan band</button></div>`;
+  if (placeFilter !== 'Hemma') return '';
+  return `<div class="band-choice"><button type="button" aria-pressed="${noBandOn()}" onclick="toggleNoBand()"><span class="band-box" aria-hidden="true">${noBandOn() ? '✓' : ''}</span>Jag tränar utan band</button></div>`;
 }
 function matching() {
   return passes.filter(
