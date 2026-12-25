@@ -4857,3 +4857,4 @@ html.dark-test-on #app .band-switch{background:#4a4e54}
 #app .library-gear-tag{display:none}
 #app .library-nogear .library-gear-tag{display:table;margin:4px 0 0}
 html.dark-test-on[data-profile='active-life'] #app :is(.library-today, .library-tested){color:#86ada6!important}
+#app .pass-filter-fields .band-choice{margin:4px 0 0;justify-content:flex-start}

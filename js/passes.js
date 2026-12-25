@@ -206,7 +206,7 @@ try {
 // Only shown and only in effect when Hemma is chosen (Elin 2026-12-25).
 function noBandOn() {
   // Active Life trains at home, so its switch is always there (Elin 2026-12-25).
-  return noBandSaved && (placeFilter === 'Hemma' || isActiveLife);
+  return noBandSaved && (placeFilter === 'Hemma' || isActiveLife || noGearInFilter());
 }
 // Things most homes have count as no equipment (Elin 2026-12-25: foam roller is equipment too).
 const householdItems = new Set(['Matta', 'Vägg', 'Stol', 'Handduk', 'Pall', 'Trappsteg']);
@@ -240,8 +240,14 @@ function toggleNoBand() {
   home();
   document.querySelector('.band-choice button')?.focus({ preventScroll: true });
 }
-function bandChoice() {
-  if (placeFilter !== 'Hemma' && !isActiveLife) return '';
+// Sculpt and Performance are gym profiles: their switch sits inside Filter
+// and applies whatever the place (Elin 2026-12-25).
+function noGearInFilter() {
+  return profile === 'sculpt' || profile === 'performance';
+}
+function bandChoice(inFilter = false) {
+  if (noGearInFilter() !== inFilter) return '';
+  if (!inFilter && placeFilter !== 'Hemma' && !isActiveLife) return '';
   return `<div class="band-choice"><button type="button" role="switch" aria-checked="${noBandOn()}" onclick="toggleNoBand()"><span>Utan redskap</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`;
 }
 function matching() {

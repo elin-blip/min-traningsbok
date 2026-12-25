@@ -578,6 +578,12 @@ function clearPassFilters(event) {
   placeFilter = hasTrainingPlaceChoice() ? preferredPlace() : 'Alla';
   categoryFilter = '';
   timeFilter = '';
+  if (noGearInFilter() && noBandSaved) {
+    noBandSaved = false;
+    try {
+      localStorage.setItem(noBandKey, '0');
+    } catch (e) {}
+  }
   passFiltersOpen = false;
   home();
 }
@@ -607,7 +613,7 @@ function passSuggestions(first) {
     )
   ];
   const activeFilters =
-    Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== (hasTrainingPlaceChoice() ? preferredPlace() : 'Alla'));
+    Number(Boolean(categoryFilter)) + Number(Boolean(timeFilter)) + Number(placeFilter !== (hasTrainingPlaceChoice() ? preferredPlace() : 'Alla')) + Number(noGearInFilter() && noBandSaved);
   const placeSelect =
     places.length > 2
       ? `<div><label for="pass-place">${hasTrainingPlaceChoice() ? 'Plats för tillfället' : 'Plats'}</label><select id="pass-place" onchange="changePassFilter(this)">
@@ -639,6 +645,7 @@ function passSuggestions(first) {
             )
             .join('')}
         </select></div>
+        ${bandChoice(true)}
       </div>
     </details>
 `;
