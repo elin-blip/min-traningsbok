@@ -4853,3 +4853,6 @@ html[data-profile='active-life'] #app { --need-hue: #9a5f86; }
 html.dark-test-on #app .band-choice button{background:none!important;border:0!important;color:#d6d3ce}
 html.dark-test-on #app .band-switch{background:#4a4e54}
 #app .compact-pass .noband-tag,#app .next-hero-name .noband-tag{display:table;margin:5px 0 2px}
+#app .library-band-choice{margin:10px 0 4px}
+#app .library-gear-tag{display:none}
+#app .library-nogear .library-gear-tag{display:table;margin:4px 0 0}

@@ -194,8 +194,8 @@ function library(showArchived = false) {
   const entry = e => {
     const equipment = exerciseEquipment(e);
     const tested = db.libraryTested?.[e.id] ?? completed.has(e.id);
-    return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}">
-        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
+    return `<article class="library-entry" data-id="${e.id}" data-place="${libraryPlaces(e).join('|')}" data-name="${esc((e.name + ' ' + exerciseTitle(e).title).toLocaleLowerCase('sv-SE'))}" data-equipment="${esc(equipment.join('|'))}" data-muscles="${esc(exerciseMuscles(e).join('|'))}" data-types="${esc(exerciseTypes(e).join('|'))}" data-gear="${needsBand(e.id) ? 'need' : bandOptionalExercises.has(e.id) ? 'optional' : 'none'}">
+        <div class="row"><div><h2>${esc(exerciseTitle(e).title)}${bandOptionalExercises.has(e.id) ? '<span class="noband-tag library-gear-tag">Går också utan redskap</span>' : ''}</h2>${exerciseTitle(e).sub ? `<span class="exercise-sub">${esc(exerciseTitle(e).sub)}</span>` : ''}</div>
           <div class="library-row-actions">
             ${e.own && !showArchived ? `<button class="archive-link" onclick="openOwnExerciseForm('${e.id}')">Ändra</button>` : ''}<button class="archive-link" onclick="archiveExercise('${e.id}',${showArchived})">${showArchived ? 'Återställ' : 'Dölj övning'}</button>
           </div>
@@ -225,6 +225,7 @@ function library(showArchived = false) {
   app.innerHTML = `<nav class="library-nav" aria-label="Tillbaka till min passbank"><button onclick="libraryReturn=null;home();window.scrollTo(0,0)">← Min passbank</button></nav>
     <h1>Övningsbibliotek</h1>
     <input id="library-search" type="search" aria-label="Sök övning" placeholder="Sök övning" oninput="filterLibrary()" style="width:100%;padding:10px">
+    ${showArchived ? '' : `<div class="band-choice library-band-choice"><button type="button" role="switch" aria-checked="${noBandSaved}" onclick="toggleLibraryNoGear(this)"><span>Utan redskap</span><span class="band-switch" aria-hidden="true"><span></span></span></button></div>`}
     <div class="library-filters">
       <details class="library-filter-menu"><summary><span id="library-filter-count">Filter</span><button type="button" class="filter-clear" id="library-filter-clear" aria-label="Rensa alla filter" onclick="clearLibraryFilters(event)" hidden>×</button></summary>
         ${libraryChips('Muskelgrupp', 'muscles', [...new Set(exercises.flatMap(exerciseMuscles))])}
@@ -240,6 +241,16 @@ function library(showArchived = false) {
     </div>
     <div id="choices">${sections}</div>
     <button class="library-link" onclick="library(${!showArchived})">${showArchived ? 'Visa bibliotek' : 'Borttagna övningar (' + (db.archived || []).length + ')'}</button>`;
+  filterLibrary();
+}
+// "Utan redskap" in the library, for every profile (Elin 2026-12-25). Shares the
+// saved choice with the passbank switch.
+function toggleLibraryNoGear(button) {
+  noBandSaved = !noBandSaved;
+  try {
+    localStorage.setItem(noBandKey, noBandSaved ? '1' : '0');
+  } catch (e) {}
+  button.setAttribute('aria-checked', noBandSaved);
   filterLibrary();
 }
 function resetLibraryFilters() {
@@ -274,6 +285,7 @@ function filterLibrary() {
   let matches = 0;
   for (const entry of articles) {
     const show =
+      !(noBandSaved && entry.dataset.gear === 'need') &&
       entry.dataset.name.includes(query) &&
       chosen.every(({ filter, values }) =>
         filter === 'tested'
@@ -283,6 +295,7 @@ function filterLibrary() {
     entry.hidden = !show;
     if (show) matches++;
   }
+  document.getElementById('choices')?.classList.toggle('library-nogear', noBandSaved);
   for (const section of document.querySelectorAll('.library-section'))
     section.hidden = !section.querySelector('.library-entry:not([hidden])');
   // Both boxes fold; "Från andra profiler" is closed by default. A search or
