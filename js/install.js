@@ -153,15 +153,29 @@ async function installTrainingBook() {
   dialog.showModal();
 }
 
+async function copyTrainingBookLink() {
+  const url = new URL('./', location.href).href;
+  const status = document.getElementById('share-status');
+  try {
+    await navigator.clipboard.writeText(url);
+    if (status) status.textContent = 'Länken är kopierad.';
+  } catch (e) {
+    prompt('Kopiera länken:', url);
+  }
+}
 // Share the app: the phone's own share menu where available, otherwise copy the link.
 async function shareTrainingBook() {
   const url = new URL('./', location.href).href;
   const status = document.getElementById('share-status');
   if (navigator.share) {
     try {
-      // Only the link (Elin 2026-12-25): "Kopiera" in the share menu then copies
-      // just the address, and messages show the link preview card instead.
-      await navigator.share({ url });
+      // Text and link go to the share menu (for SMS); "Kopiera länk" copies only
+      // the address (Elin 2026-12-25).
+      await navigator.share({
+        title: 'Min Träningsbok',
+        text: 'Jag vill tipsa om Min Träningsbok! En gratis träningsapp som föreslår ditt nästa pass för enkel och rolig träning. Ingen inloggning behövs.',
+        url
+      });
     } catch (e) {}
     return;
   }

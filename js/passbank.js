@@ -655,6 +655,7 @@ function home(showSupportPasses = false) {
       ${typeof darkTestSwitch === 'function' ? darkTestSwitch() : ''}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>
       <button id="share-app" class="library-link" onclick="shareTrainingBook()"><svg class="share-icon" viewBox="2.5 2 19 19" aria-hidden="true"><path d="M12 14.5V3.5M7.5 8 12 3.5 16.5 8M5 11.5v6A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></svg>Dela appen med en vän</button>
+      <button id="copy-link" class="library-link" onclick="copyTrainingBookLink()"><svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Kopiera länk</button>
       <small id="share-status" role="status"></small>
     </footer>`;
 }
