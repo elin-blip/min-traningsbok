@@ -528,5 +528,12 @@ const illustrationAssets = {
   "illustrationer/E177.png": ["b493e421b23c64677ba1.webp", 920, 460],
   "illustrationer/E182.png": ["c662c75a55806b7d0650.webp", 920, 460],
   "illustrationer/sculpt/E175.png": ["2ff77694a4714fee2329.webp", 920, 460],
-  "illustrationer/performance/E181.png": ["7a6c0a8e4950a6cee925.webp", 920, 460]
+  "illustrationer/performance/E181.png": ["7a6c0a8e4950a6cee925.webp", 920, 460],
+  "illustrationer/strength-build/E190.png": ["7fb59e166a28dd6c60cf.webp", 920, 460],
+  "illustrationer/strength-build/E186.png": ["53b32c83d8d7171264fd.webp", 920, 460],
+  "illustrationer/strength-build/E187.png": ["c354824a441c3e2b71e6.webp", 920, 460],
+  "illustrationer/strength-build/E188.png": ["c2ca5bbb645b0e1cac2f.webp", 920, 460],
+  "illustrationer/strength-build/E189.png": ["0e4821386629ff0d03a3.webp", 920, 460],
+  "illustrationer/strength-build/E073.png": ["0afc0b2c10ae198f4e32.webp", 920, 460],
+  "illustrationer/strength-build/E185.png": ["c66564e580cc915db3a3.webp", 920, 460]
 };
