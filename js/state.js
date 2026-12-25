@@ -696,6 +696,15 @@ passes.push({
   ids: Object.keys(morningSwing.doses)
 });
 passes.push({
+  ...wholeBodyStretch,
+  office: true,
+  allProfiles: true,
+  minutes: 6,
+  duration: 'Ca 6 min',
+  place: 'Hemma / Gym',
+  ids: Object.keys(wholeBodyStretch.doses)
+});
+passes.push({
   ...bandPosture,
   office: true,
   allProfiles: true,

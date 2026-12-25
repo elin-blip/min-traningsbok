@@ -800,6 +800,19 @@ const bandPosture = {
     E190: '20–30 sek'
   }
 };
+// Whole-body stretch from Elin's reel (2026-12-25): three 90/90 positions,
+// under Korta rörlighetspass in every profile.
+const wholeBodyStretch = {
+  id: 'P102',
+  name: 'Helkroppsstretch på mattan',
+  equipment: 'Matta',
+  plan: 'Tre lugna stretchlägen från 90/90-sittning för höfter, säte och rygg.',
+  doses: {
+    E192: '30 sek per sida',
+    E193: '30 sek per sida',
+    E194: '30 sek per sida'
+  }
+};
 // Office resets: standing and seated exercises mixed (Elin 2026-12-24).
 // previousIds = the list before E183/E184 were added, so saved passes follow.
 const officeResets = {

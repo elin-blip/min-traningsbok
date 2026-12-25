@@ -285,6 +285,7 @@ function markOutdoorPasses() {
     ...activeLifePasses,
     morningSwing,
     bandPosture,
+    wholeBodyStretch,
     ...Object.values(officeResets)
   ];
   for (const pass of new Set(all)) {
