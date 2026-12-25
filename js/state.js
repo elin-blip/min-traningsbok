@@ -862,8 +862,9 @@ for (const p of passes) {
 // An office pass whose exercise list grew: an unchanged saved version follows.
 for (const p of passes) {
   if (!p.office || !p.previousIds) continue;
+  const olds = Array.isArray(p.previousIds[0]) ? p.previousIds : [p.previousIds];
   for (const version of db.versions)
-    if (version.pass === p.id && version.ids.join() === p.previousIds.join()) version.ids = [...p.ids];
+    if (version.pass === p.id && olds.some(ids => ids.join() === version.ids.join())) version.ids = [...p.ids];
 }
 // An own pass changed in another profile: this profile's version follows it.
 for (const p of passes) {

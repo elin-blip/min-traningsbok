@@ -784,10 +784,14 @@ const bandPosture = {
   name: 'Axlar & hållning med band',
   equipment: 'Gummiband',
   plan: 'Lugna rörelser med gummiband för axlar och övre rygg, på knä eller på en stol.',
-  // E110 (miniband) swapped for E191 (Elin 2026-12-25): one band for the whole pass.
-  previousIds: ['E110', 'E185', 'E186', 'E187', 'E188', 'E189', 'E190'],
+  // E110 (miniband) swapped for the gummiband rotation E073, which already has an
+  // Active Life picture (Elin 2026-12-25; E191 was a duplicate and is retired).
+  previousIds: [
+    ['E110', 'E185', 'E186', 'E187', 'E188', 'E189', 'E190'],
+    ['E191', 'E185', 'E186', 'E187', 'E188', 'E189', 'E190']
+  ],
   doses: {
-    E191: '10–12',
+    E073: '10–12',
     E185: '10',
     E186: '8–10',
     E187: '6 per sida',

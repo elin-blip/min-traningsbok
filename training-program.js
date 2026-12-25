@@ -258,17 +258,17 @@ const technicalAlternatives={
 // Which profiles the newest exercises are meant for (see AGENTS.md); the
 // library lists them under the profile's own exercises.
 const plannedProfileExercises={
-  female:["E175","E176","E177","E178","E179","E180","E183","E184","E185","E186","E187","E188","E189","E190","E191"],
-  male:["E175","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E191"],
-  sculpt:["E175","E176","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E191"],
-  performance:["E176","E177","E178","E179","E181","E183","E184","E185","E186","E187","E188","E189","E190","E191"]
-  ,"active-life":["E185","E186","E187","E188","E189","E190","E191"]
+  female:["E175","E176","E177","E178","E179","E180","E183","E184","E185","E186","E187","E188","E189","E190","E073"],
+  male:["E175","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073"],
+  sculpt:["E175","E176","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073"],
+  performance:["E176","E177","E178","E179","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073"]
+  ,"active-life":["E185","E186","E187","E188","E189","E190","E073"]
 };
 // Elin 2026-12-24: exercises without pictures are shown with "Bild kommer snart" instead of hidden.
 // Paused exercises are hidden too (Elin 2026-12-24: Skuldserie på knä paused).
 const exercisesAwaitingImages=new Set(["E182"]);
 // Replaced exercises kept only so old history still shows them (Elin 2026-12-21: E116 = E171).
-const retiredExercises=new Set(["E116","E113"]);
+const retiredExercises=new Set(["E116","E113","E191"]);
 
 const additionalPasses=[
   {id:'P072',name:'Full Body – Hantlar',maleOnly:true,place:'Gym'},

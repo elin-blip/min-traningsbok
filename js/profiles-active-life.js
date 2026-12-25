@@ -346,7 +346,7 @@ const activeLifeExercises = [
     secondary: ['Övre rygg'],
     equipment_required: ['Gummiband'],
     technique:
-      'Håll armbågarna böjda och intill sidorna. För händerna utåt mot bandets motstånd och gå lugnt tillbaka.'
+      'Håll armbågarna böjda och intill sidorna med handflatorna uppåt. För händerna utåt mot bandets motstånd, håll axlarna sänkta och gå lugnt tillbaka.'
   },
   {
     id: 'E074',
