@@ -671,3 +671,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: P101 Axlar & hållning med band: hela passet med gummiband (som i filmen). E110 Isärdrag med miniband ersatt av ny E191 Utåtrotation med gummiband (handflatorna uppåt, armbågarna längs sidorna, axlarna sänkta). E185–E188 har nu Gummiband som redskap. previousIds på bandPosture så att sparade pass följer med.
 - 2026-12-25: P101 använder E073 Utåtrotation med gummiband (fanns redan, med Active Life-bild) i stället för nya E191, som är dold via retiredExercises. E073-texten kompletterad med handflatorna uppåt och axlarna sänkta (Elin). previousIds kan nu vara flera listor (state.js).
 - 2026-12-25: Build Up-bilder för bandpasset: E073, E185, E186, E187, E188, E189, E190. Build Up saknar E183, E184.
+- 2026-12-25: Build Up E185 Isärdrag lågt med band och E190 Armstretch bakåt ersatta med sidovyer (armarna syns gå bakom kroppen). Använd sidovy för dessa i övriga profiler.
