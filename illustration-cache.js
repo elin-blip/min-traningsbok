@@ -3,7 +3,32 @@ const maxIllustrations=220;
 const assetRoot=new URL('illustrationer/bilder/',self.registration.scope);
 
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+// 2026-12-25 (Elin): every open copy of the app must run the latest version.
+// Pages from before the automatic update check do not answer this message, so
+// they are reloaded; newer pages answer and update themselves when it is safe.
+const swVersion='2026-12-25';
+function answers(client){
+  return new Promise(resolve=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>resolve(false),3000);
+    channel.port1.onmessage=()=>{clearTimeout(timer);resolve(true);};
+    try{client.postMessage({type:'version-check',swVersion},[channel.port2]);}
+    catch(e){clearTimeout(timer);resolve(false);}
+  });
+}
+async function reloadOldPages(){
+  const windows=await self.clients.matchAll({type:'window'});
+  await Promise.all(windows.map(async client=>{
+    if(!(await answers(client)))try{await client.navigate(client.url);}catch(e){}
+  }));
+}
+// Not inside waitUntil: a reload waits for activation to finish, so waiting
+// for the reloads there would block both.
+self.addEventListener('activate',event=>{
+  const claimed=self.clients.claim();
+  event.waitUntil(claimed);
+  claimed.then(()=>setTimeout(reloadOldPages,0));
+});
 
 async function getIllustration(request){
   let cache;

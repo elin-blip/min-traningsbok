@@ -49,6 +49,19 @@ Promise.resolve(loadSharedArchive()).finally(() => {
 });
 showFeedbackReceipt();
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // The worker asks every open page whether it can update itself; pages that do
+  // not answer (old versions) are reloaded by the worker (Elin 2026-12-25).
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type === 'version-check') {
+      event.ports[0]?.postMessage('ok');
+      checkForNewVersion();
+    }
+  });
+  // Ask for a new worker whenever the app comes back to the screen.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible')
+      navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
+  });
   window.addEventListener(
     'load',
     () => navigator.serviceWorker.register('./illustration-cache.js').catch(() => {}),
