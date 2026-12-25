@@ -539,5 +539,16 @@ const illustrationAssets = {
   "illustrationer/sculpt/E186.png": ["152fd6e6047caf87e14f.webp", 920, 460],
   "illustrationer/sculpt/E189.png": ["36e8e7d9b8992c26e90c.webp", 920, 460],
   "illustrationer/sculpt/E073.png": ["48c8f22e8be75a505f7a.webp", 920, 460],
-  "illustrationer/sculpt/E188.png": ["04beaafc29a69cd29a17.webp", 920, 460]
+  "illustrationer/sculpt/E188.png": ["04beaafc29a69cd29a17.webp", 920, 460],
+  "illustrationer/E187.png": ["75de010e90fb1d28dba3.webp", 920, 460],
+  "illustrationer/E186.png": ["4ff28122ca03e1129f12.webp", 920, 460],
+  "illustrationer/E188.png": ["c13dfdbae0f8d529314e.webp", 920, 460],
+  "illustrationer/E189.png": ["f682e3469be2d366f93d.webp", 920, 460],
+  "illustrationer/E184.png": ["e83c2391a1a470ae9bb7.webp", 920, 460],
+  "illustrationer/E073.png": ["f8b2df9096d0e252eea5.webp", 920, 460],
+  "illustrationer/performance/E187.png": ["2d1c551e943ca43e04ed.webp", 920, 460],
+  "illustrationer/performance/E186.png": ["8255149d3a50dbb67379.webp", 920, 460],
+  "illustrationer/performance/E073.png": ["426598996f032e00fa5e.webp", 920, 460],
+  "illustrationer/performance/E188.png": ["4f2e8c3d9e5b665273a4.webp", 920, 460],
+  "illustrationer/performance/E189.png": ["87f280e6903794a519cd.webp", 920, 460]
 };
