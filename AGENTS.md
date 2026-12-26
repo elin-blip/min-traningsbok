@@ -696,3 +696,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: Ny övning E195 Världens bästa stretch (World's Greatest Stretch, fyra steg, utan redskap), sist i P102 Helkroppsstretch på mattan (3–4 per sida; passet nu ca 8 min) och i biblioteket för alla profiler. Bilder saknas.
 - 2026-12-25: Balance-bilder för E192–E194 (halv groda) inlagda.
 - 2026-12-25: Bilder: Performance E195, Build Up E195 och E192. Grå golvskuggor tvättades bort (ljusa pixlar mn>168 sammanhängande med kanten → vita) innan dark_all.
+- 2026-12-26: Horisonten för golvövningar sedda snett ovanifrån (E192–E194, alla profiler) ligger 32 % ovanför golvet i stället för 14 %, så den inte skär genom figurerna (`darkHorizons` i dark-floors.js, skrivs av dark_all.py; illustrations.js sätter --horizon) (Elin).

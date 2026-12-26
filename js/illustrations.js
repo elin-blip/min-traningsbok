@@ -57,6 +57,8 @@ function showArtwork(img) {
     img.dataset.dkImg = '1';
     const floor = typeof darkFloors === 'object' && darkFloors[artwork.replace(/\.webp$/, '')];
     if (floor) img.style.setProperty('--floor', (floor * 100).toFixed(1) + '%');
+    const horizon = typeof darkHorizons === 'object' && darkHorizons[artwork.replace(/\.webp$/, '')];
+    if (horizon) img.style.setProperty('--horizon', (horizon * 100).toFixed(1) + '%');
     if (typeof darkNoRoom === 'object' && darkNoRoom.has(artwork.replace(/\.webp$/, ''))) img.classList.add('no-room');
   } else img.src = 'illustrationer/bilder/' + artwork;
   delete img.dataset.artwork;
