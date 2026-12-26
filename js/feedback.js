@@ -252,6 +252,46 @@ function sendThumbs() {
   persist();
 }
 
+// Registered passes (Elin 2026-12-26): one row per pass in her Google Form
+// "Min Träningsbok pass", with skipped exercises in the same row. Anonymous
+// (device code only) and under the same switch as the thumbs.
+const passForm = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSdytN7C9DawphkhGgLPXV1Y7y9a8FBrFMykjfn_GaWxPXgG7w/formResponse',
+  fields: {
+    device: 'entry.1660541070',
+    profile: 'entry.940253172',
+    pass: 'entry.1502763502',
+    minutes: 'entry.1197103599',
+    place: 'entry.1534598655',
+    noGear: 'entry.2108128077',
+    skipped: 'entry.1943057764'
+  }
+};
+function reportPass(pass, log) {
+  if (!shareThumbs() || !pass || !log) return;
+  try {
+    const seconds =
+      (typeof estimatedLogSeconds === 'function' ? estimatedLogSeconds(pass.id, log) : 0) +
+      (typeof routineExtraSeconds === 'function'
+        ? (log.extras || []).reduce((sum, extra) => sum + routineExtraSeconds(extra), 0)
+        : 0);
+    const skipped = (log.session || [])
+      .filter(entry => entry.skip && !entry.noBand)
+      .map(entry => (get(entry.id) ? exerciseTitle(get(entry.id)).title : entry.id));
+    const { fields } = passForm;
+    const body = new URLSearchParams({
+      [fields.device]: deviceCode(),
+      [fields.profile]: trainingProfiles[profile]?.name || profile,
+      [fields.pass]: pass.name || pass.id,
+      [fields.minutes]: String(Math.round(seconds / 60)),
+      [fields.place]: placeFilter || '',
+      [fields.noGear]: typeof noBandOn === 'function' && noBandOn() ? 'Ja' : 'Nej',
+      [fields.skipped]: skipped.join(', ')
+    });
+    fetch(passForm.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+
 // A swap kept in a pass ("Behåll i passet") becomes a row in the same sheet:
 // Övning "Gammal → Ny", Tumme "Utbytt" (Elin 2026-12-23).
 function queueSwapReport(from, id, passId) {

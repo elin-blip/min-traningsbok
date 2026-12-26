@@ -497,5 +497,6 @@ function save() {
     return;
   }
   if (typeof sendThumbs === 'function') sendThumbs();
+  if (typeof reportPass === 'function') reportPass(pass, active.logs[active.logs.length - 1]);
   showPassSummary(pass);
 }
