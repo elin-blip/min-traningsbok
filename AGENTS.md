@@ -707,3 +707,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: Sculpt E192 = vänstra bilden ur Sculpt E193 (Elin). Helkroppsstretch saknar nu bara Sculpt E195.
 - 2026-12-26: E192–E194 (halv groda) visas utan rum/horisont i mörkt läge (darkNoRoom), i stället för den höjda horisonten (Elin).
 - 2026-12-26: Sculpt E195 inlagd. Helkroppsstretch har bilder i Balance, Build Up, Sculpt och Performance. Öppen vridning (E194): Elin tycker att Balance-versionen (ligger ner på rygg) är rätt; om texten ändras behöver Build Up, Sculpt och Performance nya E194-bilder.
+- 2026-12-26: E194 Öppen vridning i halv groda = Balance-versionen (ner på rygg, armarna ut); text ändrad, nya bilder för Build Up och Sculpt. Performance E194 är fortfarande den gamla (sittande på ena handen) och behöver göras om.

@@ -94,7 +94,7 @@ const newExercises=[
   // (one knee bent out to the side, the other leg straight back), three positions.
   ['E192','Half Frog on Hands',null,['Matta'],['Höftböjare (stretch)','Insida lår'],['Säte'],'Ena knät böjt ut åt sidan, andra benet rakt bakåt. Stöd på raka armar och låt höften sjunka mot golvet. Byt sida.'],
   ['E193','Half Frog Thread the Needle',null,['Matta'],['Bröstrygg (rörlighet)','Axlar'],['Insida lår'],'I halv groda: trä ena armen in under kroppen och låt axeln och kinden sjunka mot golvet. Byt sida.'],
-  ['E194','Half Frog Open Twist',null,['Matta'],['Bröstrygg (rörlighet)','Bröst'],['Höftböjare (stretch)'],'I halv groda: vrid bröstet upp mot taket och öppna armen bakåt. Andas lugnt. Byt sida.'],
+  ['E194','Half Frog Open Twist',null,['Matta'],['Bröstrygg (rörlighet)','Bröst'],['Höftböjare (stretch)'],'I halv groda: vrid överkroppen upp och lägg dig ner på rygg med armarna ut åt sidorna. Benen ligger kvar. Byt sida.'],
   // World's Greatest Stretch (Elin 2026-12-25), last in Helkroppsstretch på mattan.
   ['E195',"World's Greatest Stretch",null,[],['Höftböjare (stretch)','Bröstrygg (rörlighet)'],['Baksida lår','Säte','Axlar'],'1. Kliv fram i ett djupt utfall med foten utanför handen.\n2. Sänk armbågen mot golvet innanför foten.\n3. Vrid upp och sträck armen mot taket.\n4. Sätt ner handen, räta benen och skjut höften bakåt. Byt sida.'],
   // Elin's seated office exercises (2026-12-24).
