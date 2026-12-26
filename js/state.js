@@ -25,6 +25,7 @@ const snapshotsKey = 'min-traningsbok-snapshots';
   } catch (e) {}
 })();
 function profileCanUsePass(pass) {
+  if (pass.skipProfiles?.includes(profile)) return false;
   if (pass.own || pass.allProfiles) return true;
   if (profile === 'female') return !pass.maleOnly && !pass.profileOnly;
   if (profile === 'male') return Boolean(pass.maleOnly);
@@ -699,6 +700,8 @@ passes.push({
   ...wholeBodyStretch,
   office: true,
   allProfiles: true,
+  // Too advanced for Active Life (Elin 2026-12-26).
+  skipProfiles: ['active-life'],
   minutes: 8,
   duration: 'Ca 8 min',
   place: 'Hemma / Gym',

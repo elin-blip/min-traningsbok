@@ -269,7 +269,7 @@ const plannedProfileExercises={
   male:["E175","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073","E192","E193","E194","E195"],
   sculpt:["E175","E176","E177","E178","E179","E180","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073","E192","E193","E194","E195"],
   performance:["E176","E177","E178","E179","E181","E183","E184","E185","E186","E187","E188","E189","E190","E073","E192","E193","E194","E195"]
-  ,"active-life":["E185","E186","E187","E188","E189","E190","E073","E192","E193","E194","E195"]
+  ,"active-life":["E185","E186","E187","E188","E189","E190","E073"]
 };
 // Elin 2026-12-24: exercises without pictures are shown with "Bild kommer snart" instead of hidden.
 // Paused exercises are hidden too (Elin 2026-12-24: Skuldserie på knä paused).
