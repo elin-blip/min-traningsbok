@@ -10,7 +10,7 @@ function aboutTrainingBook() {
     <summary>Om Min Träningsbok</summary>
     <p>Hej! Jag heter Elin och skapade Min Träningsbok för att samla favoritövningar, få variation i träningen och slippa fundera på vad jag ska träna nästa gång.</p>
     <p>Nu hoppas jag att fler får glädje av den.</p>
-    <p>Appen är gratis, kräver inget konto och sparar din träningshistorik på din egen enhet. För att göra appen bättre delas anonym användningsdata, som tummar och vilka pass som görs. Det kan du stänga av under Min data.</p>
+    <p>Appen är gratis, kräver inget konto och sparar din träningshistorik på din egen enhet.</p>
     <p>Den är utvecklad med hjälp av AI och förbättras löpande. Fel kan förekomma, så anpassa träningen efter egna förutsättningar.</p>
     <p>Saknar du något eller har idéer på förbättringar? Tipsa mig gärna!</p>
     <p>/Elin</p>
@@ -650,7 +650,7 @@ function home(showSupportPasses = false) {
       </div>
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
-      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"><span>Dela anonym användningsdata så att appen kan bli bättre<small class="share-thumbs-note">Tummar, utbytta övningar och registrerade pass (profil, pass, minuter, plats och hoppade övningar). Inga namn, ingen träningshistorik.</small></span></label>` : ''}
+      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"><span>Dela anonym användningsdata så att appen kan bli bättre<small class="share-thumbs-note">Tummar och vilka pass som görs. Helt anonymt.</small></span></label>` : ''}
       </details>
       ${typeof darkTestSwitch === 'function' ? darkTestSwitch() : ''}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>

@@ -711,3 +711,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: Performance E194 ombytt till ner-på-rygg-versionen. Helkroppsstretch på mattan har nu alla bilder i alla fyra profilerna.
 - 2026-12-26: Registrerade pass skickas anonymt till Elins Google-formulär "Min Träningsbok pass" (`passForm`/`reportPass` i feedback.js, anropas i save() i library.js): Enhet, Profil, Pass, Minuter (uppskattade, som statistiken), Plats (placeFilter), Utan redskap (Ja/Nej), Hoppade övningar (överhoppade, ej dolda av Utan redskap). Samma av/på-ruta som tummarna, som nu heter "Dela anonym användningsdata så att appen kan bli bättre" med förklaring.
 - 2026-12-26: Om Min Träningsbok nämner den anonyma användningsdatan och att den kan stängas av under Min data.
+- 2026-12-26: Meningen om användningsdata i Om Min Träningsbok borttagen igen; i stället kort text under rutan i Min data: "Tummar och vilka pass som görs. Helt anonymt." (Elin).
