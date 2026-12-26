@@ -88,7 +88,7 @@ if __name__ == '__main__':
         above = []
         for key, file in assets:
             ex = re.search(r'/(E\d{3})\.png$', key)
-            if ex and ex.group(1) in ('E018', 'E007', 'E098') and not (ex.group(1) == 'E098' and '/sculpt/' in key):
+            if ex and ex.group(1) in ('E018', 'E007', 'E098', 'E192', 'E193', 'E194') and not (ex.group(1) == 'E098' and '/sculpt/' in key):
                 above.append(file.rsplit('.', 1)[0])
         f.write('// Pictures drawn from above get no room behind them: E018, E007, E098 (not Sculpt).\n')
         f.write('const darkNoRoom = new Set(' + json.dumps(sorted(set(above))) + ');\n')

@@ -705,3 +705,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: Build Up E194 inlagd (utan skuggtvätt; bilder utan skuggor behöver ingen tvätt, den äter vita skor).
 - 2026-12-26: E193 Nåltråd i halv groda för Sculpt, Performance och Build Up inlagda.
 - 2026-12-26: Sculpt E192 = vänstra bilden ur Sculpt E193 (Elin). Helkroppsstretch saknar nu bara Sculpt E195.
+- 2026-12-26: E192–E194 (halv groda) visas utan rum/horisont i mörkt läge (darkNoRoom), i stället för den höjda horisonten (Elin).
