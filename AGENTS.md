@@ -700,3 +700,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: P102 Helkroppsstretch på mattan och E192–E195 visas inte i Active Life (för avancerat; `skipProfiles` på passet, borttagna ur Active Lifes plannedProfileExercises) (Elin).
 - 2026-12-26: Bilder: Performance E192 och E194, Balance E195, Sculpt E194 (golvskuggor borttvättade: grå för de blå/rosa, lila för Sculpt).
 - 2026-12-26: E192 Halv groda på händerna visar bara slutläget (högra bilden), centrerad i 920×460 med samma golvhöjd (Elin). Nya bilder för E192: be bara om en bild.
+- 2026-12-26: Från och med nu: en prompt per bild, och varje prompt ber om inga skuggor (ingen golvskugga, ingen skugga bakom/under figuren, helt vit bakgrund). Referensbilder per profil skickade: Balance E193, Build Up E195, Sculpt E194, Performance E194 (Elin).
