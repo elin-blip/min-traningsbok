@@ -582,5 +582,6 @@ const illustrationAssets = {
   "illustrationer/performance/E192.png": ["aff927e3ce995e7d8d29.webp", 920, 460],
   "illustrationer/E195.png": ["d19847ed84fd3398539a.webp", 920, 460],
   "illustrationer/sculpt/E194.png": ["12d35d4c08ff61ca5fc3.webp", 920, 460],
-  "illustrationer/performance/E194.png": ["2b6d6c366cca92ca9df6.webp", 920, 460]
+  "illustrationer/performance/E194.png": ["2b6d6c366cca92ca9df6.webp", 920, 460],
+  "illustrationer/strength-build/E194.png": ["800d0cfaf1971b213e02.webp", 920, 460]
 };

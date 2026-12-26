@@ -702,3 +702,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: E192 Halv groda på händerna visar bara slutläget (högra bilden), centrerad i 920×460 med samma golvhöjd (Elin). Nya bilder för E192: be bara om en bild.
 - 2026-12-26: Från och med nu: en prompt per bild, och varje prompt ber om inga skuggor (ingen golvskugga, ingen skugga bakom/under figuren, helt vit bakgrund). Referensbilder per profil skickade: Balance E193, Build Up E195, Sculpt E194, Performance E194 (Elin).
 - 2026-12-26: E192 ombeskuren från originalbilderna (delning i det vita mellanrummet vid pilen, pilspets och småprickar borttagna) så att fötterna inte kapas (Elin).
+- 2026-12-26: Build Up E194 inlagd (utan skuggtvätt; bilder utan skuggor behöver ingen tvätt, den äter vita skor).
