@@ -713,3 +713,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-26: Om Min Träningsbok nämner den anonyma användningsdatan och att den kan stängas av under Min data.
 - 2026-12-26: Meningen om användningsdata i Om Min Träningsbok borttagen igen; i stället kort text under rutan i Min data: "Tummar och vilka pass som görs. Helt anonymt." (Elin).
 - 2026-12-26: Om Min Träningsbok: "Passförslagen utgår från ACSM:s rekommendation att träna alla stora muskelgrupper minst två gånger i veckan." ACSM är den enda källan som finns i appens logik.
+- 2026-12-26: Om-meningen nämner nu "ACSM:s och WHO:s rekommendation" (WHO:s riktlinjer 2020 säger samma sak om stora muskelgrupper två gånger i veckan) (Elin).

@@ -11,7 +11,7 @@ function aboutTrainingBook() {
     <p>Hej! Jag heter Elin och skapade Min Träningsbok för att samla favoritövningar, få variation i träningen och slippa fundera på vad jag ska träna nästa gång.</p>
     <p>Nu hoppas jag att fler får glädje av den.</p>
     <p>Appen är gratis, kräver inget konto och sparar din träningshistorik på din egen enhet.</p>
-    <p>Passförslagen utgår från ACSM:s rekommendation att träna alla stora muskelgrupper minst två gånger i veckan.</p>
+    <p>Passförslagen utgår från ACSM:s och WHO:s rekommendation att träna alla stora muskelgrupper minst två gånger i veckan.</p>
     <p>Den är utvecklad med hjälp av AI och förbättras löpande. Fel kan förekomma, så anpassa träningen efter egna förutsättningar.</p>
     <p>Saknar du något eller har idéer på förbättringar? Tipsa mig gärna!</p>
     <p>/Elin</p>
