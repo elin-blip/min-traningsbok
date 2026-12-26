@@ -647,6 +647,7 @@ function home(showSupportPasses = false) {
         <button class="backup-button" onclick="backup()">Spara säkerhetskopia nu</button>
         <button onclick="document.getElementById('history-import').click()">Läs in säkerhetskopia</button>
         <input id="history-import" type="file" accept=".json,application/json" onchange="importHistory(this)" hidden>
+        ${typeof moveImportButton === 'function' ? moveImportButton() : ''}
         <button class="clear-history" onclick="clearHistory()">Radera historik och återställ app</button>
       </div>
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
