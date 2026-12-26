@@ -698,3 +698,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-25: Bilder: Performance E195, Build Up E195 och E192. Grå golvskuggor tvättades bort (ljusa pixlar mn>168 sammanhängande med kanten → vita) innan dark_all.
 - 2026-12-26: Horisonten för golvövningar sedda snett ovanifrån (E192–E194, alla profiler) ligger 32 % ovanför golvet i stället för 14 %, så den inte skär genom figurerna (`darkHorizons` i dark-floors.js, skrivs av dark_all.py; illustrations.js sätter --horizon) (Elin).
 - 2026-12-26: P102 Helkroppsstretch på mattan och E192–E195 visas inte i Active Life (för avancerat; `skipProfiles` på passet, borttagna ur Active Lifes plannedProfileExercises) (Elin).
+- 2026-12-26: Bilder: Performance E192 och E194, Balance E195, Sculpt E194 (golvskuggor borttvättade: grå för de blå/rosa, lila för Sculpt).
