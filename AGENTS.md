@@ -723,3 +723,4 @@ Goal: users should see the app's qualities at first glance (it felt flat; the sm
 - 2026-12-27: E018 Y–T–W-lyft på mage: tekniktexten har "Dra ihop och sänk skulderbladen när armarna lyfts." (Elin)
 - 2026-12-27: E026 kortad (Elin: för långt och för uppenbart): "Pressa lätt ut mot bandet och glid uppåt. Gå bara så högt som ryggen kan vara rak." Regel: Tänk på-texter ska vara korta och inte säga det bilden redan visar.
 - 2026-12-27: Efter "Se min träning" ligger raden "✓ Passet är registrerat …" ovanför rubriken Träningsstatistik, högst upp på skärmen (scroll-margin 16 px), i stället för under rubriken (Elin: hamnade för långt ner).
+- 2026-12-27: E018 har även "Spänn rumpan lätt." Bara tekniktext: Säte läggs inte till som muskel, eftersom rumpan bara stabiliserar, så muskelkartan påverkas inte (Elin).

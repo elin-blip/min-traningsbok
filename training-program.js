@@ -123,7 +123,7 @@ const techniqueUpdates={
   E015:'Håll vikten stabil ovanför bröstet. Sänk benen bara så långt du kan hålla bäckenet stilla. Andas ut under sänkningen.',
   E016:'Håll knäna strax över golvet. Korta steget om bäckenet börjar vrida sig. Håll axlarna över händerna.',
   E017:'Stöd handen och håll axeln mjuk. Vrid kroppen försiktigt från väggen. Stanna vid en lätt sträckning i bröstet.',
-  E018:'Ligg på mage med blicken nedåt och lyft bröstet lätt. Ett varv är ett lyft i Y, ett i T och ett i W. Dra ihop och sänk skulderbladen när armarna lyfts. Håll 1–2 sek och sänk långsamt. Lyft lägre om nacken spänns.',
+  E018:'Ligg på mage med blicken nedåt och lyft bröstet lätt. Ett varv är ett lyft i Y, ett i T och ett i W. Dra ihop och sänk skulderbladen när armarna lyfts. Spänn rumpan lätt. Håll 1–2 sek och sänk långsamt. Lyft lägre om nacken spänns.',
   E019:'Rulla axlarna i lugna cirklar. Låt armarna hänga avslappnat. Byt riktning utan att spänna nacken.',
   E020:'Ta ett långt steg bakåt och sänk bakre knät mot golvet. Låt främre knät följa tårna. Tryck dig upp genom främre benet och kliv ihop.',
   E021:'Håll hälarna nere under knäböjen. Res dig först och lyft sedan hälarna. Sänk hälarna långsamt.',
