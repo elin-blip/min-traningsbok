@@ -806,7 +806,7 @@ const wholeBodyStretch = {
   id: 'P102',
   name: 'Helkroppsstretch på mattan',
   equipment: 'Matta',
-  plan: 'Lugna stretchlägen från halv groda och världens bästa stretch för höfter, bröstrygg och axlar.',
+  plan: 'Lugna stretchlägen i halv groda och en helkroppsstretch som brukar kallas världens bästa stretch. För höfter, bröstrygg och axlar.',
   // Elin 2026-12-27: the three half-frog positions as one round, one side first.
   setup: 'De tre första övningarna görs i ett varv: alla på ena sidan, sedan alla på andra sidan.',
   // Saved versions from before E195 was added follow along.
