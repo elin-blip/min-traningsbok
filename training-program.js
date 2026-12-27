@@ -131,7 +131,7 @@ const techniqueUpdates={
   E023:'Håll höfterna parallella med golvet. Sträck arm och ben långt utan att svanka. Pausa innan du byter sida.',
   E024:'Gå åt sidan i lätt knäböj med bandet runt benen. Behåll ett lätt tryck utåt mot bandet och ta korta jämna steg. Byt håll.',
   E025:'Håll knäna lätt utåt mot bandet. Pressa ner fötterna och lyft höften. Sänk utan att knäna faller in.',
-  E026:'Stå vänd mot väggen med underarmarna mot den. Pressa lätt ut mot bandet och glid uppåt. Håll ryggen rak och magen spänd, och gå bara så högt som ryggen kan vara kvar rak.',
+  E026:'Pressa lätt ut mot bandet och glid uppåt. Gå bara så högt som ryggen kan vara rak.',
   E027:'Håll kroppen i en rak linje mot väggen. För armbågarna snett bakåt. Bromsa på vägen in.',
   E028:'Stå stadigt framför stolen. Sätt dig mjukt utan att falla ned. Res dig med hela foten i golvet.',
   E029:'Stöd handen lätt mot väggen. Lyft hälen utan att fotleden faller åt sidan. Sänk långsamt.',
