@@ -605,9 +605,13 @@ function showNeedMap(justSaved) {
     const note = document.createElement('p');
     note.className = 'need-updated';
     note.textContent = '✓ Passet är registrerat. Statistiken och kartan visar nu även dagens träning.';
-    target.querySelector('summary').insertAdjacentElement('afterend', note);
+    // Above the heading, so it is the first thing seen (Elin 2026-12-27).
+    target.insertAdjacentElement('beforebegin', note);
   }
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (document.querySelector('.need-updated') || target).scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
 }
 
 function muscleNeedMap(nextPass) {

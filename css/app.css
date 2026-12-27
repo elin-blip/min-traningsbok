@@ -4750,6 +4750,7 @@ html.dark-test-on #app .weight-entry button:not(.saved) {
 /* Note above Mina muskler right after a finished pass. */
 #app .need-updated {
   margin: 10px 0 4px;
+  scroll-margin-top: 16px;
   padding: 10px 14px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--profile-soft) 22%, #fff);
