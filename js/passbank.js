@@ -652,7 +652,7 @@ function home(showSupportPasses = false) {
       </div>
       ${typeof snapshotRestore === 'function' ? snapshotRestore() : ''}
       <small id="history-import-status" role="status"></small>
-      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"><span>Dela anonym användningsdata så att appen kan bli bättre<small class="share-thumbs-note">Tummar och vilka pass som görs. Helt anonymt.</small></span></label>` : ''}
+      ${typeof shareThumbs === 'function' ? `<label class="share-thumbs"><input type="checkbox" ${shareThumbs() ? 'checked' : ''} onchange="setShareThumbs(this.checked)"><span>Dela anonym användningsdata så att appen kan bli bättre<small class="share-thumbs-note">Tummar, besök och vilka pass som görs. Helt anonymt.</small></span></label>` : ''}
       </details>
       ${typeof darkTestSwitch === 'function' ? darkTestSwitch() : ''}
       <button id="install-app" class="library-link" onclick="installTrainingBook()" ${isTrainingBookInstalled() ? 'hidden' : ''}><img src="icons/app-192.png?v=3" alt="" width="24" height="24">Lägg till på hemskärmen</button>

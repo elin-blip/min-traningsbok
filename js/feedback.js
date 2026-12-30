@@ -293,6 +293,39 @@ function reportPass(pass, log) {
   } catch (e) {}
 }
 
+// One anonymous row per device and day when the app is opened, so unique
+// visitors can be counted, also those who never register a pass (Elin 2026-12-30).
+// Same switch as thumbs and passes. Google Form "Min Träningsbok besök".
+const visitForm = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSesdmcYTBzALdbvQdSFccZznlBpMMMvshYAqpjd-CIfKcOWbA/formResponse',
+  fields: {
+    device: 'entry.1660541070',
+    profile: 'entry.940253172',
+    address: 'entry.1502763502',
+    homeScreen: 'entry.1534598655'
+  }
+};
+function reportVisit() {
+  if (!visitForm.url || !shareThumbs()) return;
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    if (localStorage.getItem('min-traningsbok-visit-sent') === today) return;
+    localStorage.setItem('min-traningsbok-visit-sent', today);
+  } catch (e) {
+    return;
+  }
+  const standalone =
+    navigator.standalone || window.matchMedia?.('(display-mode: standalone)').matches;
+  const { fields } = visitForm;
+  const body = new URLSearchParams({
+    [fields.device]: deviceCode(),
+    [fields.profile]: trainingProfiles[profile]?.name || profile,
+    [fields.address]: location.hostname.replace(/^www\./, ''),
+    [fields.homeScreen]: standalone ? 'Ja' : 'Nej'
+  });
+  fetch(visitForm.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+}
+
 // A swap kept in a pass ("Behåll i passet") becomes a row in the same sheet:
 // Övning "Gammal → Ny", Tumme "Utbytt" (Elin 2026-12-23).
 function queueSwapReport(from, id, passId) {

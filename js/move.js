@@ -8,7 +8,7 @@ const newHome = 'https://mintraningsbok.se/';
 const onOldHome = location.hostname === 'elin-blip.github.io';
 const movePrefix = 'MINTRANINGSBOK-FLYTT:';
 const moveSkip =
-  /^min-traningsbok-(app-version|installed|install-top-closed|install-dismissed|resume|snapshots|need-open|build-notice-dismissed)$/;
+  /^min-traningsbok-(app-version|installed|install-top-closed|install-dismissed|resume|snapshots|need-open|build-notice-dismissed|visit-sent)$/;
 const profileDataKey = /^min-traningsbok(-[a-z-]+)?-v1$/;
 
 function moveKeys() {

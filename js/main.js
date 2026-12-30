@@ -32,6 +32,7 @@ if (typeof applySculptUpdate === 'function') applySculptUpdate();
 if (typeof foldRoutineTicks === 'function') foldRoutineTicks();
 // Thumbs waiting for the weekly e-mail go out when the app is opened, too.
 if (typeof sendThumbs === 'function') sendThumbs();
+if (typeof reportVisit === 'function') setTimeout(reportVisit, 3000);
 // A pass opened from the history in another profile, or the way back to it,
 // once the shared archive has redrawn the passbank.
 // Back to the last place at once: the shared archive can take long to load on a
