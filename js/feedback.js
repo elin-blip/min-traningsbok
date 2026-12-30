@@ -284,9 +284,10 @@ function reportPass(pass, log) {
       [fields.profile]: trainingProfiles[profile]?.name || profile,
       [fields.pass]: pass.name || pass.id,
       [fields.minutes]: String(Math.round(seconds / 60)),
-      [fields.place]: placeFilter || '',
+      [fields.place]: placeFilter || 'Alla',
       [fields.noGear]: typeof noBandOn === 'function' && noBandOn() ? 'Ja' : 'Nej',
-      [fields.skipped]: skipped.join(', ')
+      // Never empty, in case a question is set as required in the form.
+      [fields.skipped]: skipped.join(', ') || '–'
     });
     fetch(passForm.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
   } catch (e) {}
