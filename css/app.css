@@ -4773,7 +4773,7 @@ html.dark-test-on[data-profile='active-life'] #app .dose-row .thumb svg {
   stroke: currentColor !important;
 }
 /* "Spara appen på hemskärmen" at the top in the browser: baby blue (Elin 2026-12-23). */
-#app .install-banner.install-top { margin: 0 0 16px; background: #d6eaf8; color: #1f2d3a; }
+#app .install-banner.install-top { margin: 0 0 16px; background: #d6eaf8; color: #1f2d3a; position: sticky; top: 8px; z-index: 50; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 #app .install-top small, #app .install-top .install-banner-close { color: #34495e; }
 #app .install-top .share-icon { stroke: #1f2d3a; }
 html.dark-test-on #app .install-banner.install-top { background: #9ec5e3 !important; color: #14263a !important; }

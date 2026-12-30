@@ -111,7 +111,7 @@ function showMoveCard() {
       <button class="move-main" onclick="window.open(newHome, '_blank')">Öppna mintraningsbok.se</button>
       <ol>
         <li>Lägg till appen på hemskärmen.</li>
-        <li>Öppna nya appen, gå till <b>Min data</b> och tryck <b>Hämta min träning</b>.</li>
+        <li>Öppna nya appen, gå till <b>Min data</b> längst ner och tryck <b>Hämta min träning</b>.</li>
         <li>Ta bort den gamla appen från hemskärmen.</li>
       </ol>
       <button class="move-later" onclick="copyMove()">Kopiera igen</button>
