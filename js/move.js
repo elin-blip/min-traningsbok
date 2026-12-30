@@ -108,8 +108,8 @@ function showMoveCard() {
     </div>
     <div class="move-steps" hidden>
       <p class="move-status" role="status"></p>
+      <button class="move-main" onclick="window.open(newHome, '_blank')">Öppna mintraningsbok.se</button>
       <ol>
-        <li>Öppna Safari och gå till <b>mintraningsbok.se</b>.</li>
         <li>Lägg till appen på hemskärmen.</li>
         <li>Öppna nya appen, gå till <b>Min data</b> och tryck <b>Hämta min träning</b>.</li>
         <li>Ta bort den gamla appen från hemskärmen.</li>

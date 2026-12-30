@@ -4878,5 +4878,6 @@ html.dark-test-on[data-profile='active-life'] #app :is(.training-place, .stats-m
 .move-main{background:var(--profile-accent,#333);color:#fff;border:0;font-weight:600}
 .move-later{background:transparent;border:1px solid #ccc;color:#444}
 .move-status{font-weight:600}
+.move-steps .move-main{margin:0 0 14px}
 html.dark-test-on .move-box{background:#2e3135;color:#eceae6}
 html.dark-test-on .move-later{color:#ddd;border-color:#555}
