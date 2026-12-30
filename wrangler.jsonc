@@ -1,0 +1,9 @@
+// Cloudflare Workers: serves the same static files as GitHub Pages on
+// mintraningsbok.se (Elin 2026-12-30). No build step.
+{
+  "name": "min-traningsbok",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

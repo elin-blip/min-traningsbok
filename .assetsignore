@@ -1,0 +1,9 @@
+.git
+.github
+.assetsignore
+wrangler.jsonc
+_tools
+tools
+AGENTS.md
+PROGRAMGENOMGANG.md
+README.md
